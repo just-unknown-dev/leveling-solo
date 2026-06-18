@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# FVM Version Cache
+.fvm/
+
+# Overrides for pubspec.yaml, used for local development and testing of packages.
+pubspec_overrides.yaml
