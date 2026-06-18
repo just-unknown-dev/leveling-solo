@@ -14,13 +14,6 @@ abstract final class FirebaseBootstrap {
   static bool get isReady => _ready;
 
   static Future<void> init() async {
-    if (!DefaultFirebaseOptions.isConfigured) {
-      debugPrint(
-        'FirebaseBootstrap: not configured — running in local-only mode. '
-        'Run `flutterfire configure` to enable cloud sync.',
-      );
-      return;
-    }
     try {
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
