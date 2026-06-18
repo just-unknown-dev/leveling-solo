@@ -10,7 +10,10 @@ import '../../features/habits/data/habit.dart';
 import '../../features/habits/ui/habit_editor_screen.dart';
 import '../../features/habits/ui/habit_detail_screen.dart';
 import '../../features/habits/ui/habits_screen.dart';
-import '../../features/health/health_screen.dart';
+import '../../features/health/ui/activity_log_editor_screen.dart';
+import '../../features/health/ui/food_entry_editor_screen.dart';
+import '../../features/health/ui/health_screen.dart';
+import '../../features/health/ui/health_settings_screen.dart';
 import '../../features/profile/profile_screen.dart';
 
 /// Builds the app router. Authentication is automatic (anonymous/local guest),
@@ -49,7 +52,24 @@ GoRouter buildRouter() {
           ),
         ],
       ),
-      GoRoute(path: '/health', builder: (_, _) => const HealthScreen()),
+      GoRoute(
+        path: '/health',
+        builder: (_, _) => const HealthScreen(),
+        routes: [
+          GoRoute(
+            path: 'food/new',
+            builder: (_, _) => const FoodEntryEditorScreen(),
+          ),
+          GoRoute(
+            path: 'activity/new',
+            builder: (_, _) => const ActivityLogEditorScreen(),
+          ),
+          GoRoute(
+            path: 'settings',
+            builder: (_, _) => const HealthSettingsScreen(),
+          ),
+        ],
+      ),
       GoRoute(path: '/finances', builder: (_, _) => const FinancesScreen()),
       GoRoute(path: '/custom', builder: (_, _) => const CustomScreen()),
     ],

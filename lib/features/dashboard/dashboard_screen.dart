@@ -10,6 +10,7 @@ import '../../core/leveling/life_category.dart';
 import '../../core/leveling/xp_engine.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/habits/state/habits_controller.dart';
+import '../../features/health/state/health_controller.dart';
 import '../../shared/widgets/glass_card.dart';
 import '../../shared/widgets/level_ring.dart';
 
@@ -22,6 +23,7 @@ class DashboardScreen extends StatelessWidget {
     final xp = JustDi.get<XpEngine>();
     final auth = JustDi.get<AuthController>();
     final habits = JustDi.get<HabitsController>();
+    final health = JustDi.get<HealthController>();
 
     return Scaffold(
       body: SafeArea(
@@ -48,7 +50,12 @@ class DashboardScreen extends StatelessWidget {
               childAspectRatio: 0.95,
               children: [
                 for (final category in LifeCategory.values)
-                  _CategoryCard(category: category, xp: xp, habits: habits),
+                  _CategoryCard(
+                    category: category,
+                    xp: xp,
+                    habits: habits,
+                    health: health,
+                  ),
               ],
             ),
           ],
@@ -155,11 +162,13 @@ class _CategoryCard extends StatelessWidget {
     required this.category,
     required this.xp,
     required this.habits,
+    required this.health,
   });
 
   final LifeCategory category;
   final XpEngine xp;
   final HabitsController habits;
+  final HealthController health;
 
   @override
   Widget build(BuildContext context) {
@@ -200,6 +209,15 @@ class _CategoryCard extends StatelessWidget {
               signal: habits.habits,
               builder: (context, _, _) => _CategoryFooter(
                 label: '${habits.completedToday}/${habits.totalToday} today',
+                color: category.color,
+              ),
+            )
+          else if (category == LifeCategory.health)
+            SignalConsumer(
+              signals: [health.todayFood, health.calorieTarget],
+              builder: (context, _) => _CategoryFooter(
+                label:
+                    '${health.caloriesToday}/${health.calorieTarget.value} kcal',
                 color: category.color,
               ),
             )

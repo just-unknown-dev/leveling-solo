@@ -9,6 +9,8 @@ import '../../core/services/notification_service.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/state/habits_controller.dart';
+import '../../features/health/data/health_repository.dart';
+import '../../features/health/state/health_controller.dart';
 
 /// Wires up all singletons via just_di. Call once during bootstrap, after
 /// Firebase has been initialized.
@@ -39,18 +41,24 @@ Future<void> setupServiceLocator() async {
   await auth.init();
   JustDi.registerSingleton<AuthController>(auth);
 
-  // --- Habits feature ---
+  // --- Repositories ---
   final habitRepo = HabitRepository(appDb);
   await habitRepo.ensureSchema();
   JustDi.registerSingleton<HabitRepository>(habitRepo);
 
+  final healthRepo = HealthRepository(appDb);
+  await healthRepo.ensureSchema();
+  JustDi.registerSingleton<HealthRepository>(healthRepo);
+
+  // --- Sync (mirrors every syncable repository to Firestore) ---
   final sync = SyncService(
-    habitRepository: habitRepo,
+    repositories: [habitRepo, healthRepo],
     auth: auth,
     connectivity: connectivity,
   )..start();
   JustDi.registerSingleton<SyncService>(sync);
 
+  // --- Feature controllers ---
   final habitsController = HabitsController(
     repository: habitRepo,
     xpEngine: xpEngine,
@@ -59,4 +67,13 @@ Future<void> setupServiceLocator() async {
   );
   await habitsController.load();
   JustDi.registerSingleton<HabitsController>(habitsController);
+
+  final healthController = HealthController(
+    repository: healthRepo,
+    xpEngine: xpEngine,
+    kv: kv,
+    sync: sync,
+  );
+  await healthController.load();
+  JustDi.registerSingleton<HealthController>(healthController);
 }

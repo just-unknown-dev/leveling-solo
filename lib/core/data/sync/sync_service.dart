@@ -2,9 +2,36 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../features/auth/auth_controller.dart';
-import '../../../features/habits/data/habit_repository.dart';
 import '../../firebase/firebase_bootstrap.dart';
 import '../../services/connectivity_service.dart';
+
+/// A single document to mirror to Firestore, produced by a [SyncableRepository].
+class SyncPush {
+  SyncPush({
+    required this.collection,
+    required this.docId,
+    required this.data,
+    required this.markSynced,
+  });
+
+  /// Firestore subcollection name under `users/{uid}/...`.
+  final String collection;
+
+  /// Stable document id (the local row id as a string).
+  final String docId;
+
+  /// Serialized row data.
+  final Map<String, dynamic> data;
+
+  /// Marks the local row as synced once the push succeeds.
+  final Future<void> Function() markSynced;
+}
+
+/// A repository whose unsynced rows can be mirrored to Firestore.
+abstract interface class SyncableRepository {
+  /// Returns the documents currently flagged for sync (`synced = false`).
+  Future<List<SyncPush>> collectPending();
+}
 
 /// Mirrors local data to Firestore under `users/{uid}/...` subcollections.
 ///
@@ -13,14 +40,14 @@ import '../../services/connectivity_service.dart';
 /// online. It is a no-op otherwise, so callers can fire it unconditionally.
 class SyncService {
   SyncService({
-    required HabitRepository habitRepository,
+    required List<SyncableRepository> repositories,
     required AuthController auth,
     required ConnectivityService connectivity,
-  }) : _habits = habitRepository,
+  }) : _repositories = repositories,
        _auth = auth,
        _connectivity = connectivity;
 
-  final HabitRepository _habits;
+  final List<SyncableRepository> _repositories;
   final AuthController _auth;
   final ConnectivityService _connectivity;
 
@@ -35,30 +62,22 @@ class SyncService {
           .doc(_auth.uid)
           .collection(name);
 
-  /// Pushes any unsynced habits and logs to Firestore.
-  Future<void> pushHabits() async {
+  /// Pushes all unsynced rows from every registered repository to Firestore.
+  Future<void> pushAll() async {
     if (!_canSync || _busy) return;
     _busy = true;
     try {
-      final habits = await _habits.unsyncedHabits();
-      for (final habit in habits) {
-        if (habit.id == null) continue;
-        await _userCollection(
-          'habits',
-        ).doc(habit.id.toString()).set(habit.toMap(), SetOptions(merge: true));
-        await _habits.markHabitSynced(habit.id!);
-      }
-
-      final logs = await _habits.unsyncedLogs();
-      for (final log in logs) {
-        if (log.id == null) continue;
-        await _userCollection(
-          'habit_logs',
-        ).doc(log.id.toString()).set(log.toMap(), SetOptions(merge: true));
-        await _habits.markLogSynced(log.id!);
+      for (final repo in _repositories) {
+        final pending = await repo.collectPending();
+        for (final push in pending) {
+          await _userCollection(
+            push.collection,
+          ).doc(push.docId).set(push.data, SetOptions(merge: true));
+          await push.markSynced();
+        }
       }
     } catch (e) {
-      debugPrint('SyncService.pushHabits failed (will retry later): $e');
+      debugPrint('SyncService.pushAll failed (will retry later): $e');
     } finally {
       _busy = false;
     }
@@ -67,7 +86,7 @@ class SyncService {
   /// Hook for connectivity changes — flush pending writes when back online.
   void start() {
     _connectivity.isOnline.addListener(() {
-      if (_connectivity.isOnline.value) pushHabits();
+      if (_connectivity.isOnline.value) pushAll();
     });
   }
 }

@@ -100,9 +100,9 @@ class ProfileScreen extends StatelessWidget {
           if (!FirebaseBootstrap.isReady)
             const GlassCard(
               child: Text(
-                'Cloud sync is off. Run `flutterfire configure` and set '
-                'DefaultFirebaseOptions.isConfigured = true to back up and sync '
-                'across devices.',
+                'Cloud sync is unavailable right now — your progress is saved '
+                'locally and will back up automatically once a connection to '
+                'Firebase is available.',
                 style: TextStyle(color: AppColors.textSecondary),
               ),
             ),

@@ -1,4 +1,5 @@
 import '../../../core/data/database/app_database.dart';
+import '../../../core/data/sync/sync_service.dart';
 import 'habit.dart';
 import 'habit_table.dart';
 
@@ -6,7 +7,7 @@ import 'habit_table.dart';
 ///
 /// just_database is the single source of truth on every platform; this class
 /// hides the SQL/ORM details from the rest of the app.
-class HabitRepository {
+class HabitRepository implements SyncableRepository {
   HabitRepository(this._appDb);
 
   final AppDatabase _appDb;
@@ -65,4 +66,32 @@ class HabitRepository {
 
   Future<void> markLogSynced(int id) =>
       _logs.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
+
+  @override
+  Future<List<SyncPush>> collectPending() async {
+    final pushes = <SyncPush>[];
+    for (final habit in await unsyncedHabits()) {
+      if (habit.id == null) continue;
+      pushes.add(
+        SyncPush(
+          collection: 'habits',
+          docId: habit.id!.toString(),
+          data: habit.toMap(),
+          markSynced: () => markHabitSynced(habit.id!),
+        ),
+      );
+    }
+    for (final log in await unsyncedLogs()) {
+      if (log.id == null) continue;
+      pushes.add(
+        SyncPush(
+          collection: 'habit_logs',
+          docId: log.id!.toString(),
+          data: log.toMap(),
+          markSynced: () => markLogSynced(log.id!),
+        ),
+      );
+    }
+    return pushes;
+  }
 }

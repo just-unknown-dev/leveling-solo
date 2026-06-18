@@ -158,6 +158,6 @@ class HabitsController {
 
   void unawaitedSync() {
     // Fire-and-forget; sync is best-effort and offline-safe.
-    _sync.pushHabits();
+    _sync.pushAll();
   }
 }
