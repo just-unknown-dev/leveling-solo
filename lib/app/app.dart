@@ -20,7 +20,7 @@ class _LevelingSoloAppState extends State<LevelingSoloApp> {
     return MaterialApp.router(
       title: 'LevelingSolo',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark(),
+      theme: AppTheme.light(),
       routerConfig: _router,
     );
   }

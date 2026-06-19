@@ -17,7 +17,7 @@ class AppUser {
   /// True when this user only exists on-device (Firebase not configured).
   final bool isLocal;
 
-  String get label => displayName?.isNotEmpty == true
-      ? displayName!
+  String? get label => displayName?.isNotEmpty == true
+      ? displayName
       : (email ?? (isLocal ? 'Local hero' : 'Guest hero'));
 }
