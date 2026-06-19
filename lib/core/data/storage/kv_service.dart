@@ -27,6 +27,15 @@ class KvService {
   Future<void> writeInt(String key, int value) =>
       _storage.write(key, value.toString());
 
+  Future<double?> readDouble(String key) async {
+    final raw = await _storage.read(key);
+    if (raw == null) return null;
+    return double.tryParse(raw);
+  }
+
+  Future<void> writeDouble(String key, double value) =>
+      _storage.write(key, value.toString());
+
   Future<bool> readBool(String key, {bool defaultValue = false}) async {
     final raw = await _storage.read(key);
     if (raw == null) return defaultValue;

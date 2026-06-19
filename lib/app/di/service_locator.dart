@@ -11,6 +11,8 @@ import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/data/health_repository.dart';
 import '../../features/health/state/health_controller.dart';
+import '../../features/finances/data/finance_repository.dart';
+import '../../features/finances/state/finances_controller.dart';
 
 /// Wires up all singletons via just_di. Call once during bootstrap, after
 /// Firebase has been initialized.
@@ -50,9 +52,13 @@ Future<void> setupServiceLocator() async {
   await healthRepo.ensureSchema();
   JustDi.registerSingleton<HealthRepository>(healthRepo);
 
+  final financeRepo = FinanceRepository(appDb);
+  await financeRepo.ensureSchema();
+  JustDi.registerSingleton<FinanceRepository>(financeRepo);
+
   // --- Sync (mirrors every syncable repository to Firestore) ---
   final sync = SyncService(
-    repositories: [habitRepo, healthRepo],
+    repositories: [habitRepo, healthRepo, financeRepo],
     auth: auth,
     connectivity: connectivity,
   )..start();
@@ -76,4 +82,13 @@ Future<void> setupServiceLocator() async {
   );
   await healthController.load();
   JustDi.registerSingleton<HealthController>(healthController);
+
+  final financesController = FinancesController(
+    repository: financeRepo,
+    xpEngine: xpEngine,
+    kv: kv,
+    sync: sync,
+  );
+  await financesController.load();
+  JustDi.registerSingleton<FinancesController>(financesController);
 }

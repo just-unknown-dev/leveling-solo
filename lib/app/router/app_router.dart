@@ -5,7 +5,9 @@ import '../../features/auth/auth_controller.dart';
 import '../../features/auth/auth_screen.dart';
 import '../../features/custom/custom_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
-import '../../features/finances/finances_screen.dart';
+import '../../features/finances/ui/finance_settings_screen.dart';
+import '../../features/finances/ui/finances_screen.dart';
+import '../../features/finances/ui/transaction_editor_screen.dart';
 import '../../features/habits/data/habit.dart';
 import '../../features/habits/ui/habit_editor_screen.dart';
 import '../../features/habits/ui/habit_detail_screen.dart';
@@ -70,7 +72,20 @@ GoRouter buildRouter() {
           ),
         ],
       ),
-      GoRoute(path: '/finances', builder: (_, _) => const FinancesScreen()),
+      GoRoute(
+        path: '/finances',
+        builder: (_, _) => const FinancesScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (_, _) => const TransactionEditorScreen(),
+          ),
+          GoRoute(
+            path: 'settings',
+            builder: (_, _) => const FinanceSettingsScreen(),
+          ),
+        ],
+      ),
       GoRoute(path: '/custom', builder: (_, _) => const CustomScreen()),
     ],
   );

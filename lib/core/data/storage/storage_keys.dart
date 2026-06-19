@@ -14,4 +14,10 @@ abstract final class StorageKeys {
   static const String activityLevel = 'health.activity.level';
   static const String activityProgressDays = 'health.activity.progress_days';
   static const String lastActiveDate = 'health.activity.last_date';
+
+  // Finances — budget targets, progression and currency.
+  static const String monthlySpendingBudget = 'finance.budget.spending';
+  static const String monthlySavingsGoal = 'finance.goal.savings';
+  static const String financeLevel = 'finance.level';
+  static const String currencySymbol = 'finance.currency.symbol';
 }

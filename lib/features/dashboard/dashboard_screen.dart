@@ -9,6 +9,7 @@ import '../../core/leveling/level_thresholds.dart';
 import '../../core/leveling/life_category.dart';
 import '../../core/leveling/xp_engine.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/finances/state/finances_controller.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/state/health_controller.dart';
 import '../../shared/widgets/glass_card.dart';
@@ -24,6 +25,7 @@ class DashboardScreen extends StatelessWidget {
     final auth = JustDi.get<AuthController>();
     final habits = JustDi.get<HabitsController>();
     final health = JustDi.get<HealthController>();
+    final finances = JustDi.get<FinancesController>();
 
     return Scaffold(
       body: SafeArea(
@@ -55,6 +57,7 @@ class DashboardScreen extends StatelessWidget {
                     xp: xp,
                     habits: habits,
                     health: health,
+                    finances: finances,
                   ),
               ],
             ),
@@ -163,12 +166,14 @@ class _CategoryCard extends StatelessWidget {
     required this.xp,
     required this.habits,
     required this.health,
+    required this.finances,
   });
 
   final LifeCategory category;
   final XpEngine xp;
   final HabitsController habits;
   final HealthController health;
+  final FinancesController finances;
 
   @override
   Widget build(BuildContext context) {
@@ -218,6 +223,15 @@ class _CategoryCard extends StatelessWidget {
               builder: (context, _) => _CategoryFooter(
                 label:
                     '${health.caloriesToday}/${health.calorieTarget.value} kcal',
+                color: category.color,
+              ),
+            )
+          else if (category == LifeCategory.finances)
+            SignalConsumer(
+              signals: [finances.monthTransactions, finances.currencySymbol],
+              builder: (context, _) => _CategoryFooter(
+                label:
+                    '${finances.monthNet >= 0 ? '+' : '-'}${finances.currencySymbol.value}${finances.monthNet.abs().round()} net',
                 color: category.color,
               ),
             )
