@@ -9,6 +9,7 @@ import '../../core/leveling/level_thresholds.dart';
 import '../../core/leveling/life_category.dart';
 import '../../core/leveling/xp_engine.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/custom/state/custom_controller.dart';
 import '../../features/finances/state/finances_controller.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/state/health_controller.dart';
@@ -26,6 +27,7 @@ class DashboardScreen extends StatelessWidget {
     final habits = JustDi.get<HabitsController>();
     final health = JustDi.get<HealthController>();
     final finances = JustDi.get<FinancesController>();
+    final custom = JustDi.get<CustomController>();
 
     return Scaffold(
       body: SafeArea(
@@ -58,6 +60,7 @@ class DashboardScreen extends StatelessWidget {
                     habits: habits,
                     health: health,
                     finances: finances,
+                    custom: custom,
                   ),
               ],
             ),
@@ -167,6 +170,7 @@ class _CategoryCard extends StatelessWidget {
     required this.habits,
     required this.health,
     required this.finances,
+    required this.custom,
   });
 
   final LifeCategory category;
@@ -174,6 +178,7 @@ class _CategoryCard extends StatelessWidget {
   final HabitsController habits;
   final HealthController health;
   final FinancesController finances;
+  final CustomController custom;
 
   @override
   Widget build(BuildContext context) {
@@ -232,6 +237,14 @@ class _CategoryCard extends StatelessWidget {
               builder: (context, _) => _CategoryFooter(
                 label:
                     '${finances.monthNet >= 0 ? '+' : '-'}${finances.currencySymbol.value}${finances.monthNet.abs().round()} net',
+                color: category.color,
+              ),
+            )
+          else if (category == LifeCategory.custom)
+            SignalConsumer(
+              signals: [custom.activeQuests, custom.milestonesByQuest],
+              builder: (context, _) => _CategoryFooter(
+                label: '${custom.activeQuestCount} quests active',
                 color: category.color,
               ),
             )

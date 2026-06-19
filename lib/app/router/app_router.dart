@@ -3,7 +3,10 @@ import 'package:just_di/just_di.dart';
 
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/auth_screen.dart';
-import '../../features/custom/custom_screen.dart';
+import '../../features/custom/data/quest.dart';
+import '../../features/custom/ui/custom_screen.dart';
+import '../../features/custom/ui/quest_detail_screen.dart';
+import '../../features/custom/ui/quest_editor_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/finances/ui/finance_settings_screen.dart';
 import '../../features/finances/ui/finances_screen.dart';
@@ -86,7 +89,24 @@ GoRouter buildRouter() {
           ),
         ],
       ),
-      GoRoute(path: '/custom', builder: (_, _) => const CustomScreen()),
+      GoRoute(
+        path: '/custom',
+        builder: (_, _) => const CustomScreen(),
+        routes: [
+          GoRoute(path: 'new', builder: (_, _) => const QuestEditorScreen()),
+          GoRoute(
+            path: 'edit',
+            builder: (_, state) =>
+                QuestEditorScreen(existing: state.extra as Quest?),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (_, state) => QuestDetailScreen(
+              questId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+            ),
+          ),
+        ],
+      ),
     ],
   );
 }

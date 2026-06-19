@@ -7,6 +7,8 @@ import '../../core/leveling/xp_engine.dart';
 import '../../core/services/connectivity_service.dart';
 import '../../core/services/notification_service.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/custom/data/custom_repository.dart';
+import '../../features/custom/state/custom_controller.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/data/health_repository.dart';
@@ -56,9 +58,13 @@ Future<void> setupServiceLocator() async {
   await financeRepo.ensureSchema();
   JustDi.registerSingleton<FinanceRepository>(financeRepo);
 
+  final customRepo = CustomRepository(appDb);
+  await customRepo.ensureSchema();
+  JustDi.registerSingleton<CustomRepository>(customRepo);
+
   // --- Sync (mirrors every syncable repository to Firestore) ---
   final sync = SyncService(
-    repositories: [habitRepo, healthRepo, financeRepo],
+    repositories: [habitRepo, healthRepo, financeRepo, customRepo],
     auth: auth,
     connectivity: connectivity,
   )..start();
@@ -91,4 +97,12 @@ Future<void> setupServiceLocator() async {
   );
   await financesController.load();
   JustDi.registerSingleton<FinancesController>(financesController);
+
+  final customController = CustomController(
+    repository: customRepo,
+    xpEngine: xpEngine,
+    sync: sync,
+  );
+  await customController.load();
+  JustDi.registerSingleton<CustomController>(customController);
 }
