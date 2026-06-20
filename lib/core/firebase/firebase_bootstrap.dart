@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
+import '../env/app_env.dart';
 import 'firebase_options.dart';
 
 /// Initializes Firebase if configured. Safe to call unconditionally: when the
@@ -14,6 +15,12 @@ abstract final class FirebaseBootstrap {
   static bool get isReady => _ready;
 
   static Future<void> init() async {
+    if (!AppEnv.firebaseEnabled) {
+      _ready = false;
+      debugPrint('FirebaseBootstrap: disabled by FIREBASE_ENABLED=false');
+      return;
+    }
+
     try {
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,

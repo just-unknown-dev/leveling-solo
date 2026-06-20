@@ -5,21 +5,49 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "leveling_solo",
-            "request": "launch",
-            "type": "dart"
-        },
-        {
-            "name": "leveling_solo (profile mode)",
+            "name": "leveling_solo (DEV debug)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
+            "flutterMode": "debug",
+            "toolArgs": [
+                "--dart-define=APP_ENV=DEV"
+            ]
         },
         {
-            "name": "leveling_solo (release mode)",
+            "name": "leveling_solo (UAT debug)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "release"
+            "flutterMode": "debug",
+            "toolArgs": [
+                "--dart-define=APP_ENV=UAT"
+            ]
+        },
+        {
+            "name": "leveling_solo (PROD debug)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "toolArgs": [
+                "--dart-define=APP_ENV=PROD"
+            ]
+        },
+        {
+            "name": "leveling_solo (DEV profile)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "toolArgs": [
+                "--dart-define=APP_ENV=DEV"
+            ]
+        },
+        {
+            "name": "leveling_solo (PROD release)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "toolArgs": [
+                "--dart-define=APP_ENV=PROD"
+            ]
         }
     ]
 }
