@@ -73,22 +73,22 @@ void main() {
   });
 
   group('FinanceFramework', () {
-    test('exposes a fixed 4-level path', () {
-      expect(FinanceFramework.maxLevel, 4);
-      expect(FinanceFramework.levels.length, 4);
+    test('exposes a 5-level path', () {
+      expect(FinanceFramework.maxLevel, 5);
+      expect(FinanceFramework.levels.length, 5);
       expect(FinanceFramework.forLevel(1).level, 1);
-      expect(FinanceFramework.forLevel(4).level, 4);
+      expect(FinanceFramework.forLevel(5).level, 5);
     });
 
     test('clamps out-of-range levels', () {
       expect(FinanceFramework.forLevel(0).level, 1);
-      expect(FinanceFramework.forLevel(99).level, 4);
+      expect(FinanceFramework.forLevel(99).level, 5);
     });
 
     test('can level up until the max', () {
       expect(FinanceFramework.canLevelUp(1), isTrue);
-      expect(FinanceFramework.canLevelUp(3), isTrue);
-      expect(FinanceFramework.canLevelUp(4), isFalse);
+      expect(FinanceFramework.canLevelUp(4), isTrue);
+      expect(FinanceFramework.canLevelUp(5), isFalse);
     });
   });
 }

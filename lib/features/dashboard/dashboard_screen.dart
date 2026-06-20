@@ -364,7 +364,7 @@ String _buildHeroNarrative({
   // Habits all done — nudge towards weakest other lane
   if (allHabitsDone && !caloriesDone) {
     final kcalLeft = calorieTarget - caloriesToday;
-    return 'Habit stack complete, $name. ${kcalLeft} kcal left to log closes the health lane — $xpLeft XP still waiting at level $level.';
+    return 'Habit stack complete, $name. $kcalLeft kcal left to log closes the health lane — $xpLeft XP still waiting at level $level.';
   }
 
   if (allHabitsDone && !financesPositive) {
@@ -372,7 +372,7 @@ String _buildHeroNarrative({
   }
 
   if (allHabitsDone && !hasQuests) {
-    return 'Habits clear, $name. Open a custom quest to push the fourth lane and accelerate the ${xpLeft} XP climb.';
+    return 'Habits clear, $name. Open a custom quest to push the fourth lane and accelerate the $xpLeft XP climb.';
   }
 
   // Habits partially done
@@ -396,52 +396,6 @@ String _buildHeroNarrative({
 
   // Generic fallback with XP context
   return '$name is level $level. $xpLeft XP to the next — today is about clean execution across every lane. Stack them one at a time.';
-}
-
-class _HeroStat extends StatelessWidget {
-  const _HeroStat({
-    required this.label,
-    required this.value,
-    required this.tone,
-  });
-
-  final String label;
-  final String value;
-  final Color tone;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(color: AppColors.glassStroke),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              color: AppColors.textMuted,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            value,
-            style: TextStyle(color: tone, fontWeight: FontWeight.w800),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _SnapshotBoard extends StatelessWidget {

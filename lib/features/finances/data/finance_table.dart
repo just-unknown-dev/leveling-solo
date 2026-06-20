@@ -12,6 +12,8 @@ class MoneyTransactionTable extends DbTable<MoneyTransaction> {
     DbColumn.real('amount', defaultValue: 0),
     DbColumn.text('type', notNull: true),
     DbColumn.text('category', defaultValue: 'other'),
+    DbColumn.text('subcategory', defaultValue: ''),
+    DbColumn.text('tags_json', defaultValue: '[]'),
     DbColumn.text('note', defaultValue: ''),
     DbColumn.text('date', notNull: true),
     DbColumn.text('created_at'),

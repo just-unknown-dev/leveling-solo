@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:just_database/just_database.dart';
 
 import '../../../core/util/date_keys.dart';
@@ -10,6 +12,8 @@ class MoneyTransaction extends DbRecord {
     required this.amount,
     required this.type,
     required this.category,
+    this.subcategory = '',
+    this.tags = const [],
     this.note = '',
     String? date,
     String? createdAt,
@@ -20,6 +24,8 @@ class MoneyTransaction extends DbRecord {
   final double amount;
   final TransactionType type;
   final TransactionCategory category;
+  final String subcategory;
+  final List<String> tags;
   final String note;
   final String date; // yyyy-MM-dd
   final String createdAt;
@@ -35,6 +41,8 @@ class MoneyTransaction extends DbRecord {
     'amount': amount,
     'type': type.name,
     'category': category.name,
+    'subcategory': subcategory,
+    'tags_json': jsonEncode(tags),
     'note': note,
     'date': date,
     'created_at': createdAt,
@@ -46,6 +54,8 @@ class MoneyTransaction extends DbRecord {
     double? amount,
     TransactionType? type,
     TransactionCategory? category,
+    String? subcategory,
+    List<String>? tags,
     String? note,
     String? date,
     String? createdAt,
@@ -55,6 +65,8 @@ class MoneyTransaction extends DbRecord {
     amount: amount ?? this.amount,
     type: type ?? this.type,
     category: category ?? this.category,
+    subcategory: subcategory ?? this.subcategory,
+    tags: tags ?? this.tags,
     note: note ?? this.note,
     date: date ?? this.date,
     createdAt: createdAt ?? this.createdAt,
@@ -68,6 +80,8 @@ class MoneyTransaction extends DbRecord {
     category: TransactionCategory.fromName(
       row['category'] as String? ?? 'other',
     ),
+    subcategory: (row['subcategory'] as String? ?? '').trim(),
+    tags: _decodeTags(row['tags_json']),
     note: row['note'] as String? ?? '',
     date: row['date'] as String?,
     createdAt: row['created_at'] as String?,
@@ -105,3 +119,25 @@ Map<TransactionCategory, double> expenseByCategory(
 
 /// Coerces just_database's loosely-typed boolean values to a [bool].
 bool _asDbBool(dynamic v) => v == true || v == 1 || v == '1' || v == 'true';
+
+List<String> _decodeTags(dynamic raw) {
+  if (raw is! String || raw.trim().isEmpty) return const [];
+  try {
+    final decoded = jsonDecode(raw);
+    if (decoded is List) {
+      return decoded
+          .whereType<String>()
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList(growable: false);
+    }
+  } catch (_) {
+    // Fallback to comma-separated tags for forward/backward compatibility.
+    return raw
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList(growable: false);
+  }
+  return const [];
+}

@@ -1,9 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:just_database/just_database.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
+import 'package:just_storage/ui.dart';
 
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
+import '../../core/data/database/app_database.dart';
+import '../../core/env/app_env.dart';
 import '../../core/firebase/firebase_bootstrap.dart';
 import '../../core/leveling/level_thresholds.dart';
 import '../../core/leveling/life_category.dart';
@@ -20,6 +25,13 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final xp = JustDi.get<XpEngine>();
     final auth = JustDi.get<AuthController>();
+    final appDb = JustDi.get<AppDatabase>();
+
+    // Admin tools are gated behind debug mode or specific non-prod environments
+    final showAdminTools =
+        kDebugMode ||
+        AppEnv.appEnv == AppEnv.profileDev ||
+        AppEnv.appEnv == AppEnv.profileUat;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -105,6 +117,61 @@ class ProfileScreen extends StatelessWidget {
                 'Firebase is available.',
                 style: TextStyle(color: AppColors.textSecondary),
               ),
+            ),
+          const SizedBox(height: AppSpacing.lg),
+          if (showAdminTools)
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Admin tools',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                GlassCard(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const JUStorageAdminScreen(),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.storage_rounded),
+                          label: const Text('Open just_storage Admin Console'),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => JustDatabaseAdminWidget(
+                                  initialDatabase: appDb.db,
+                                  title: 'leveling_solo Database',
+                                ),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.dns_rounded),
+                          label: const Text('Open just_database Admin Console'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
         ],
       ),

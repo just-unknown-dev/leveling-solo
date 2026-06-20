@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../data/finance_config.dart';
 
 /// Whether a transaction adds to or subtracts from the balance.
 enum TransactionType {
@@ -134,6 +135,12 @@ class FinanceLevelInfo {
     required this.focus,
     required this.levelUpRule,
     required this.tips,
+    required this.stage,
+    required this.objective,
+    required this.creditStatus,
+    required this.creditActions,
+    required this.debitStatus,
+    required this.debitActions,
   });
 
   final int level;
@@ -141,74 +148,193 @@ class FinanceLevelInfo {
   final String focus;
   final String levelUpRule;
   final List<String> tips;
+  final String stage;
+  final String objective;
+  final String creditStatus;
+  final List<String> creditActions;
+  final String debitStatus;
+  final List<String> debitActions;
 }
 
-/// The fixed 4-level financial framework, coaching the user from foundational
-/// stability toward long-term wealth. Progression is manual (the user decides
-/// when they have met the milestone), mirroring the activity path.
+/// The 5-level Progressive Financial Evolution Framework, from foundational
+/// stability to corporate asset architecture and absolute autonomy.
+/// Progression is manual — the user decides when the milestone is met.
 abstract final class FinanceFramework {
-  static const List<FinanceLevelInfo> levels = [
+  static const List<FinanceLevelInfo> _defaultLevels = [
     FinanceLevelInfo(
       level: 1,
-      title: 'Foundation',
+      title: 'The Foundation',
+      stage: 'Survival & Stability',
       focus:
-          'Audit outflow, build a mini emergency fund, move cash to a HYSA, clear toxic debt.',
+          'Stop financial bleeding, eliminate high-risk liabilities, and establish basic liquidity.',
+      objective:
+          'Track 100% of outflows, maintain zero-tolerance for new high-interest debt, and keep emergency cash strictly isolated.',
       levelUpRule:
-          'Advance once you hold a starter emergency fund and track every expense.',
+          'Advance once you hold a starter emergency fund and have tracked every expense for 30 days.',
       tips: [
-        'Log every expense for a full month to see where money actually goes.',
-        'Build a starter emergency fund of one month of essentials.',
-        'Move idle cash to a high-yield savings account.',
-        'Attack the highest-interest debt first.',
+        'Track 100% of outflows for a consecutive 30-day window to build accurate baselines.',
+        'Maintain zero-tolerance for new high-interest consumer debt.',
+        'Build a mini emergency fund (1 month essentials) in a separate account.',
+        'Deploy Debt Avalanche (highest interest first) or Debt Snowball (lowest balance first).',
+        'Conduct a subscription audit — terminate all ghost or underutilized recurring services.',
+      ],
+      creditStatus: 'Restrictive / Defensive',
+      creditActions: [
+        'Freeze all non-essential credit card utilization immediately.',
+        'Deploy Debt Avalanche or Debt Snowball method.',
+        'Negotiate with creditors for lower rates or consolidated payment structures.',
+      ],
+      debitStatus: 'Aggressive Reduction',
+      debitActions: [
+        'Conduct a comprehensive subscription audit; terminate all ghost services.',
+        'Enforce strict caps on variable discretionary spending.',
+        'Transition all debit card use to manual transaction logging to enforce friction.',
       ],
     ),
     FinanceLevelInfo(
       level: 2,
-      title: 'Framework',
+      title: 'The Framework',
+      stage: 'Automation & Optimization',
       focus:
-          'Automate savings, capture the full employer match, grow a 3-6 month fund, optimize fixed costs.',
+          'Remove human willpower from the savings loop, optimize structural bills, and shield core stability.',
+      objective:
+          'Pay yourself first via automation, never leave employer match unutilized, and scale liquidity reserves.',
       levelUpRule:
-          'Advance once savings are automated and you have a 3-month fund.',
+          'Advance once savings are fully automated and you hold a 3-month emergency fund.',
       tips: [
-        'Automate a transfer to savings on payday.',
-        'Contribute enough to capture the full employer match.',
-        'Grow the emergency fund to 3-6 months of expenses.',
-        'Renegotiate or cut recurring fixed costs.',
+        'Pay yourself first: automate investment allocations to trigger the exact day income lands.',
+        'Never leave an employer retirement match unutilized — it is a guaranteed 100% return.',
+        'Scale liquidity to shield against macro disruptions like job transitions.',
+        'Ensure credit cards are paid in full automatically every billing cycle.',
+        'Run annual renegotiations for fixed baseline costs (internet, insurance, software).',
+      ],
+      creditStatus: 'Monitored Optimization',
+      creditActions: [
+        'Ensure credit cards are paid in full automatically every billing cycle.',
+        'Maintain aggregate credit utilization below 30%.',
+        'Avoid opening unnecessary store cards or consumer lines.',
+      ],
+      debitStatus: 'Systematized Automation',
+      debitActions: [
+        'Automate fixed monthly bills to prevent late fees.',
+        'Run annual renegotiations for fixed baseline costs.',
+        'Establish a secondary isolated debit account for automated discretionary spending.',
       ],
     ),
     FinanceLevelInfo(
       level: 3,
       title: 'The Engine',
+      stage: 'Investing & Growth',
       focus:
-          'Invest in low-cost index funds, fill tax-advantaged accounts, spend on what you value.',
+          'Transition from cash hoarding to purchasing productive, compounding assets.',
+      objective:
+          'Prioritize low-cost index funds, max tax-advantaged accounts, adopt value-based spending.',
       levelUpRule:
-          'Advance once you invest consistently across tax-advantaged accounts.',
+          'Advance once you invest consistently in index funds and max tax-advantaged account contributions.',
       tips: [
-        'Invest regularly in broad, low-cost index funds.',
-        'Maximize tax-advantaged accounts before taxable ones.',
-        'Align spending with your values; cut the rest.',
-        'Increase your savings rate with every raise.',
+        'Prioritize low-cost, broad-market index funds and ETFs over speculative stock picking.',
+        'Max out tax-advantaged accounts before deploying to fully taxable environments.',
+        'Adopt value-based spending: cut low-fulfillment categories to fund high-fulfillment ones.',
+        'Utilize credit instruments solely for cash flow timing and reward ecosystems.',
+        'Execute automated monthly sweeps of surplus checking into brokerage.',
+      ],
+      creditStatus: 'Strategic Leverage',
+      creditActions: [
+        'Utilize premium credit instruments solely for cash flow timing and reward ecosystems.',
+        'Keep consumer debt exposure at zero.',
+        'Monitor credit reports quarterly for inaccuracies or unauthorized inquiries.',
+      ],
+      debitStatus: 'Value-Based Arbitrage',
+      debitActions: [
+        'Uncap spending on categories that directly boost health, education, or efficiency.',
+        'Execute automated monthly sweeps of surplus checking into brokerage.',
+        'Establish a firm cap on lifestyle inflation whenever active income jumps.',
       ],
     ),
     FinanceLevelInfo(
       level: 4,
       title: 'The Horizon',
+      stage: 'Advanced Wealth & Freedom',
       focus:
-          'Refine asset allocation, build income streams, run proactive tax strategy.',
-      levelUpRule: 'The horizon is ongoing — protect and rebalance the engine.',
+          'Decouple passive cash flow from active physical time by scaling income ceilings.',
+      objective:
+          'Treat active income as a tool to purchase equity, deploy capital into asymmetric risk, and buy back time.',
+      levelUpRule:
+          'Advance once passive income covers at least one month of living expenses independently.',
       tips: [
-        'Rebalance your asset allocation on a schedule.',
-        'Build additional income streams.',
-        'Plan taxes proactively, not at the deadline.',
-        'Review your plan against long-term goals each year.',
+        'Treat active income as a tool to purchase equity or launch scalable digital assets.',
+        'Deploy capital into asymmetric risk profiles — capped downside, multifold upside.',
+        'Buy back time by outsourcing non-core, low-value tasks.',
+        'Explore asset-backed lending where interest sits well below asset growth rates.',
+        'Shift debit allocations from consumer purchases to high-quality operational inputs.',
+      ],
+      creditStatus: 'Asset-Collateralized Leverage',
+      creditActions: [
+        'Explore structured asset-backed lending against secure securities or real estate equity.',
+        'Utilize business credit lines to accelerate projects without draining personal cash.',
+        'Strictly isolate personal assets from liability risks of speculative ventures.',
+      ],
+      debitStatus: 'Operational Scaling',
+      debitActions: [
+        'Shift debit allocations to high-quality operational inputs: contractors, AI tools, infrastructure.',
+        'Transition personal spending into tax-deductible operational outlays where viable.',
+        'Implement high-friction frameworks for large-scale capital deployments.',
+      ],
+    ),
+    FinanceLevelInfo(
+      level: 5,
+      title: 'The Architecture',
+      stage: 'Legacy, Autonomy & Enterprise',
+      focus:
+          'Establish bulletproof entity systems, achieve absolute sovereign mobility, ensure multi-generational preservation.',
+      objective:
+          'Transition from individual taxpayer to enterprise framework, protect via geographic arbitrage, orchestrate systemic wealth platforms.',
+      levelUpRule:
+          'Architecture is ongoing — orchestrate, protect, and compound across generations.',
+      tips: [
+        'Transition financial identity to an enterprise framework using corporate holdings.',
+        'Protect against localized exposure through geographic arbitrage and multi-currency holdings.',
+        'Orchestrate systemic wealth platforms that compound independently of your active input.',
+        'Deploy institutional-grade credit lines and syndication strategies to scale enterprises.',
+        'Direct capital to philanthropic foundations or legacy endowments to minimize tax drag.',
+      ],
+      creditStatus: 'Institutional & Venture Leverage',
+      creditActions: [
+        'Deploy institutional-grade lines of credit, corporate venture debt, and syndication.',
+        'Utilize complex corporate credit architectures across parent companies and subsidiaries.',
+        'Insulate personal credit profiles through structured corporate limited liability protections.',
+      ],
+      debitStatus: 'Capital Orchestration',
+      debitActions: [
+        'Manage outflows through corporate board allocations and CapEx strategies.',
+        'Direct capital to legal, tax, and trust advisory panels to safeguard systemic value.',
+        'Deploy capital into philanthropic foundations or legacy endowments.',
       ],
     ),
   ];
 
-  static const int maxLevel = 4;
+  static List<FinanceLevelInfo> _levels = List<FinanceLevelInfo>.from(
+    _defaultLevels,
+  );
+
+  static List<FinanceLevelInfo> get levels => _levels;
+
+  static int get maxLevel => _levels.length;
+
+  static void configureFromJson(FinanceConfigData config) {
+    final mapped = config.levels.map((entry) => entry.toDomain()).toList()
+      ..sort((a, b) => a.level.compareTo(b.level));
+    if (mapped.isNotEmpty) {
+      _levels = mapped;
+    }
+  }
+
+  static void resetToDefaults() {
+    _levels = List<FinanceLevelInfo>.from(_defaultLevels);
+  }
 
   static FinanceLevelInfo forLevel(int level) =>
-      levels[(level.clamp(1, maxLevel)) - 1];
+      levels[level.clamp(1, maxLevel) - 1];
 
   static bool canLevelUp(int level) => level < maxLevel;
 }

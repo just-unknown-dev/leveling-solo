@@ -20,4 +20,10 @@ abstract final class StorageKeys {
   static const String monthlySavingsGoal = 'finance.goal.savings';
   static const String financeLevel = 'finance.level';
   static const String currencySymbol = 'finance.currency.symbol';
+
+  // Finances — onboarding inputs.
+  static const String financeOnboardingDone = 'finance.onboarding.done';
+  static const String financeMonthlyIncome = 'finance.onboarding.income';
+  static const String financeBankBalance = 'finance.onboarding.balance';
+  static const String financeExpenseTagFilter = 'finance.analytics.expense_tag';
 }

@@ -16,6 +16,25 @@ class FinanceRepository implements SyncableRepository {
   /// Creates tables if they do not exist. Called once during bootstrap.
   Future<void> ensureSchema() async {
     await _tx.createTable(_appDb.db);
+    await _ensureColumnExists(
+      'subcategory',
+      "ALTER TABLE transactions ADD COLUMN subcategory TEXT DEFAULT ''",
+    );
+    await _ensureColumnExists(
+      'tags_json',
+      "ALTER TABLE transactions ADD COLUMN tags_json TEXT DEFAULT '[]'",
+    );
+  }
+
+  Future<void> _ensureColumnExists(String column, String alterSql) async {
+    final schema = await _appDb.db.query(
+      "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'transactions' LIMIT 1",
+    );
+    final sql =
+        (schema.rows.isEmpty ? '' : (schema.rows.first['sql'] as String? ?? ''))
+            .toLowerCase();
+    if (sql.contains(column.toLowerCase())) return;
+    await _appDb.db.execute(alterSql);
   }
 
   Future<MoneyTransaction> add(MoneyTransaction t) => _tx.insert(_appDb.db, t);

@@ -22,11 +22,32 @@ class _FinanceSettingsScreenState extends State<FinanceSettingsScreen> {
   late double _budget = _controller.spendingBudget.value;
   late double _savings = _controller.savingsGoal.value;
   late String _symbol = _controller.currencySymbol.value;
+  bool _detectingCurrency = false;
 
   Future<void> _save() async {
     await _controller.setTargets(budget: _budget, savings: _savings);
     await _controller.setCurrencySymbol(_symbol);
     if (mounted) context.pop();
+  }
+
+  Future<void> _useCurrentLocationCurrency() async {
+    if (_detectingCurrency) return;
+    setState(() => _detectingCurrency = true);
+    final symbol = await _controller.autoSelectCurrencyFromLocation();
+    if (!mounted) return;
+    setState(() {
+      _detectingCurrency = false;
+      if (symbol != null) _symbol = symbol;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          symbol == null
+              ? 'Could not detect local currency from location. Choose one below.'
+              : 'Currency set to $symbol based on your current location.',
+        ),
+      ),
+    );
   }
 
   @override
@@ -63,6 +84,23 @@ class _FinanceSettingsScreenState extends State<FinanceSettingsScreen> {
             style: TextStyle(
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: _detectingCurrency
+                  ? null
+                  : _useCurrentLocationCurrency,
+              icon: _detectingCurrency
+                  ? const SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.my_location_rounded, size: 16),
+              label: const Text('Use current location'),
             ),
           ),
           const SizedBox(height: AppSpacing.sm),

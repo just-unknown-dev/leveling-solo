@@ -11,6 +11,7 @@ import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/finances/ui/finance_settings_screen.dart';
 import '../../features/finances/ui/finances_screen.dart';
 import '../../features/finances/ui/transaction_editor_screen.dart';
+import '../../features/finances/ui/finance_onboarding_screen.dart';
 import '../../features/habits/data/habit.dart';
 import '../../features/habits/ui/habit_editor_screen.dart';
 import '../../features/habits/ui/habit_detail_screen.dart';
@@ -86,6 +87,10 @@ GoRouter buildRouter() {
           GoRoute(
             path: 'settings',
             builder: (_, _) => const FinanceSettingsScreen(),
+          ),
+          GoRoute(
+            path: 'onboarding',
+            builder: (_, _) => const FinanceOnboardingScreen(),
           ),
         ],
       ),
