@@ -2,12 +2,47 @@
 
 Leveling Solo is a Flutter life-management app with local-first data, XP-based progression, and optional Firebase cloud sync.
 
+## Table of Contents
+
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [Environment Profiles](#environment-profiles)
+- [Windows PowerShell Script](#windows-powershell-script)
+- [Flutter And Dart Commands](#flutter-and-dart-commands)
+
 ## Quick Start
 
 1. Install dependencies:
    - `flutter pub get`
 2. Run in DEV profile:
    - `flutter run --dart-define=APP_ENV=DEV`
+
+## Project Structure
+
+```text
+leveling_solo/
+|- lib/
+|  |- app/                 # App bootstrap, DI, routing, theming
+|  |- core/                # Shared core services (env, firebase, data, leveling)
+|  |- features/            # Feature modules (auth, habits, health, finances, profile, etc.)
+|  |- shared/              # Reusable widgets and UI helpers
+|  '- main.dart            # Entry point
+|- assets/
+|  '- data/                # Seed/config JSON grouped by domain
+|- test/                   # Unit and logic tests
+|- packages/
+|  '- just_database/       # Local package override used by this app
+|- scripts/
+|  '- flutter_env.ps1      # Profile-aware run/build helper script
+|- android/                # Android host project
+|- ios/                    # iOS host project
+|- windows/                # Windows host project
+|- macos/                  # macOS host project
+|- linux/                  # Linux host project
+|- web/                    # Web host project assets
+|- pubspec.yaml            # Dependencies and Flutter assets
+'- README.md               # Project documentation
+```
 
 ## Environment Profiles
 
