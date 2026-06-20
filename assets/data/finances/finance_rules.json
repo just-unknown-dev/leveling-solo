@@ -1,0 +1,483 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "velocity_alert_level_1",
+      "level": 1,
+      "name": "Foundation Spending Velocity Alert",
+      "condition": {
+        "type": "spending_velocity",
+        "period_days": 7,
+        "threshold_percent": 80
+      },
+      "action": {
+        "type": "alert",
+        "severity": "warning",
+        "message": "You've spent 80% of this category's budget in the last 7 days. Slow down to avoid hitting the cap."
+      },
+      "applies_to_categories": ["food", "transport", "bills"]
+    },
+    {
+      "id": "velocity_alert_level_2",
+      "level": 2,
+      "name": "Framework Spending Velocity Alert",
+      "condition": {
+        "type": "spending_velocity",
+        "period_days": 14,
+        "threshold_percent": 85
+      },
+      "action": {
+        "type": "alert",
+        "severity": "info",
+        "message": "This category is at 85% of the monthly budget. You have {remaining_days} days left."
+      },
+      "applies_to_categories": ["food", "housing", "transport", "bills", "healthCare"]
+    },
+    {
+      "id": "income_ratio_level_1",
+      "level": 1,
+      "name": "Foundation Income-to-Spending Ratio",
+      "condition": {
+        "type": "income_ratio",
+        "threshold": 0.7,
+        "period_days": 30
+      },
+      "action": {
+        "type": "alert",
+        "severity": "critical",
+        "message": "Monthly spending has reached 70% of income. Focus on reducing non-essential expenses."
+      },
+      "enforcement": "warn_only"
+    },
+    {
+      "id": "income_ratio_level_2",
+      "level": 2,
+      "name": "Framework Income-to-Spending Ratio",
+      "condition": {
+        "type": "income_ratio",
+        "threshold": 0.75,
+        "period_days": 30
+      },
+      "action": {
+        "type": "alert",
+        "severity": "info",
+        "message": "Spending is at 75% of monthly income. Ensure savings automation is active."
+      },
+      "enforcement": "warn_only"
+    },
+    {
+      "id": "income_ratio_level_3",
+      "level": 3,
+      "name": "Engine Income-to-Spending Ratio",
+      "condition": {
+        "type": "income_ratio",
+        "threshold": 0.85,
+        "period_days": 30
+      },
+      "action": {
+        "type": "info",
+        "severity": "info",
+        "message": "Spending is at 85% of income. On track for level 3 value-based spending."
+      },
+      "enforcement": "info_only"
+    },
+    {
+      "id": "category_restriction_level_1_shopping",
+      "level": 1,
+      "name": "Foundation: No Shopping Category",
+      "condition": {
+        "type": "category_locked",
+        "category": "shopping"
+      },
+      "action": {
+        "type": "block",
+        "message": "Shopping category is locked at Level 1. Focus on essentials only."
+      },
+      "enforcement": "soft_warning"
+    },
+    {
+      "id": "category_restriction_level_1_entertainment",
+      "level": 1,
+      "name": "Foundation: No Entertainment Category",
+      "condition": {
+        "type": "category_locked",
+        "category": "entertainment"
+      },
+      "action": {
+        "type": "block",
+        "message": "Entertainment is restricted at Level 1. Redirect funds to emergency savings."
+      },
+      "enforcement": "soft_warning"
+    },
+    {
+      "id": "category_unlock_level_2_shopping",
+      "level": 2,
+      "name": "Framework: Shopping Category Unlocked",
+      "condition": {
+        "type": "category_unlocked",
+        "category": "shopping"
+      },
+      "action": {
+        "type": "none",
+        "message": "Shopping category is now available. Use wisely."
+      },
+      "enforcement": "none"
+    },
+    {
+      "id": "rolling_budget_level_2_food",
+      "level": 2,
+      "name": "Framework: Food 14-Day Rolling Budget",
+      "condition": {
+        "type": "rolling_budget",
+        "period_days": 14,
+        "category": "food",
+        "allocation_percent": 50
+      },
+      "action": {
+        "type": "alert",
+        "severity": "warning",
+        "message": "You've allocated 50% of the monthly food budget in the last 14 days."
+      },
+      "enforcement": "alert"
+    },
+    {
+      "id": "rolling_budget_level_3_discretionary",
+      "level": 3,
+      "name": "Engine: Discretionary 7-Day Rolling Budget",
+      "condition": {
+        "type": "rolling_budget",
+        "period_days": 7,
+        "categories": ["entertainment", "shopping", "food"],
+        "allocation_percent": 40
+      },
+      "action": {
+        "type": "info",
+        "severity": "info",
+        "message": "Discretionary spending in the last 7 days is at 40% of monthly target."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "no_high_interest_debt_level_1",
+      "level": 1,
+      "name": "Foundation: Zero-Tolerance High Interest Debt",
+      "condition": {
+        "type": "transaction_pattern",
+        "pattern": "high_interest_payment_missing",
+        "days_overdue": 1
+      },
+      "action": {
+        "type": "critical_alert",
+        "severity": "critical",
+        "message": "Overdue high-interest payment detected. This violates Level 1 debt strategy."
+      },
+      "enforcement": "alert"
+    },
+    {
+      "id": "debt_avalanche_level_1",
+      "level": 1,
+      "name": "Foundation: Debt Avalanche Enforcement",
+      "condition": {
+        "type": "debt_avalanche",
+        "highest_interest_not_prioritized": true
+      },
+      "action": {
+        "type": "recommendation",
+        "severity": "warning",
+        "message": "Debt Avalanche: Prioritize paying down the highest-interest debt first."
+      },
+      "enforcement": "suggestion"
+    },
+    {
+      "id": "automation_check_level_2",
+      "level": 2,
+      "name": "Framework: Verify Payment Automation",
+      "condition": {
+        "type": "automation_check",
+        "automated_payments": false,
+        "days_since_check": 30
+      },
+      "action": {
+        "type": "reminder",
+        "severity": "info",
+        "message": "Ensure critical bills and savings are automated. Manual payments risk late fees."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "max_utilization_level_3_entertainment",
+      "level": 3,
+      "name": "Engine: Entertainment Category Cap Check",
+      "condition": {
+        "type": "category_spending",
+        "category": "entertainment",
+        "threshold_percent": 90
+      },
+      "action": {
+        "type": "info",
+        "severity": "info",
+        "message": "Entertainment budget is at 90%. Adjust if this is a high-fulfillment category for you."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "invest_first_level_3",
+      "level": 3,
+      "name": "Engine: Prioritize Index Fund Investments",
+      "condition": {
+        "type": "investment_check",
+        "monthly_investment_below_target": true
+      },
+      "action": {
+        "type": "reminder",
+        "severity": "warning",
+        "message": "Have you invested in low-cost index funds this month? Max tax-advantaged accounts first."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "passive_income_level_4",
+      "level": 4,
+      "name": "Horizon: Track Passive Income Growth",
+      "condition": {
+        "type": "passive_income_check",
+        "passive_income_covers_expenses": false
+      },
+      "action": {
+        "type": "reminder",
+        "severity": "info",
+        "message": "Progress toward Level 5: Work on increasing passive income streams to cover living expenses."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "cap_checking_level_1_food",
+      "level": 1,
+      "name": "Foundation: Food Category Hard Cap",
+      "condition": {
+        "type": "approaching_cap",
+        "category": "food",
+        "threshold_percent": 95
+      },
+      "action": {
+        "type": "block_with_warning",
+        "severity": "critical",
+        "message": "You are 95% through the food budget. Next transaction will exceed the cap."
+      },
+      "enforcement": "hard_block"
+    },
+    {
+      "id": "cap_checking_level_2_housing",
+      "level": 2,
+      "name": "Framework: Housing Category Soft Cap",
+      "condition": {
+        "type": "approaching_cap",
+        "category": "housing",
+        "threshold_percent": 90
+      },
+      "action": {
+        "type": "warning",
+        "severity": "warning",
+        "message": "Housing budget is at 90%. Consider reducing discretionary housing-related expenses."
+      },
+      "enforcement": "soft_block"
+    },
+    {
+      "id": "subscription_audit_level_1",
+      "level": 1,
+      "name": "Foundation: Quarterly Subscription Audit",
+      "condition": {
+        "type": "recurring_transaction",
+        "category": "bills",
+        "days_since_audit": 90
+      },
+      "action": {
+        "type": "reminder",
+        "severity": "info",
+        "message": "Time for a subscription audit. Terminate ghost services and unused subscriptions."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "emergency_fund_check_level_1",
+      "level": 1,
+      "name": "Foundation: Emergency Fund Target (1 Month)",
+      "condition": {
+        "type": "emergency_fund_check",
+        "target_months": 1,
+        "funded": false
+      },
+      "action": {
+        "type": "reminder",
+        "severity": "critical",
+        "message": "Build a mini emergency fund (1 month of essentials) in a separate account."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "emergency_fund_check_level_2",
+      "level": 2,
+      "name": "Framework: Emergency Fund Target (3 Months)",
+      "condition": {
+        "type": "emergency_fund_check",
+        "target_months": 3,
+        "funded": false
+      },
+      "action": {
+        "type": "reminder",
+        "severity": "warning",
+        "message": "Scale emergency fund to 3 months of expenses to shield against major disruptions."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "daily_transaction_limit_level_1",
+      "level": 1,
+      "name": "Foundation: Transaction Friction Tracking",
+      "condition": {
+        "type": "transaction_frequency",
+        "period": "daily",
+        "threshold_count": 5
+      },
+      "action": {
+        "type": "info",
+        "severity": "info",
+        "message": "You've made {count} transactions today. High-frequency spending increases impulse risk."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "salary_automation_level_2",
+      "level": 2,
+      "name": "Framework: Pay Yourself First Automation",
+      "condition": {
+        "type": "automation_check",
+        "investment_automation": false
+      },
+      "action": {
+        "type": "critical_alert",
+        "severity": "critical",
+        "message": "Set up automatic investment allocations to trigger the same day income lands."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "employer_match_level_2",
+      "level": 2,
+      "name": "Framework: Employer Match Utilization",
+      "condition": {
+        "type": "employer_benefit_check",
+        "retirement_match_utilized": false
+      },
+      "action": {
+        "type": "critical_alert",
+        "severity": "critical",
+        "message": "Never leave employer retirement match unutilized — it's a guaranteed 100% return."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "credit_card_payoff_level_2",
+      "level": 2,
+      "name": "Framework: Automatic Credit Card Payoff",
+      "condition": {
+        "type": "credit_check",
+        "credit_cards_not_auto_paid": true
+      },
+      "action": {
+        "type": "alert",
+        "severity": "warning",
+        "message": "Enable automatic full payment of credit cards every billing cycle to avoid interest."
+      },
+      "enforcement": "info"
+    },
+    {
+      "id": "discretionary_cap_level_4",
+      "level": 4,
+      "name": "Horizon: Discretionary Spending Uncapped",
+      "condition": {
+        "type": "level_reached",
+        "level": 4
+      },
+      "action": {
+        "type": "none",
+        "message": "At Level 4, most category caps are removed. Focus on value-based decisions."
+      },
+      "enforcement": "none"
+    },
+    {
+      "id": "wealth_platform_level_5",
+      "level": 5,
+      "name": "Architecture: Wealth Platform Orchestration",
+      "condition": {
+        "type": "level_reached",
+        "level": 5
+      },
+      "action": {
+        "type": "info",
+        "severity": "info",
+        "message": "At Level 5: Transition to enterprise framework, leverage geographic arbitrage, and compound wealth independently."
+      },
+      "enforcement": "none"
+    }
+  ],
+  "rule_groups": {
+    "level_1": {
+      "name": "Foundation Rules",
+      "description": "Stop financial bleeding, eliminate high-risk liabilities, establish basic liquidity",
+      "rule_ids": [
+        "velocity_alert_level_1",
+        "income_ratio_level_1",
+        "category_restriction_level_1_shopping",
+        "category_restriction_level_1_entertainment",
+        "no_high_interest_debt_level_1",
+        "debt_avalanche_level_1",
+        "cap_checking_level_1_food",
+        "subscription_audit_level_1",
+        "emergency_fund_check_level_1",
+        "daily_transaction_limit_level_1"
+      ]
+    },
+    "level_2": {
+      "name": "Framework Rules",
+      "description": "Remove human willpower from savings loop, optimize bills, shield core stability",
+      "rule_ids": [
+        "velocity_alert_level_2",
+        "income_ratio_level_2",
+        "category_unlock_level_2_shopping",
+        "rolling_budget_level_2_food",
+        "automation_check_level_2",
+        "cap_checking_level_2_housing",
+        "emergency_fund_check_level_2",
+        "salary_automation_level_2",
+        "employer_match_level_2",
+        "credit_card_payoff_level_2"
+      ]
+    },
+    "level_3": {
+      "name": "Engine Rules",
+      "description": "Transition from cash hoarding to purchasing productive, compounding assets",
+      "rule_ids": [
+        "income_ratio_level_3",
+        "rolling_budget_level_3_discretionary",
+        "max_utilization_level_3_entertainment",
+        "invest_first_level_3"
+      ]
+    },
+    "level_4": {
+      "name": "Horizon Rules",
+      "description": "Decouple passive cash flow from active time by scaling income ceilings",
+      "rule_ids": [
+        "passive_income_level_4",
+        "discretionary_cap_level_4"
+      ]
+    },
+    "level_5": {
+      "name": "Architecture Rules",
+      "description": "Establish bulletproof entity systems, achieve absolute sovereign mobility",
+      "rule_ids": [
+        "wealth_platform_level_5"
+      ]
+    }
+  }
+}

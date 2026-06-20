@@ -1,0 +1,1949 @@
+﻿{
+    "currencies": [
+        {
+            "code": "AED",
+            "country_names": [
+                "United Arab Emirates"
+            ],
+            "finance_level_modifier": 1.932,
+            "inr_per_unit": 25.71288987,
+            "per_inr": 0.038891,
+            "primary_country": "United Arab Emirates",
+            "relative_value_vs_inr": 25.71288987
+        },
+        {
+            "code": "AFN",
+            "country_names": [
+                "Afghanistan"
+            ],
+            "finance_level_modifier": 0.968,
+            "inr_per_unit": 1.47790168,
+            "per_inr": 0.676635,
+            "primary_country": "Afghanistan",
+            "relative_value_vs_inr": 1.47790168
+        },
+        {
+            "code": "ALL",
+            "country_names": [
+                "Albania"
+            ],
+            "finance_level_modifier": 0.909,
+            "inr_per_unit": 1.1447581,
+            "per_inr": 0.873547,
+            "primary_country": "Albania",
+            "relative_value_vs_inr": 1.1447581
+        },
+        {
+            "code": "AMD",
+            "country_names": [
+                "Armenia"
+            ],
+            "finance_level_modifier": 0.692,
+            "inr_per_unit": 0.25610451,
+            "per_inr": 3.904656,
+            "primary_country": "Armenia",
+            "relative_value_vs_inr": 0.25610451
+        },
+        {
+            "code": "ANG",
+            "country_names": [
+                "Curaçao",
+                "Sint Maarten"
+            ],
+            "finance_level_modifier": 2.215,
+            "inr_per_unit": 52.75374552,
+            "per_inr": 0.018956,
+            "primary_country": "Curaçao",
+            "relative_value_vs_inr": 52.75374552
+        },
+        {
+            "code": "AOA",
+            "country_names": [
+                "Angola"
+            ],
+            "finance_level_modifier": 0.638,
+            "inr_per_unit": 0.09945269,
+            "per_inr": 10.055032,
+            "primary_country": "Angola",
+            "relative_value_vs_inr": 0.09945269
+        },
+        {
+            "code": "ARS",
+            "country_names": [
+                "Argentina"
+            ],
+            "finance_level_modifier": 0.625,
+            "inr_per_unit": 0.06466783,
+            "per_inr": 15.463639,
+            "primary_country": "Argentina",
+            "relative_value_vs_inr": 0.06466783
+        },
+        {
+            "code": "AUD",
+            "country_names": [
+                "Australia",
+                "Christmas Island",
+                "Cocos (Keeling) Islands",
+                "Kiribati",
+                "Nauru",
+                "Norfolk Island",
+                "Tuvalu"
+            ],
+            "finance_level_modifier": 2.306,
+            "inr_per_unit": 66.22955163,
+            "per_inr": 0.015099,
+            "primary_country": "Australia",
+            "relative_value_vs_inr": 66.22955163
+        },
+        {
+            "code": "AWG",
+            "country_names": [
+                "Aruba"
+            ],
+            "finance_level_modifier": 2.215,
+            "inr_per_unit": 52.75374552,
+            "per_inr": 0.018956,
+            "primary_country": "Aruba",
+            "relative_value_vs_inr": 52.75374552
+        },
+        {
+            "code": "AZN",
+            "country_names": [
+                "Azerbaijan"
+            ],
+            "finance_level_modifier": 2.235,
+            "inr_per_unit": 55.48773721,
+            "per_inr": 0.018022,
+            "primary_country": "Azerbaijan",
+            "relative_value_vs_inr": 55.48773721
+        },
+        {
+            "code": "BAM",
+            "country_names": [
+                "Bosnia \u0026 Herzegovina",
+                "Bosnia and Herzegovina"
+            ],
+            "finance_level_modifier": 2.234,
+            "inr_per_unit": 55.31891354,
+            "per_inr": 0.018077,
+            "primary_country": "Bosnia \u0026 Herzegovina",
+            "relative_value_vs_inr": 55.31891354
+        },
+        {
+            "code": "BBD",
+            "country_names": [
+                "Barbados"
+            ],
+            "finance_level_modifier": 2.171,
+            "inr_per_unit": 47.21658246,
+            "per_inr": 0.021179,
+            "primary_country": "Barbados",
+            "relative_value_vs_inr": 47.21658246
+        },
+        {
+            "code": "BDT",
+            "country_names": [
+                "Bangladesh"
+            ],
+            "finance_level_modifier": 0.831,
+            "inr_per_unit": 0.76834894,
+            "per_inr": 1.301492,
+            "primary_country": "Bangladesh",
+            "relative_value_vs_inr": 0.76834894
+        },
+        {
+            "code": "BGN",
+            "country_names": [
+                "Bulgaria"
+            ],
+            "finance_level_modifier": 2.234,
+            "inr_per_unit": 55.31891354,
+            "per_inr": 0.018077,
+            "primary_country": "Bulgaria",
+            "relative_value_vs_inr": 55.31891354
+        },
+        {
+            "code": "BHD",
+            "country_names": [
+                "Bahrain"
+            ],
+            "finance_level_modifier": 2.842,
+            "inr_per_unit": 251.13008538,
+            "per_inr": 0.003982,
+            "primary_country": "Bahrain",
+            "relative_value_vs_inr": 251.13008538
+        },
+        {
+            "code": "BIF",
+            "country_names": [
+                "Burundi"
+            ],
+            "finance_level_modifier": 0.613,
+            "inr_per_unit": 0.03165335,
+            "per_inr": 31.592233,
+            "primary_country": "Burundi",
+            "relative_value_vs_inr": 0.03165335
+        },
+        {
+            "code": "BMD",
+            "country_names": [
+                "Bermuda"
+            ],
+            "finance_level_modifier": 2.448,
+            "inr_per_unit": 94.42870633,
+            "per_inr": 0.01059,
+            "primary_country": "Bermuda",
+            "relative_value_vs_inr": 94.42870633
+        },
+        {
+            "code": "BND",
+            "country_names": [
+                "Brunei"
+            ],
+            "finance_level_modifier": 2.345,
+            "inr_per_unit": 73.06202966,
+            "per_inr": 0.013687,
+            "primary_country": "Brunei",
+            "relative_value_vs_inr": 73.06202966
+        },
+        {
+            "code": "BOB",
+            "country_names": [
+                "Bolivia"
+            ],
+            "finance_level_modifier": 1.687,
+            "inr_per_unit": 13.6189685,
+            "per_inr": 0.073427,
+            "primary_country": "Bolivia",
+            "relative_value_vs_inr": 13.6189685
+        },
+        {
+            "code": "BRL",
+            "country_names": [
+                "Brazil"
+            ],
+            "finance_level_modifier": 1.8,
+            "inr_per_unit": 18.30496064,
+            "per_inr": 0.05463,
+            "primary_country": "Brazil",
+            "relative_value_vs_inr": 18.30496064
+        },
+        {
+            "code": "BSD",
+            "country_names": [
+                "Bahamas"
+            ],
+            "finance_level_modifier": 2.448,
+            "inr_per_unit": 94.42870633,
+            "per_inr": 0.01059,
+            "primary_country": "Bahamas",
+            "relative_value_vs_inr": 94.42870633
+        },
+        {
+            "code": "BTN",
+            "country_names": [
+                "Bhutan"
+            ],
+            "finance_level_modifier": 0.881,
+            "inr_per_unit": 1,
+            "per_inr": 1,
+            "primary_country": "Bhutan",
+            "relative_value_vs_inr": 1
+        },
+        {
+            "code": "BWP",
+            "country_names": [
+                "Botswana"
+            ],
+            "finance_level_modifier": 1.428,
+            "inr_per_unit": 6.71285108,
+            "per_inr": 0.148968,
+            "primary_country": "Botswana",
+            "relative_value_vs_inr": 6.71285108
+        },
+        {
+            "code": "BYN",
+            "country_names": [
+                "Belarus"
+            ],
+            "finance_level_modifier": 2.041,
+            "inr_per_unit": 34.0031963,
+            "per_inr": 0.029409,
+            "primary_country": "Belarus",
+            "relative_value_vs_inr": 34.0031963
+        },
+        {
+            "code": "BZD",
+            "country_names": [
+                "Belize"
+            ],
+            "finance_level_modifier": 2.171,
+            "inr_per_unit": 47.21658246,
+            "per_inr": 0.021179,
+            "primary_country": "Belize",
+            "relative_value_vs_inr": 47.21658246
+        },
+        {
+            "code": "CAD",
+            "country_names": [
+                "Canada"
+            ],
+            "finance_level_modifier": 2.308,
+            "inr_per_unit": 66.65777896,
+            "per_inr": 0.015002,
+            "primary_country": "Canada",
+            "relative_value_vs_inr": 66.65777896
+        },
+        {
+            "code": "CDF",
+            "country_names": [
+                "Congo (DRC)"
+            ],
+            "finance_level_modifier": 0.616,
+            "inr_per_unit": 0.04056546,
+            "per_inr": 24.651515,
+            "primary_country": "Congo (DRC)",
+            "relative_value_vs_inr": 0.04056546
+        },
+        {
+            "code": "CHF",
+            "country_names": [
+                "Liechtenstein",
+                "Switzerland"
+            ],
+            "finance_level_modifier": 2.534,
+            "inr_per_unit": 116.97274535,
+            "per_inr": 0.008549,
+            "primary_country": "Liechtenstein",
+            "relative_value_vs_inr": 116.97274535
+        },
+        {
+            "code": "CLF",
+            "country_names": [
+                "Chile (Unidad de Fomento)"
+            ],
+            "finance_level_modifier": 3.4,
+            "inr_per_unit": 4149.37759336,
+            "per_inr": 0.000241,
+            "primary_country": "Chile (Unidad de Fomento)",
+            "relative_value_vs_inr": 4149.37759336
+        },
+        {
+            "code": "CLP",
+            "country_names": [
+                "Chile"
+            ],
+            "finance_level_modifier": 0.64,
+            "inr_per_unit": 0.10491979,
+            "per_inr": 9.53109,
+            "primary_country": "Chile",
+            "relative_value_vs_inr": 0.10491979
+        },
+        {
+            "code": "CNH",
+            "country_names": [
+                "China (Offshore Yuan)"
+            ],
+            "finance_level_modifier": 1.696,
+            "inr_per_unit": 13.9275766,
+            "per_inr": 0.0718,
+            "primary_country": "China (Offshore Yuan)",
+            "relative_value_vs_inr": 13.9275766
+        },
+        {
+            "code": "CNY",
+            "country_names": [
+                "China"
+            ],
+            "finance_level_modifier": 1.697,
+            "inr_per_unit": 13.96726074,
+            "per_inr": 0.071596,
+            "primary_country": "China",
+            "relative_value_vs_inr": 13.96726074
+        },
+        {
+            "code": "COP",
+            "country_names": [
+                "Colombia"
+            ],
+            "finance_level_modifier": 0.611,
+            "inr_per_unit": 0.02730559,
+            "per_inr": 36.622536,
+            "primary_country": "Colombia",
+            "relative_value_vs_inr": 0.02730559
+        },
+        {
+            "code": "CRC",
+            "country_names": [
+                "Costa Rica"
+            ],
+            "finance_level_modifier": 0.677,
+            "inr_per_unit": 0.20780723,
+            "per_inr": 4.812152,
+            "primary_country": "Costa Rica",
+            "relative_value_vs_inr": 0.20780723
+        },
+        {
+            "code": "CUP",
+            "country_names": [
+                "Cuba"
+            ],
+            "finance_level_modifier": 1.247,
+            "inr_per_unit": 3.9346378,
+            "per_inr": 0.254153,
+            "primary_country": "Cuba",
+            "relative_value_vs_inr": 3.9346378
+        },
+        {
+            "code": "CVE",
+            "country_names": [
+                "Cabo Verde"
+            ],
+            "finance_level_modifier": 0.877,
+            "inr_per_unit": 0.9812185,
+            "per_inr": 1.019141,
+            "primary_country": "Cabo Verde",
+            "relative_value_vs_inr": 0.9812185
+        },
+        {
+            "code": "CZK",
+            "country_names": [
+                "Czechia"
+            ],
+            "finance_level_modifier": 1.289,
+            "inr_per_unit": 4.46841501,
+            "per_inr": 0.223793,
+            "primary_country": "Czechia",
+            "relative_value_vs_inr": 4.46841501
+        },
+        {
+            "code": "DJF",
+            "country_names": [
+                "Djibouti"
+            ],
+            "finance_level_modifier": 0.773,
+            "inr_per_unit": 0.53134511,
+            "per_inr": 1.882016,
+            "primary_country": "Djibouti",
+            "relative_value_vs_inr": 0.53134511
+        },
+        {
+            "code": "DKK",
+            "country_names": [
+                "Denmark",
+                "Faroe Islands",
+                "Greenland"
+            ],
+            "finance_level_modifier": 1.711,
+            "inr_per_unit": 14.5024219,
+            "per_inr": 0.068954,
+            "primary_country": "Denmark",
+            "relative_value_vs_inr": 14.5024219
+        },
+        {
+            "code": "DOP",
+            "country_names": [
+                "Dominican Republic"
+            ],
+            "finance_level_modifier": 0.989,
+            "inr_per_unit": 1.6100104,
+            "per_inr": 0.621114,
+            "primary_country": "Dominican Republic",
+            "relative_value_vs_inr": 1.6100104
+        },
+        {
+            "code": "DZD",
+            "country_names": [
+                "Algeria"
+            ],
+            "finance_level_modifier": 0.817,
+            "inr_per_unit": 0.70657896,
+            "per_inr": 1.41527,
+            "primary_country": "Algeria",
+            "relative_value_vs_inr": 0.70657896
+        },
+        {
+            "code": "EGP",
+            "country_names": [
+                "Egypt"
+            ],
+            "finance_level_modifier": 1.03,
+            "inr_per_unit": 1.88994474,
+            "per_inr": 0.529116,
+            "primary_country": "Egypt",
+            "relative_value_vs_inr": 1.88994474
+        },
+        {
+            "code": "ERN",
+            "country_names": [
+                "Eritrea"
+            ],
+            "finance_level_modifier": 1.406,
+            "inr_per_unit": 6.29540561,
+            "per_inr": 0.158846,
+            "primary_country": "Eritrea",
+            "relative_value_vs_inr": 6.29540561
+        },
+        {
+            "code": "ETB",
+            "country_names": [
+                "Ethiopia"
+            ],
+            "finance_level_modifier": 0.788,
+            "inr_per_unit": 0.59065769,
+            "per_inr": 1.693028,
+            "primary_country": "Ethiopia",
+            "relative_value_vs_inr": 0.59065769
+        },
+        {
+            "code": "EUR",
+            "country_names": [
+                "Åland Islands",
+                "Andorra",
+                "Austria",
+                "Belgium",
+                "Croatia",
+                "Cyprus",
+                "Estonia",
+                "Finland",
+                "France",
+                "French Guiana",
+                "Germany",
+                "Greece",
+                "Guadeloupe",
+                "Ireland",
+                "Italy",
+                "Kosovo",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Martinique",
+                "Mayotte",
+                "Monaco",
+                "Montenegro",
+                "Netherlands",
+                "Portugal",
+                "Réunion",
+                "San Marino",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "St. Barthélemy",
+                "St. Martin",
+                "St. Pierre \u0026 Miquelon",
+                "Vatican City"
+            ],
+            "finance_level_modifier": 2.502,
+            "inr_per_unit": 108.18998161,
+            "per_inr": 0.009243,
+            "primary_country": "Åland Islands",
+            "relative_value_vs_inr": 108.18998161
+        },
+        {
+            "code": "FJD",
+            "country_names": [
+                "Fiji"
+            ],
+            "finance_level_modifier": 2.124,
+            "inr_per_unit": 41.98152813,
+            "per_inr": 0.02382,
+            "primary_country": "Fiji",
+            "relative_value_vs_inr": 41.98152813
+        },
+        {
+            "code": "FKP",
+            "country_names": [
+                "Falkland Islands"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "Falkland Islands",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "FOK",
+            "country_names": [
+                "Faroe Islands"
+            ],
+            "finance_level_modifier": 1.711,
+            "inr_per_unit": 14.5024219,
+            "per_inr": 0.068954,
+            "primary_country": "Faroe Islands",
+            "relative_value_vs_inr": 14.5024219
+        },
+        {
+            "code": "GBP",
+            "country_names": [
+                "Guernsey",
+                "Isle of Man",
+                "Jersey",
+                "United Kingdom"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "Guernsey",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "GEL",
+            "country_names": [
+                "Georgia"
+            ],
+            "finance_level_modifier": 2.059,
+            "inr_per_unit": 35.61380391,
+            "per_inr": 0.028079,
+            "primary_country": "Georgia",
+            "relative_value_vs_inr": 35.61380391
+        },
+        {
+            "code": "GGP",
+            "country_names": [
+                "Guernsey"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "Guernsey",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "GHS",
+            "country_names": [
+                "Ghana"
+            ],
+            "finance_level_modifier": 1.508,
+            "inr_per_unit": 8.39510733,
+            "per_inr": 0.119117,
+            "primary_country": "Ghana",
+            "relative_value_vs_inr": 8.39510733
+        },
+        {
+            "code": "GIP",
+            "country_names": [
+                "Gibraltar"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "Gibraltar",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "GMD",
+            "country_names": [
+                "Gambia"
+            ],
+            "finance_level_modifier": 0.933,
+            "inr_per_unit": 1.27199761,
+            "per_inr": 0.786165,
+            "primary_country": "Gambia",
+            "relative_value_vs_inr": 1.27199761
+        },
+        {
+            "code": "GNF",
+            "country_names": [
+                "Guinea"
+            ],
+            "finance_level_modifier": 0.604,
+            "inr_per_unit": 0.01076387,
+            "per_inr": 92.903359,
+            "primary_country": "Guinea",
+            "relative_value_vs_inr": 0.01076387
+        },
+        {
+            "code": "GTQ",
+            "country_names": [
+                "Guatemala"
+            ],
+            "finance_level_modifier": 1.651,
+            "inr_per_unit": 12.37286877,
+            "per_inr": 0.080822,
+            "primary_country": "Guatemala",
+            "relative_value_vs_inr": 12.37286877
+        },
+        {
+            "code": "GYD",
+            "country_names": [
+                "Guyana"
+            ],
+            "finance_level_modifier": 0.751,
+            "inr_per_unit": 0.45144444,
+            "per_inr": 2.215112,
+            "primary_country": "Guyana",
+            "relative_value_vs_inr": 0.45144444
+        },
+        {
+            "code": "HKD",
+            "country_names": [
+                "Hong Kong SAR"
+            ],
+            "finance_level_modifier": 1.641,
+            "inr_per_unit": 12.03847497,
+            "per_inr": 0.083067,
+            "primary_country": "Hong Kong SAR",
+            "relative_value_vs_inr": 12.03847497
+        },
+        {
+            "code": "HNL",
+            "country_names": [
+                "Honduras"
+            ],
+            "finance_level_modifier": 1.212,
+            "inr_per_unit": 3.5274364,
+            "per_inr": 0.283492,
+            "primary_country": "Honduras",
+            "relative_value_vs_inr": 3.5274364
+        },
+        {
+            "code": "HRK",
+            "country_names": [
+                "Croatia (legacy)"
+            ],
+            "finance_level_modifier": 1.707,
+            "inr_per_unit": 14.35976967,
+            "per_inr": 0.069639,
+            "primary_country": "Croatia (legacy)",
+            "relative_value_vs_inr": 14.35976967
+        },
+        {
+            "code": "HTG",
+            "country_names": [
+                "Haiti"
+            ],
+            "finance_level_modifier": 0.82,
+            "inr_per_unit": 0.72249533,
+            "per_inr": 1.384092,
+            "primary_country": "Haiti",
+            "relative_value_vs_inr": 0.72249533
+        },
+        {
+            "code": "HUF",
+            "country_names": [
+                "Hungary"
+            ],
+            "finance_level_modifier": 0.709,
+            "inr_per_unit": 0.30693658,
+            "per_inr": 3.258002,
+            "primary_country": "Hungary",
+            "relative_value_vs_inr": 0.30693658
+        },
+        {
+            "code": "IDR",
+            "country_names": [
+                "Indonesia"
+            ],
+            "finance_level_modifier": 0.602,
+            "inr_per_unit": 0.005306,
+            "per_inr": 188.465941,
+            "primary_country": "Indonesia",
+            "relative_value_vs_inr": 0.005306
+        },
+        {
+            "code": "ILS",
+            "country_names": [
+                "Israel",
+                "Palestinian Authority"
+            ],
+            "finance_level_modifier": 2.016,
+            "inr_per_unit": 31.91523314,
+            "per_inr": 0.031333,
+            "primary_country": "Israel",
+            "relative_value_vs_inr": 31.91523314
+        },
+        {
+            "code": "IMP",
+            "country_names": [
+                "Isle of Man"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "Isle of Man",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "INR",
+            "country_names": [
+                "India"
+            ],
+            "finance_level_modifier": 0.881,
+            "inr_per_unit": 1,
+            "per_inr": 1,
+            "primary_country": "India",
+            "relative_value_vs_inr": 1
+        },
+        {
+            "code": "IQD",
+            "country_names": [
+                "Iraq"
+            ],
+            "finance_level_modifier": 0.628,
+            "inr_per_unit": 0.07221881,
+            "per_inr": 13.846809,
+            "primary_country": "Iraq",
+            "relative_value_vs_inr": 0.07221881
+        },
+        {
+            "code": "IRR",
+            "country_names": [
+                "Iran"
+            ],
+            "finance_level_modifier": 0.6,
+            "inr_per_unit": 6.869E-05,
+            "per_inr": 14558.549223,
+            "primary_country": "Iran",
+            "relative_value_vs_inr": 6.869E-05
+        },
+        {
+            "code": "ISK",
+            "country_names": [
+                "Iceland"
+            ],
+            "finance_level_modifier": 0.827,
+            "inr_per_unit": 0.75094807,
+            "per_inr": 1.33165,
+            "primary_country": "Iceland",
+            "relative_value_vs_inr": 0.75094807
+        },
+        {
+            "code": "JEP",
+            "country_names": [
+                "Jersey"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "Jersey",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "JMD",
+            "country_names": [
+                "Jamaica"
+            ],
+            "finance_level_modifier": 0.79,
+            "inr_per_unit": 0.59606727,
+            "per_inr": 1.677663,
+            "primary_country": "Jamaica",
+            "relative_value_vs_inr": 0.59606727
+        },
+        {
+            "code": "JOD",
+            "country_names": [
+                "Jordan"
+            ],
+            "finance_level_modifier": 2.586,
+            "inr_per_unit": 133.19126265,
+            "per_inr": 0.007508,
+            "primary_country": "Jordan",
+            "relative_value_vs_inr": 133.19126265
+        },
+        {
+            "code": "JPY",
+            "country_names": [
+                "Japan"
+            ],
+            "finance_level_modifier": 0.787,
+            "inr_per_unit": 0.58520873,
+            "per_inr": 1.708792,
+            "primary_country": "Japan",
+            "relative_value_vs_inr": 0.58520873
+        },
+        {
+            "code": "KES",
+            "country_names": [
+                "Kenya"
+            ],
+            "finance_level_modifier": 0.822,
+            "inr_per_unit": 0.72880082,
+            "per_inr": 1.372117,
+            "primary_country": "Kenya",
+            "relative_value_vs_inr": 0.72880082
+        },
+        {
+            "code": "KGS",
+            "country_names": [
+                "Kyrgyzstan"
+            ],
+            "finance_level_modifier": 0.897,
+            "inr_per_unit": 1.07890927,
+            "per_inr": 0.926862,
+            "primary_country": "Kyrgyzstan",
+            "relative_value_vs_inr": 1.07890927
+        },
+        {
+            "code": "KHR",
+            "country_names": [
+                "Cambodia"
+            ],
+            "finance_level_modifier": 0.609,
+            "inr_per_unit": 0.02335587,
+            "per_inr": 42.815789,
+            "primary_country": "Cambodia",
+            "relative_value_vs_inr": 0.02335587
+        },
+        {
+            "code": "KID",
+            "country_names": [
+                "Kiribati"
+            ],
+            "finance_level_modifier": 2.306,
+            "inr_per_unit": 66.2383255,
+            "per_inr": 0.015097,
+            "primary_country": "Kiribati",
+            "relative_value_vs_inr": 66.2383255
+        },
+        {
+            "code": "KMF",
+            "country_names": [
+                "Comoros"
+            ],
+            "finance_level_modifier": 0.681,
+            "inr_per_unit": 0.21992092,
+            "per_inr": 4.547089,
+            "primary_country": "Comoros",
+            "relative_value_vs_inr": 0.21992092
+        },
+        {
+            "code": "KRW",
+            "country_names": [
+                "Korea"
+            ],
+            "finance_level_modifier": 0.624,
+            "inr_per_unit": 0.06171841,
+            "per_inr": 16.202621,
+            "primary_country": "Korea",
+            "relative_value_vs_inr": 0.06171841
+        },
+        {
+            "code": "KWD",
+            "country_names": [
+                "Kuwait"
+            ],
+            "finance_level_modifier": 2.922,
+            "inr_per_unit": 306.46644192,
+            "per_inr": 0.003263,
+            "primary_country": "Kuwait",
+            "relative_value_vs_inr": 306.46644192
+        },
+        {
+            "code": "KYD",
+            "country_names": [
+                "Cayman Islands"
+            ],
+            "finance_level_modifier": 2.521,
+            "inr_per_unit": 113.31444759,
+            "per_inr": 0.008825,
+            "primary_country": "Cayman Islands",
+            "relative_value_vs_inr": 113.31444759
+        },
+        {
+            "code": "KZT",
+            "country_names": [
+                "Kazakhstan"
+            ],
+            "finance_level_modifier": 0.672,
+            "inr_per_unit": 0.19336959,
+            "per_inr": 5.171444,
+            "primary_country": "Kazakhstan",
+            "relative_value_vs_inr": 0.19336959
+        },
+        {
+            "code": "LAK",
+            "country_names": [
+                "Laos"
+            ],
+            "finance_level_modifier": 0.602,
+            "inr_per_unit": 0.00429001,
+            "per_inr": 233.099766,
+            "primary_country": "Laos",
+            "relative_value_vs_inr": 0.00429001
+        },
+        {
+            "code": "LBP",
+            "country_names": [
+                "Lebanon"
+            ],
+            "finance_level_modifier": 0.6,
+            "inr_per_unit": 0.0010551,
+            "per_inr": 947.78007,
+            "primary_country": "Lebanon",
+            "relative_value_vs_inr": 0.0010551
+        },
+        {
+            "code": "LKR",
+            "country_names": [
+                "Sri Lanka"
+            ],
+            "finance_level_modifier": 0.701,
+            "inr_per_unit": 0.28236384,
+            "per_inr": 3.54153,
+            "primary_country": "Sri Lanka",
+            "relative_value_vs_inr": 0.28236384
+        },
+        {
+            "code": "LRD",
+            "country_names": [
+                "Liberia"
+            ],
+            "finance_level_modifier": 0.769,
+            "inr_per_unit": 0.51713501,
+            "per_inr": 1.933731,
+            "primary_country": "Liberia",
+            "relative_value_vs_inr": 0.51713501
+        },
+        {
+            "code": "LSL",
+            "country_names": [
+                "Lesotho"
+            ],
+            "finance_level_modifier": 1.373,
+            "inr_per_unit": 5.73236724,
+            "per_inr": 0.174448,
+            "primary_country": "Lesotho",
+            "relative_value_vs_inr": 5.73236724
+        },
+        {
+            "code": "LYD",
+            "country_names": [
+                "Libya"
+            ],
+            "finance_level_modifier": 1.72,
+            "inr_per_unit": 14.85222041,
+            "per_inr": 0.06733,
+            "primary_country": "Libya",
+            "relative_value_vs_inr": 14.85222041
+        },
+        {
+            "code": "MAD",
+            "country_names": [
+                "Morocco"
+            ],
+            "finance_level_modifier": 1.577,
+            "inr_per_unit": 10.13222554,
+            "per_inr": 0.098695,
+            "primary_country": "Morocco",
+            "relative_value_vs_inr": 10.13222554
+        },
+        {
+            "code": "MDL",
+            "country_names": [
+                "Moldova"
+            ],
+            "finance_level_modifier": 1.351,
+            "inr_per_unit": 5.37617066,
+            "per_inr": 0.186006,
+            "primary_country": "Moldova",
+            "relative_value_vs_inr": 5.37617066
+        },
+        {
+            "code": "MGA",
+            "country_names": [
+                "Madagascar"
+            ],
+            "finance_level_modifier": 0.609,
+            "inr_per_unit": 0.02243393,
+            "per_inr": 44.575342,
+            "primary_country": "Madagascar",
+            "relative_value_vs_inr": 0.02243393
+        },
+        {
+            "code": "MKD",
+            "country_names": [
+                "North Macedonia"
+            ],
+            "finance_level_modifier": 1.01,
+            "inr_per_unit": 1.7508842,
+            "per_inr": 0.57114,
+            "primary_country": "North Macedonia",
+            "relative_value_vs_inr": 1.7508842
+        },
+        {
+            "code": "MMK",
+            "country_names": [
+                "Myanmar"
+            ],
+            "finance_level_modifier": 0.618,
+            "inr_per_unit": 0.04484767,
+            "per_inr": 22.297703,
+            "primary_country": "Myanmar",
+            "relative_value_vs_inr": 0.04484767
+        },
+        {
+            "code": "MNT",
+            "country_names": [
+                "Mongolia"
+            ],
+            "finance_level_modifier": 0.611,
+            "inr_per_unit": 0.02655011,
+            "per_inr": 37.66463,
+            "primary_country": "Mongolia",
+            "relative_value_vs_inr": 0.02655011
+        },
+        {
+            "code": "MOP",
+            "country_names": [
+                "Macao SAR"
+            ],
+            "finance_level_modifier": 1.63,
+            "inr_per_unit": 11.68784114,
+            "per_inr": 0.085559,
+            "primary_country": "Macao SAR",
+            "relative_value_vs_inr": 11.68784114
+        },
+        {
+            "code": "MRU",
+            "country_names": [
+                "Mauritania"
+            ],
+            "finance_level_modifier": 1.092,
+            "inr_per_unit": 2.36570485,
+            "per_inr": 0.422707,
+            "primary_country": "Mauritania",
+            "relative_value_vs_inr": 2.36570485
+        },
+        {
+            "code": "MUR",
+            "country_names": [
+                "Mauritius"
+            ],
+            "finance_level_modifier": 1.04,
+            "inr_per_unit": 1.95992733,
+            "per_inr": 0.510223,
+            "primary_country": "Mauritius",
+            "relative_value_vs_inr": 1.95992733
+        },
+        {
+            "code": "MVR",
+            "country_names": [
+                "Maldives"
+            ],
+            "finance_level_modifier": 1.394,
+            "inr_per_unit": 6.09956937,
+            "per_inr": 0.163946,
+            "primary_country": "Maldives",
+            "relative_value_vs_inr": 6.09956937
+        },
+        {
+            "code": "MWK",
+            "country_names": [
+                "Malawi"
+            ],
+            "finance_level_modifier": 0.621,
+            "inr_per_unit": 0.05400301,
+            "per_inr": 18.517487,
+            "primary_country": "Malawi",
+            "relative_value_vs_inr": 0.05400301
+        },
+        {
+            "code": "MXN",
+            "country_names": [
+                "Mexico"
+            ],
+            "finance_level_modifier": 1.355,
+            "inr_per_unit": 5.44211764,
+            "per_inr": 0.183752,
+            "primary_country": "Mexico",
+            "relative_value_vs_inr": 5.44211764
+        },
+        {
+            "code": "MYR",
+            "country_names": [
+                "Malaysia"
+            ],
+            "finance_level_modifier": 1.885,
+            "inr_per_unit": 22.80865817,
+            "per_inr": 0.043843,
+            "primary_country": "Malaysia",
+            "relative_value_vs_inr": 22.80865817
+        },
+        {
+            "code": "MZN",
+            "country_names": [
+                "Mozambique"
+            ],
+            "finance_level_modifier": 0.968,
+            "inr_per_unit": 1.47768329,
+            "per_inr": 0.676735,
+            "primary_country": "Mozambique",
+            "relative_value_vs_inr": 1.47768329
+        },
+        {
+            "code": "NAD",
+            "country_names": [
+                "Namibia"
+            ],
+            "finance_level_modifier": 1.373,
+            "inr_per_unit": 5.73236724,
+            "per_inr": 0.174448,
+            "primary_country": "Namibia",
+            "relative_value_vs_inr": 5.73236724
+        },
+        {
+            "code": "NGN",
+            "country_names": [
+                "Nigeria"
+            ],
+            "finance_level_modifier": 0.627,
+            "inr_per_unit": 0.06934984,
+            "per_inr": 14.419644,
+            "primary_country": "Nigeria",
+            "relative_value_vs_inr": 0.06934984
+        },
+        {
+            "code": "NIO",
+            "country_names": [
+                "Nicaragua"
+            ],
+            "finance_level_modifier": 1.115,
+            "inr_per_unit": 2.56218421,
+            "per_inr": 0.390292,
+            "primary_country": "Nicaragua",
+            "relative_value_vs_inr": 2.56218421
+        },
+        {
+            "code": "NOK",
+            "country_names": [
+                "Norway",
+                "Svalbard \u0026 Jan Mayen"
+            ],
+            "finance_level_modifier": 1.562,
+            "inr_per_unit": 9.73510772,
+            "per_inr": 0.102721,
+            "primary_country": "Norway",
+            "relative_value_vs_inr": 9.73510772
+        },
+        {
+            "code": "NPR",
+            "country_names": [
+                "Nepal"
+            ],
+            "finance_level_modifier": 0.797,
+            "inr_per_unit": 0.625,
+            "per_inr": 1.6,
+            "primary_country": "Nepal",
+            "relative_value_vs_inr": 0.625
+        },
+        {
+            "code": "NZD",
+            "country_names": [
+                "Cook Islands",
+                "New Zealand",
+                "Niue",
+                "Pitcairn Islands",
+                "Tokelau"
+            ],
+            "finance_level_modifier": 2.226,
+            "inr_per_unit": 54.20347986,
+            "per_inr": 0.018449,
+            "primary_country": "Cook Islands",
+            "relative_value_vs_inr": 54.20347986
+        },
+        {
+            "code": "OMR",
+            "country_names": [
+                "Oman"
+            ],
+            "finance_level_modifier": 2.832,
+            "inr_per_unit": 245.57956778,
+            "per_inr": 0.004072,
+            "primary_country": "Oman",
+            "relative_value_vs_inr": 245.57956778
+        },
+        {
+            "code": "PAB",
+            "country_names": [
+                "Panama"
+            ],
+            "finance_level_modifier": 2.448,
+            "inr_per_unit": 94.42870633,
+            "per_inr": 0.01059,
+            "primary_country": "Panama",
+            "relative_value_vs_inr": 94.42870633
+        },
+        {
+            "code": "PEN",
+            "country_names": [
+                "Peru"
+            ],
+            "finance_level_modifier": 1.963,
+            "inr_per_unit": 27.88311399,
+            "per_inr": 0.035864,
+            "primary_country": "Peru",
+            "relative_value_vs_inr": 27.88311399
+        },
+        {
+            "code": "PGK",
+            "country_names": [
+                "Papua New Guinea"
+            ],
+            "finance_level_modifier": 1.863,
+            "inr_per_unit": 21.5326974,
+            "per_inr": 0.046441,
+            "primary_country": "Papua New Guinea",
+            "relative_value_vs_inr": 21.5326974
+        },
+        {
+            "code": "PHP",
+            "country_names": [
+                "Philippines"
+            ],
+            "finance_level_modifier": 0.98,
+            "inr_per_unit": 1.5553817,
+            "per_inr": 0.642929,
+            "primary_country": "Philippines",
+            "relative_value_vs_inr": 1.5553817
+        },
+        {
+            "code": "PKR",
+            "country_names": [
+                "Pakistan"
+            ],
+            "finance_level_modifier": 0.718,
+            "inr_per_unit": 0.33906443000000003,
+            "per_inr": 2.949292,
+            "primary_country": "Pakistan",
+            "relative_value_vs_inr": 0.33906443000000003
+        },
+        {
+            "code": "PLN",
+            "country_names": [
+                "Poland"
+            ],
+            "finance_level_modifier": 1.927,
+            "inr_per_unit": 25.40198644,
+            "per_inr": 0.039367,
+            "primary_country": "Poland",
+            "relative_value_vs_inr": 25.40198644
+        },
+        {
+            "code": "PYG",
+            "country_names": [
+                "Paraguay"
+            ],
+            "finance_level_modifier": 0.606,
+            "inr_per_unit": 0.01555325,
+            "per_inr": 64.295238,
+            "primary_country": "Paraguay",
+            "relative_value_vs_inr": 0.01555325
+        },
+        {
+            "code": "QAR",
+            "country_names": [
+                "Qatar"
+            ],
+            "finance_level_modifier": 1.935,
+            "inr_per_unit": 25.94235608,
+            "per_inr": 0.038547,
+            "primary_country": "Qatar",
+            "relative_value_vs_inr": 25.94235608
+        },
+        {
+            "code": "RON",
+            "country_names": [
+                "Romania"
+            ],
+            "finance_level_modifier": 1.846,
+            "inr_per_unit": 20.64707947,
+            "per_inr": 0.048433,
+            "primary_country": "Romania",
+            "relative_value_vs_inr": 20.64707947
+        },
+        {
+            "code": "RSD",
+            "country_names": [
+                "Serbia"
+            ],
+            "finance_level_modifier": 0.865,
+            "inr_per_unit": 0.92155112,
+            "per_inr": 1.085127,
+            "primary_country": "Serbia",
+            "relative_value_vs_inr": 0.92155112
+        },
+        {
+            "code": "RUB",
+            "country_names": [
+                "Russia"
+            ],
+            "finance_level_modifier": 0.935,
+            "inr_per_unit": 1.28645161,
+            "per_inr": 0.777332,
+            "primary_country": "Russia",
+            "relative_value_vs_inr": 1.28645161
+        },
+        {
+            "code": "RWF",
+            "country_names": [
+                "Rwanda"
+            ],
+            "finance_level_modifier": 0.625,
+            "inr_per_unit": 0.06423815,
+            "per_inr": 15.567073,
+            "primary_country": "Rwanda",
+            "relative_value_vs_inr": 0.06423815
+        },
+        {
+            "code": "SAR",
+            "country_names": [
+                "Saudi Arabia"
+            ],
+            "finance_level_modifier": 1.923,
+            "inr_per_unit": 25.18193951,
+            "per_inr": 0.039711,
+            "primary_country": "Saudi Arabia",
+            "relative_value_vs_inr": 25.18193951
+        },
+        {
+            "code": "SBD",
+            "country_names": [
+                "Solomon Islands"
+            ],
+            "finance_level_modifier": 1.635,
+            "inr_per_unit": 11.86155197,
+            "per_inr": 0.084306,
+            "primary_country": "Solomon Islands",
+            "relative_value_vs_inr": 11.86155197
+        },
+        {
+            "code": "SCR",
+            "country_names": [
+                "Seychelles"
+            ],
+            "finance_level_modifier": 1.412,
+            "inr_per_unit": 6.41095504,
+            "per_inr": 0.155983,
+            "primary_country": "Seychelles",
+            "relative_value_vs_inr": 6.41095504
+        },
+        {
+            "code": "SDG",
+            "country_names": [
+                "Sudan"
+            ],
+            "finance_level_modifier": 0.678,
+            "inr_per_unit": 0.21112475,
+            "per_inr": 4.736536,
+            "primary_country": "Sudan",
+            "relative_value_vs_inr": 0.21112475
+        },
+        {
+            "code": "SEK",
+            "country_names": [
+                "Sweden"
+            ],
+            "finance_level_modifier": 1.566,
+            "inr_per_unit": 9.85250796,
+            "per_inr": 0.101497,
+            "primary_country": "Sweden",
+            "relative_value_vs_inr": 9.85250796
+        },
+        {
+            "code": "SGD",
+            "country_names": [
+                "Singapore"
+            ],
+            "finance_level_modifier": 2.345,
+            "inr_per_unit": 73.06202966,
+            "per_inr": 0.013687,
+            "primary_country": "Singapore",
+            "relative_value_vs_inr": 73.06202966
+        },
+        {
+            "code": "SHP",
+            "country_names": [
+                "St Helena, Ascension, Tristan da Cunha"
+            ],
+            "finance_level_modifier": 2.56,
+            "inr_per_unit": 124.828361,
+            "per_inr": 0.008011,
+            "primary_country": "St Helena, Ascension, Tristan da Cunha",
+            "relative_value_vs_inr": 124.828361
+        },
+        {
+            "code": "SLE",
+            "country_names": [
+                "Sierra Leone"
+            ],
+            "finance_level_modifier": 1.232,
+            "inr_per_unit": 3.7559814,
+            "per_inr": 0.266242,
+            "primary_country": "Sierra Leone",
+            "relative_value_vs_inr": 3.7559814
+        },
+        {
+            "code": "SLL",
+            "country_names": [
+                "Sierra Leone (legacy)"
+            ],
+            "finance_level_modifier": 0.602,
+            "inr_per_unit": 0.00375599,
+            "per_inr": 266.241104,
+            "primary_country": "Sierra Leone (legacy)",
+            "relative_value_vs_inr": 0.00375599
+        },
+        {
+            "code": "SOS",
+            "country_names": [
+                "Somalia"
+            ],
+            "finance_level_modifier": 0.662,
+            "inr_per_unit": 0.16533498,
+            "per_inr": 6.048327,
+            "primary_country": "Somalia",
+            "relative_value_vs_inr": 0.16533498
+        },
+        {
+            "code": "SRD",
+            "country_names": [
+                "Suriname"
+            ],
+            "finance_level_modifier": 1.109,
+            "inr_per_unit": 2.50891291,
+            "per_inr": 0.398579,
+            "primary_country": "Suriname",
+            "relative_value_vs_inr": 2.50891291
+        },
+        {
+            "code": "SSP",
+            "country_names": [
+                "South Sudan"
+            ],
+            "finance_level_modifier": 0.608,
+            "inr_per_unit": 0.02002463,
+            "per_inr": 49.938498,
+            "primary_country": "South Sudan",
+            "relative_value_vs_inr": 0.02002463
+        },
+        {
+            "code": "STN",
+            "country_names": [
+                "São Tomé \u0026 Príncipe"
+            ],
+            "finance_level_modifier": 1.285,
+            "inr_per_unit": 4.41608338,
+            "per_inr": 0.226445,
+            "primary_country": "São Tomé \u0026 Príncipe",
+            "relative_value_vs_inr": 4.41608338
+        },
+        {
+            "code": "SYP",
+            "country_names": [
+                "Syria"
+            ],
+            "finance_level_modifier": 0.845,
+            "inr_per_unit": 0.83184572,
+            "per_inr": 1.202146,
+            "primary_country": "Syria",
+            "relative_value_vs_inr": 0.83184572
+        },
+        {
+            "code": "SZL",
+            "country_names": [
+                "Eswatini"
+            ],
+            "finance_level_modifier": 1.373,
+            "inr_per_unit": 5.73236724,
+            "per_inr": 0.174448,
+            "primary_country": "Eswatini",
+            "relative_value_vs_inr": 5.73236724
+        },
+        {
+            "code": "THB",
+            "country_names": [
+                "Thailand"
+            ],
+            "finance_level_modifier": 1.148,
+            "inr_per_unit": 2.86943223,
+            "per_inr": 0.348501,
+            "primary_country": "Thailand",
+            "relative_value_vs_inr": 2.86943223
+        },
+        {
+            "code": "TJS",
+            "country_names": [
+                "Tajikistan"
+            ],
+            "finance_level_modifier": 1.578,
+            "inr_per_unit": 10.17863505,
+            "per_inr": 0.098245,
+            "primary_country": "Tajikistan",
+            "relative_value_vs_inr": 10.17863505
+        },
+        {
+            "code": "TMT",
+            "country_names": [
+                "Turkmenistan"
+            ],
+            "finance_level_modifier": 1.95,
+            "inr_per_unit": 26.95199849,
+            "per_inr": 0.037103,
+            "primary_country": "Turkmenistan",
+            "relative_value_vs_inr": 26.95199849
+        },
+        {
+            "code": "TND",
+            "country_names": [
+                "Tunisia"
+            ],
+            "finance_level_modifier": 2.017,
+            "inr_per_unit": 31.99590452,
+            "per_inr": 0.031254,
+            "primary_country": "Tunisia",
+            "relative_value_vs_inr": 31.99590452
+        },
+        {
+            "code": "TOP",
+            "country_names": [
+                "Tonga"
+            ],
+            "finance_level_modifier": 2.101,
+            "inr_per_unit": 39.52100541,
+            "per_inr": 0.025303,
+            "primary_country": "Tonga",
+            "relative_value_vs_inr": 39.52100541
+        },
+        {
+            "code": "TRY",
+            "country_names": [
+                "Türkiye"
+            ],
+            "finance_level_modifier": 1.05,
+            "inr_per_unit": 2.03122397,
+            "per_inr": 0.492314,
+            "primary_country": "Türkiye",
+            "relative_value_vs_inr": 2.03122397
+        },
+        {
+            "code": "TTD",
+            "country_names": [
+                "Trinidad \u0026 Tobago"
+            ],
+            "finance_level_modifier": 1.694,
+            "inr_per_unit": 13.85847723,
+            "per_inr": 0.072158,
+            "primary_country": "Trinidad \u0026 Tobago",
+            "relative_value_vs_inr": 13.85847723
+        },
+        {
+            "code": "TVD",
+            "country_names": [
+                "Tuvalu"
+            ],
+            "finance_level_modifier": 2.306,
+            "inr_per_unit": 66.2383255,
+            "per_inr": 0.015097,
+            "primary_country": "Tuvalu",
+            "relative_value_vs_inr": 66.2383255
+        },
+        {
+            "code": "TWD",
+            "country_names": [
+                "Taiwan"
+            ],
+            "finance_level_modifier": 1.16,
+            "inr_per_unit": 2.98424616,
+            "per_inr": 0.335093,
+            "primary_country": "Taiwan",
+            "relative_value_vs_inr": 2.98424616
+        },
+        {
+            "code": "TZS",
+            "country_names": [
+                "Tanzania"
+            ],
+            "finance_level_modifier": 0.614,
+            "inr_per_unit": 0.03576244,
+            "per_inr": 27.962294,
+            "primary_country": "Tanzania",
+            "relative_value_vs_inr": 0.03576244
+        },
+        {
+            "code": "UAH",
+            "country_names": [
+                "Ukraine"
+            ],
+            "finance_level_modifier": 1.059,
+            "inr_per_unit": 2.10287252,
+            "per_inr": 0.47554,
+            "primary_country": "Ukraine",
+            "relative_value_vs_inr": 2.10287252
+        },
+        {
+            "code": "UGX",
+            "country_names": [
+                "Uganda"
+            ],
+            "finance_level_modifier": 0.61,
+            "inr_per_unit": 0.02584606,
+            "per_inr": 38.690611,
+            "primary_country": "Uganda",
+            "relative_value_vs_inr": 0.02584606
+        },
+        {
+            "code": "USD",
+            "country_names": [
+                "American Samoa",
+                "Bonaire, Sint Eustatius and Saba",
+                "British Indian Ocean Territory",
+                "British Virgin Islands",
+                "Ecuador",
+                "El Salvador",
+                "Guam",
+                "Marshall Islands",
+                "Micronesia",
+                "Northern Mariana Islands",
+                "Palau",
+                "Puerto Rico",
+                "Timor-Leste",
+                "Turks \u0026 Caicos Islands",
+                "U.S. Outlying Islands",
+                "U.S. Virgin Islands",
+                "United States",
+                "Zimbabwe"
+            ],
+            "finance_level_modifier": 2.448,
+            "inr_per_unit": 94.42870633,
+            "per_inr": 0.01059,
+            "primary_country": "American Samoa",
+            "relative_value_vs_inr": 94.42870633
+        },
+        {
+            "code": "UYU",
+            "country_names": [
+                "Uruguay"
+            ],
+            "finance_level_modifier": 1.089,
+            "inr_per_unit": 2.34230436,
+            "per_inr": 0.42693,
+            "primary_country": "Uruguay",
+            "relative_value_vs_inr": 2.34230436
+        },
+        {
+            "code": "UZS",
+            "country_names": [
+                "Uzbekistan"
+            ],
+            "finance_level_modifier": 0.603,
+            "inr_per_unit": 0.00778284,
+            "per_inr": 128.487839,
+            "primary_country": "Uzbekistan",
+            "relative_value_vs_inr": 0.00778284
+        },
+        {
+            "code": "VES",
+            "country_names": [
+                "Venezuela"
+            ],
+            "finance_level_modifier": 0.658,
+            "inr_per_unit": 0.15418985,
+            "per_inr": 6.485511,
+            "primary_country": "Venezuela",
+            "relative_value_vs_inr": 0.15418985
+        },
+        {
+            "code": "VND",
+            "country_names": [
+                "Vietnam"
+            ],
+            "finance_level_modifier": 0.601,
+            "inr_per_unit": 0.00360232,
+            "per_inr": 277.598666,
+            "primary_country": "Vietnam",
+            "relative_value_vs_inr": 0.00360232
+        },
+        {
+            "code": "VUV",
+            "country_names": [
+                "Vanuatu"
+            ],
+            "finance_level_modifier": 0.837,
+            "inr_per_unit": 0.79318244,
+            "per_inr": 1.260744,
+            "primary_country": "Vanuatu",
+            "relative_value_vs_inr": 0.79318244
+        },
+        {
+            "code": "WST",
+            "country_names": [
+                "Samoa"
+            ],
+            "finance_level_modifier": 2.05,
+            "inr_per_unit": 34.76084538,
+            "per_inr": 0.028768,
+            "primary_country": "Samoa",
+            "relative_value_vs_inr": 34.76084538
+        },
+        {
+            "code": "XAF",
+            "country_names": [
+                "Cameroon",
+                "Central African Republic",
+                "Chad",
+                "Congo",
+                "Equatorial Guinea",
+                "Gabon",
+                "Republic of the Congo"
+            ],
+            "finance_level_modifier": 0.662,
+            "inr_per_unit": 0.1649407,
+            "per_inr": 6.062785,
+            "primary_country": "Cameroon",
+            "relative_value_vs_inr": 0.1649407
+        },
+        {
+            "code": "XCD",
+            "country_names": [
+                "Anguilla",
+                "Antigua \u0026 Barbuda",
+                "Antigua and Barbuda",
+                "Caribbean",
+                "Dominica",
+                "Grenada",
+                "Montserrat",
+                "Saint Kitts and Nevis",
+                "Saint Lucia",
+                "Saint Vincent and the Grenadines",
+                "St. Kitts \u0026 Nevis",
+                "St. Lucia",
+                "St. Vincent \u0026 Grenadines"
+            ],
+            "finance_level_modifier": 2.052,
+            "inr_per_unit": 34.97481813,
+            "per_inr": 0.028592,
+            "primary_country": "Anguilla",
+            "relative_value_vs_inr": 34.97481813
+        },
+        {
+            "code": "XCG",
+            "country_names": [
+                "Caribbean Guilder Region"
+            ],
+            "finance_level_modifier": 2.215,
+            "inr_per_unit": 52.75374552,
+            "per_inr": 0.018956,
+            "primary_country": "Caribbean Guilder Region",
+            "relative_value_vs_inr": 52.75374552
+        },
+        {
+            "code": "XDR",
+            "country_names": [
+                "Europe",
+                "IMF Special Drawing Rights",
+                "Latin America",
+                "world"
+            ],
+            "finance_level_modifier": 2.571,
+            "inr_per_unit": 128.38618565,
+            "per_inr": 0.007789,
+            "primary_country": "Europe",
+            "relative_value_vs_inr": 128.38618565
+        },
+        {
+            "code": "XOF",
+            "country_names": [
+                "Benin",
+                "Burkina Faso",
+                "Côte d’Ivoire",
+                "Cote d\u0027Ivoire",
+                "Guinea-Bissau",
+                "Mali",
+                "Niger",
+                "Senegal",
+                "Togo"
+            ],
+            "finance_level_modifier": 0.662,
+            "inr_per_unit": 0.1649407,
+            "per_inr": 6.062785,
+            "primary_country": "Benin",
+            "relative_value_vs_inr": 0.1649407
+        },
+        {
+            "code": "XPF",
+            "country_names": [
+                "French Polynesia",
+                "New Caledonia",
+                "Wallis \u0026 Futuna",
+                "Wallis and Futuna"
+            ],
+            "finance_level_modifier": 0.862,
+            "inr_per_unit": 0.90666352,
+            "per_inr": 1.102945,
+            "primary_country": "French Polynesia",
+            "relative_value_vs_inr": 0.90666352
+        },
+        {
+            "code": "YER",
+            "country_names": [
+                "Yemen"
+            ],
+            "finance_level_modifier": 0.735,
+            "inr_per_unit": 0.39518491,
+            "per_inr": 2.530461,
+            "primary_country": "Yemen",
+            "relative_value_vs_inr": 0.39518491
+        },
+        {
+            "code": "ZAR",
+            "country_names": [
+                "Lesotho",
+                "South Africa"
+            ],
+            "finance_level_modifier": 1.373,
+            "inr_per_unit": 5.73236724,
+            "per_inr": 0.174448,
+            "primary_country": "Lesotho",
+            "relative_value_vs_inr": 5.73236724
+        },
+        {
+            "code": "ZMW",
+            "country_names": [
+                "Zambia"
+            ],
+            "finance_level_modifier": 1.345,
+            "inr_per_unit": 5.28616663,
+            "per_inr": 0.189173,
+            "primary_country": "Zambia",
+            "relative_value_vs_inr": 5.28616663
+        },
+        {
+            "code": "ZWG",
+            "country_names": [
+                "Zimbabwe"
+            ],
+            "finance_level_modifier": 1.212,
+            "inr_per_unit": 3.52733686,
+            "per_inr": 0.2835,
+            "primary_country": "Zimbabwe",
+            "relative_value_vs_inr": 3.52733686
+        },
+        {
+            "code": "ZWL",
+            "country_names": [
+                "Zimbabwe (legacy)"
+            ],
+            "finance_level_modifier": 1.212,
+            "inr_per_unit": 3.52733686,
+            "per_inr": 0.2835,
+            "primary_country": "Zimbabwe (legacy)",
+            "relative_value_vs_inr": 3.52733686
+        }
+    ],
+    "metadata": {
+        "base_currency": "INR",
+        "country_names_source": ".NET RegionInfo + manual overrides for special/supranational codes",
+        "country_names_updated_utc": "2026-06-20T10:26:02Z",
+        "generated_utc": "2026-06-20T10:22:39Z",
+        "last_sync_utc": "2026-06-20T10:27:17Z",
+        "modifier_formula": "finance_level_modifier = 0.6 + 2.8 * clamp(log10(inr_per_unit + 1)/3, 0, 1)",
+        "modifier_model": "smooth_log10",
+        "modifier_range": "[0.6, 3.4]",
+        "modifier_updated_utc": "2026-06-20T10:23:28Z",
+        "note": "per_inr means: 1 INR = per_inr CODE. inr_per_unit means: 1 CODE = inr_per_unit INR. finance_level_modifier uses a smooth log-scaled curve for progression balancing.",
+        "source": "https://open.er-api.com/v6/latest/INR",
+        "source_last_update_utc": "Sat, 20 Jun 2026 00:02:31 +0000",
+        "version": "1.0.0"
+    }
+}

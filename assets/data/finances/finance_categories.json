@@ -1,0 +1,74 @@
+{
+	"categories": [
+		{
+			"key": "salary",
+			"type": "income",
+			"subcategories": ["Base Salary", "Bonus", "Overtime", "Allowance"]
+		},
+		{
+			"key": "gift",
+			"type": "income",
+			"subcategories": ["Family Transfer", "Gift Received", "Cashback", "Refund"]
+		},
+		{
+			"key": "business",
+			"type": "income",
+			"subcategories": ["Client Invoice", "Product Sales", "Consulting", "Affiliate"]
+		},
+		{
+			"key": "investment",
+			"type": "income",
+			"subcategories": ["Dividends", "Interest", "Capital Gains", "Rental Income"]
+		},
+		{
+			"key": "food",
+			"type": "expense",
+			"subcategories": ["Groceries", "Dining Out", "Coffee", "Snacks", "Meal Delivery"]
+		},
+		{
+			"key": "housing",
+			"type": "expense",
+			"subcategories": ["Rent", "Mortgage", "Maintenance", "Home Supplies", "Security"]
+		},
+		{
+			"key": "transport",
+			"type": "expense",
+			"subcategories": ["Fuel", "Public Transit", "Ride Share", "Parking", "Vehicle Service"]
+		},
+		{
+			"key": "bills",
+			"type": "expense",
+			"subcategories": ["Utilities", "Internet", "Mobile", "Insurance", "Subscriptions"]
+		},
+		{
+			"key": "other",
+			"type": "expense",
+			"subcategories": ["Miscellaneous", "Fees", "One-off", "Correction", "Unplanned"]
+		},
+		{
+			"key": "savings",
+			"type": "expense",
+			"subcategories": ["Emergency Fund", "Goal Bucket", "Investment Transfer", "Retirement"]
+		},
+		{
+			"key": "healthCare",
+			"type": "expense",
+			"subcategories": ["Pharmacy", "Consultation", "Diagnostics", "Therapy", "Wellness"]
+		},
+		{
+			"key": "education",
+			"type": "expense",
+			"subcategories": ["Books", "Course Fee", "Certification", "Workshop", "Coaching"]
+		},
+		{
+			"key": "entertainment",
+			"type": "expense",
+			"subcategories": ["Streaming", "Movies", "Events", "Gaming", "Travel Leisure"]
+		},
+		{
+			"key": "shopping",
+			"type": "expense",
+			"subcategories": ["Apparel", "Electronics", "Home Decor", "Personal Care", "Gadgets"]
+		}
+	]
+}
