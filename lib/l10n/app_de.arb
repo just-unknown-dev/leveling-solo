@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "Ein Spaziergang zählt",
   "todayQuestSpendHint": "Alles, was du ausgegeben oder eingenommen hast",
   "todayAttrSetUp": "Einrichten",
-  "todayAttrStartOne": "Jetzt starten"
+  "todayAttrStartOne": "Jetzt starten",
+  "fireflyTitle": "Glühwürmchenfang",
+  "fireflyHotspotHint": "Fange auf der Wiese Glühwürmchen in einem Glas",
+  "fireflyGameLabel": "Glühwürmchenfang. Ziehe, um Pip zu bewegen, und fange die Glühwürmchen im Glas.",
+  "fireflyHint": "Ziehen, um Pip zu bewegen · fange die Glühwürmchen",
+  "fireflyJarLabel": "{count, plural, =1{{count} Glühwürmchen im Glas} other{{count} Glühwürmchen im Glas}}",
+  "fireflyGlow": "Leuchten",
+  "fireflyGlowAt": "×2 ab {count}",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "Leuchtserie: {count} von {total}",
+  "fireflyGlowActive": "{count, plural, =1{Leuchtendes Glas: Der nächste Fang zählt doppelt} other{Leuchtendes Glas: Die nächsten {count} Fänge zählen doppelt}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "Glühwürmchen",
+  "fireflyGolden": "Goldene",
+  "fireflyResultAnnounce": "{score, plural, =1{Die Zeit ist um! Du hast {score} Punkt geholt.} other{Die Zeit ist um! Du hast {score} Punkte geholt.}}"
 }

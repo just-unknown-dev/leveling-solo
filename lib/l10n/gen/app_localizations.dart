@@ -5251,6 +5251,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start one'**
   String get todayAttrStartOne;
+
+  /// Name of the mini game where Pip catches fireflies in a glass jar; hotspot button on the grove's meadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly Catch'**
+  String get fireflyTitle;
+
+  /// Screen reader hint of the Firefly Catch hotspot in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch fireflies in a jar in the meadow'**
+  String get fireflyHotspotHint;
+
+  /// Screen reader label of the Firefly Catch play area.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefly Catch. Drag to move Pip and catch the fireflies in the jar.'**
+  String get fireflyGameLabel;
+
+  /// How to play Firefly Catch, shown at the bottom of the game until the first catch.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move Pip · catch the fireflies'**
+  String get fireflyHint;
+
+  /// Screen reader text of the jar counter in the Firefly Catch HUD (the run's points so far).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} firefly in the jar} other{{count} fireflies in the jar}}'**
+  String fireflyJarLabel(int count);
+
+  /// Small HUD label (shown in capitals) of the streak meter: catching several fireflies in a row makes the jar glow.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get fireflyGlow;
+
+  /// Next to the glow meter: catches count double once it is full after this many catches in a row.
+  ///
+  /// In en, this message translates to:
+  /// **'×2 at {count}'**
+  String fireflyGlowAt(int count);
+
+  /// Next to the glow meter while the jar glows: catches count double.
+  ///
+  /// In en, this message translates to:
+  /// **'×2'**
+  String get fireflyDouble;
+
+  /// Screen reader text of the glow meter while it fills (catches in a row).
+  ///
+  /// In en, this message translates to:
+  /// **'Glow streak: {count} of {total}'**
+  String fireflyGlowStreak(int count, int total);
+
+  /// Screen reader text of the glow meter while the jar glows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Glowing jar: the next catch counts double} other{Glowing jar: the next {count} catches count double}}'**
+  String fireflyGlowActive(int count);
+
+  /// Points a catch scored, floating up from the jar (e.g. '+1', '+3').
+  ///
+  /// In en, this message translates to:
+  /// **'+{points}'**
+  String fireflyPoints(int points);
+
+  /// Label on the Firefly Catch results: fireflies caught in the run.
+  ///
+  /// In en, this message translates to:
+  /// **'Fireflies'**
+  String get fireflyFireflies;
+
+  /// Label on the Firefly Catch results: golden motes caught in the run (short).
+  ///
+  /// In en, this message translates to:
+  /// **'Golden'**
+  String get fireflyGolden;
+
+  /// Screen reader announcement when a Firefly Catch run ends.
+  ///
+  /// In en, this message translates to:
+  /// **'{score, plural, =1{Time’s up! You scored {score} point.} other{Time’s up! You scored {score} points.}}'**
+  String fireflyResultAnnounce(int score);
 }
 
 class _AppLocalizationsDelegate

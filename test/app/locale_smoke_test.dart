@@ -23,6 +23,7 @@ void main() {
     Routes.settings,
     Routes.achievements,
     Routes.grove,
+    Routes.groveFirefly,
     Routes.shop,
     Routes.boss,
   ];

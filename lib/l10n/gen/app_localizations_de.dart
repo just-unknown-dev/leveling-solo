@@ -3515,4 +3515,79 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => 'Jetzt starten';
+
+  @override
+  String get fireflyTitle => 'Glühwürmchenfang';
+
+  @override
+  String get fireflyHotspotHint =>
+      'Fange auf der Wiese Glühwürmchen in einem Glas';
+
+  @override
+  String get fireflyGameLabel =>
+      'Glühwürmchenfang. Ziehe, um Pip zu bewegen, und fange die Glühwürmchen im Glas.';
+
+  @override
+  String get fireflyHint =>
+      'Ziehen, um Pip zu bewegen · fange die Glühwürmchen';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Glühwürmchen im Glas',
+      one: '$count Glühwürmchen im Glas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => 'Leuchten';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '×2 ab $count';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return 'Leuchtserie: $count von $total';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Leuchtendes Glas: Die nächsten $count Fänge zählen doppelt',
+      one: 'Leuchtendes Glas: Der nächste Fang zählt doppelt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => 'Glühwürmchen';
+
+  @override
+  String get fireflyGolden => 'Goldene';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Die Zeit ist um! Du hast $score Punkte geholt.',
+      one: 'Die Zeit ist um! Du hast $score Punkt geholt.',
+    );
+    return '$_temp0';
+  }
 }

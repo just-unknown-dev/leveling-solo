@@ -116,6 +116,43 @@ void main() {
       }
     });
 
+    test('hotspots sit in the grove; Firefly Catch is on the meadow', () {
+      final grove = Offset.zero & GroveArt.size;
+      for (final spot in GroveHotspot.values) {
+        expect(grove.contains(GroveArt.hotspotAnchor(spot)), isTrue);
+      }
+      // A 44 px pill about 140 px wide at the mockup's 2x scale.
+      final anchor = GroveArt.hotspotAnchor(GroveHotspot.firefly);
+      final pill = anchor & const Size(70, 22);
+      expect(anchor.dy, greaterThan(152), reason: 'below the horizon');
+      expect(pill.bottom, lessThanOrEqualTo(GroveArt.height));
+      final pip = Rect.fromLTWH(
+        GroveArt.pipFeet.dx - GroveArt.pipSize / 2,
+        GroveArt.pipFeet.dy - GroveArt.pipSize,
+        GroveArt.pipSize,
+        GroveArt.pipSize,
+      );
+      final keepClear = <String, Rect>{
+        'Pip': pip,
+        'pond': const Rect.fromLTRB(10, 170, 80, 202),
+        'tree': const Rect.fromLTRB(126, 86, 170, 152),
+        'board': const Rect.fromLTRB(102, 132, 134, 166),
+        'bench': GroveArt.decorationRect(ShopItemId.bench)!,
+        'flower bed': GroveArt.decorationRect(ShopItemId.flowerBed)!,
+      };
+      for (final MapEntry(key: name, value: rect) in keepClear.entries) {
+        expect(pill.overlaps(rect), isFalse, reason: name);
+      }
+      // Fireflies float around it on the meadow, not behind it.
+      expect(
+        GroveArt.fireflyHomes.where((home) => home.dy > 152),
+        hasLength(greaterThanOrEqualTo(3)),
+      );
+      for (final home in GroveArt.fireflyHomes) {
+        expect(pill.inflate(-2).contains(home), isFalse, reason: '$home');
+      }
+    });
+
     test('motion stays still with reduced motion', () {
       for (final t in [0.0, 1.3, 7.7]) {
         expect(GroveArt.pipSquash(t, reduceMotion: true), (1.0, 1.0));

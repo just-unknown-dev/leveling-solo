@@ -3500,4 +3500,77 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => 'Começar';
+
+  @override
+  String get fireflyTitle => 'Caça aos Vaga-lumes';
+
+  @override
+  String get fireflyHotspotHint => 'Pegue vaga-lumes num pote na clareira';
+
+  @override
+  String get fireflyGameLabel =>
+      'Caça aos Vaga-lumes. Arraste para mover o Pip e pegue os vaga-lumes no pote.';
+
+  @override
+  String get fireflyHint => 'Arraste para mover o Pip · pegue os vaga-lumes';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vaga-lumes no pote',
+      one: '$count vaga-lume no pote',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => 'Brilho';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '×2 com $count';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return 'Sequência de brilho: $count de $total';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pote brilhando: as próximas $count capturas valem dobrado',
+      one: 'Pote brilhando: a próxima captura vale dobrado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => 'Vaga-lumes';
+
+  @override
+  String get fireflyGolden => 'Douradas';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Acabou o tempo! Você fez $score pontos.',
+      one: 'Acabou o tempo! Você fez $score ponto.',
+    );
+    return '$_temp0';
+  }
 }

@@ -3477,4 +3477,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => 'Start one';
+
+  @override
+  String get fireflyTitle => 'Firefly Catch';
+
+  @override
+  String get fireflyHotspotHint => 'Catch fireflies in a jar in the meadow';
+
+  @override
+  String get fireflyGameLabel =>
+      'Firefly Catch. Drag to move Pip and catch the fireflies in the jar.';
+
+  @override
+  String get fireflyHint => 'Drag to move Pip · catch the fireflies';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fireflies in the jar',
+      one: '$count firefly in the jar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => 'Glow';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '×2 at $count';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return 'Glow streak: $count of $total';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Glowing jar: the next $count catches count double',
+      one: 'Glowing jar: the next catch counts double',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => 'Fireflies';
+
+  @override
+  String get fireflyGolden => 'Golden';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Time’s up! You scored $score points.',
+      one: 'Time’s up! You scored $score point.',
+    );
+    return '$_temp0';
+  }
 }

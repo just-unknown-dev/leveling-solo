@@ -4825,5 +4825,101 @@
   "todayAttrStartOne": "Start one",
   "@todayAttrStartOne": {
     "description": "Value of the Habits or Quests attribute on the Today character card when the user has none yet; tapping it creates the first one. Very short (fits beside the label in half a small phone card)."
+  },
+  "fireflyTitle": "Firefly Catch",
+  "@fireflyTitle": {
+    "description": "Name of the mini game where Pip catches fireflies in a glass jar; hotspot button on the grove's meadow."
+  },
+  "fireflyHotspotHint": "Catch fireflies in a jar in the meadow",
+  "@fireflyHotspotHint": {
+    "description": "Screen reader hint of the Firefly Catch hotspot in Pip's grove."
+  },
+  "fireflyGameLabel": "Firefly Catch. Drag to move Pip and catch the fireflies in the jar.",
+  "@fireflyGameLabel": {
+    "description": "Screen reader label of the Firefly Catch play area."
+  },
+  "fireflyHint": "Drag to move Pip · catch the fireflies",
+  "@fireflyHint": {
+    "description": "How to play Firefly Catch, shown at the bottom of the game until the first catch."
+  },
+  "fireflyJarLabel": "{count, plural, =1{{count} firefly in the jar} other{{count} fireflies in the jar}}",
+  "@fireflyJarLabel": {
+    "description": "Screen reader text of the jar counter in the Firefly Catch HUD (the run's points so far).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "23"
+      }
+    }
+  },
+  "fireflyGlow": "Glow",
+  "@fireflyGlow": {
+    "description": "Small HUD label (shown in capitals) of the streak meter: catching several fireflies in a row makes the jar glow."
+  },
+  "fireflyGlowAt": "×2 at {count}",
+  "@fireflyGlowAt": {
+    "description": "Next to the glow meter: catches count double once it is full after this many catches in a row.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "fireflyDouble": "×2",
+  "@fireflyDouble": {
+    "description": "Next to the glow meter while the jar glows: catches count double."
+  },
+  "fireflyGlowStreak": "Glow streak: {count} of {total}",
+  "@fireflyGlowStreak": {
+    "description": "Screen reader text of the glow meter while it fills (catches in a row).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "fireflyGlowActive": "{count, plural, =1{Glowing jar: the next catch counts double} other{Glowing jar: the next {count} catches count double}}",
+  "@fireflyGlowActive": {
+    "description": "Screen reader text of the glow meter while the jar glows.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fireflyPoints": "+{points}",
+  "@fireflyPoints": {
+    "description": "Points a catch scored, floating up from the jar (e.g. '+1', '+3').",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fireflyFireflies": "Fireflies",
+  "@fireflyFireflies": {
+    "description": "Label on the Firefly Catch results: fireflies caught in the run."
+  },
+  "fireflyGolden": "Golden",
+  "@fireflyGolden": {
+    "description": "Label on the Firefly Catch results: golden motes caught in the run (short)."
+  },
+  "fireflyResultAnnounce": "{score, plural, =1{Time’s up! You scored {score} point.} other{Time’s up! You scored {score} points.}}",
+  "@fireflyResultAnnounce": {
+    "description": "Screen reader announcement when a Firefly Catch run ends.",
+    "placeholders": {
+      "score": {
+        "type": "int",
+        "example": "48"
+      }
+    }
   }
 }

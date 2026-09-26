@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "टहलना भी गिना जाता है",
   "todayQuestSpendHint": "जो भी खर्च किया या कमाया",
   "todayAttrSetUp": "सेट करें",
-  "todayAttrStartOne": "शुरू करें"
+  "todayAttrStartOne": "शुरू करें",
+  "fireflyTitle": "जुगनू पकड़",
+  "fireflyHotspotHint": "घास के मैदान में जुगनुओं को जार में पकड़ें",
+  "fireflyGameLabel": "जुगनू पकड़। Pip को चलाने के लिए खींचें और जुगनुओं को जार में पकड़ें।",
+  "fireflyHint": "Pip को चलाने के लिए खींचें · जुगनू पकड़ें",
+  "fireflyJarLabel": "{count, plural, =1{जार में {count} जुगनू} other{जार में {count} जुगनू}}",
+  "fireflyGlow": "चमक",
+  "fireflyGlowAt": "{count} पर ×2",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "चमक का सिलसिला: {total} में से {count}",
+  "fireflyGlowActive": "{count, plural, =1{चमकता जार: अगला जुगनू दोगुना गिना जाएगा} other{चमकता जार: अगले {count} जुगनू दोगुने गिने जाएँगे}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "जुगनू",
+  "fireflyGolden": "सुनहरी",
+  "fireflyResultAnnounce": "{score, plural, =1{समय पूरा! आपने {score} अंक बनाया।} other{समय पूरा! आपने {score} अंक बनाए।}}"
 }

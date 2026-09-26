@@ -5,25 +5,29 @@ import '../../../l10n/l10n.dart';
 import '../../games/widgets/game_widgets.dart';
 import '../art/grove_art.dart';
 
-enum _Spot { shop, breathe, boss, hop }
+enum _Spot { shop, breathe, boss, hop, firefly }
 
 /// The grove's buttons over the scene: Pip Hop at the pond, Breathe at the
-/// tree, the Weekly Boss at the notice board and the Shop in the sky.
+/// tree, the Weekly Boss at the notice board, Firefly Catch on the meadow
+/// and the Shop in the sky.
 ///
 /// Buttons sit at their grid anchors scaled to the scene; when large text
-/// makes two overlap, the later one moves below (or above) the other.
+/// makes two overlap, the later one moves to the nearest free place below
+/// (or above) the others.
 class GroveHotspots extends StatelessWidget {
   const GroveHotspots({
     super.key,
     required this.onHop,
     required this.onBreathe,
     required this.onBoss,
+    required this.onFirefly,
     required this.onShop,
   });
 
   final VoidCallback onHop;
   final VoidCallback onBreathe;
   final VoidCallback onBoss;
+  final VoidCallback onFirefly;
   final VoidCallback onShop;
 
   @override
@@ -70,9 +74,66 @@ class GroveHotspots extends StatelessWidget {
             onPressed: onHop,
           ),
         ),
+        LayoutId(
+          id: _Spot.firefly,
+          child: GamePillButton(
+            label: l10n.fireflyTitle,
+            hint: l10n.fireflyHotspotHint,
+            icon: _JarIcon(color: t.reward),
+            onPressed: onFirefly,
+          ),
+        ),
       ],
     );
   }
+}
+
+/// A glass jar with a firefly in it (Firefly Catch), drawn like the other
+/// 24×24 line icons.
+class _JarIcon extends StatelessWidget {
+  const _JarIcon({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: const Size.square(16), painter: _JarIconPainter(color));
+}
+
+class _JarIconPainter extends CustomPainter {
+  _JarIconPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..save()
+      ..scale(size.width / 24, size.height / 24);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas
+      // Lid.
+      ..drawLine(const Offset(8, 4), const Offset(16, 4), stroke)
+      // Glass.
+      ..drawRRect(
+        RRect.fromLTRBR(6, 7, 18, 20, const Radius.circular(3)),
+        stroke,
+      )
+      // The firefly and its glow.
+      ..drawCircle(const Offset(12, 14), 1.8, Paint()..color = color)
+      ..drawLine(const Offset(12, 10), const Offset(12, 10.5), stroke)
+      ..drawLine(const Offset(15.5, 14), const Offset(15, 14), stroke)
+      ..drawLine(const Offset(8.5, 14), const Offset(9, 14), stroke)
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_JarIconPainter oldDelegate) => oldDelegate.color != color;
 }
 
 class _HotspotLayout extends MultiChildLayoutDelegate {
@@ -84,6 +145,7 @@ class _HotspotLayout extends MultiChildLayoutDelegate {
     _Spot.breathe => GroveArt.hotspotAnchor(GroveHotspot.breathe),
     _Spot.boss => GroveArt.hotspotAnchor(GroveHotspot.boss),
     _Spot.hop => GroveArt.hotspotAnchor(GroveHotspot.hop),
+    _Spot.firefly => GroveArt.hotspotAnchor(GroveHotspot.firefly),
   };
 
   @override
@@ -106,17 +168,36 @@ class _HotspotLayout extends MultiChildLayoutDelegate {
         _margin,
         (size.height - child.height - _margin).clamp(_margin, double.infinity),
       );
-      var rect = Offset(clampX(anchor.dx), clampY(anchor.dy)) & child;
-      for (var attempt = 0; attempt < placed.length * 2; attempt++) {
-        final hit = placed
-            .where((r) => r.inflate(_gap / 2).overlaps(rect))
-            .firstOrNull;
-        if (hit == null) break;
-        final below = hit.bottom + _gap;
-        final y = below + child.height <= size.height - _margin
-            ? below
-            : hit.top - _gap - child.height;
-        rect = Offset(rect.left, clampY(y)) & child;
+      bool free(Rect rect) =>
+          !placed.any((r) => r.inflate(_gap / 2).overlaps(rect));
+
+      final wanted = Offset(clampX(anchor.dx), clampY(anchor.dy)) & child;
+      var rect = wanted;
+      if (!free(rect)) {
+        // The nearest free place right below or above a placed button
+        // (moving past several buttons if need be).
+        final candidates =
+            [
+              for (final r in placed) ...[
+                Offset(wanted.left, clampY(r.bottom + _gap)) & child,
+                Offset(wanted.left, clampY(r.top - _gap - child.height)) &
+                    child,
+              ],
+            ]..sort(
+              (a, b) => (a.top - wanted.top).abs().compareTo(
+                (b.top - wanted.top).abs(),
+              ),
+            );
+        final spotFree = candidates.where(free).firstOrNull;
+        if (spotFree != null) {
+          rect = spotFree;
+        } else {
+          // Nowhere free (a tiny scene): below the first button it hits.
+          final hit = placed.firstWhere(
+            (r) => r.inflate(_gap / 2).overlaps(rect),
+          );
+          rect = Offset(rect.left, clampY(hit.bottom + _gap)) & child;
+        }
       }
       positionChild(spot, rect.topLeft);
       placed.add(rect);

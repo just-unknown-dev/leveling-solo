@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "Une marche compte",
   "todayQuestSpendHint": "Tout ce que tu as dépensé ou gagné",
   "todayAttrSetUp": "Configurer",
-  "todayAttrStartOne": "En lancer une"
+  "todayAttrStartOne": "En lancer une",
+  "fireflyTitle": "Chasse aux lucioles",
+  "fireflyHotspotHint": "Attrape des lucioles dans un bocal, dans la prairie",
+  "fireflyGameLabel": "Chasse aux lucioles. Fais glisser pour déplacer Pip et attrape les lucioles dans le bocal.",
+  "fireflyHint": "Fais glisser pour déplacer Pip · attrape les lucioles",
+  "fireflyJarLabel": "{count, plural, =1{{count} luciole dans le bocal} other{{count} lucioles dans le bocal}}",
+  "fireflyGlow": "Éclat",
+  "fireflyGlowAt": "×2 à {count}",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "Série d’éclat : {count} sur {total}",
+  "fireflyGlowActive": "{count, plural, =1{Bocal lumineux : la prochaine prise compte double} other{Bocal lumineux : les {count} prochaines prises comptent double}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "Lucioles",
+  "fireflyGolden": "Dorées",
+  "fireflyResultAnnounce": "{score, plural, =1{Temps écoulé ! Tu as marqué {score} point.} other{Temps écoulé ! Tu as marqué {score} points.}}"
 }

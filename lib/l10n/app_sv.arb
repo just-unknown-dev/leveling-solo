@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "En promenad räknas",
   "todayQuestSpendHint": "Allt du har spenderat eller tjänat",
   "todayAttrSetUp": "Kom igång",
-  "todayAttrStartOne": "Starta en"
+  "todayAttrStartOne": "Starta en",
+  "fireflyTitle": "Eldflugejakt",
+  "fireflyHotspotHint": "Fånga eldflugor i en burk på ängen",
+  "fireflyGameLabel": "Eldflugejakt. Dra för att flytta Pip och fånga eldflugorna i burken.",
+  "fireflyHint": "Dra för att flytta Pip · fånga eldflugorna",
+  "fireflyJarLabel": "{count, plural, =1{{count} eldfluga i burken} other{{count} eldflugor i burken}}",
+  "fireflyGlow": "Glöd",
+  "fireflyGlowAt": "×2 vid {count}",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "Glödsvit: {count} av {total}",
+  "fireflyGlowActive": "{count, plural, =1{Glödande burk: nästa fångst räknas dubbelt} other{Glödande burk: nästa {count} fångster räknas dubbelt}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "Eldflugor",
+  "fireflyGolden": "Gyllene",
+  "fireflyResultAnnounce": "{score, plural, =1{Tiden är slut! Du fick {score} poäng.} other{Tiden är slut! Du fick {score} poäng.}}"
 }

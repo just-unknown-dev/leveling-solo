@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "Uma caminhada conta",
   "todayQuestSpendHint": "Tudo que você gastou ou recebeu",
   "todayAttrSetUp": "Configurar",
-  "todayAttrStartOne": "Começar"
+  "todayAttrStartOne": "Começar",
+  "fireflyTitle": "Caça aos Vaga-lumes",
+  "fireflyHotspotHint": "Pegue vaga-lumes num pote na clareira",
+  "fireflyGameLabel": "Caça aos Vaga-lumes. Arraste para mover o Pip e pegue os vaga-lumes no pote.",
+  "fireflyHint": "Arraste para mover o Pip · pegue os vaga-lumes",
+  "fireflyJarLabel": "{count, plural, =1{{count} vaga-lume no pote} other{{count} vaga-lumes no pote}}",
+  "fireflyGlow": "Brilho",
+  "fireflyGlowAt": "×2 com {count}",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "Sequência de brilho: {count} de {total}",
+  "fireflyGlowActive": "{count, plural, =1{Pote brilhando: a próxima captura vale dobrado} other{Pote brilhando: as próximas {count} capturas valem dobrado}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "Vaga-lumes",
+  "fireflyGolden": "Douradas",
+  "fireflyResultAnnounce": "{score, plural, =1{Acabou o tempo! Você fez {score} ponto.} other{Acabou o tempo! Você fez {score} pontos.}}"
 }

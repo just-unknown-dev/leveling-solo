@@ -233,11 +233,7 @@ FinanceMonthCheck _check(
 }
 
 /// A heads-up shown on the finance screen for the current month.
-enum FinanceAlertKind {
-  overCap,
-  nearCap,
-  spendingAboveIncome,
-}
+enum FinanceAlertKind { overCap, nearCap, spendingAboveIncome }
 
 class FinanceAlert {
   const FinanceAlert(this.kind, {this.category, this.spentInr, this.capInr});

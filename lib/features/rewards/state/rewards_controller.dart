@@ -217,8 +217,8 @@ class RewardsController {
     hiddenDecorations.value = hidden;
   }
 
-  /// Records a finished mini-game play ([game] is [GameSession.hop] or
-  /// [GameSession.breathe]). It pays motes only while today has an unlocked,
+  /// Records a finished mini-game play ([game] is one of
+  /// [GameSession.games]). It pays motes only while today has an unlocked,
   /// unused rewarded play; otherwise nothing is stored.
   Future<PlayResult> recordPlay({
     required String game,
@@ -232,11 +232,11 @@ class RewardsController {
     final allowed = _allowedPlays();
     playsAllowedToday.value = allowed;
     final used = [for (final s in await _repo.sessionsOn(today)) s.slot];
-    final motes =
-        (game == GameSession.hop
-                ? _policy.hopMotes(score)
-                : _policy.breatheMotes)
-            .clamp(0, RewardsRepository.maxSessionMotes);
+    final motes = switch (game) {
+      GameSession.hop => _policy.hopMotes(score),
+      GameSession.firefly => _policy.fireflyMotes(score),
+      _ => _policy.breatheMotes,
+    }.clamp(0, RewardsRepository.maxSessionMotes);
     while (true) {
       final slot = nextFreeSlot(used, allowed);
       if (slot == null) {

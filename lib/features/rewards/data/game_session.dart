@@ -26,12 +26,13 @@ class GameSession extends SyncRecord {
   /// Game ids ([game] values).
   static const String hop = 'hop';
   static const String breathe = 'breathe';
-  static const List<String> games = [hop, breathe];
+  static const String firefly = 'firefly';
+  static const List<String> games = [hop, breathe, firefly];
 
   /// Deterministic uid of play [slot] (1-based) on [date].
   static String uidFor(LocalDate date, int slot) => 'play:${date.key}:$slot';
 
-  /// [hop] or [breathe].
+  /// [hop], [breathe] or [firefly].
   final String game;
   final LocalDate date;
 

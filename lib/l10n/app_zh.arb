@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "散步也算",
   "todayQuestSpendHint": "今天的支出或收入",
   "todayAttrSetUp": "去设置",
-  "todayAttrStartOne": "开始一个"
+  "todayAttrStartOne": "开始一个",
+  "fireflyTitle": "萤火虫收集",
+  "fireflyHotspotHint": "在草地上把萤火虫收进瓶子里",
+  "fireflyGameLabel": "萤火虫收集。拖动来移动 Pip，把萤火虫收进瓶子里。",
+  "fireflyHint": "拖动来移动 Pip · 收集萤火虫",
+  "fireflyJarLabel": "{count, plural, other{瓶中有 {count} 只萤火虫}}",
+  "fireflyGlow": "光芒",
+  "fireflyGlowAt": "连续 {count} 次 ×2",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "光芒连击：{count}/{total}",
+  "fireflyGlowActive": "{count, plural, other{瓶子发光中：接下来 {count} 次收集得分翻倍}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "萤火虫",
+  "fireflyGolden": "金色光点",
+  "fireflyResultAnnounce": "{score, plural, other{时间到！你获得了 {score} 分。}}"
 }

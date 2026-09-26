@@ -24,7 +24,7 @@ for Pip and the grove. These need a reward currency ("motes") that:
 
    | Collection | Id | Meaning |
    |---|---|---|
-   | `game_sessions` | `play:<date>:<slot 1–3>` | a rewarded play (Hop pays `min(30, 5 + score)`, Breathe 15) |
+   | `game_sessions` | `play:<date>:<slot 1–3>` | a rewarded play (Hop pays `min(30, 5 + score)`, Firefly Catch `min(30, 5 + score ÷ 3)`, Breathe 15) |
    | `unlocks` | `ach:<achievementId>` | an achievement (motes by tier) |
    | `unlocks` | `boss:<isoWeek>` | a defeated weekly boss (50) |
    | `purchases` | `item:<shopItemId>` | a shop item bought (catalog price) |

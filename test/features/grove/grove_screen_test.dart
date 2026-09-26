@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/app/router/routes.dart';
+import 'package:leveling_solo/features/games/firefly/firefly_catch_screen.dart';
 import 'package:leveling_solo/features/games/hop/pip_hop_screen.dart';
 import 'package:leveling_solo/features/grove/grove_screen.dart';
 import 'package:leveling_solo/features/grove/widgets/grove_fallback.dart';
@@ -20,11 +21,19 @@ void usePhone(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
+const _hotspots = [
+  'Pip Hop',
+  'Breathe',
+  'Weekly Boss',
+  'Firefly Catch',
+  'Shop',
+];
+
 void expectTooltipsAndTargets(WidgetTester tester) {
   for (final button in tester.widgetList<IconButton>(find.byType(IconButton))) {
     expect(button.tooltip, isNotNull);
   }
-  for (final label in ['Pip Hop', 'Breathe', 'Weekly Boss', 'Shop']) {
+  for (final label in _hotspots) {
     final target = find.ancestor(
       of: find.text(label),
       matching: find.byType(InkWell),
@@ -129,4 +138,80 @@ void main() {
     await settle(tester);
     expect(find.byType(PipHopScreen), findsOneWidget);
   });
+
+  testWidgets('the meadow hotspot opens Firefly Catch', (tester) async {
+    usePhone(tester);
+    await pumpApp(tester, location: Routes.grove);
+    await tester.tap(find.text('Firefly Catch'));
+    await settle(tester);
+    expect(find.byType(FireflyCatchScreen), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Pause'));
+    await settle(tester);
+    await tester.tap(find.text('Back to grove'));
+    await settle(tester);
+    expect(find.byType(GroveScreen), findsOneWidget);
+  });
+
+  testWidgets('screen readers hear the Firefly Catch hotspot', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpApp(tester, location: Routes.grove);
+    final node = tester.getSemantics(find.text('Firefly Catch'));
+    expect(node.label, contains('Firefly Catch'));
+    expect(node.hint, 'Catch fireflies in a jar in the meadow');
+    handle.dispose();
+  });
+
+  for (final width in [360.0, 412.0]) {
+    for (final mode in [ThemeMode.dark, ThemeMode.light]) {
+      for (final text in [1.0, 1.3]) {
+        // (The test font is about twice as wide as DM Sans, so this is a
+        // crowded grove; grove_hotspots_test checks the real layout.)
+        testWidgets(
+          'the five hotspots stay apart at $width ${mode.name} text $text',
+          (tester) async {
+            tester.view
+              ..physicalSize = Size(width * 3, 2400)
+              ..devicePixelRatio = 3;
+            tester.platformDispatcher.textScaleFactorTestValue = text;
+            addTearDown(tester.view.reset);
+            addTearDown(
+              tester.platformDispatcher.clearTextScaleFactorTestValue,
+            );
+            await pumpApp(tester, location: Routes.grove, themeMode: mode);
+
+            final scene = tester.getRect(find.byType(GroveFallback));
+            final pills = {
+              for (final label in _hotspots)
+                label: tester.getRect(
+                  find.ancestor(
+                    of: find.text(label),
+                    matching: find.byType(InkWell),
+                  ),
+                ),
+            };
+            for (final MapEntry(key: name, value: rect) in pills.entries) {
+              final inside = scene.inflate(0.5);
+              expect(
+                inside.contains(rect.topLeft) &&
+                    inside.contains(rect.bottomRight),
+                isTrue,
+                reason: '$name inside the scene',
+              );
+              for (final other in pills.entries) {
+                if (other.key.compareTo(name) <= 0) continue;
+                expect(
+                  rect.overlaps(other.value),
+                  isFalse,
+                  reason: '$name / ${other.key}',
+                );
+              }
+            }
+
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
+  }
 }

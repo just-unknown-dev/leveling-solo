@@ -23,7 +23,8 @@ import 'widgets/rewarded_plays_panel.dart';
 
 /// Pip's Grove: the calm game hub. A pixel night scene (dawn in the Day
 /// theme) with Pip, the decorations bought in the shop, and hotspots for
-/// Pip Hop, Breathe and the Weekly Boss; below it, today's rewarded plays.
+/// Pip Hop, Breathe, Firefly Catch and the Weekly Boss; below it, today's
+/// rewarded plays.
 class GroveScreen extends StatefulWidget {
   const GroveScreen({super.key});
 
@@ -176,6 +177,7 @@ class _GroveScreenState extends State<GroveScreen> {
                 onHop: () => context.push(Routes.groveHop),
                 onBreathe: () => context.push(Routes.groveBreathe),
                 onBoss: () => context.push(Routes.boss),
+                onFirefly: () => context.push(Routes.groveFirefly),
                 onShop: () => context.push(Routes.shop),
               ),
             ),

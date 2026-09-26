@@ -3523,4 +3523,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => 'En lancer une';
+
+  @override
+  String get fireflyTitle => 'Chasse aux lucioles';
+
+  @override
+  String get fireflyHotspotHint =>
+      'Attrape des lucioles dans un bocal, dans la prairie';
+
+  @override
+  String get fireflyGameLabel =>
+      'Chasse aux lucioles. Fais glisser pour déplacer Pip et attrape les lucioles dans le bocal.';
+
+  @override
+  String get fireflyHint =>
+      'Fais glisser pour déplacer Pip · attrape les lucioles';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lucioles dans le bocal',
+      one: '$count luciole dans le bocal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => 'Éclat';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '×2 à $count';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return 'Série d’éclat : $count sur $total';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bocal lumineux : les $count prochaines prises comptent double',
+      one: 'Bocal lumineux : la prochaine prise compte double',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => 'Lucioles';
+
+  @override
+  String get fireflyGolden => 'Dorées';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Temps écoulé ! Tu as marqué $score points.',
+      one: 'Temps écoulé ! Tu as marqué $score point.',
+    );
+    return '$_temp0';
+  }
 }

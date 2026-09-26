@@ -3391,4 +3391,73 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => '시작하기';
+
+  @override
+  String get fireflyTitle => '반딧불 잡기';
+
+  @override
+  String get fireflyHotspotHint => '풀밭에서 반딧불을 유리병에 담아요';
+
+  @override
+  String get fireflyGameLabel => '반딧불 잡기. 드래그해서 Pip을 움직이고 반딧불을 유리병에 담아요.';
+
+  @override
+  String get fireflyHint => '드래그해서 Pip 움직이기 · 반딧불을 잡아요';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '유리병 속 반딧불 $count마리',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => '반짝임';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '$count번이면 ×2';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return '반짝임 연속: $total번 중 $count번';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '빛나는 유리병: 다음 $count번은 두 배',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => '반딧불';
+
+  @override
+  String get fireflyGolden => '황금';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '시간 종료! $score점을 얻었어요.',
+    );
+    return '$_temp0';
+  }
 }

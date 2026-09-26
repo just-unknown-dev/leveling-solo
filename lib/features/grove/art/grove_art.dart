@@ -130,7 +130,7 @@ class GroveStar {
 }
 
 /// The grove's game hotspots.
-enum GroveHotspot { hop, breathe, boss }
+enum GroveHotspot { hop, breathe, boss, firefly }
 
 /// Pip's grove as pixel art on a [width]×[height] grid (the approved
 /// mockup's 175×235 viewBox), drawn scaled by a whole number of device
@@ -168,21 +168,26 @@ abstract final class GroveArt {
     Offset(146, 112),
   ];
 
-  /// Where each firefly drifts around.
+  /// Where each firefly drifts around: over the meadow, around the
+  /// Firefly Catch button rather than behind it.
   static const List<Offset> fireflyHomes = [
     Offset(92, 170),
-    Offset(118, 182),
-    Offset(86, 206),
-    Offset(150, 190),
+    Offset(136, 225),
+    Offset(78, 212),
+    Offset(166, 213),
     Offset(30, 160),
   ];
 
   /// Top-left grid point of each hotspot button (the mockup's positions);
   /// the overlay moves buttons apart if they would overlap.
+  ///
+  /// Firefly Catch sits on the meadow under the tree, where the fireflies
+  /// float: below the notice board, right of the pond and above the bench.
   static Offset hotspotAnchor(GroveHotspot spot) => switch (spot) {
     GroveHotspot.hop => const Offset(16, 163),
     GroveHotspot.breathe => const Offset(113, 71),
     GroveHotspot.boss => const Offset(98, 159),
+    GroveHotspot.firefly => const Offset(92, 185),
   };
 
   /// Top-left grid point where a decoration's art is placed.

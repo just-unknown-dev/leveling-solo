@@ -3369,4 +3369,73 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => '开始一个';
+
+  @override
+  String get fireflyTitle => '萤火虫收集';
+
+  @override
+  String get fireflyHotspotHint => '在草地上把萤火虫收进瓶子里';
+
+  @override
+  String get fireflyGameLabel => '萤火虫收集。拖动来移动 Pip，把萤火虫收进瓶子里。';
+
+  @override
+  String get fireflyHint => '拖动来移动 Pip · 收集萤火虫';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '瓶中有 $count 只萤火虫',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => '光芒';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '连续 $count 次 ×2';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return '光芒连击：$count/$total';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '瓶子发光中：接下来 $count 次收集得分翻倍',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => '萤火虫';
+
+  @override
+  String get fireflyGolden => '金色光点';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '时间到！你获得了 $score 分。',
+    );
+    return '$_temp0';
+  }
 }

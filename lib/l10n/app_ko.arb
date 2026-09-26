@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "산책도 포함돼요",
   "todayQuestSpendHint": "쓴 돈이나 번 돈 모두",
   "todayAttrSetUp": "설정하기",
-  "todayAttrStartOne": "시작하기"
+  "todayAttrStartOne": "시작하기",
+  "fireflyTitle": "반딧불 잡기",
+  "fireflyHotspotHint": "풀밭에서 반딧불을 유리병에 담아요",
+  "fireflyGameLabel": "반딧불 잡기. 드래그해서 Pip을 움직이고 반딧불을 유리병에 담아요.",
+  "fireflyHint": "드래그해서 Pip 움직이기 · 반딧불을 잡아요",
+  "fireflyJarLabel": "{count, plural, other{유리병 속 반딧불 {count}마리}}",
+  "fireflyGlow": "반짝임",
+  "fireflyGlowAt": "{count}번이면 ×2",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "반짝임 연속: {total}번 중 {count}번",
+  "fireflyGlowActive": "{count, plural, other{빛나는 유리병: 다음 {count}번은 두 배}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "반딧불",
+  "fireflyGolden": "황금",
+  "fireflyResultAnnounce": "{score, plural, other{시간 종료! {score}점을 얻었어요.}}"
 }

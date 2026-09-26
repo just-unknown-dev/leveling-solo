@@ -3495,4 +3495,77 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => 'Starta en';
+
+  @override
+  String get fireflyTitle => 'Eldflugejakt';
+
+  @override
+  String get fireflyHotspotHint => 'Fånga eldflugor i en burk på ängen';
+
+  @override
+  String get fireflyGameLabel =>
+      'Eldflugejakt. Dra för att flytta Pip och fånga eldflugorna i burken.';
+
+  @override
+  String get fireflyHint => 'Dra för att flytta Pip · fånga eldflugorna';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eldflugor i burken',
+      one: '$count eldfluga i burken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => 'Glöd';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '×2 vid $count';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return 'Glödsvit: $count av $total';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Glödande burk: nästa $count fångster räknas dubbelt',
+      one: 'Glödande burk: nästa fångst räknas dubbelt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => 'Eldflugor';
+
+  @override
+  String get fireflyGolden => 'Gyllene';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Tiden är slut! Du fick $score poäng.',
+      one: 'Tiden är slut! Du fick $score poäng.',
+    );
+    return '$_temp0';
+  }
 }

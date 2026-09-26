@@ -39,6 +39,13 @@ void main() {
       expect(policy.hopMotes(1000), 30);
       expect(policy.hopMotes(-4), 5);
       expect(policy.breatheMotes, 15);
+      expect(policy.fireflyMotes(0), 5);
+      expect(policy.fireflyMotes(2), 5);
+      expect(policy.fireflyMotes(12), 9);
+      expect(policy.fireflyMotes(60), 25);
+      expect(policy.fireflyMotes(75), 30);
+      expect(policy.fireflyMotes(1000), 30);
+      expect(policy.fireflyMotes(-3), 5);
       expect(policy.bossDefeat, 50);
       expect(policy.achievementReward(AchievementTier.bronze), 10);
       expect(policy.achievementReward(AchievementTier.silver), 25);

@@ -855,5 +855,19 @@
   "todayQuestMoveHint": "散歩もカウントされます",
   "todayQuestSpendHint": "使ったお金も、入ったお金も",
   "todayAttrSetUp": "設定する",
-  "todayAttrStartOne": "始める"
+  "todayAttrStartOne": "始める",
+  "fireflyTitle": "ホタルキャッチ",
+  "fireflyHotspotHint": "草原でホタルをびんに集めます",
+  "fireflyGameLabel": "ホタルキャッチ。ドラッグでPipを動かして、ホタルをびんに集めます。",
+  "fireflyHint": "ドラッグでPipを動かす · ホタルを集めよう",
+  "fireflyJarLabel": "{count, plural, other{びんの中のホタル {count}匹}}",
+  "fireflyGlow": "かがやき",
+  "fireflyGlowAt": "{count}回で×2",
+  "fireflyDouble": "×2",
+  "fireflyGlowStreak": "かがやき連続：{count}／{total}",
+  "fireflyGlowActive": "{count, plural, other{びんがかがやき中：次の{count}回は2倍}}",
+  "fireflyPoints": "+{points}",
+  "fireflyFireflies": "ホタル",
+  "fireflyGolden": "金色",
+  "fireflyResultAnnounce": "{score, plural, other{時間切れ！{score}ポイント獲得しました。}}"
 }

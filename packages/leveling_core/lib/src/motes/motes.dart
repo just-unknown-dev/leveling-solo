@@ -16,6 +16,8 @@ class MotePolicy {
     required this.hopBaseMotes,
     required this.maxPlayMotes,
     required this.breatheMotes,
+    required this.fireflyBaseMotes,
+    required this.fireflyPointsPerMote,
     required this.bossDefeat,
     required this.achievementRewards,
   });
@@ -26,6 +28,8 @@ class MotePolicy {
     hopBaseMotes: 5,
     maxPlayMotes: 30,
     breatheMotes: 15,
+    fireflyBaseMotes: 5,
+    fireflyPointsPerMote: 3,
     bossDefeat: 50,
     achievementRewards: {
       AchievementTier.bronze: 10,
@@ -52,6 +56,11 @@ class MotePolicy {
   /// Breathing exercise: a flat amount.
   final int breatheMotes;
 
+  /// Firefly Catch: this plus one mote per [fireflyPointsPerMote] points,
+  /// up to [maxPlayMotes].
+  final int fireflyBaseMotes;
+  final int fireflyPointsPerMote;
+
   /// Defeating the weekly boss.
   final int bossDefeat;
 
@@ -59,6 +68,11 @@ class MotePolicy {
 
   int hopMotes(int score) =>
       math.min(maxPlayMotes, hopBaseMotes + math.max(0, score));
+
+  int fireflyMotes(int score) => math.min(
+    maxPlayMotes,
+    fireflyBaseMotes + math.max(0, score) ~/ fireflyPointsPerMote,
+  );
 
   int achievementReward(AchievementTier tier) => achievementRewards[tier] ?? 0;
 }

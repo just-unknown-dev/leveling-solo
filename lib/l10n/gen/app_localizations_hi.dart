@@ -3490,4 +3490,77 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get todayAttrStartOne => 'शुरू करें';
+
+  @override
+  String get fireflyTitle => 'जुगनू पकड़';
+
+  @override
+  String get fireflyHotspotHint => 'घास के मैदान में जुगनुओं को जार में पकड़ें';
+
+  @override
+  String get fireflyGameLabel =>
+      'जुगनू पकड़। Pip को चलाने के लिए खींचें और जुगनुओं को जार में पकड़ें।';
+
+  @override
+  String get fireflyHint => 'Pip को चलाने के लिए खींचें · जुगनू पकड़ें';
+
+  @override
+  String fireflyJarLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'जार में $count जुगनू',
+      one: 'जार में $count जुगनू',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fireflyGlow => 'चमक';
+
+  @override
+  String fireflyGlowAt(int count) {
+    return '$count पर ×2';
+  }
+
+  @override
+  String get fireflyDouble => '×2';
+
+  @override
+  String fireflyGlowStreak(int count, int total) {
+    return 'चमक का सिलसिला: $total में से $count';
+  }
+
+  @override
+  String fireflyGlowActive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'चमकता जार: अगले $count जुगनू दोगुने गिने जाएँगे',
+      one: 'चमकता जार: अगला जुगनू दोगुना गिना जाएगा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fireflyPoints(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get fireflyFireflies => 'जुगनू';
+
+  @override
+  String get fireflyGolden => 'सुनहरी';
+
+  @override
+  String fireflyResultAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'समय पूरा! आपने $score अंक बनाए।',
+      one: 'समय पूरा! आपने $score अंक बनाया।',
+    );
+    return '$_temp0';
+  }
 }
