@@ -70,6 +70,28 @@ class XpEngine implements SyncableRepository {
   /// Pulses true when a reconcile raises the player level.
   final Signal<bool> leveledUp = Signal<bool>(false);
 
+  /// Bumped every time the totals are recomputed (load, reconcile with
+  /// changes, authority switch, server entries), so dependents that read
+  /// [entriesBetween] / [allEntries] know when to refresh.
+  final Signal<int> revision = Signal<int>(0);
+
+  /// Every entry counted in the totals: confirmed plus pending (server mode).
+  Iterable<LedgerEntry> get allEntries => [
+    ..._confirmed.values,
+    ..._unconfirmedPending,
+  ];
+
+  /// [allEntries] dated [from]..[to] (inclusive).
+  Iterable<LedgerEntry> entriesBetween(LocalDate from, LocalDate to) =>
+      allEntries.where((e) => !e.date.isBefore(from) && !e.date.isAfter(to));
+
+  /// Pending entries the server has not confirmed yet.
+  List<LedgerEntry> get _unconfirmedPending => [
+    for (final entries in _pending.values)
+      for (final entry in entries)
+        if (!_confirmed.containsKey(entry.id)) entry,
+  ];
+
   void registerProviders(Iterable<XpSourceProvider> providers) =>
       _providers.addAll(providers);
 
@@ -174,11 +196,7 @@ class XpEngine implements SyncableRepository {
   }
 
   void _recompute({required bool announce}) {
-    final pending = [
-      for (final entries in _pending.values)
-        for (final entry in entries)
-          if (!_confirmed.containsKey(entry.id)) entry,
-    ];
+    final pending = _unconfirmedPending;
     final totals = ledgerTotals([..._confirmed.values, ...pending]);
     final previousLevel = progress.value.level;
 
@@ -192,6 +210,7 @@ class XpEngine implements SyncableRepository {
     if (announce && progress.value.level > previousLevel) {
       leveledUp.value = true;
     }
+    revision.value++;
   }
 
   // --- Sync ---

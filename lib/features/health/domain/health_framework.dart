@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
 
 /// When a food entry was eaten.
@@ -25,10 +25,43 @@ enum MealType {
     MealType.snack => Icons.cookie_rounded,
   };
 
+  /// The meal usually eaten at [time]: breakfast before 11:00, lunch until
+  /// 16:00, an afternoon snack until 18:00, dinner until 23:00 and a late
+  /// snack after that.
+  static MealType forTime(DateTime time) => switch (time.hour) {
+    < 11 => MealType.breakfast,
+    < 16 => MealType.lunch,
+    < 18 => MealType.snack,
+    < 23 => MealType.dinner,
+    _ => MealType.snack,
+  };
+
   static MealType fromName(String name) => MealType.values.firstWhere(
     (m) => m.name == name,
     orElse: () => MealType.snack,
   );
+}
+
+/// How much of a food's listed serving was eaten. Scales its calories and
+/// macros when it is logged.
+enum FoodPortion {
+  half(0.5),
+  one(1),
+  two(2);
+
+  const FoodPortion(this.factor);
+
+  final double factor;
+
+  String get label => switch (this) {
+    FoodPortion.half => L10n.current.healthPortionHalf,
+    FoodPortion.one => L10n.current.healthPortionOne,
+    FoodPortion.two => L10n.current.healthPortionTwo,
+  };
+
+  /// [value] (calories or grams for one serving) scaled to this portion,
+  /// rounded to a whole number.
+  int apply(int value) => (value * factor).round();
 }
 
 /// The kind of physical activity logged.
@@ -90,10 +123,11 @@ enum Intensity {
     Intensity.vigorous => L10n.current.healthIntensityVigorous,
   };
 
-  Color get color => switch (this) {
-    Intensity.light => AppColors.secondary,
-    Intensity.moderate => AppColors.warning,
-    Intensity.vigorous => AppColors.danger,
+  /// The intensity's accent in the active theme ([t]).
+  Color colorIn(AppTokens t) => switch (this) {
+    Intensity.light => t.positive,
+    Intensity.moderate => t.reward,
+    Intensity.vigorous => t.danger,
   };
 
   static Intensity fromName(String name) => Intensity.values.firstWhere(

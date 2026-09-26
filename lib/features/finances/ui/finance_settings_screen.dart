@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/app_choice_chip.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/form_widgets.dart';
+import '../../../shared/widgets/game_tile.dart';
 import '../data/finance_currency_service.dart';
 import '../state/finances_controller.dart';
 
@@ -66,14 +69,21 @@ class _FinanceSettingsScreenState extends State<FinanceSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
     final budgetRange = _range(300000);
     final savingsRange = _range(150000);
     final symbol = _controller.currencySymbol;
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.financeSettingsTitle)),
+      appBar: CustomAppBar(title: l10n.financeSettingsTitle),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.sm,
+          AppSpacing.lg,
+          AppSpacing.xxl,
+        ),
         children: [
           TargetSlider(
             label: l10n.financeMonthlySpendingBudget,
@@ -81,7 +91,7 @@ class _FinanceSettingsScreenState extends State<FinanceSettingsScreen> {
             max: budgetRange.max,
             step: budgetRange.step,
             format: (v) => _controller.format(v, compact: true),
-            color: AppColors.finances,
+            color: t.areaMoney,
             onChanged: (v) => setState(() => _budget = v),
           ),
           const SizedBox(height: AppSpacing.xl),
@@ -91,48 +101,50 @@ class _FinanceSettingsScreenState extends State<FinanceSettingsScreen> {
             max: savingsRange.max,
             step: savingsRange.step,
             format: (v) => _controller.format(v, compact: true),
-            color: AppColors.secondary,
+            color: t.mana,
             onChanged: (v) => setState(() => _savings = v),
           ),
           if (_savings > _budget) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
               l10n.financeSavingsAboveBudgetWarning,
-              style: const TextStyle(color: AppColors.warning, fontSize: 12),
+              style: text.bodySmall!.copyWith(color: t.reward),
             ),
           ],
           const SizedBox(height: AppSpacing.xl),
-          Text(
-            l10n.financeCurrencyLabel(_currency, symbol),
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l10n.financeCurrencyChangeNote,
-            style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
-          ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: _useDeviceRegionCurrency,
-              icon: const Icon(Icons.public_rounded, size: 16),
-              label: Text(l10n.financeUseDeviceRegion),
-            ),
-          ),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.xs,
-            children: [
-              for (final code in FinanceCurrencyService.featuredCodes)
-                ChoiceChip(
-                  label: Text(code),
-                  selected: _currency == code,
-                  onSelected: (_) => setState(() => _currency = code),
+          GameTile(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FieldLabel(l10n.financeCurrencyLabel(_currency, symbol)),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l10n.financeCurrencyChangeNote,
+                  style: text.bodySmall!.copyWith(color: t.muted),
                 ),
-            ],
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: _useDeviceRegionCurrency,
+                    icon: const Icon(Icons.public_rounded, size: 16),
+                    label: Text(l10n.financeUseDeviceRegion),
+                  ),
+                ),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (final code in FinanceCurrencyService.featuredCodes)
+                      AppChoiceChip(
+                        label: code,
+                        selected: _currency == code,
+                        onSelected: () => setState(() => _currency = code),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xl),
           FilledButton(

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
+import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
+import 'xp_bar.dart';
 
 /// A small bold label above a form field or control.
 class FieldLabel extends StatelessWidget {
@@ -14,10 +15,9 @@ class FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
-        color: AppColors.textSecondary,
-        fontWeight: FontWeight.w600,
-      ),
+      style: Theme.of(
+        context,
+      ).textTheme.labelLarge!.copyWith(color: context.tokens.text2),
     );
   }
 }
@@ -32,7 +32,12 @@ class MutedHint extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-      child: Text(text, style: const TextStyle(color: AppColors.textMuted)),
+      child: Text(
+        text,
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium!.copyWith(color: context.tokens.muted),
+      ),
     );
   }
 }
@@ -52,6 +57,8 @@ class LabeledProgressBar extends StatelessWidget {
   final String value;
   final String? target;
   final double fraction;
+
+  /// The bar's fill colour.
   final Color color;
 
   @override
@@ -63,23 +70,28 @@ class LabeledProgressBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Flexible(child: FieldLabel(label)),
-            Text(
-              target == null
-                  ? value
-                  : context.l10n.sharedValueOfTarget(value, target!),
-              style: TextStyle(color: color, fontWeight: FontWeight.w700),
+            const SizedBox(width: AppSpacing.sm),
+            // Long amounts at large text sizes shrink instead of overflowing.
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(
+                  target == null
+                      ? value
+                      : context.l10n.sharedValueOfTarget(value, target!),
+                  style: context.textStyles.stat.copyWith(fontSize: 13),
+                ),
+              ),
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-            value: fraction,
-            minHeight: 9,
-            backgroundColor: AppColors.surfaceHigh,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-          ),
+        XpBar(
+          fraction: fraction,
+          height: 8,
+          color: color,
+          semanticsLabel: label,
         ),
       ],
     );
@@ -107,6 +119,8 @@ class TargetSlider extends StatelessWidget {
   final double max;
   final double step;
   final String Function(double value) format;
+
+  /// The slider's active colour.
   final Color color;
   final ValueChanged<double> onChanged;
 
@@ -120,9 +134,13 @@ class TargetSlider extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Flexible(child: FieldLabel(label)),
-            Text(
-              format(clamped),
-              style: TextStyle(color: color, fontWeight: FontWeight.w800),
+            const SizedBox(width: AppSpacing.sm),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(format(clamped), style: context.textStyles.stat),
+              ),
             ),
           ],
         ),

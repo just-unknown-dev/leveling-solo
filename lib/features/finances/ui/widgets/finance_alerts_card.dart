@@ -1,81 +1,101 @@
 import 'package:flutter/material.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/app_tokens.dart';
 import '../../../../l10n/l10n.dart';
-import '../../../../shared/widgets/glass_card.dart';
+import '../../../../shared/widgets/game_tile.dart';
 import '../../domain/finance_framework.dart';
 import '../../state/finances_controller.dart';
 
+/// This month's heads-ups as lifted tiles: categories near their cap (a
+/// reward-gold edge) or over it, and spending above income (a danger edge).
 class FinanceAlertsCard extends StatelessWidget {
   const FinanceAlertsCard({super.key, required this.controller});
   final FinancesController controller;
 
-  String _message(AppLocalizations l10n, FinanceAlert alert) {
+  /// The alert's text, or `null` for kinds that are no longer shown.
+  String? _message(AppLocalizations l10n, FinanceAlert alert) {
     final category = alert.category?.title ?? '';
-    final spent = alert.spentInr == null
+    String amount(num? inr) => inr == null
         ? ''
-        : controller.format(controller.fromInr(alert.spentInr!), compact: true);
-    final cap = alert.capInr == null
-        ? ''
-        : controller.format(controller.fromInr(alert.capInr!), compact: true);
-    return switch (alert.kind) {
-      FinanceAlertKind.overCap => l10n.financeAlertOverCap(
+        : controller.format(controller.fromInr(inr), compact: true);
+    final kind = alert.kind;
+    if (kind == FinanceAlertKind.overCap) {
+      return l10n.financeAlertOverCap(
         category,
-        spent,
-        cap,
-      ),
-      FinanceAlertKind.nearCap => l10n.financeAlertNearCap(
+        amount(alert.spentInr),
+        amount(alert.capInr),
+      );
+    }
+    if (kind == FinanceAlertKind.nearCap) {
+      return l10n.financeAlertNearCap(
         category,
-        spent,
-        cap,
-      ),
-      FinanceAlertKind.spendingAboveIncome =>
-        l10n.financeAlertSpendingAboveIncome,
-      FinanceAlertKind.lockedCategory => l10n.financeAlertLockedCategory(
-        category,
-        controller.minLevelFor(alert.category!),
-      ),
-    };
+        amount(alert.spentInr),
+        amount(alert.capInr),
+      );
+    }
+    if (kind == FinanceAlertKind.spendingAboveIncome) {
+      return l10n.financeAlertSpendingAboveIncome;
+    }
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      borderColor: AppColors.warning.withValues(alpha: 0.5),
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final rows = [
+      for (final alert in controller.alerts.value)
+        if (_message(l10n, alert) case final message?) (alert, message),
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, (alert, message)) in rows.indexed) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.sm),
+          _AlertTile(
+            icon:
+                alert.category?.icon ??
+                (alert.kind == FinanceAlertKind.nearCap
+                    ? Icons.info_outline_rounded
+                    : Icons.warning_amber_rounded),
+            color: alert.kind == FinanceAlertKind.nearCap ? t.reward : t.danger,
+            message: message,
+            style: text.bodySmall!.copyWith(color: t.text),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _AlertTile extends StatelessWidget {
+  const _AlertTile({
+    required this.icon,
+    required this.color,
+    required this.message,
+    required this.style,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String message;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    return GameTile(
+      state: GameTileState.active,
+      accent: color,
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 14, 10),
+      child: Row(
         children: [
-          for (final alert in controller.alerts.value)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    alert.kind == FinanceAlertKind.nearCap
-                        ? Icons.info_outline_rounded
-                        : Icons.warning_amber_rounded,
-                    size: 18,
-                    color: alert.kind == FinanceAlertKind.nearCap
-                        ? AppColors.warning
-                        : AppColors.danger,
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      _message(context.l10n, alert),
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          AreaIconTile.icon(icon: icon, color: color),
+          const SizedBox(width: 10),
+          Expanded(child: Text(message, style: style)),
         ],
       ),
     );

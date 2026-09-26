@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
 
 /// Display properties for [TransactionKind] (rules live in leveling_core).
@@ -18,10 +18,12 @@ extension TransactionKindUi on TransactionKind {
     TransactionKind.transfer => Icons.savings_rounded,
   };
 
-  Color get color => switch (this) {
-    TransactionKind.income => AppColors.success,
-    TransactionKind.expense => AppColors.danger,
-    TransactionKind.transfer => AppColors.secondary,
+  /// The kind's accent in the active theme: calm colours, so everyday
+  /// spending never reads as an error (danger is kept for real warnings).
+  Color colorIn(AppTokens t) => switch (this) {
+    TransactionKind.income => t.positive,
+    TransactionKind.expense => t.areaMoney,
+    TransactionKind.transfer => t.mana,
   };
 
   /// Sign shown before amounts in lists.
@@ -68,22 +70,24 @@ extension FinanceCategoryUi on FinanceCategory {
     FinanceCategory.savings => Icons.savings_rounded,
   };
 
-  /// A stable accent color used for chart slices and chips.
-  Color get color => switch (this) {
-    FinanceCategory.salary => AppColors.success,
-    FinanceCategory.business => AppColors.secondary,
-    FinanceCategory.investment => AppColors.primaryBright,
-    FinanceCategory.gift => AppColors.tertiary,
-    FinanceCategory.food => const Color(0xFFFF8A5C),
-    FinanceCategory.housing => const Color(0xFF6C8BFF),
-    FinanceCategory.transport => const Color(0xFF4ECDC4),
-    FinanceCategory.bills => const Color(0xFFFFB020),
-    FinanceCategory.shopping => const Color(0xFFFF7AC6),
-    FinanceCategory.healthCare => const Color(0xFF26DE81),
-    FinanceCategory.entertainment => const Color(0xFFB08BFF),
-    FinanceCategory.education => const Color(0xFF5C9DFF),
-    FinanceCategory.other => AppColors.textMuted,
-    FinanceCategory.savings => const Color(0xFFFFD166),
+  /// A stable accent for chart slices and icons, taken from the theme's
+  /// tokens. Expense categories (the only ones in the spending chart) all
+  /// get distinct hues.
+  Color colorIn(AppTokens t) => switch (this) {
+    FinanceCategory.salary => t.positive,
+    FinanceCategory.business => t.areaHabits,
+    FinanceCategory.investment => t.mana,
+    FinanceCategory.gift => t.areaQuests,
+    FinanceCategory.food => t.gem(PlayerRank.a).stroke,
+    FinanceCategory.housing => t.areaHabits,
+    FinanceCategory.transport => t.mana,
+    FinanceCategory.bills => t.reward,
+    FinanceCategory.shopping => t.areaQuests,
+    FinanceCategory.healthCare => t.areaHealth,
+    FinanceCategory.entertainment => t.gem(PlayerRank.b).stroke,
+    FinanceCategory.education => t.danger,
+    FinanceCategory.other => t.muted,
+    FinanceCategory.savings => t.areaMoney,
   };
 }
 

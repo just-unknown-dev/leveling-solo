@@ -27,16 +27,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonAdd => '添加';
 
   @override
-  String get commonDone => '完成';
-
-  @override
   String get commonClose => '关闭';
-
-  @override
-  String get commonRetry => '重试';
-
-  @override
-  String get commonConfirm => '确认';
 
   @override
   String get commonNotNow => '以后再说';
@@ -56,18 +47,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String commonLevelShort(int level) {
-    return 'Lv$level';
-  }
-
-  @override
   String commonXp(int xp) {
-    return '$xp XP';
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP';
   }
 
   @override
   String commonKcal(int value) {
-    return '$value 千卡';
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString 千卡';
   }
 
   @override
@@ -102,303 +97,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonSomethingWrong => '出了点问题，请重试。';
-
-  @override
-  String get dashboardFocusLanesTitle => '专注领域';
-
-  @override
-  String get dashboardFocusLanesSubtitle => '选出今天最需要关注的领域，其余领域同步推进。';
-
-  @override
-  String dashboardWelcomeBack(String name) {
-    return '欢迎回来，$name';
-  }
-
-  @override
-  String get dashboardDefaultName => '勇者';
-
-  @override
-  String get dashboardHeaderTagline => '更轻盈的工作台，助你在每个领域积蓄动力。';
-
-  @override
-  String dashboardNarrativeNearLevelUp(String name, int xpLeft, int nextLevel) {
-    return '$name 距离 $nextLevel 级只差 $xpLeft XP。在任一领域再发力一次，马上就能升级。';
-  }
-
-  @override
-  String dashboardNarrativeAllGreen(String name, int level, int xpLeft) {
-    return '所有领域全线达标，$name。$level 级火力全开——距下一个里程碑还有 $xpLeft XP。趁着余力，再深入一步。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneHealthOpen(
-    String name,
-    int kcalLeft,
-    int xpLeft,
-    int level,
-  ) {
-    return '今日习惯已全部完成，$name。再记录 $kcalLeft 千卡即可完成健康领域——$level 级还有 $xpLeft XP 等你拿。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneFinanceNegative(
-    String name,
-    int xpLeft,
-    int nextLevel,
-  ) {
-    return '习惯已稳稳拿下，$name。让财务领域转正，XP 就到手了——距 $nextLevel 级还差 $xpLeft XP。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneNoQuests(String name, int xpLeft) {
-    return '习惯已全部完成，$name。开启一个自定义任务，推进第四个领域，加速这 $xpLeft XP 的攀升。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsNearlyDone(
-    int remaining,
-    String name,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '还剩 $remaining 个习惯',
-    );
-    return '$_temp0，$name。$level 级距下一级还有 $xpLeft XP——清空今日清单，让势头带动其他领域。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsOpen(
-    String name,
-    int remaining,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '$remaining 个习惯',
-    );
-    return '$name 今天还有 $_temp0未完成。在 $level 级，每一次坚持都会让 XP 增长——还差 $xpLeft XP。';
-  }
-
-  @override
-  String dashboardNarrativeFinanceGap(String name, int xpLeft, int nextLevel) {
-    return '扭转本月局面吧，$name——财务缺口是眼下最明显的突破口。距 $nextLevel 级还差 $xpLeft XP，一旦趋势转正，各领域指标都会快速复利增长。';
-  }
-
-  @override
-  String dashboardNarrativeMilestones(
-    int count,
-    String name,
-    int xpLeft,
-    int level,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已完成 $count 个里程碑',
-    );
-    return '$_temp0，$name。在坚持习惯的同时推进任务线——$level 级还剩 $xpLeft XP。';
-  }
-
-  @override
-  String dashboardNarrativeDefault(String name, int level, int xpLeft) {
-    return '$name 目前 $level 级，距下一级还差 $xpLeft XP——今天的关键是在每个领域稳稳执行。一次一个，逐个叠加。';
-  }
-
-  @override
-  String get dashboardSnapshotTitle => '概览';
-
-  @override
-  String get dashboardSnapshotSubtitle => '快速了解各个系统的当前进展。';
-
-  @override
-  String dashboardHabitsCompletedToday(int completed, int total) {
-    return '今日已完成 $completed/$total';
-  }
-
-  @override
-  String dashboardKcalTracked(int consumed, int target) {
-    return '已记录 $consumed/$target 千卡';
-  }
-
-  @override
-  String dashboardNetThisMonth(String amount) {
-    return '本月净额 $amount';
-  }
-
-  @override
-  String dashboardSnapshotQuests(int quests, int milestones) {
-    String _temp0 = intl.Intl.pluralLogic(
-      quests,
-      locale: localeName,
-      other: '$quests 个进行中的任务',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      milestones,
-      locale: localeName,
-      other: '已完成 $milestones 个里程碑',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String dashboardNet(String amount) {
-    return '净额 $amount';
-  }
-
-  @override
-  String dashboardQuestsActive(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个任务进行中',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskAllHabitsCompleted => '所有习惯已完成';
-
-  @override
-  String dashboardTaskFinishHabit(String habit) {
-    return '完成：$habit';
-  }
-
-  @override
-  String dashboardTaskDoneToday(int completed, int total) {
-    return '今日已完成 $completed/$total';
-  }
-
-  @override
-  String dashboardTaskHabitsRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今天还剩 $count 个习惯',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskPlanTomorrow => '规划明天的习惯清单';
-
-  @override
-  String get dashboardTaskCompleteRemainingHabits => '完成剩余的所有习惯';
-
-  @override
-  String get dashboardTaskCalorieTargetReached => '热量目标已达成';
-
-  @override
-  String dashboardTaskLogMoreKcal(int kcal) {
-    return '再记录约 $kcal 千卡';
-  }
-
-  @override
-  String get dashboardTaskNoFoodYet => '今天还没有饮食记录';
-
-  @override
-  String dashboardTaskFoodEntriesToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今天已记录 $count 条饮食',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskLogFirstActivity => '记录今天的第一次运动';
-
-  @override
-  String dashboardTaskActivityStreak(int count) {
-    return '运动打卡：今天已记录 $count 次';
-  }
-
-  @override
-  String get dashboardTaskMovementSubtitle => '坚持记录运动，健康 XP 持续累积';
-
-  @override
-  String get dashboardTaskLogFirstTransaction => '记下今天的第一笔账';
-
-  @override
-  String dashboardTaskTransactionsToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今天：已记录 $count 笔账',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskDailyCaptureSubtitle => '每天记账，预算才更准确';
-
-  @override
-  String dashboardTaskTransactionSummary(String kind, String label) {
-    return '$kind：$label';
-  }
-
-  @override
-  String get dashboardTaskStayInSurplus => '本月保持结余';
-
-  @override
-  String dashboardTaskRecoverToBreakEven(String amount) {
-    return '再补回 $amount 即可收支平衡';
-  }
-
-  @override
-  String get dashboardTaskCreateQuest => '为今天创建一个任务';
-
-  @override
-  String dashboardTaskAdvanceQuest(String quest) {
-    return '推进：$quest';
-  }
-
-  @override
-  String dashboardTaskActiveQuests(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个进行中的任务',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskCompleteOpenMilestone => '完成一个未完成的里程碑';
-
-  @override
-  String get dashboardTaskAllMilestonesComplete => '所有里程碑已完成';
-
-  @override
-  String get dashboardTaskAddMilestones => '为你的任务添加里程碑';
-
-  @override
-  String dashboardTaskMilestonesCompletedTotal(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '累计完成 $count 个里程碑',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dashboardTasksComplete(int completed, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '已完成 $completed/$total 项',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardOpenLane => '进入领域';
 
   @override
   String get financeKindIncome => '收入';
@@ -452,9 +150,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get financeCategorySavings => '储蓄与投资';
 
   @override
-  String get financeTitle => '财务';
-
-  @override
   String get financeSettingsTitle => '预算与货币';
 
   @override
@@ -469,16 +164,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get financeAlertSpendingAboveIncome => '本月支出已超过收入。';
-
-  @override
-  String financeAlertLockedCategory(String category, int level) {
-    return '$category支出属于 $level 级——可能会拖慢本级目标的进度。';
-  }
-
-  @override
-  String financeLevelCardTitle(int level) {
-    return '财富之路 · 等级 $level';
-  }
 
   @override
   String financeCriteriaLoggingDays(int days) {
@@ -545,16 +230,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String financeCreditStatus(String status) {
-    return '信贷——$status';
-  }
-
-  @override
-  String financeDebitStatus(String status) {
-    return '支出——$status';
-  }
-
-  @override
   String get financeBreakdownTitle => '支出去向';
 
   @override
@@ -573,11 +248,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get financeIncomeVsSpending => '收入与支出';
-
-  @override
-  String financeSummaryTitle(String month) {
-    return '$month · 结余';
-  }
 
   @override
   String get financePreviousMonth => '上个月';
@@ -602,14 +272,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get financeBackToThisMonth => '回到本月';
-
-  @override
-  String get financeDeleteTransactionTitle => '删除这笔账？';
-
-  @override
-  String financeDeleteTransactionBody(String label, String amount) {
-    return '$label · $amount。它获得的 XP 也会一并移除。';
-  }
 
   @override
   String get financeNoTransactions => '还没有记账记录。';
@@ -703,22 +365,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get financeAddSavings => '添加储蓄';
 
   @override
-  String financeCategoryLockedTooltip(int level) {
-    return '属于 $level 级';
-  }
-
-  @override
-  String financeLockedCategoryTitle(String category, int level) {
-    return '$category是 $level 级类别';
-  }
-
-  @override
   String get financeCapReachedTitle => '已达每月上限';
-
-  @override
-  String financeLockedCategoryBody(int level) {
-    return '在 $level 级，财富之路以必要开支为重点。记录这笔完全可以——只是会影响本级的目标。';
-  }
 
   @override
   String financeCapReachedBody(String category, String cap, int level) {
@@ -733,9 +380,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get financeEnterValidAmount => '请输入有效金额';
-
-  @override
-  String get financeOnboardingLabel => '财务入门';
 
   @override
   String get financeOnboardingHeadline => '60 秒设定你的财务起点';
@@ -777,9 +421,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get habitsNewHabitButton => '新建习惯';
-
-  @override
-  String get habitsTodaysMomentum => '今日进度';
 
   @override
   String habitsDueTodayProgress(int done, int total) {
@@ -877,7 +518,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get habitsCompleteForToday => '完成今日打卡';
 
   @override
-  String get habitsCompletedToday => '今日已完成 ✓';
+  String get habitsCompletedToday => '今日已完成';
 
   @override
   String get habitsArchiveHabit => '归档习惯';
@@ -980,6 +621,7 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '连续打卡 $count 天',
+      zero: '还没有连续打卡',
     );
     return '$_temp0';
   }
@@ -990,13 +632,9 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '连续打卡 $count 周',
+      zero: '还没有连续打卡',
     );
     return '$_temp0';
-  }
-
-  @override
-  String habitsStreakRestDay(String streak) {
-    return '$streak · 休息日';
   }
 
   @override
@@ -1215,9 +853,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthFoodManual => '手动输入';
 
   @override
-  String get healthMeal => '餐次';
-
-  @override
   String get healthAddToLog => '添加到记录';
 
   @override
@@ -1418,7 +1053,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoryHabits => '习惯';
 
   @override
-  String get categoryCustom => '自定义';
+  String get categoryCustom => '任务';
 
   @override
   String get categoryFinancesTagline => '从稳定到富足';
@@ -1467,9 +1102,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sharedPageNotFound => '此页面不存在。';
 
   @override
-  String get sharedBackToDashboard => '返回主页';
-
-  @override
   String get sharedLevelRingLabel => '等级';
 
   @override
@@ -1480,11 +1112,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String sharedValueOfTarget(String value, String target) {
     return '$value / $target';
-  }
-
-  @override
-  String sharedLevelUpBanner(int level) {
-    return '升级啦！你已达到 $level 级。';
   }
 
   @override
@@ -1578,12 +1205,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get profileDefaultName => '勇者';
-
-  @override
-  String get profileGuest => '访客';
-
-  @override
-  String get profileXpByCategory => '各领域 XP';
 
   @override
   String get profileAccountSubtitleSignedIn => '备份、退出登录、删除账号';
@@ -1685,49 +1306,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyTitle => '隐私政策';
 
   @override
-  String get questsScreenTitle => '自定义';
-
-  @override
-  String get questsEmptyHint => '还没有自定义任务。创建一个，开始赚取 XP 吧。';
+  String get questsScreenTitle => '任务';
 
   @override
   String get questsArchivedHeader => '已归档';
 
   @override
   String get questsNewQuestButton => '新建任务';
-
-  @override
-  String get questsSummaryTitle => '设计你自己的任务线';
-
-  @override
-  String get questsSummaryBody =>
-      '创建一个个人目标，把每个等级拆分成若干里程碑，完成它们即可升级。完成全部五个等级，任务即告完成。';
-
-  @override
-  String get questsActiveQuestsStat => '进行中的任务';
-
-  @override
-  String get questsCompletedMilestonesStat => '已完成的里程碑';
-
-  @override
-  String questsCardStatusCompleted(int level) {
-    return '已完成 · 等级 $level';
-  }
-
-  @override
-  String questsCardStatusProgress(
-    int level,
-    int maxLevel,
-    int completed,
-    int total,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '里程碑 $completed/$total',
-    );
-    return '等级 $level/$maxLevel · $_temp0';
-  }
 
   @override
   String get questsDetailTitle => '任务详情';
@@ -1758,9 +1343,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get questsAddMilestoneLabel => '添加里程碑';
-
-  @override
-  String get questsNoMilestonesHint => '本级还没有里程碑，请在上方添加。';
 
   @override
   String get questsEarlierLevelsHeader => '之前的等级';
@@ -1799,9 +1381,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get questsLevelUpButton => '升级';
-
-  @override
-  String get questsRestoreQuestButton => '恢复任务';
 
   @override
   String get questsArchiveQuestButton => '归档任务';
@@ -1845,11 +1424,1949 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get questsOptionalHint => '可选';
-
-  @override
   String get questsSaveChangesButton => '保存更改';
 
   @override
   String get questsCreateQuestButton => '创建任务';
+
+  @override
+  String get navToday => '今天';
+
+  @override
+  String get navHabits => '习惯';
+
+  @override
+  String get navHealth => '健康';
+
+  @override
+  String get navMoney => '财务';
+
+  @override
+  String get navQuests => '任务';
+
+  @override
+  String get undoAction => '撤销';
+
+  @override
+  String appRankGemLabel(String letter) {
+    return '$letter 级';
+  }
+
+  @override
+  String get appBackToToday => '返回今天';
+
+  @override
+  String get habitsDisciplineLabel => '自律';
+
+  @override
+  String habitsTodayDone(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String habitsCompleteHabitAction(String name) {
+    return '完成“$name”';
+  }
+
+  @override
+  String habitsDoneTodayStatus(String name) {
+    return '$name，今日已完成';
+  }
+
+  @override
+  String habitsDoneThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本周已完成 $count 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsRestMeta(String schedule, String detail) {
+    return '$schedule · $detail';
+  }
+
+  @override
+  String habitsCompletedSnack(String name) {
+    return '“$name”今日已完成';
+  }
+
+  @override
+  String habitsArchivedSnack(String name) {
+    return '已归档“$name”';
+  }
+
+  @override
+  String get habitsMoreOptions => '更多选项';
+
+  @override
+  String get habitsFewerTimesPerWeek => '减少每周次数';
+
+  @override
+  String get habitsMoreTimesPerWeek => '增加每周次数';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsSubtitle => '主题、声音与伙伴';
+
+  @override
+  String get settingsAppearance => '外观';
+
+  @override
+  String get settingsTheme => '主题';
+
+  @override
+  String get settingsThemeSystem => '跟随系统';
+
+  @override
+  String get settingsThemeNight => '夜间';
+
+  @override
+  String get settingsThemeDay => '日间';
+
+  @override
+  String get settingsThemeHint => '“跟随系统”会根据设备的浅色或深色设置自动切换。';
+
+  @override
+  String get settingsFeedback => '声音与触感';
+
+  @override
+  String get settingsSound => '音效';
+
+  @override
+  String get settingsSoundHint => '完成一件事时，播放轻柔的提示音。';
+
+  @override
+  String get settingsSoundWebNote => '网页版暂不支持声音';
+
+  @override
+  String get settingsHaptics => '触感反馈';
+
+  @override
+  String get settingsHapticsHint => '点按和获得奖励时轻轻振动。';
+
+  @override
+  String get settingsCompanion => '伙伴';
+
+  @override
+  String settingsCompanionShow(String name) {
+    return '显示 $name';
+  }
+
+  @override
+  String settingsCompanionHint(String name) {
+    return '$name 会在部分页面留下一句简短友好的话。';
+  }
+
+  @override
+  String get settingsPipName => '伙伴的名字';
+
+  @override
+  String get settingsPipNameHelper => '输入完成后会自动保存。';
+
+  @override
+  String settingsPipNameSaved(String name) {
+    return '那就叫 $name 吧。';
+  }
+
+  @override
+  String get settingsAccountSection => '账号与隐私';
+
+  @override
+  String get profileStatus => '状态';
+
+  @override
+  String get profileLevelLabel => '等级';
+
+  @override
+  String profileXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String profileXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '距 $level 级还差 $xpString XP';
+  }
+
+  @override
+  String get profileXpByArea => '各领域 XP';
+
+  @override
+  String get profileBadges => '徽章';
+
+  @override
+  String profileBadgesCount(int earned, int total) {
+    return '$earned/$total';
+  }
+
+  @override
+  String get profileBadgesSeeAll => '查看全部';
+
+  @override
+  String get profileBadgesEmpty => '再迈出一小步，就能获得你的第一枚徽章。';
+
+  @override
+  String get profileShop => '商店';
+
+  @override
+  String get profileShopSubtitle => '用光点给伙伴买些小礼物';
+
+  @override
+  String get achTitle => '成就';
+
+  @override
+  String achEarnedCount(int earned, int total) {
+    return '已获得 $earned/$total';
+  }
+
+  @override
+  String get achTitleHint => '部分徽章附带称号。点按一枚已获得的徽章，即可佩戴它的称号。';
+
+  @override
+  String achCurrentTitle(String title) {
+    return '你的称号：$title';
+  }
+
+  @override
+  String achEarnedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '获得于 $dateString';
+  }
+
+  @override
+  String get achLocked => '未解锁';
+
+  @override
+  String achUnlocksTitle(String title) {
+    return '称号：$title';
+  }
+
+  @override
+  String get achWearing => '当前称号';
+
+  @override
+  String get achUseTitle => '佩戴称号';
+
+  @override
+  String get achRemoveTitle => '取下称号';
+
+  @override
+  String achTitleSet(String title) {
+    return '你现在是“$title”。';
+  }
+
+  @override
+  String get achTitleCleared => '已取下称号。';
+
+  @override
+  String get achTierBronze => '青铜';
+
+  @override
+  String get achTierSilver => '白银';
+
+  @override
+  String get achTierGold => '黄金';
+
+  @override
+  String get achTierPlatinum => '铂金';
+
+  @override
+  String get achFirstHabitName => '第一步';
+
+  @override
+  String get achStreak7Name => '稳扎稳打';
+
+  @override
+  String get achStreak30Name => '从未间断';
+
+  @override
+  String get achMeals50Name => '好好吃饭';
+
+  @override
+  String get achMoves25Name => '动起来';
+
+  @override
+  String get achSpends100Name => '记账达人';
+
+  @override
+  String get achMilestones10Name => '里程碑缔造者';
+
+  @override
+  String get achQuestCompleteName => '任务完成';
+
+  @override
+  String achRankName(String letter) {
+    return '$letter 级';
+  }
+
+  @override
+  String get achFirstBossName => '首战告捷';
+
+  @override
+  String get achBossHunterName => 'Boss 猎人';
+
+  @override
+  String get achFirstPlayName => '游戏时间';
+
+  @override
+  String get achFirstPurchaseName => '第一件宝物';
+
+  @override
+  String get achFullyGrownName => '完全长大';
+
+  @override
+  String achHabitsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '完成习惯 $count 次。',
+      one: '第一次完成习惯。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achStreakDesc(int count) {
+    return '任意一个习惯连续打卡 $count 次。';
+  }
+
+  @override
+  String achMealsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '记录 $count 餐。',
+      one: '记录一餐。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMovesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '记录 $count 次可获得 XP 的运动。',
+      one: '记录一次可获得 XP 的运动。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achTransactionsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '记 $count 笔账。',
+      one: '记一笔账。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMilestonesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '达成 $count 个任务里程碑。',
+      one: '达成一个任务里程碑。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achQuestsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '完成 $count 个任务。',
+      one: '完成一个任务。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achLevelDesc(int level) {
+    return '达到 $level 级。';
+  }
+
+  @override
+  String achBossesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '击败 $count 个每周 Boss。',
+      one: '击败一个每周 Boss。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPlaysDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '在小树林里完成 $count 次奖励局。',
+      one: '在小树林里完成一次奖励局。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPurchasesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '在商店购买 $count 件物品。',
+      one: '在商店购买一件物品。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achFullyGrownDesc(int level) {
+    return '陪你的伙伴完全长大：达到 $level 级。';
+  }
+
+  @override
+  String get achTitleSteady => '稳健者';
+
+  @override
+  String get achTitleUnbroken => '恒心者';
+
+  @override
+  String get achTitlePathfinder => '开拓者';
+
+  @override
+  String get achTitleBossbreaker => 'Boss 克星';
+
+  @override
+  String get achTitleBossHunter => 'Boss 猎人';
+
+  @override
+  String get achTitleGroveKeeper => '守林人';
+
+  @override
+  String get authOr => '或';
+
+  @override
+  String get authShowPassword => '显示密码';
+
+  @override
+  String get authHidePassword => '隐藏密码';
+
+  @override
+  String get authGuestNote => '你随时可以在个人资料中登录。';
+
+  @override
+  String get accountStatus => '账号';
+
+  @override
+  String get accountSync => '同步';
+
+  @override
+  String healthKcalLeft(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '还剩 $valueString 千卡';
+  }
+
+  @override
+  String healthKcalOver(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '超出 $valueString 千卡';
+  }
+
+  @override
+  String get healthMealsToday => '今日饮食';
+
+  @override
+  String get healthRecentSessions => '近期运动';
+
+  @override
+  String healthDeleteTooltip(String name) {
+    return '删除“$name”';
+  }
+
+  @override
+  String healthEntryRemoved(String name) {
+    return '已删除“$name”';
+  }
+
+  @override
+  String get healthRecentFoods => '最近';
+
+  @override
+  String get healthFoodLibrary => '食物库';
+
+  @override
+  String get healthPortion => '份量';
+
+  @override
+  String get healthPortionHalf => '×½';
+
+  @override
+  String get healthPortionOne => '×1';
+
+  @override
+  String get healthPortionTwo => '×2';
+
+  @override
+  String healthStepDown(String amount) {
+    return '减少 $amount';
+  }
+
+  @override
+  String healthStepUp(String amount) {
+    return '增加 $amount';
+  }
+
+  @override
+  String get questsHudLabel => '任务线';
+
+  @override
+  String get questsPipIntro => '任务就是拆成小步骤的大目标。挑一个开始，或者自己创建一个。';
+
+  @override
+  String get questsStartWithHeader => '从这里开始';
+
+  @override
+  String questsTemplateMeta(int levels, int steps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps 个步骤',
+    );
+    return '共 $levels 级 · 第一级 $_temp0';
+  }
+
+  @override
+  String get questsTemplateRunTitle => '跑完 10 公里';
+
+  @override
+  String get questsTemplateRunStep1 => '不停歇地跑完 2 公里';
+
+  @override
+  String get questsTemplateRunStep2 => '一周内跑步三次';
+
+  @override
+  String get questsTemplateRunStep3 => '定下你跑 10 公里的日子';
+
+  @override
+  String get questsTemplateReadTitle => '今年读完 12 本书';
+
+  @override
+  String get questsTemplateReadStep1 => '选好第一本书';
+
+  @override
+  String get questsTemplateReadStep2 => '连续一周，每天读 20 页';
+
+  @override
+  String get questsTemplateReadStep3 => '读完第一本书';
+
+  @override
+  String get questsTemplateFundTitle => '存下 3 个月的应急金';
+
+  @override
+  String get questsTemplateFundStep1 => '算出一个月的必要开支';
+
+  @override
+  String get questsTemplateFundStep2 => '开一个单独的储蓄账户';
+
+  @override
+  String get questsTemplateFundStep3 => '设置每月自动转账';
+
+  @override
+  String get questsCreateOwnButton => '创建自己的任务';
+
+  @override
+  String questsCardLevel(int level, int maxLevel) {
+    return 'Lv$level/$maxLevel';
+  }
+
+  @override
+  String questsCardMilestones(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '里程碑 $done/$total',
+      zero: '还没有里程碑',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsStatusCompleted => '已完成';
+
+  @override
+  String get questsCardReadyToLevelUp => '可以升级了';
+
+  @override
+  String get questsCardReadyToComplete => '可以完成了';
+
+  @override
+  String questsMilestonesDoneSemantics(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '已完成 $done/$total 个里程碑',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsLevelLabel => '等级';
+
+  @override
+  String get questsQuestMenuTooltip => '任务选项';
+
+  @override
+  String get questsMilestoneMenuTooltip => '里程碑选项';
+
+  @override
+  String get questsUnarchiveQuestButton => '取消归档';
+
+  @override
+  String get questsArchivedToast => '任务已归档';
+
+  @override
+  String get questsDeletedToast => '任务已删除';
+
+  @override
+  String get questsMilestoneDeletedToast => '里程碑已删除';
+
+  @override
+  String get questsArchivedNote => '此任务已归档。取消归档即可继续。';
+
+  @override
+  String get questsNoMilestonesYet => '本级还没有里程碑。';
+
+  @override
+  String questsMilestoneLimitHint(int max) {
+    return '每级最多 $max 个里程碑。';
+  }
+
+  @override
+  String get questsRenameMilestoneAction => '重命名';
+
+  @override
+  String questsRemoveMilestoneTooltip(int number) {
+    return '移除里程碑 $number';
+  }
+
+  @override
+  String get questsMilestoneRequired => '至少添加一个里程碑';
+
+  @override
+  String get financeMoneyPathLabel => '理财之路';
+
+  @override
+  String get financeTipsLabel => '小贴士';
+
+  @override
+  String get financeLevelGuideTitle => '信用卡、贷款与日常开销';
+
+  @override
+  String financeCardsLoansStatus(String status) {
+    return '信用卡与贷款 · $status';
+  }
+
+  @override
+  String financeEverydaySpendingStatus(String status) {
+    return '日常开销 · $status';
+  }
+
+  @override
+  String get financeNotSpentLabel => '结余';
+
+  @override
+  String get financeTransactionsTitle => '收支记录';
+
+  @override
+  String financeTransactionDeleted(String label) {
+    return '已删除“$label”';
+  }
+
+  @override
+  String get financeDateLabel => '日期';
+
+  @override
+  String get financeDateEarlier => '更早';
+
+  @override
+  String financeDatePickerHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '最多可补记 $days 天前的账',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeTagsAndNote => '标签与备注';
+
+  @override
+  String get financeBaselineTitle => '设定你的起点';
+
+  @override
+  String get financeBaselineBody => '填写月收入和银行余额，找到你的起始等级。只需一分钟。';
+
+  @override
+  String get financeBaselineAction => '设定起点';
+
+  @override
+  String get financeOnboardingPrivacy => '你的数据只保存在你的设备和私人备份中。';
+
+  @override
+  String financeOnboardingTargets(String budget, String savings) {
+    return '初始目标：每月支出不超过 $budget，储蓄 $savings。你可以随时修改。';
+  }
+
+  @override
+  String get bossNameSnoozeSlime => '赖床史莱姆';
+
+  @override
+  String get bossNameDoomscrollWisp => '刷屏小精灵';
+
+  @override
+  String get bossNameClutterGolem => '杂物魔像';
+
+  @override
+  String get bossNameImpulseImp => '冲动小恶魔';
+
+  @override
+  String get bossFlavourSnoozeSlime => '它实在有点太爱按“再睡一会儿”了。';
+
+  @override
+  String get bossFlavourDoomscrollWisp => '每多一次“再刷一下”，它就更亮一分。';
+
+  @override
+  String get bossFlavourClutterGolem => '一堆从没被收拾好的东西，脾气倒是很好。';
+
+  @override
+  String get bossFlavourImpulseImp => '它总抓着钱币，去买你并不需要的东西。';
+
+  @override
+  String get bossSpriteSnoozeSlime => '赖床史莱姆，一只戴着睡帽、睡眼惺忪的史莱姆';
+
+  @override
+  String get bossSpriteDoomscrollWisp => '刷屏小精灵，一只被手机屏幕照亮的小精灵';
+
+  @override
+  String get bossSpriteClutterGolem => '杂物魔像，一堆由箱子和书本堆成的友善家伙';
+
+  @override
+  String get bossSpriteImpulseImp => '冲动小恶魔，一只抱着硬币的小恶魔';
+
+  @override
+  String get bossScreenLabel => '每周 Boss';
+
+  @override
+  String bossDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还剩 $count 天',
+      one: '最后一天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bossHpLabel => 'HP';
+
+  @override
+  String bossHpValue(int hp, int max) {
+    return '$hp / $max';
+  }
+
+  @override
+  String bossHpSemantics(int hp, int max) {
+    return 'Boss 生命值 $hp/$max';
+  }
+
+  @override
+  String bossRule(int cap) {
+    return '本周记录的习惯、饮食、运动和收支都会对 Boss 造成伤害，完成任务和升级的伤害最高。Boss 每天最多承受 $cap 点伤害。';
+  }
+
+  @override
+  String get bossLastHits => '最近攻击';
+
+  @override
+  String get bossNoHits => '还没有攻击。完成一个习惯或记录一餐，打出第一击吧。';
+
+  @override
+  String bossDamage(int damage) {
+    return '−$damage';
+  }
+
+  @override
+  String bossHitSemantics(String label, int damage) {
+    return '$label，$damage 点伤害';
+  }
+
+  @override
+  String get bossHitHabit => '完成习惯';
+
+  @override
+  String get bossHitMeal => '记录饮食';
+
+  @override
+  String get bossHitActivity => '运动';
+
+  @override
+  String get bossHitMoney => '记账';
+
+  @override
+  String get bossHitMilestone => '里程碑';
+
+  @override
+  String get bossHitLevelUp => '升级';
+
+  @override
+  String get bossHitQuest => '完成任务';
+
+  @override
+  String get bossHitOther => '进展';
+
+  @override
+  String get bossRewardTitle => '在周日前击败它';
+
+  @override
+  String bossRewardBody(int motes) {
+    return '奖励 $motes 光点。击败第一个和第四个 Boss 时还能获得称号。';
+  }
+
+  @override
+  String bossDefeatedTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '已于$dateString击败';
+  }
+
+  @override
+  String bossDefeatedBody(int motes) {
+    return '为 Pip 的小树林赢得 +$motes 光点。新的 Boss 将在周一到来。';
+  }
+
+  @override
+  String get bossDefeatedBadge => '已击败';
+
+  @override
+  String get bossLastWeekLabel => '上周';
+
+  @override
+  String bossLastWeekBeaten(String name) {
+    return '你打败了$name。';
+  }
+
+  @override
+  String bossLastWeekEscaped(String name, int hp) {
+    return '$name还剩 $hp 点 HP，溜走了。这周又是新的开始。';
+  }
+
+  @override
+  String get shopScreenLabel => '商店';
+
+  @override
+  String get shopTitle => '给 Pip 的小礼物';
+
+  @override
+  String shopMotesSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 光点',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopTabAccessories => '配饰';
+
+  @override
+  String get shopTabDecorations => '装饰';
+
+  @override
+  String get shopHint => '光点来自 Pip 小树林里的奖励局、成就和每周 Boss，永远不会改变你的 XP。';
+
+  @override
+  String get shopUnfundedTitle => '有一件物品在等待光点';
+
+  @override
+  String shopUnfundedBody(String items) {
+    return '$items是在另一台设备上购买的，当时光点不够。等你攒够光点，它就会自动解锁。';
+  }
+
+  @override
+  String get shopStateWearing => '佩戴中';
+
+  @override
+  String get shopStateOwned => '已拥有';
+
+  @override
+  String get shopStateInGrove => '已摆放';
+
+  @override
+  String get shopStateHidden => '已收起';
+
+  @override
+  String shopStateLocked(String letter) {
+    return '$letter 级解锁';
+  }
+
+  @override
+  String shopStateNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还差 $count 光点',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopStateWaiting => '等待光点';
+
+  @override
+  String get shopItemBandana => '领巾';
+
+  @override
+  String get shopItemBell => '铃铛';
+
+  @override
+  String get shopItemCape => '披风';
+
+  @override
+  String get shopItemLeafWings => '叶子翅膀';
+
+  @override
+  String get shopItemLantern => '提灯';
+
+  @override
+  String get shopItemBook => '小书';
+
+  @override
+  String get shopItemLanternPost => '路灯';
+
+  @override
+  String get shopItemFlowerBed => '花坛';
+
+  @override
+  String get shopItemBench => '长椅';
+
+  @override
+  String get shopItemStonePath => '石板小径';
+
+  @override
+  String get shopItemStarMobile => '星星挂饰';
+
+  @override
+  String get shopItemKoi => '锦鲤';
+
+  @override
+  String get shopDescBandana => '一条柔软的领巾，陪你踏上小小的冒险。';
+
+  @override
+  String get shopDescBell => 'Pip 一跳，小铃铛就叮当作响。';
+
+  @override
+  String get shopDescCape => '一件短披风，献给勇敢的日子。';
+
+  @override
+  String get shopDescLeafWings => '两片像翅膀一样扇动的叶子。';
+
+  @override
+  String get shopDescLantern => '一盏小提灯，照亮晚归的路。';
+
+  @override
+  String get shopDescBook => '一本口袋书，陪你度过安静时光。';
+
+  @override
+  String get shopDescLanternPost => '小路旁的一盏暖光。';
+
+  @override
+  String get shopDescFlowerBed => '一片静静绽放的花。';
+
+  @override
+  String get shopDescBench => '可以坐下来歇一会儿的地方。';
+
+  @override
+  String get shopDescStonePath => '穿过草地的踏脚石。';
+
+  @override
+  String get shopDescStarMobile => '在微风中轻轻转动的小星星。';
+
+  @override
+  String get shopDescKoi => '一条悠闲又快乐的锦鲤，游在池塘里。';
+
+  @override
+  String get shopSlotNeck => '戴在颈间';
+
+  @override
+  String get shopSlotBack => '戴在背上';
+
+  @override
+  String get shopSlotHeld => 'Pip 拿在手里';
+
+  @override
+  String get shopDecorationNote => '摆放在 Pip 的小树林里';
+
+  @override
+  String shopPreviewAccessory(String item) {
+    return 'Pip 戴着$item';
+  }
+
+  @override
+  String shopBuyButton(int price) {
+    return '用 $price 光点购买';
+  }
+
+  @override
+  String shopBuyConfirmTitle(String item) {
+    return '购买$item？';
+  }
+
+  @override
+  String shopBuyConfirmBody(int price, int left) {
+    return '需要 $price 光点，购买后还剩 $left 光点。';
+  }
+
+  @override
+  String get shopBuyConfirm => '购买';
+
+  @override
+  String shopResultOk(String item) {
+    return '$item归你啦！';
+  }
+
+  @override
+  String get shopResultNotEnough => '光点还不够。';
+
+  @override
+  String shopResultRankLocked(String letter) {
+    return '达到 $letter 级后解锁。';
+  }
+
+  @override
+  String get shopResultAlreadyOwned => '你已经拥有它了。';
+
+  @override
+  String get shopResultUnknown => '商店里已经没有这件物品了。';
+
+  @override
+  String shopNotEnoughHint(int balance) {
+    return '你有 $balance 光点。小树林里的奖励局和每周 Boss 能赚到更多。';
+  }
+
+  @override
+  String shopLockedHint(String letter, int level) {
+    return '达到 $letter 级（等级 $level）即可购买。';
+  }
+
+  @override
+  String shopWaitingHint(int price) {
+    return '已在另一台设备上购买。攒够 $price 光点后即可解锁。';
+  }
+
+  @override
+  String get shopLockedButton => '未解锁';
+
+  @override
+  String get shopWear => '戴上';
+
+  @override
+  String get shopTakeOff => '摘下';
+
+  @override
+  String shopWearReplaces(String item) {
+    return 'Pip 会先摘下$item，再戴上这个。';
+  }
+
+  @override
+  String get shopShowInGrove => '摆进小树林';
+
+  @override
+  String get shopHideFromGrove => '从小树林收起';
+
+  @override
+  String pipSemantics(String name, String mood, String form) {
+    return '$name，$mood，$form形态';
+  }
+
+  @override
+  String get pipMoodNeutral => '平静';
+
+  @override
+  String get pipMoodHappy => '开心';
+
+  @override
+  String get pipMoodCheer => '欢呼';
+
+  @override
+  String get pipMoodThinking => '思考中';
+
+  @override
+  String get pipMoodSleepy => '困倦';
+
+  @override
+  String get pipFormSprout => '嫩芽';
+
+  @override
+  String get pipFormTwoLeaves => '双叶';
+
+  @override
+  String get pipFormBud => '花苞';
+
+  @override
+  String get pipFormBloom => '盛放';
+
+  @override
+  String get pipFormLeafCrown => '叶冠';
+
+  @override
+  String get pipFormCrown => '王冠';
+
+  @override
+  String pipNoticeHint(String name) {
+    return '打开 $name 的小树林';
+  }
+
+  @override
+  String get pipLineAllDone => '今天的都完成了，干得漂亮。';
+
+  @override
+  String pipLineStreakAtRisk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今天再完成 $count 个习惯，它们的连续打卡就能继续。',
+      one: '今天再完成一个习惯，它的连续打卡就能继续。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineLateNight => '夜深了。剩下的，明天再说吧。';
+
+  @override
+  String get pipLineMissedYesterday => '昨天错过了？错过一次没关系，只要别连着错过两次。';
+
+  @override
+  String get pipLineMealNotLogged => '今天还没有记录饮食。要记一餐吗？';
+
+  @override
+  String pipLineCloseToLevel(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '距 $level 级还差 $xpString XP，就快到了。';
+  }
+
+  @override
+  String pipLineEvolutionSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再升 $count 级，我就要进入下一个形态啦。',
+      one: '再升一级，我就要进入下一个形态啦。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineRestDay => '今天没有要做的习惯。休息也算数。';
+
+  @override
+  String get pipLineNewUser => '从一件小事开始吧，我会帮你记着。';
+
+  @override
+  String pipLineQuestsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还剩 $count 个每日任务。小步也算数。',
+      one: '还剩一个每日任务。小步也算数。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayDateLabel(String weekday, String date) {
+    return '$date · $weekday';
+  }
+
+  @override
+  String todayGreetingMorning(String name) {
+    return '早上好，$name';
+  }
+
+  @override
+  String todayGreetingAfternoon(String name) {
+    return '下午好，$name';
+  }
+
+  @override
+  String todayGreetingEvening(String name) {
+    return '晚上好，$name';
+  }
+
+  @override
+  String get todayGreetingMorningPlain => '早上好';
+
+  @override
+  String get todayGreetingAfternoonPlain => '下午好';
+
+  @override
+  String get todayGreetingEveningPlain => '晚上好';
+
+  @override
+  String get todayProfileTooltip => '个人资料';
+
+  @override
+  String get todayStatusLabel => '状态';
+
+  @override
+  String get todayLevelLabel => '等级';
+
+  @override
+  String todayXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String todayXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '距 $level 级还差 $xpString XP';
+  }
+
+  @override
+  String todayXpBarLabel(int level) {
+    return '升至 $level 级的 XP 进度';
+  }
+
+  @override
+  String todayStatHabitsValue(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String todayStatHabitsSemantics(int done, int total) {
+    return '习惯：今日已完成 $done/$total';
+  }
+
+  @override
+  String todayStatHealthSemantics(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '健康：今日已记录 $kcalString 千卡';
+  }
+
+  @override
+  String todayStatMoneySemantics(String amount) {
+    return '财务：本月净额 $amount';
+  }
+
+  @override
+  String todayStatQuestsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '任务：$count 个进行中',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayStatNone => '–';
+
+  @override
+  String todayStatNoneSemantics(String area) {
+    return '$area：暂无';
+  }
+
+  @override
+  String get todayDailyQuests => '每日任务';
+
+  @override
+  String todayQuestsProgress(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String get todayQuestsEmpty => '今天的清单是空的，享受这份清闲吧。';
+
+  @override
+  String get todayQuestMeal => '记录一餐';
+
+  @override
+  String todayQuestMove(int minutes) {
+    return '运动 $minutes 分钟';
+  }
+
+  @override
+  String get todayQuestSpend => '记录今日收支';
+
+  @override
+  String get todayQuestSetupHabit => '开始你的第一个习惯';
+
+  @override
+  String get todayQuestSetupHabitSubtitle => '一件每天都能做到的小事';
+
+  @override
+  String get todayQuestSetupQuest => '开启一个任务';
+
+  @override
+  String get todayQuestSetupQuestSubtitle => '把大目标拆成小步骤';
+
+  @override
+  String get todayQuestSetupMoney => '开始记账';
+
+  @override
+  String get todayQuestSetupMoneySubtitle => '大约只需一分钟';
+
+  @override
+  String todayRewardXp(int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '+$xpString XP';
+  }
+
+  @override
+  String todayCompleteAction(String title) {
+    return '完成：$title';
+  }
+
+  @override
+  String todayDoneStatus(String title) {
+    return '$title，已完成';
+  }
+
+  @override
+  String todayUndoAction(String title) {
+    return '标记为未完成：$title';
+  }
+
+  @override
+  String todayQuestDoneSnack(String title) {
+    return '“$title”已完成';
+  }
+
+  @override
+  String todayQuestDoneXpSnack(String title, int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '“$title”已完成 · +$xpString XP';
+  }
+
+  @override
+  String onboardingStep(int step, int total) {
+    return '第 $step 步，共 $total 步';
+  }
+
+  @override
+  String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingBack => '返回';
+
+  @override
+  String get onboardingContinue => '继续';
+
+  @override
+  String onboardingMeetPip(String name) {
+    return '你好，我是 $name。我会帮你记录进度，并温柔地提醒你。';
+  }
+
+  @override
+  String onboardingPipForm(String rank, String form) {
+    return '$rank 级 · $form';
+  }
+
+  @override
+  String get onboardingNameQuestion => '我该怎么称呼你？';
+
+  @override
+  String get onboardingNameHint => '你的名字';
+
+  @override
+  String get onboardingNameNote => '之后可以在个人资料中修改。';
+
+  @override
+  String onboardingFocusGreeting(String name) {
+    return '很高兴认识你，$name。';
+  }
+
+  @override
+  String get onboardingFocusQuestion => '你想在哪些方面努力？';
+
+  @override
+  String get onboardingFocusNote => '随意选择。你的每日任务会据此安排；都不选则包含全部。';
+
+  @override
+  String get onboardingHabitQuestion => '选一个入门习惯';
+
+  @override
+  String get onboardingHabitNote => '小，才是关键。你随时可以修改。';
+
+  @override
+  String get onboardingHabitStart => '从这个习惯开始';
+
+  @override
+  String get onboardingFinish => '出发吧';
+
+  @override
+  String get onboardingHabitRead => '读 10 页书';
+
+  @override
+  String get onboardingHabitWater => '喝一杯水';
+
+  @override
+  String get onboardingHabitWalk => '散步 10 分钟';
+
+  @override
+  String get onboardingHabitStretch => '拉伸 5 分钟';
+
+  @override
+  String get onboardingHabitMeditate => '冥想 5 分钟';
+
+  @override
+  String get onboardingHabitPlan => '规划明天';
+
+  @override
+  String onboardingHabitMeta(String category, int minutes) {
+    return '$category · 每天 $minutes 分钟';
+  }
+
+  @override
+  String get onboardingHabitCreateError => '无法添加该习惯。你可以稍后在“习惯”中添加。';
+
+  @override
+  String get groveHud => 'Pip 的小树林';
+
+  @override
+  String get groveTitle => '歇一会儿';
+
+  @override
+  String get groveSceneLabel => 'Pip 的小树林：一方池塘、一棵发光的树和每周告示板';
+
+  @override
+  String get groveHop => 'Pip 跳跳';
+
+  @override
+  String get groveHopHint => '在池塘边玩跳跃小游戏';
+
+  @override
+  String get groveBreathe => '呼吸';
+
+  @override
+  String get groveBreatheHint => '和 Pip 一起慢慢呼吸';
+
+  @override
+  String get groveBoss => '每周 Boss';
+
+  @override
+  String get groveBossHint => '查看本周的 Boss';
+
+  @override
+  String get groveShop => '商店';
+
+  @override
+  String get groveShopHint => '用光点购买装饰和配饰';
+
+  @override
+  String get grovePlaysTitle => '今日奖励局';
+
+  @override
+  String grovePlaysCount(int left, int max) {
+    return '$left/$max';
+  }
+
+  @override
+  String grovePlaysSemantics(int left, int max, int used) {
+    return '今日剩余奖励局：$left/$max。今日已用：$used。';
+  }
+
+  @override
+  String get grovePlaysBody =>
+      '每完成一个每日任务，就能获得一次奖励局。游戏只会为 Pip 的小树林带来光点，从不带来 XP。';
+
+  @override
+  String groveMotesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 光点',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groveMotesUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '光点',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groveRewardSaving => '正在保存本局……';
+
+  @override
+  String groveRewardEarned(int motes) {
+    return '为 Pip 的小树林赢得 +$motes 光点';
+  }
+
+  @override
+  String get groveRewardPractice => '练习局。完成一个每日任务，即可获得一次奖励局。';
+
+  @override
+  String groveRewardAllUsed(int max) {
+    return '练习局。今天的 $max 次奖励局都已用完。';
+  }
+
+  @override
+  String get groveBackToGrove => '返回小树林';
+
+  @override
+  String get grovePause => '暂停';
+
+  @override
+  String get grovePaused => '已暂停';
+
+  @override
+  String get groveResume => '继续';
+
+  @override
+  String get groveStartOver => '重新开始';
+
+  @override
+  String get hopHint => '轻点跳跃 · 长按跳得更高';
+
+  @override
+  String get hopGameLabel => 'Pip 跳跳。轻点跳跃，长按跳得更高。';
+
+  @override
+  String hopTimeLeft(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '还剩 $seconds 秒',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hopHearts(int left, int total) {
+    return '还剩 $left/$total 颗爱心';
+  }
+
+  @override
+  String get hopTimeUp => '时间到！';
+
+  @override
+  String get hopOutOfHearts => '爱心用完了';
+
+  @override
+  String get hopScore => '得分';
+
+  @override
+  String get hopMotes => '光点';
+
+  @override
+  String get hopPads => '荷叶';
+
+  @override
+  String get hopBest => '最佳';
+
+  @override
+  String get hopNewBest => '新纪录！';
+
+  @override
+  String get hopPlayAgain => '再玩一次';
+
+  @override
+  String get breatheHud => '和 Pip 一起呼吸';
+
+  @override
+  String get breathePattern => '箱式呼吸 · 4-4-4-4';
+
+  @override
+  String get breathePatternLabel => '箱式呼吸：吸气、屏息、呼气、屏息，各 4 秒';
+
+  @override
+  String get breatheGetReady => '准备';
+
+  @override
+  String get breatheIn => '吸气';
+
+  @override
+  String get breatheHold => '屏息';
+
+  @override
+  String get breatheOut => '呼气';
+
+  @override
+  String breatheCycle(int current, int total) {
+    return '第 $current/$total 次呼吸';
+  }
+
+  @override
+  String get breatheHint => '吸气时，按住屏幕任意位置。\n松开手指，开始呼气。';
+
+  @override
+  String breatheCountsToward(String habit) {
+    return '完成后计入“$habit”';
+  }
+
+  @override
+  String get breatheFinishedTitle => '做得很好';
+
+  @override
+  String breatheFinishedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '和 Pip 一起做了 $count 次缓慢的呼吸。',
+      one: '和 Pip 一起做了一次缓慢的呼吸。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breatheMarkDone(String habit) {
+    return '将“$habit”标记为完成';
+  }
+
+  @override
+  String breatheMarkedDone(String habit) {
+    return '“$habit”今日已完成';
+  }
+
+  @override
+  String get breatheAgain => '再来一次';
+
+  @override
+  String get celebrateLevelUp => '升级';
+
+  @override
+  String get celebrateLevel => '等级';
+
+  @override
+  String celebrateLevelShort(int level) {
+    return 'Lv$level';
+  }
+
+  @override
+  String celebratePipGrewLabel(String name, int from, int to) {
+    return '$name 从 $from 级升到了 $to 级';
+  }
+
+  @override
+  String get celebrateMarkSpot => '斑点';
+
+  @override
+  String get celebrateMarkSash => '绶带';
+
+  @override
+  String get celebrateMarkSpark => '闪光';
+
+  @override
+  String get celebrateMarkArms => '小手';
+
+  @override
+  String get celebrateMarkTassel => '流苏';
+
+  @override
+  String get celebrateMarkEyeGlint => '眼神光';
+
+  @override
+  String get celebrateMarkBlush => '红晕';
+
+  @override
+  String get celebrateMarkRankPin => '段位徽章';
+
+  @override
+  String get celebrateMarkAura => '光环';
+
+  @override
+  String get celebrateMarkGoldRim => '金边';
+
+  @override
+  String celebrateMarkGained(String mark) {
+    return '+ $mark';
+  }
+
+  @override
+  String celebrateFoundSpot(String name) {
+    return '$name 长出了一个新斑点';
+  }
+
+  @override
+  String celebrateFoundSash(String name) {
+    return '$name 找到了一条绶带';
+  }
+
+  @override
+  String celebrateFoundSpark(String name) {
+    return '$name 找到了一点闪光';
+  }
+
+  @override
+  String celebrateFoundArms(String name) {
+    return '$name 长出了小手';
+  }
+
+  @override
+  String celebrateFoundTassel(String name) {
+    return '$name 找到了一束流苏';
+  }
+
+  @override
+  String celebrateFoundEyeGlint(String name) {
+    return '$name 的眼睛闪起了光';
+  }
+
+  @override
+  String celebrateFoundBlush(String name) {
+    return '$name 的脸颊泛起了淡淡红晕';
+  }
+
+  @override
+  String celebrateFoundRankPin(String name) {
+    return '$name 获得了一枚段位徽章';
+  }
+
+  @override
+  String celebrateFoundAura(String name) {
+    return '$name 散发出柔和的光环';
+  }
+
+  @override
+  String celebrateFoundGoldRim(String name) {
+    return '$name 获得了一圈金边';
+  }
+
+  @override
+  String celebrateFoundMarks(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name 获得了 $count 个新印记',
+      one: '$name 获得了一个新印记',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFullyGrown(String name) {
+    return '$name 已经完全长大，并为你感到骄傲';
+  }
+
+  @override
+  String get celebrateMarkPerLevel => '每升一级，就会多一个成长印记。';
+
+  @override
+  String celebrateUntilTwoLeaves(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再升 $count 级，$name 就会在 $letter 级时长出双叶。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBud(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再升 $count 级，$name 就会在 $letter 级时长出花苞。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBloom(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再升 $count 级，$name 就会在 $letter 级时开花。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilLeafCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再升 $count 级，$name 就会在 $letter 级时长出叶冠。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '再升 $count 级，$name 就会在 $letter 级时戴上王冠。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFinalForm(String name) {
+    return '$name 已是最终形态，但每升一级仍会多一个印记。';
+  }
+
+  @override
+  String celebrateXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String celebrateToLevel(int level) {
+    return '升至 $level 级';
+  }
+
+  @override
+  String get celebrateNice => '太棒了';
+
+  @override
+  String get celebrateSystemNotice => '系统通知';
+
+  @override
+  String get celebrateRankUp => '段位晋升';
+
+  @override
+  String celebrateRankReached(int level) {
+    return '你达到了 $level 级。你记录的每一个习惯、每一餐、每一笔开销和每一个里程碑，都让你走到了这里。';
+  }
+
+  @override
+  String celebrateGrewTwoLeaves(String name) {
+    return '$name 长出了双叶';
+  }
+
+  @override
+  String celebrateGrewBud(String name) {
+    return '$name 长出了花苞';
+  }
+
+  @override
+  String celebrateGrewBloom(String name) {
+    return '$name 开花了';
+  }
+
+  @override
+  String celebrateGrewLeafCrown(String name) {
+    return '$name 长出了叶冠';
+  }
+
+  @override
+  String celebrateGrewCrown(String name) {
+    return '$name 戴上了王冠';
+  }
+
+  @override
+  String get celebrateGrowthRule => '每晋升一个段位换一种形态，每升一级多一个印记。';
+
+  @override
+  String get celebrateTotalXp => '总 XP';
+
+  @override
+  String get celebrateNextRank => '下一段位';
+
+  @override
+  String get celebrateTopRank => '已达最高段位';
+
+  @override
+  String get celebrateContinue => '继续';
+
+  @override
+  String get celebrateSkip => '跳过';
+
+  @override
+  String celebrateLevelUpAnnouncement(int level) {
+    return '升级了！你达到了 $level 级。';
+  }
+
+  @override
+  String celebrateRankUpAnnouncement(String rank) {
+    return '段位晋升！你现在是 $rank。';
+  }
+
+  @override
+  String get todayQuestMealHint => '正餐或零食都算';
+
+  @override
+  String get todayQuestMoveHint => '散步也算';
+
+  @override
+  String get todayQuestSpendHint => '今天的支出或收入';
+
+  @override
+  String get todayAttrSetUp => '去设置';
+
+  @override
+  String get todayAttrStartOne => '开始一个';
 }

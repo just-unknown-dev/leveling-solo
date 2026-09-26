@@ -1,0 +1,170 @@
+rules_version = '2';
+
+// Leveling Solo — Firestore security rules.
+//
+// Layout: users/{uid}/{collection}/{docId} and users/{uid}/profile/main.
+// Every user can only touch their own tree. Synced records must carry their
+// own id, owner, timestamps, a server timestamp (drives pull cursors) and an
+// environment tag.
+//
+// XP ledger: in this build the client derives and writes its own entries, so
+// they are validated here (known id formats, bounded amounts). Next build a
+// server function becomes the authority and ledger writes become server-only
+// (see docs/adr/0001-xp-authority-and-social.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function data() {
+      return request.resource.data;
+    }
+
+    // Fields every synced record has.
+    function validRecord(uid, docId) {
+      return data().uid == docId
+        && data().owner_uid == uid
+        && data().created_at is string
+        && data().updated_at is string
+        && (data().deleted_at == null || data().deleted_at is string)
+        && data().server_updated_at == request.time
+        && data().env in ['DEV', 'UAT', 'PROD', 'TEST'];
+    }
+
+    function shortText(field, max) {
+      return data()[field] is string && data()[field].size() <= max;
+    }
+
+    function dateKey(field) {
+      return data()[field] is string
+        && data()[field].matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function optionalDateKey(field) {
+      return data()[field] == null || dateKey(field);
+    }
+
+    function nonNegativeInt(field) {
+      return data()[field] is int && data()[field] >= 0;
+    }
+
+    function intInRange(field, min, max) {
+      return data()[field] is int
+        && data()[field] >= min && data()[field] <= max;
+    }
+
+    // Reward records (motes only; they can never write XP). Their ids are
+    // deterministic so a play slot, unlock or purchase exists at most once.
+    function validGameSession() {
+      return data().game in ['hop', 'breathe']
+        && intInRange('slot', 1, 3)
+        && dateKey('date')
+        && data().uid == 'play:' + data().date + ':' + string(data().slot)
+        && intInRange('score', 0, 100000)
+        && intInRange('motes', 0, 30)
+        && intInRange('duration_s', 0, 3600);
+    }
+
+    function validUnlock() {
+      return shortText('ref', 64)
+        && intInRange('motes', 0, 100)
+        && dateKey('date')
+        && (data().get('boss_id', null) == null || shortText('boss_id', 64))
+        && ((data().kind == 'achievement' && data().uid == 'ach:' + data().ref)
+          || (data().kind == 'boss' && data().uid == 'boss:' + data().ref));
+    }
+
+    function validPurchase() {
+      return shortText('item_id', 64)
+        && data().uid == 'item:' + data().item_id
+        && intInRange('price', 1, 2000)
+        && dateKey('date');
+    }
+
+    // Per-collection shape checks.
+    function validFields(collection) {
+      return (collection == 'habits'
+          && shortText('name', 200)
+          && shortText('schedule', 40)
+          && data().level is int && data().level >= 1 && data().level <= 4
+          && dateKey('created_on') && dateKey('level_started_on'))
+        || (collection == 'habit_completions'
+          && data().habit_uid is string
+          && dateKey('date')
+          && data().uid == data().habit_uid + '_' + data().date)
+        || (collection == 'quests'
+          && shortText('title', 200)
+          && data().level is int && data().level >= 1 && data().level <= 5
+          && optionalDateKey('completed_on'))
+        || (collection == 'quest_milestones'
+          && data().quest_uid is string
+          && shortText('title', 200)
+          && optionalDateKey('completed_on'))
+        || (collection == 'food_entries'
+          && shortText('name', 200)
+          && nonNegativeInt('calories')
+          && dateKey('date'))
+        || (collection == 'activity_logs'
+          && nonNegativeInt('duration_minutes')
+          && data().duration_minutes <= 1440
+          && dateKey('date'))
+        || (collection == 'transactions'
+          && nonNegativeInt('amount_minor')
+          && data().currency is string && data().currency.size() == 3
+          && data().kind in ['income', 'expense', 'transfer']
+          && dateKey('date'))
+        || (collection == 'level_events'
+          && data().domain in ['habit', 'quest', 'activity', 'finance']
+          && data().level is int && data().level >= 2 && data().level <= 5
+          && dateKey('date'))
+        || (collection == 'game_sessions' && validGameSession())
+        || (collection == 'unlocks' && validUnlock())
+        || (collection == 'purchases' && validPurchase());
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+
+      match /{collection}/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && collection in [
+            'habits', 'habit_completions', 'quests', 'quest_milestones',
+            'food_entries', 'activity_logs', 'transactions', 'level_events',
+            'game_sessions', 'unlocks', 'purchases'
+          ]
+          && validRecord(uid, docId)
+          && validFields(collection);
+      }
+
+      match /xp_ledger/{entryId} {
+        allow read, delete: if isOwner(uid);
+        // Client authority (this build). Next build: `allow create, update: if false;`
+        allow create, update: if isOwner(uid)
+          && validRecord(uid, entryId)
+          && entryId.matches(
+            '^(habit_complete|food|activity|txn|milestone|level|quest_complete):.+$')
+          && data().amount is int
+          && data().amount > 0 && data().amount <= 250
+          && data().category in ['habits', 'health', 'finances', 'custom']
+          && dateKey('date')
+          && data().authority == 'client';
+      }
+
+      match /profile/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && docId == 'main'
+          && data().server_updated_at == request.time
+          && data().settings is map;
+      }
+    }
+
+    // Reserved for the next build (leaderboards, friends): no access yet.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

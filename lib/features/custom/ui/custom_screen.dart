@@ -4,15 +4,24 @@ import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
+import '../../../app/router/routes.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
+import '../../../core/leveling/xp_engine.dart';
 import '../../../l10n/l10n.dart';
-import '../../../shared/widgets/form_widgets.dart';
-import '../../../shared/widgets/glass_card.dart';
+import '../../../shared/widgets/area_buttons.dart';
+import '../../../shared/widgets/game_tile.dart';
+import '../../../shared/widgets/hud_label.dart';
+import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/pixel_stars.dart';
+import '../../pip/ui/pip_avatar.dart';
 import '../data/quest.dart';
 import '../state/custom_controller.dart';
+import 'quest_templates.dart';
+import 'quest_widgets.dart';
 
-/// Custom home: user-defined quests with progress through milestones.
+/// The Quests tab: the user's quests (big goals that level up through small
+/// milestones), or Pip and a few starter quests while there are none.
 class CustomScreen extends StatefulWidget {
   const CustomScreen({super.key});
 
@@ -27,143 +36,313 @@ class _CustomScreenState extends State<CustomScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.questsScreenTitle)),
-      body: SignalConsumer(
-        signals: [
-          _controller.activeQuests,
-          _controller.archivedQuests,
-          _controller.milestonesByQuest,
-        ],
-        builder: (context, _) => ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            _SummaryCard(controller: _controller),
-            const SizedBox(height: AppSpacing.lg),
-            if (_controller.activeQuests.value.isEmpty)
-              MutedHint(l10n.questsEmptyHint)
-            else
-              ..._controller.activeQuests.value.map(
-                (quest) => Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: _QuestCard(controller: _controller, quest: quest),
-                ),
-              ),
-            if (_controller.archivedQuests.value.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xl),
-              Text(
-                l10n.questsArchivedHeader,
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              ..._controller.archivedQuests.value.map(
-                (quest) => Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: _QuestCard(controller: _controller, quest: quest),
-                ),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.xl),
+      body: SafeArea(
+        bottom: false,
+        child: SignalConsumer(
+          signals: [
+            _controller.activeQuests,
+            _controller.archivedQuests,
+            _controller.milestonesByQuest,
           ],
+          builder: (context, _) {
+            final active = _controller.activeQuests.value;
+            final archived = _controller.archivedQuests.value;
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(
+                20,
+                AppSpacing.md,
+                20,
+                AppSpacing.xxl,
+              ),
+              children: [
+                PixelStars(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: _Header(showNewQuest: active.isNotEmpty),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                if (active.isEmpty)
+                  const _EmptyState()
+                else
+                  for (final quest in active)
+                    Padding(
+                      key: ValueKey(quest.uid),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      child: _QuestCard(controller: _controller, quest: quest),
+                    ),
+                if (archived.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  HudLabel(l10n.questsArchivedHeader),
+                  const SizedBox(height: 10),
+                  for (final quest in archived)
+                    Padding(
+                      key: ValueKey(quest.uid),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                      child: _QuestCard(controller: _controller, quest: quest),
+                    ),
+                ],
+              ],
+            );
+          },
         ),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/custom/new'),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l10n.questsNewQuestButton),
       ),
     );
   }
 }
 
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.controller});
-  final CustomController controller;
+class _Header extends StatelessWidget {
+  const _Header({required this.showNewQuest});
+
+  /// The empty state has its own create tile.
+  final bool showNewQuest;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return GlassCard(
-      gradient: LinearGradient(
-        colors: [AppColors.custom.withValues(alpha: 0.22), Colors.transparent],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.auto_awesome_rounded, color: AppColors.custom),
-              const SizedBox(width: AppSpacing.sm),
-              Text(
-                l10n.questsSummaryTitle,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-              ),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                HudLabel(l10n.questsHudLabel, color: context.tokens.areaQuests),
+                const SizedBox(height: AppSpacing.xs),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.questsScreenTitle,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l10n.questsSummaryBody,
-            style: const TextStyle(color: AppColors.textSecondary),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Row(
-            children: [
-              Expanded(
-                child: _SummaryStat(
-                  label: l10n.questsActiveQuestsStat,
-                  value: '${controller.activeQuestCount}',
-                  color: AppColors.custom,
+          if (showNewQuest) ...[
+            const SizedBox(width: AppSpacing.md),
+            // Flush right at its natural width; long translations shrink it
+            // (up to 60% of the row) instead of overflowing.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth * 0.6),
+              child: FilledButton.icon(
+                onPressed: () => context.push(Routes.questNew),
+                style: AreaButtons.filled(context, context.tokens.areaQuests)
+                    .copyWith(
+                      minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+                      padding: const WidgetStatePropertyAll(
+                        EdgeInsetsDirectional.only(start: 14, end: 18),
+                      ),
+                    ),
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: Text(
+                  l10n.questsNewQuestButton,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Expanded(
-                child: _SummaryStat(
-                  label: l10n.questsCompletedMilestonesStat,
-                  value: '${controller.completedMilestoneCount}',
-                  color: AppColors.secondary,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ],
       ),
     );
   }
 }
 
-class _SummaryStat extends StatelessWidget {
-  const _SummaryStat({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
-
-  final String label;
-  final String value;
-  final Color color;
+/// Pip explains quests and offers three starter quests, then an invite to
+/// make one's own.
+class _EmptyState extends StatelessWidget {
+  const _EmptyState();
 
   @override
   Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final xp = JustDi.get<XpEngine>();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(label, style: const TextStyle(color: AppColors.textSecondary)),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          value,
-          style: TextStyle(color: color, fontWeight: FontWeight.w800),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              SignalBuilder<LevelProgress>(
+                signal: xp.progress,
+                builder: (context, progress, _) => PipAvatar(
+                  level: progress.level,
+                  expression: PipExpression.thinking,
+                  size: 96,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 30),
+                  child: _SpeechBubble(text: l10n.questsPipIntro),
+                ),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(height: 22),
+        HudLabel(l10n.questsStartWithHeader, color: t.areaQuests),
+        const SizedBox(height: 10),
+        for (final template in QuestTemplate.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: _TemplateTile(template: template),
+          ),
+        const _CreateOwnTile(),
       ],
     );
   }
 }
 
+class _SpeechBubble extends StatelessWidget {
+  const _SpeechBubble({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: t.surface,
+        border: Border.all(color: t.line),
+        // The small corner points at Pip.
+        borderRadius: const BorderRadiusDirectional.only(
+          topStart: Radius.circular(16),
+          topEnd: Radius.circular(16),
+          bottomEnd: Radius.circular(16),
+          bottomStart: Radius.circular(4),
+        ).resolve(Directionality.of(context)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Text(
+          text,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium!.copyWith(fontSize: 14, height: 1.5),
+        ),
+      ),
+    );
+  }
+}
+
+/// One tappable tile row: icon, title (and meta), chevron. A button for
+/// screen readers, read as one node.
+class _TileButton extends StatelessWidget {
+  const _TileButton({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.meta,
+    this.state = GameTileState.plain,
+    this.accent,
+  });
+
+  final Widget icon;
+  final String title;
+  final String? meta;
+  final VoidCallback onTap;
+  final GameTileState state;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: GameTile(
+          state: state,
+          accent: accent,
+          onTap: onTap,
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
+          child: Row(
+            children: [
+              icon,
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: text.titleMedium!.copyWith(fontSize: 15),
+                    ),
+                    if (meta != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        meta!,
+                        style: text.bodySmall!.copyWith(
+                          fontSize: 12,
+                          color: t.muted,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Icon(Icons.chevron_right_rounded, color: accent ?? t.muted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TemplateTile extends StatelessWidget {
+  const _TemplateTile({required this.template});
+
+  final QuestTemplate template;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return _TileButton(
+      icon: AreaIconTile(
+        glyph: template.glyph,
+        color: template.color(context.tokens),
+      ),
+      title: template.title(l10n),
+      meta: l10n.questsTemplateMeta(
+        QuestRules.maxLevel,
+        template.milestones(l10n).length,
+      ),
+      onTap: () => context.push(template.editorLocation),
+    );
+  }
+}
+
+/// "Create your own quest": a dashed invite tile.
+class _CreateOwnTile extends StatelessWidget {
+  const _CreateOwnTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return _TileButton(
+      state: GameTileState.invite,
+      accent: t.areaQuests,
+      icon: AreaIconTile(glyph: PixelGlyph.plus, color: t.areaQuests),
+      title: context.l10n.questsCreateOwnButton,
+      onTap: () => context.push(Routes.questNew),
+    );
+  }
+}
+
+/// A quest on the list: flag, title, "Lv 1/5 · 0/3 milestones" and the
+/// milestones as segments. Lifted once it can level up; quieter once
+/// completed or archived.
 class _QuestCard extends StatelessWidget {
   const _QuestCard({required this.controller, required this.quest});
 
@@ -172,94 +351,137 @@ class _QuestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final milestones = controller.currentMilestones(quest);
-    final completed = controller.completedAtCurrentLevel(quest);
-    final fraction = quest.isCompleted
-        ? 1.0
-        : controller.completionFraction(quest);
+    final t = context.tokens;
     final l10n = context.l10n;
-    final status = quest.isCompleted
-        ? l10n.questsCardStatusCompleted(quest.level)
-        : l10n.questsCardStatusProgress(
-            quest.level,
-            QuestRules.maxLevel,
-            completed,
-            milestones.length,
-          );
+    final text = Theme.of(context).textTheme;
+    final total = controller.currentMilestones(quest).length;
+    final done = controller.completedAtCurrentLevel(quest);
+    final finished = quest.archived || quest.isCompleted;
+    final accent = quest.archived ? t.muted : t.areaQuests;
+    final String? ready;
+    if (controller.canComplete(quest)) {
+      ready = l10n.questsCardReadyToComplete;
+    } else if (controller.canLevelUp(quest)) {
+      ready = l10n.questsCardReadyToLevelUp;
+    } else {
+      ready = null;
+    }
 
-    return GlassCard(
-      onTap: () => context.push('/custom/${quest.uid}'),
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: GameTile(
+          state: finished
+              ? GameTileState.done
+              : (ready != null ? GameTileState.active : GameTileState.plain),
+          accent: t.areaQuests,
+          onTap: () => context.push(Routes.quest(quest.uid)),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 10, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.sm),
-                decoration: BoxDecoration(
-                  color: AppColors.custom.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                ),
-                child: const Icon(
-                  Icons.flag_rounded,
-                  color: AppColors.custom,
-                  size: 18,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      quest.title,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w800,
-                      ),
+              Row(
+                children: [
+                  AreaIconTile(
+                    glyph: quest.isCompleted
+                        ? PixelGlyph.star
+                        : PixelGlyph.flag,
+                    color: accent,
+                    dim: finished,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          quest.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleMedium!.copyWith(
+                            fontSize: 15,
+                            color: finished ? t.text2 : t.text,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Wrap(
+                          spacing: 6,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              l10n.questsCardLevel(
+                                quest.level,
+                                QuestRules.maxLevel,
+                              ),
+                              style: context.textStyles.stat.copyWith(
+                                fontSize: 12,
+                                color: t.text2,
+                              ),
+                            ),
+                            SizedBox.square(
+                              dimension: 3,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(color: t.muted),
+                              ),
+                            ),
+                            Text(
+                              quest.isCompleted
+                                  ? l10n.questsStatusCompleted
+                                  : l10n.questsCardMilestones(done, total),
+                              style: text.bodySmall!.copyWith(
+                                fontSize: 12,
+                                color: t.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      status,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Icon(Icons.chevron_right_rounded, color: t.muted),
+                ],
+              ),
+              if (quest.description.trim().isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  quest.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySmall,
+                ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              QuestSegments(
+                total: quest.isCompleted ? 1 : total,
+                done: quest.isCompleted ? 1 : done,
+                color: accent,
+                semanticsLabel: quest.isCompleted
+                    ? null
+                    : l10n.questsMilestonesDoneSemantics(done, total),
+              ),
+              if (ready != null) ...[
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.arrow_upward_rounded,
+                      size: 16,
+                      color: t.areaQuests,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Flexible(
+                      child: Text(
+                        ready,
+                        style: text.labelMedium!.copyWith(color: t.areaQuests),
                       ),
                     ),
                   ],
                 ),
-              ),
-              if (controller.canLevelUp(quest) || controller.canComplete(quest))
-                const Icon(
-                  Icons.arrow_circle_up_rounded,
-                  color: AppColors.custom,
-                )
-              else
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.textMuted,
-                ),
+              ],
             ],
           ),
-          if (quest.description.trim().isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              quest.description,
-              style: const TextStyle(color: AppColors.textSecondary),
-            ),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: fraction,
-              minHeight: 9,
-              backgroundColor: AppColors.surfaceHigh,
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.custom),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

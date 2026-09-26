@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
 
 /// Habit domains, mirroring the reference framework examples.
@@ -25,11 +25,12 @@ enum HabitCategory {
     HabitCategory.organization => Icons.checklist_rounded,
   };
 
-  Color get color => switch (this) {
-    HabitCategory.fitness => AppColors.success,
-    HabitCategory.learning => AppColors.secondary,
-    HabitCategory.mindfulness => AppColors.tertiary,
-    HabitCategory.organization => AppColors.warning,
+  /// The category's accent colour in the active theme (`context.tokens`).
+  Color colorIn(AppTokens t) => switch (this) {
+    HabitCategory.fitness => t.positive,
+    HabitCategory.learning => t.areaHabits,
+    HabitCategory.mindfulness => t.areaQuests,
+    HabitCategory.organization => t.reward,
   };
 
   static HabitCategory fromName(String name) => HabitCategory.values.firstWhere(

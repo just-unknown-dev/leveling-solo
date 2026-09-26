@@ -27,16 +27,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get commonAdd => 'जोड़ें';
 
   @override
-  String get commonDone => 'हो गया';
-
-  @override
   String get commonClose => 'बंद करें';
-
-  @override
-  String get commonRetry => 'फिर से कोशिश करें';
-
-  @override
-  String get commonConfirm => 'कन्फ़र्म करें';
 
   @override
   String get commonNotNow => 'अभी नहीं';
@@ -56,18 +47,22 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String commonLevelShort(int level) {
-    return 'Lv$level';
-  }
-
-  @override
   String commonXp(int xp) {
-    return '$xp XP';
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP';
   }
 
   @override
   String commonKcal(int value) {
-    return '$value kcal';
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal';
   }
 
   @override
@@ -105,321 +100,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get commonSomethingWrong =>
       'कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।';
-
-  @override
-  String get dashboardFocusLanesTitle => 'फ़ोकस क्षेत्र';
-
-  @override
-  String get dashboardFocusLanesSubtitle =>
-      'वह क्षेत्र चुनें जिस पर आज ध्यान देना है, और बाकी को भी साथ-साथ आगे बढ़ाते रहें।';
-
-  @override
-  String dashboardWelcomeBack(String name) {
-    return 'फिर से स्वागत है, $name';
-  }
-
-  @override
-  String get dashboardDefaultName => 'हीरो';
-
-  @override
-  String get dashboardHeaderTagline =>
-      'हर क्षेत्र में रफ़्तार पकड़ने के लिए एक सरल वर्कस्पेस।';
-
-  @override
-  String dashboardNarrativeNearLevelUp(String name, int xpLeft, int nextLevel) {
-    return '$name, आप लेवल $nextLevel से बस $xpLeft XP दूर हैं। किसी भी क्षेत्र में एक अच्छी कोशिश आपको अभी वहाँ पहुँचा देगी।';
-  }
-
-  @override
-  String dashboardNarrativeAllGreen(String name, int level, int xpLeft) {
-    return 'सभी क्षेत्र हरे निशान पर हैं, $name। लेवल $level पूरी तरह चालू — अगले माइलस्टोन तक $xpLeft XP बाकी। इस बढ़त से और गहराई में उतरें।';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneHealthOpen(
-    String name,
-    int kcalLeft,
-    int xpLeft,
-    int level,
-  ) {
-    return 'आदतें पूरी, $name। $kcalLeft kcal और दर्ज करते ही सेहत क्षेत्र पूरा — लेवल $level पर अभी $xpLeft XP आपका इंतज़ार कर रहे हैं।';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneFinanceNegative(
-    String name,
-    int xpLeft,
-    int nextLevel,
-  ) {
-    return 'आदतें पक्की, $name। फ़ाइनेंस क्षेत्र को प्लस में लाएँ और XP आपका — लेवल $nextLevel तक $xpLeft XP बाकी।';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneNoQuests(String name, int xpLeft) {
-    return 'आदतें पूरी, $name। चौथे क्षेत्र को आगे बढ़ाने के लिए एक कस्टम क्वेस्ट शुरू करें और $xpLeft XP की चढ़ाई तेज़ करें।';
-  }
-
-  @override
-  String dashboardNarrativeHabitsNearlyDone(
-    int remaining,
-    String name,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '$remaining आदतें बाकी',
-      one: '$remaining आदत बाकी',
-    );
-    return '$_temp0, $name। लेवल $level से अगले लेवल तक $xpLeft XP — बची आदतें पूरी करें और इसी रफ़्तार से बाकी क्षेत्रों को भी आगे बढ़ने दें।';
-  }
-
-  @override
-  String dashboardNarrativeHabitsOpen(
-    String name,
-    int remaining,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '$remaining आदतें अभी बाकी हैं',
-      one: '$remaining आदत अभी बाकी है',
-    );
-    return '$name, आज $_temp0। लेवल $level पर हर नियमित कोशिश XP काउंटर बढ़ाती है — $xpLeft XP और।';
-  }
-
-  @override
-  String dashboardNarrativeFinanceGap(String name, int xpLeft, int nextLevel) {
-    return '$name, इस महीने को फिर से पटरी पर लाएँ — अभी सबसे साफ़ जीत फ़ाइनेंस का घाटा पाटने में है। लेवल $nextLevel तक $xpLeft XP, और ट्रेंड प्लस में आते ही इस क्षेत्र के आँकड़े तेज़ी से बढ़ेंगे।';
-  }
-
-  @override
-  String dashboardNarrativeMilestones(
-    int count,
-    String name,
-    int xpLeft,
-    int level,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count माइलस्टोन पूरे',
-      one: '$count माइलस्टोन पूरा',
-    );
-    return '$_temp0, $name। आदतों के साथ-साथ क्वेस्ट की कड़ी भी आगे बढ़ाते रहें — लेवल $level पर $xpLeft XP बाकी।';
-  }
-
-  @override
-  String dashboardNarrativeDefault(String name, int level, int xpLeft) {
-    return '$name, आप लेवल $level पर हैं। अगले लेवल तक $xpLeft XP — आज हर क्षेत्र में सधे हुए काम का दिन है। एक-एक करके आगे बढ़ें।';
-  }
-
-  @override
-  String get dashboardSnapshotTitle => 'झलक';
-
-  @override
-  String get dashboardSnapshotSubtitle =>
-      'अभी आगे बढ़ रहे क्षेत्रों पर एक नज़र।';
-
-  @override
-  String dashboardHabitsCompletedToday(int completed, int total) {
-    return 'आज $completed/$total पूरी';
-  }
-
-  @override
-  String dashboardKcalTracked(int consumed, int target) {
-    return '$consumed/$target kcal दर्ज';
-  }
-
-  @override
-  String dashboardNetThisMonth(String amount) {
-    return 'इस महीने नेट $amount';
-  }
-
-  @override
-  String dashboardSnapshotQuests(int quests, int milestones) {
-    String _temp0 = intl.Intl.pluralLogic(
-      quests,
-      locale: localeName,
-      other: '$quests सक्रिय क्वेस्ट',
-      one: '$quests सक्रिय क्वेस्ट',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      milestones,
-      locale: localeName,
-      other: '$milestones माइलस्टोन पूरे',
-      one: '$milestones माइलस्टोन पूरा',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String dashboardNet(String amount) {
-    return 'नेट $amount';
-  }
-
-  @override
-  String dashboardQuestsActive(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count क्वेस्ट सक्रिय',
-      one: '$count क्वेस्ट सक्रिय',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskAllHabitsCompleted => 'सभी आदतें पूरी';
-
-  @override
-  String dashboardTaskFinishHabit(String habit) {
-    return 'पूरा करें: $habit';
-  }
-
-  @override
-  String dashboardTaskDoneToday(int completed, int total) {
-    return 'आज $completed/$total पूरी';
-  }
-
-  @override
-  String dashboardTaskHabitsRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'आज $count आदतें बाकी',
-      one: 'आज $count आदत बाकी',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskPlanTomorrow => 'कल की आदतों की योजना बनाएँ';
-
-  @override
-  String get dashboardTaskCompleteRemainingHabits => 'बाकी सभी आदतें पूरी करें';
-
-  @override
-  String get dashboardTaskCalorieTargetReached => 'कैलोरी लक्ष्य पूरा';
-
-  @override
-  String dashboardTaskLogMoreKcal(int kcal) {
-    return 'लगभग $kcal kcal और दर्ज करें';
-  }
-
-  @override
-  String get dashboardTaskNoFoodYet => 'आज अभी तक कोई खाना दर्ज नहीं';
-
-  @override
-  String dashboardTaskFoodEntriesToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'आज खाने की $count एंट्री',
-      one: 'आज खाने की $count एंट्री',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskLogFirstActivity => 'आज की पहली एक्टिविटी दर्ज करें';
-
-  @override
-  String dashboardTaskActivityStreak(int count) {
-    return 'एक्टिविटी स्ट्रीक: आज $count दर्ज';
-  }
-
-  @override
-  String get dashboardTaskMovementSubtitle =>
-      'एक्टिविटी दर्ज करते रहने से सेहत का XP बढ़ता रहता है';
-
-  @override
-  String get dashboardTaskLogFirstTransaction => 'आज का पहला लेन-देन दर्ज करें';
-
-  @override
-  String dashboardTaskTransactionsToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'आज: $count लेन-देन दर्ज',
-      one: 'आज: $count लेन-देन दर्ज',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskDailyCaptureSubtitle =>
-      'रोज़ दर्ज करने से आपका बजट सटीक रहता है';
-
-  @override
-  String dashboardTaskTransactionSummary(String kind, String label) {
-    return '$kind: $label';
-  }
-
-  @override
-  String get dashboardTaskStayInSurplus => 'इस महीने प्लस में बने रहें';
-
-  @override
-  String dashboardTaskRecoverToBreakEven(String amount) {
-    return 'बराबरी पर आने के लिए $amount की भरपाई करें';
-  }
-
-  @override
-  String get dashboardTaskCreateQuest => 'आज के लिए एक क्वेस्ट बनाएँ';
-
-  @override
-  String dashboardTaskAdvanceQuest(String quest) {
-    return 'आगे बढ़ाएँ: $quest';
-  }
-
-  @override
-  String dashboardTaskActiveQuests(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count सक्रिय क्वेस्ट',
-      one: '$count सक्रिय क्वेस्ट',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskCompleteOpenMilestone =>
-      'एक बाकी माइलस्टोन पूरा करें';
-
-  @override
-  String get dashboardTaskAllMilestonesComplete => 'सभी माइलस्टोन पूरे';
-
-  @override
-  String get dashboardTaskAddMilestones => 'अपनी क्वेस्ट में माइलस्टोन जोड़ें';
-
-  @override
-  String dashboardTaskMilestonesCompletedTotal(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'कुल $count माइलस्टोन पूरे',
-      one: 'कुल $count माइलस्टोन पूरा',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dashboardTasksComplete(int completed, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$completed/$total टास्क पूरे',
-      one: '$completed/$total टास्क पूरा',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardOpenLane => 'क्षेत्र खोलें';
 
   @override
   String get financeKindIncome => 'आय';
@@ -473,9 +153,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get financeCategorySavings => 'बचत और निवेश';
 
   @override
-  String get financeTitle => 'फ़ाइनेंस';
-
-  @override
   String get financeSettingsTitle => 'बजट और करेंसी';
 
   @override
@@ -491,16 +168,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get financeAlertSpendingAboveIncome =>
       'इस महीने आपने कमाई से ज़्यादा खर्च किया है।';
-
-  @override
-  String financeAlertLockedCategory(String category, int level) {
-    return '$category का खर्च लेवल $level का हिस्सा है — इससे इस लेवल के लक्ष्य धीमे पड़ सकते हैं।';
-  }
-
-  @override
-  String financeLevelCardTitle(int level) {
-    return 'पैसों का सफ़र · लेवल $level';
-  }
 
   @override
   String financeCriteriaLoggingDays(int days) {
@@ -570,16 +237,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String financeCreditStatus(String status) {
-    return 'क्रेडिट — $status';
-  }
-
-  @override
-  String financeDebitStatus(String status) {
-    return 'डेबिट — $status';
-  }
-
-  @override
   String get financeBreakdownTitle => 'पैसा कहाँ जाता है';
 
   @override
@@ -599,11 +256,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get financeIncomeVsSpending => 'आय बनाम खर्च';
-
-  @override
-  String financeSummaryTitle(String month) {
-    return '$month · बचा हुआ';
-  }
 
   @override
   String get financePreviousMonth => 'पिछला महीना';
@@ -628,14 +280,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get financeBackToThisMonth => 'इस महीने पर लौटें';
-
-  @override
-  String get financeDeleteTransactionTitle => 'लेन-देन हटाएँ?';
-
-  @override
-  String financeDeleteTransactionBody(String label, String amount) {
-    return '$label · $amount। इससे मिला XP भी हट जाएगा।';
-  }
 
   @override
   String get financeNoTransactions => 'अभी तक कोई लेन-देन दर्ज नहीं।';
@@ -734,22 +378,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get financeAddSavings => 'बचत जोड़ें';
 
   @override
-  String financeCategoryLockedTooltip(int level) {
-    return 'लेवल $level का हिस्सा';
-  }
-
-  @override
-  String financeLockedCategoryTitle(String category, int level) {
-    return '$category लेवल $level की कैटेगरी है';
-  }
-
-  @override
   String get financeCapReachedTitle => 'मासिक सीमा पूरी';
-
-  @override
-  String financeLockedCategoryBody(int level) {
-    return 'लेवल $level पर ध्यान ज़रूरी खर्चों पर है। इसे दर्ज करना ठीक है — बस यह इस लेवल के लक्ष्यों के ख़िलाफ़ गिना जाएगा।';
-  }
 
   @override
   String financeCapReachedBody(String category, String cap, int level) {
@@ -764,9 +393,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get financeEnterValidAmount => 'सही राशि डालें';
-
-  @override
-  String get financeOnboardingLabel => 'फ़ाइनेंस सेटअप';
 
   @override
   String get financeOnboardingHeadline =>
@@ -810,9 +436,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get habitsNewHabitButton => 'नई आदत';
-
-  @override
-  String get habitsTodaysMomentum => 'आज की रफ़्तार';
 
   @override
   String habitsDueTodayProgress(int done, int total) {
@@ -912,10 +535,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get habitsIfThenTitle => 'अगर-तो बैकअप प्लान';
 
   @override
-  String get habitsCompleteForToday => 'आज के लिए पूरा करें';
+  String get habitsCompleteForToday => 'आज पूरा करें';
 
   @override
-  String get habitsCompletedToday => 'आज पूरा हुआ ✓';
+  String get habitsCompletedToday => 'आज पूरा हुआ';
 
   @override
   String get habitsArchiveHabit => 'आदत आर्काइव करें';
@@ -1011,7 +634,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String habitsCardSubtitle(int level, String title, String schedule) {
-    return 'Lv$level · $title · $schedule';
+    return 'लेवल $level · $title · $schedule';
   }
 
   @override
@@ -1021,6 +644,7 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: '$count दिन की स्ट्रीक',
       one: '$count दिन की स्ट्रीक',
+      zero: 'अभी कोई स्ट्रीक नहीं',
     );
     return '$_temp0';
   }
@@ -1032,13 +656,9 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: '$count हफ़्ते की स्ट्रीक',
       one: '$count हफ़्ते की स्ट्रीक',
+      zero: 'अभी कोई स्ट्रीक नहीं',
     );
     return '$_temp0';
-  }
-
-  @override
-  String habitsStreakRestDay(String streak) {
-    return '$streak · आराम का दिन';
   }
 
   @override
@@ -1270,9 +890,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get healthFoodManual => 'मैन्युअल';
 
   @override
-  String get healthMeal => 'भोजन';
-
-  @override
   String get healthAddToLog => 'लॉग में जोड़ें';
 
   @override
@@ -1475,7 +1092,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appQuestNotFound => 'क्वेस्ट नहीं मिली।';
 
   @override
-  String get categoryFinances => 'फ़ाइनेंस';
+  String get categoryFinances => 'पैसा';
 
   @override
   String get categoryHealth => 'सेहत';
@@ -1484,7 +1101,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get categoryHabits => 'आदतें';
 
   @override
-  String get categoryCustom => 'कस्टम';
+  String get categoryCustom => 'क्वेस्ट';
 
   @override
   String get categoryFinancesTagline => 'स्थिरता से समृद्धि तक';
@@ -1533,9 +1150,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sharedPageNotFound => 'यह पेज मौजूद नहीं है।';
 
   @override
-  String get sharedBackToDashboard => 'डैशबोर्ड पर लौटें';
-
-  @override
   String get sharedLevelRingLabel => 'लेवल';
 
   @override
@@ -1546,11 +1160,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String sharedValueOfTarget(String value, String target) {
     return '$value / $target';
-  }
-
-  @override
-  String sharedLevelUpBanner(int level) {
-    return 'लेवल अप! आप लेवल $level पर पहुँच गए।';
   }
 
   @override
@@ -1652,12 +1261,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profileDefaultName => 'हीरो';
-
-  @override
-  String get profileGuest => 'गेस्ट';
-
-  @override
-  String get profileXpByCategory => 'कैटेगरी के हिसाब से XP';
 
   @override
   String get profileAccountSubtitleSignedIn => 'बैकअप, साइन आउट, अकाउंट हटाएँ';
@@ -1768,51 +1371,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get privacyTitle => 'गोपनीयता नीति';
 
   @override
-  String get questsScreenTitle => 'कस्टम';
-
-  @override
-  String get questsEmptyHint =>
-      'अभी तक कोई कस्टम क्वेस्ट नहीं। XP कमाना शुरू करने के लिए एक बनाएँ।';
+  String get questsScreenTitle => 'क्वेस्ट';
 
   @override
   String get questsArchivedHeader => 'आर्काइव';
 
   @override
   String get questsNewQuestButton => 'नई क्वेस्ट';
-
-  @override
-  String get questsSummaryTitle => 'अपनी क्वेस्टलाइन खुद बनाएँ';
-
-  @override
-  String get questsSummaryBody =>
-      'एक निजी लक्ष्य बनाएँ, हर लेवल को माइलस्टोन में बाँटें, और उन्हें पूरा करके लेवल अप करें। पाँच लेवल पूरे होने पर क्वेस्ट पूरी होती है।';
-
-  @override
-  String get questsActiveQuestsStat => 'सक्रिय क्वेस्ट';
-
-  @override
-  String get questsCompletedMilestonesStat => 'पूरे माइलस्टोन';
-
-  @override
-  String questsCardStatusCompleted(int level) {
-    return 'पूरी · लेवल $level';
-  }
-
-  @override
-  String questsCardStatusProgress(
-    int level,
-    int maxLevel,
-    int completed,
-    int total,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$completed/$total माइलस्टोन',
-      one: '$completed/$total माइलस्टोन',
-    );
-    return 'लेवल $level/$maxLevel · $_temp0';
-  }
 
   @override
   String get questsDetailTitle => 'क्वेस्ट की जानकारी';
@@ -1843,10 +1408,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get questsAddMilestoneLabel => 'माइलस्टोन जोड़ें';
-
-  @override
-  String get questsNoMilestonesHint =>
-      'इस लेवल के लिए अभी कोई माइलस्टोन नहीं। ऊपर एक जोड़ें।';
 
   @override
   String get questsEarlierLevelsHeader => 'पिछले लेवल';
@@ -1886,9 +1447,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get questsLevelUpButton => 'लेवल अप करें';
-
-  @override
-  String get questsRestoreQuestButton => 'क्वेस्ट वापस लाएँ';
 
   @override
   String get questsArchiveQuestButton => 'क्वेस्ट आर्काइव करें';
@@ -1933,11 +1491,2003 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get questsOptionalHint => 'वैकल्पिक';
-
-  @override
   String get questsSaveChangesButton => 'बदलाव सेव करें';
 
   @override
   String get questsCreateQuestButton => 'क्वेस्ट बनाएँ';
+
+  @override
+  String get navToday => 'आज';
+
+  @override
+  String get navHabits => 'आदतें';
+
+  @override
+  String get navHealth => 'सेहत';
+
+  @override
+  String get navMoney => 'पैसा';
+
+  @override
+  String get navQuests => 'क्वेस्ट';
+
+  @override
+  String get undoAction => 'वापस लें';
+
+  @override
+  String appRankGemLabel(String letter) {
+    return '$letter-रैंक';
+  }
+
+  @override
+  String get appBackToToday => 'आज पर लौटें';
+
+  @override
+  String get habitsDisciplineLabel => 'अनुशासन';
+
+  @override
+  String habitsTodayDone(int done, int total) {
+    return '$total में से $done पूरी';
+  }
+
+  @override
+  String habitsCompleteHabitAction(String name) {
+    return 'पूरा करें: $name';
+  }
+
+  @override
+  String habitsDoneTodayStatus(String name) {
+    return '$name, आज पूरा हुआ';
+  }
+
+  @override
+  String habitsDoneThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस हफ़्ते $count बार पूरी',
+      two: 'इस हफ़्ते $count बार पूरी',
+      one: 'इस हफ़्ते $count बार पूरी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsRestMeta(String schedule, String detail) {
+    return '$schedule · $detail';
+  }
+
+  @override
+  String habitsCompletedSnack(String name) {
+    return '$name आज के लिए पूरी हुई';
+  }
+
+  @override
+  String habitsArchivedSnack(String name) {
+    return '$name आर्काइव की गई';
+  }
+
+  @override
+  String get habitsMoreOptions => 'और विकल्प';
+
+  @override
+  String get habitsFewerTimesPerWeek => 'हफ़्ते में कम बार';
+
+  @override
+  String get habitsMoreTimesPerWeek => 'हफ़्ते में ज़्यादा बार';
+
+  @override
+  String get settingsTitle => 'सेटिंग्स';
+
+  @override
+  String get settingsSubtitle => 'थीम, आवाज़ और साथी';
+
+  @override
+  String get settingsAppearance => 'रूप-रंग';
+
+  @override
+  String get settingsTheme => 'थीम';
+
+  @override
+  String get settingsThemeSystem => 'सिस्टम';
+
+  @override
+  String get settingsThemeNight => 'रात';
+
+  @override
+  String get settingsThemeDay => 'दिन';
+
+  @override
+  String get settingsThemeHint =>
+      'सिस्टम चुनने पर थीम आपके डिवाइस की लाइट या डार्क सेटिंग के हिसाब से चलती है।';
+
+  @override
+  String get settingsFeedback => 'आवाज़ और वाइब्रेशन';
+
+  @override
+  String get settingsSound => 'साउंड इफ़ेक्ट';
+
+  @override
+  String get settingsSoundHint => 'कुछ पूरा करने पर हल्की-सी आवाज़।';
+
+  @override
+  String get settingsSoundWebNote => 'वेब पर अभी आवाज़ उपलब्ध नहीं है';
+
+  @override
+  String get settingsHaptics => 'वाइब्रेशन';
+
+  @override
+  String get settingsHapticsHint => 'टैप और इनाम पर हल्का-सा वाइब्रेशन।';
+
+  @override
+  String get settingsCompanion => 'साथी';
+
+  @override
+  String settingsCompanionShow(String name) {
+    return '$name को दिखाएँ';
+  }
+
+  @override
+  String settingsCompanionHint(String name) {
+    return 'कुछ स्क्रीन पर $name की ओर से एक छोटी, प्यारी-सी बात।';
+  }
+
+  @override
+  String get settingsPipName => 'साथी का नाम';
+
+  @override
+  String get settingsPipNameHelper => 'टाइप करना पूरा होते ही सेव हो जाता है।';
+
+  @override
+  String settingsPipNameSaved(String name) {
+    return 'ठीक है, अब से $name।';
+  }
+
+  @override
+  String get settingsAccountSection => 'अकाउंट और गोपनीयता';
+
+  @override
+  String get profileStatus => 'स्टेटस';
+
+  @override
+  String get profileLevelLabel => 'लेवल';
+
+  @override
+  String profileXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String profileXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return 'लेवल $level तक $xpString XP और';
+  }
+
+  @override
+  String get profileXpByArea => 'हर क्षेत्र का XP';
+
+  @override
+  String get profileBadges => 'बैज';
+
+  @override
+  String profileBadgesCount(int earned, int total) {
+    return '$total में से $earned';
+  }
+
+  @override
+  String get profileBadgesSeeAll => 'सभी देखें';
+
+  @override
+  String get profileBadgesEmpty =>
+      'आपका पहला बैज बस एक छोटे कदम की दूरी पर है।';
+
+  @override
+  String get profileShop => 'दुकान';
+
+  @override
+  String get profileShopSubtitle => 'अपने साथी के तोहफ़ों पर चमकियाँ खर्च करें';
+
+  @override
+  String get achTitle => 'उपलब्धियाँ';
+
+  @override
+  String achEarnedCount(int earned, int total) {
+    return '$total में से $earned हासिल';
+  }
+
+  @override
+  String get achTitleHint =>
+      'कुछ बैज के साथ ख़िताब भी मिलता है। उसे अपनाने के लिए हासिल किए बैज पर टैप करें।';
+
+  @override
+  String achCurrentTitle(String title) {
+    return 'आपका ख़िताब: $title';
+  }
+
+  @override
+  String achEarnedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString को मिला';
+  }
+
+  @override
+  String get achLocked => 'लॉक है';
+
+  @override
+  String achUnlocksTitle(String title) {
+    return 'ख़िताब: $title';
+  }
+
+  @override
+  String get achWearing => 'आपका ख़िताब';
+
+  @override
+  String get achUseTitle => 'ख़िताब अपनाएँ';
+
+  @override
+  String get achRemoveTitle => 'ख़िताब हटाएँ';
+
+  @override
+  String achTitleSet(String title) {
+    return 'अब आप $title हैं।';
+  }
+
+  @override
+  String get achTitleCleared => 'ख़िताब हटा दिया गया।';
+
+  @override
+  String get achTierBronze => 'ब्रॉन्ज़';
+
+  @override
+  String get achTierSilver => 'सिल्वर';
+
+  @override
+  String get achTierGold => 'गोल्ड';
+
+  @override
+  String get achTierPlatinum => 'प्लैटिनम';
+
+  @override
+  String get achFirstHabitName => 'पहला कदम';
+
+  @override
+  String get achStreak7Name => 'स्थिर चाल';
+
+  @override
+  String get achStreak30Name => 'अटूट लय';
+
+  @override
+  String get achMeals50Name => 'भरपेट';
+
+  @override
+  String get achMoves25Name => 'चुस्त-दुरुस्त';
+
+  @override
+  String get achSpends100Name => 'मुनीम';
+
+  @override
+  String get achMilestones10Name => 'माइलस्टोन उस्ताद';
+
+  @override
+  String get achQuestCompleteName => 'क्वेस्ट पूरी';
+
+  @override
+  String achRankName(String letter) {
+    return '$letter-रैंक';
+  }
+
+  @override
+  String get achFirstBossName => 'बॉस ढेर';
+
+  @override
+  String get achBossHunterName => 'बॉस शिकारी';
+
+  @override
+  String get achFirstPlayName => 'खेल का समय';
+
+  @override
+  String get achFirstPurchaseName => 'पहला ख़ज़ाना';
+
+  @override
+  String get achFullyGrownName => 'पूरा विकास';
+
+  @override
+  String achHabitsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आदतें पूरी करें।',
+      one: 'पहली बार कोई आदत पूरी करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achStreakDesc(int count) {
+    return 'किसी भी आदत पर $count की स्ट्रीक बनाएँ।';
+  }
+
+  @override
+  String achMealsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बार खाना दर्ज करें।',
+      one: 'कोई भी खाना दर्ज करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMovesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'XP दिलाने वाली $count एक्टिविटी दर्ज करें।',
+      one: 'XP दिलाने वाली कोई एक्टिविटी दर्ज करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achTransactionsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेन-देन दर्ज करें।',
+      one: 'कोई लेन-देन दर्ज करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMilestonesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'क्वेस्ट के $count माइलस्टोन पूरे करें।',
+      one: 'क्वेस्ट का कोई माइलस्टोन पूरा करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achQuestsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count क्वेस्ट पूरी करें।',
+      one: 'कोई क्वेस्ट पूरी करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achLevelDesc(int level) {
+    return 'लेवल $level तक पहुँचें।';
+  }
+
+  @override
+  String achBossesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'हफ़्ते के $count बॉस हराएँ।',
+      one: 'हफ़्ते के किसी बॉस को हराएँ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPlaysDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'बगिया में इनाम वाले $count खेल पूरे करें।',
+      one: 'बगिया में इनाम वाला कोई खेल पूरा करें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPurchasesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दुकान से $count चीज़ें ख़रीदें।',
+      one: 'दुकान से कुछ ख़रीदें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achFullyGrownDesc(int level) {
+    return 'अपने साथी को पूरा बढ़ने में मदद करें: लेवल $level तक पहुँचें।';
+  }
+
+  @override
+  String get achTitleSteady => 'अडिग';
+
+  @override
+  String get achTitleUnbroken => 'अटूट';
+
+  @override
+  String get achTitlePathfinder => 'पथप्रदर्शक';
+
+  @override
+  String get achTitleBossbreaker => 'बॉस-विजेता';
+
+  @override
+  String get achTitleBossHunter => 'बॉस शिकारी';
+
+  @override
+  String get achTitleGroveKeeper => 'बगिया रक्षक';
+
+  @override
+  String get authOr => 'या';
+
+  @override
+  String get authShowPassword => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get authHidePassword => 'पासवर्ड छिपाएँ';
+
+  @override
+  String get authGuestNote =>
+      'आप कभी भी अपनी प्रोफ़ाइल से साइन इन कर सकते हैं।';
+
+  @override
+  String get accountStatus => 'अकाउंट';
+
+  @override
+  String get accountSync => 'सिंक';
+
+  @override
+  String healthKcalLeft(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal बाकी';
+  }
+
+  @override
+  String healthKcalOver(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal ज़्यादा';
+  }
+
+  @override
+  String get healthMealsToday => 'आज का खाना';
+
+  @override
+  String get healthRecentSessions => 'हाल के सेशन';
+
+  @override
+  String healthDeleteTooltip(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String healthEntryRemoved(String name) {
+    return '$name हटाया गया';
+  }
+
+  @override
+  String get healthRecentFoods => 'हाल के';
+
+  @override
+  String get healthFoodLibrary => 'खाने की लाइब्रेरी';
+
+  @override
+  String get healthPortion => 'मात्रा';
+
+  @override
+  String get healthPortionHalf => '×½';
+
+  @override
+  String get healthPortionOne => '×1';
+
+  @override
+  String get healthPortionTwo => '×2';
+
+  @override
+  String healthStepDown(String amount) {
+    return '$amount कम करें';
+  }
+
+  @override
+  String healthStepUp(String amount) {
+    return '$amount बढ़ाएँ';
+  }
+
+  @override
+  String get questsHudLabel => 'क्वेस्टलाइन';
+
+  @override
+  String get questsPipIntro =>
+      'क्वेस्ट यानी बड़े लक्ष्य, छोटे-छोटे कदमों में बँटे हुए। शुरुआत के लिए एक चुनें, या अपनी खुद की बनाएँ।';
+
+  @override
+  String get questsStartWithHeader => 'इनसे शुरू करें';
+
+  @override
+  String questsTemplateMeta(int levels, int steps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps कदमों से',
+      one: '$steps कदम से',
+    );
+    return '$levels लेवल · शुरुआत $_temp0';
+  }
+
+  @override
+  String get questsTemplateRunTitle => '10 किमी दौड़ें';
+
+  @override
+  String get questsTemplateRunStep1 => 'बिना रुके 2 किमी दौड़ें';
+
+  @override
+  String get questsTemplateRunStep2 => 'एक हफ़्ते में तीन बार दौड़ें';
+
+  @override
+  String get questsTemplateRunStep3 => 'अपनी 10 किमी दौड़ की तारीख़ तय करें';
+
+  @override
+  String get questsTemplateReadTitle => 'इस साल 12 किताबें पढ़ें';
+
+  @override
+  String get questsTemplateReadStep1 => 'अपनी पहली किताब चुनें';
+
+  @override
+  String get questsTemplateReadStep2 => 'एक हफ़्ते तक रोज़ 20 पन्ने पढ़ें';
+
+  @override
+  String get questsTemplateReadStep3 => 'अपनी पहली किताब पूरी करें';
+
+  @override
+  String get questsTemplateFundTitle => '3 महीने का इमरजेंसी फ़ंड बनाएँ';
+
+  @override
+  String get questsTemplateFundStep1 =>
+      'एक महीने के ज़रूरी खर्चों का हिसाब लगाएँ';
+
+  @override
+  String get questsTemplateFundStep2 => 'एक अलग बचत खाता खोलें';
+
+  @override
+  String get questsTemplateFundStep3 =>
+      'हर महीने अपने-आप होने वाला ट्रांसफ़र सेट करें';
+
+  @override
+  String get questsCreateOwnButton => 'अपनी क्वेस्ट बनाएँ';
+
+  @override
+  String questsCardLevel(int level, int maxLevel) {
+    return 'लेवल $level/$maxLevel';
+  }
+
+  @override
+  String questsCardMilestones(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done/$total माइलस्टोन',
+      one: '$done/$total माइलस्टोन',
+      zero: 'अभी कोई माइलस्टोन नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsStatusCompleted => 'पूरी हुई';
+
+  @override
+  String get questsCardReadyToLevelUp => 'लेवल अप के लिए तैयार';
+
+  @override
+  String get questsCardReadyToComplete => 'पूरी करने के लिए तैयार';
+
+  @override
+  String questsMilestonesDoneSemantics(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total में से $done माइलस्टोन पूरे',
+      one: '$total में से $done माइलस्टोन पूरा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsLevelLabel => 'लेवल';
+
+  @override
+  String get questsQuestMenuTooltip => 'क्वेस्ट के विकल्प';
+
+  @override
+  String get questsMilestoneMenuTooltip => 'माइलस्टोन के विकल्प';
+
+  @override
+  String get questsUnarchiveQuestButton => 'आर्काइव से निकालें';
+
+  @override
+  String get questsArchivedToast => 'क्वेस्ट आर्काइव की गई';
+
+  @override
+  String get questsDeletedToast => 'क्वेस्ट हटाई गई';
+
+  @override
+  String get questsMilestoneDeletedToast => 'माइलस्टोन हटाया गया';
+
+  @override
+  String get questsArchivedNote =>
+      'यह क्वेस्ट आर्काइव में है। आगे बढ़ने के लिए इसे आर्काइव से निकालें।';
+
+  @override
+  String get questsNoMilestonesYet => 'इस लेवल के लिए अभी कोई माइलस्टोन नहीं।';
+
+  @override
+  String questsMilestoneLimitHint(int max) {
+    return 'हर लेवल में ज़्यादा से ज़्यादा $max माइलस्टोन।';
+  }
+
+  @override
+  String get questsRenameMilestoneAction => 'नाम बदलें';
+
+  @override
+  String questsRemoveMilestoneTooltip(int number) {
+    return 'माइलस्टोन $number हटाएँ';
+  }
+
+  @override
+  String get questsMilestoneRequired => 'कम से कम एक माइलस्टोन जोड़ें';
+
+  @override
+  String get financeMoneyPathLabel => 'पैसों की राह';
+
+  @override
+  String get financeTipsLabel => 'टिप्स';
+
+  @override
+  String get financeLevelGuideTitle => 'कार्ड, लोन और रोज़ का खर्च';
+
+  @override
+  String financeCardsLoansStatus(String status) {
+    return 'कार्ड और लोन · $status';
+  }
+
+  @override
+  String financeEverydaySpendingStatus(String status) {
+    return 'रोज़ का खर्च · $status';
+  }
+
+  @override
+  String get financeNotSpentLabel => 'बचा हुआ';
+
+  @override
+  String get financeTransactionsTitle => 'लेन-देन';
+
+  @override
+  String financeTransactionDeleted(String label) {
+    return '$label हटाया गया';
+  }
+
+  @override
+  String get financeDateLabel => 'तारीख़';
+
+  @override
+  String get financeDateEarlier => 'पहले';
+
+  @override
+  String financeDatePickerHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन पहले तक दर्ज करें',
+      one: '$days दिन पहले तक दर्ज करें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeTagsAndNote => 'टैग और नोट';
+
+  @override
+  String get financeBaselineTitle => 'अपनी शुरुआती स्थिति तय करें';
+
+  @override
+  String get financeBaselineBody =>
+      'अपना शुरुआती लेवल जानने के लिए अपनी मासिक आय और बैंक बैलेंस डालें। बस एक मिनट लगेगा।';
+
+  @override
+  String get financeBaselineAction => 'शुरुआत तय करें';
+
+  @override
+  String get financeOnboardingPrivacy =>
+      'आपके आँकड़े सिर्फ़ आपके डिवाइस और आपके निजी बैकअप में रहते हैं।';
+
+  @override
+  String financeOnboardingTargets(String budget, String savings) {
+    return 'शुरुआती लक्ष्य: महीने में $budget तक खर्च करें और $savings बचाएँ। आप इन्हें कभी भी बदल सकते हैं।';
+  }
+
+  @override
+  String get bossNameSnoozeSlime => 'झपकी चिपकू';
+
+  @override
+  String get bossNameDoomscrollWisp => 'स्क्रॉल छलावा';
+
+  @override
+  String get bossNameClutterGolem => 'कबाड़ पुतला';
+
+  @override
+  String get bossNameImpulseImp => 'झटपट शैतान';
+
+  @override
+  String get bossFlavourSnoozeSlime => 'इसे स्नूज़ बटन कुछ ज़्यादा ही पसंद है।';
+
+  @override
+  String get bossFlavourDoomscrollWisp =>
+      'हर “बस एक और स्क्रॉल” के साथ यह और तेज़ चमकता है।';
+
+  @override
+  String get bossFlavourClutterGolem =>
+      'उन चीज़ों का दोस्ताना ढेर, जो कभी अपनी जगह नहीं रखी गईं।';
+
+  @override
+  String get bossFlavourImpulseImp =>
+      'यह उन चीज़ों के लिए सिक्के झपट लेता है, जिनकी आपको ज़रूरत नहीं थी।';
+
+  @override
+  String get bossSpriteSnoozeSlime =>
+      'झपकी चिपकू, रात की टोपी पहने एक ऊँघता-सा चिपचिपा जीव';
+
+  @override
+  String get bossSpriteDoomscrollWisp =>
+      'स्क्रॉल छलावा, फ़ोन की रोशनी में जगमगाती एक नन्ही भूतिया लौ';
+
+  @override
+  String get bossSpriteClutterGolem =>
+      'कबाड़ पुतला, डिब्बों और किताबों का एक दोस्ताना ढेर';
+
+  @override
+  String get bossSpriteImpulseImp =>
+      'झटपट शैतान, सिक्के को गले लगाए एक नन्हा शैतान';
+
+  @override
+  String get bossScreenLabel => 'हफ़्ते का बॉस';
+
+  @override
+  String bossDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन बाकी',
+      one: 'आख़िरी दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bossHpLabel => 'HP';
+
+  @override
+  String bossHpValue(int hp, int max) {
+    return '$hp / $max';
+  }
+
+  @override
+  String bossHpSemantics(int hp, int max) {
+    return 'बॉस का HP: $max में से $hp';
+  }
+
+  @override
+  String bossRule(int cap) {
+    return 'इस हफ़्ते दर्ज की गई आदतें, खाना, वर्कआउट और पैसों का हिसाब — सब बॉस पर वार करते हैं, और पूरी हुई क्वेस्ट और लेवल अप सबसे ज़ोरदार वार करते हैं। एक दिन में बॉस को ज़्यादा से ज़्यादा $cap डैमेज लग सकता है।';
+  }
+
+  @override
+  String get bossLastHits => 'हाल के वार';
+
+  @override
+  String get bossNoHits =>
+      'अभी तक कोई वार नहीं। पहला वार करने के लिए कोई आदत पूरी करें या खाना दर्ज करें।';
+
+  @override
+  String bossDamage(int damage) {
+    return '−$damage';
+  }
+
+  @override
+  String bossHitSemantics(String label, int damage) {
+    return '$label, $damage डैमेज';
+  }
+
+  @override
+  String get bossHitHabit => 'आदत पूरी';
+
+  @override
+  String get bossHitMeal => 'खाना दर्ज';
+
+  @override
+  String get bossHitActivity => 'एक्टिविटी';
+
+  @override
+  String get bossHitMoney => 'लेन-देन दर्ज';
+
+  @override
+  String get bossHitMilestone => 'माइलस्टोन';
+
+  @override
+  String get bossHitLevelUp => 'लेवल अप';
+
+  @override
+  String get bossHitQuest => 'क्वेस्ट पूरी';
+
+  @override
+  String get bossHitOther => 'प्रगति';
+
+  @override
+  String get bossRewardTitle => 'रविवार तक इसे हराएँ';
+
+  @override
+  String bossRewardBody(int motes) {
+    return '$motes चमकियाँ। पहला और चौथा बॉस हराने पर ख़िताब भी मिलता है।';
+  }
+
+  @override
+  String bossDefeatedTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString को हराया';
+  }
+
+  @override
+  String bossDefeatedBody(int motes) {
+    return 'Pip की बगिया के लिए +$motes चमकियाँ। सोमवार को नया बॉस आएगा।';
+  }
+
+  @override
+  String get bossDefeatedBadge => 'हार गया';
+
+  @override
+  String get bossLastWeekLabel => 'पिछला हफ़्ता';
+
+  @override
+  String bossLastWeekBeaten(String name) {
+    return 'आपने $name को हरा दिया।';
+  }
+
+  @override
+  String bossLastWeekEscaped(String name, int hp) {
+    return '$name $hp HP के साथ बच निकला। यह हफ़्ता एक नई शुरुआत है।';
+  }
+
+  @override
+  String get shopScreenLabel => 'दुकान';
+
+  @override
+  String get shopTitle => 'Pip के लिए तोहफ़े';
+
+  @override
+  String shopMotesSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चमकियाँ',
+      one: '$count चमकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopTabAccessories => 'एक्सेसरीज़';
+
+  @override
+  String get shopTabDecorations => 'सजावट';
+
+  @override
+  String get shopHint =>
+      'चमकियाँ Pip की बगिया में इनाम वाले खेलों, उपलब्धियों और हफ़्ते के बॉस से मिलती हैं। इनसे आपका XP कभी नहीं बदलता।';
+
+  @override
+  String get shopUnfundedTitle => 'एक ख़रीद चमकियों का इंतज़ार कर रही है';
+
+  @override
+  String shopUnfundedBody(String items) {
+    return '$items दूसरे डिवाइस पर तब ख़रीदा गया, जब चमकियाँ कम पड़ गई थीं। काफ़ी चमकियाँ होते ही यह अपने-आप अनलॉक हो जाएगा।';
+  }
+
+  @override
+  String get shopStateWearing => 'पहना है';
+
+  @override
+  String get shopStateOwned => 'आपका है';
+
+  @override
+  String get shopStateInGrove => 'बगिया में';
+
+  @override
+  String get shopStateHidden => 'छिपा है';
+
+  @override
+  String shopStateLocked(String letter) {
+    return '$letter-रैंक पर अनलॉक';
+  }
+
+  @override
+  String shopStateNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चमकियाँ कम',
+      one: '$count चमकी कम',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopStateWaiting => 'चमकियों का इंतज़ार';
+
+  @override
+  String get shopItemBandana => 'बंदाना';
+
+  @override
+  String get shopItemBell => 'घंटी';
+
+  @override
+  String get shopItemCape => 'केप';
+
+  @override
+  String get shopItemLeafWings => 'पत्तों के पंख';
+
+  @override
+  String get shopItemLantern => 'लालटेन';
+
+  @override
+  String get shopItemBook => 'किताब';
+
+  @override
+  String get shopItemLanternPost => 'लालटेन खंभा';
+
+  @override
+  String get shopItemFlowerBed => 'फूलों की क्यारी';
+
+  @override
+  String get shopItemBench => 'बेंच';
+
+  @override
+  String get shopItemStonePath => 'पत्थर की पगडंडी';
+
+  @override
+  String get shopItemStarMobile => 'तारों की लटकन';
+
+  @override
+  String get shopItemKoi => 'सुनहरी मछली';
+
+  @override
+  String get shopDescBandana => 'छोटे-छोटे रोमांच के लिए एक मुलायम स्कार्फ़।';
+
+  @override
+  String get shopDescBell =>
+      'एक नन्ही घंटी, जो Pip के फुदकने पर रुनझुन बजती है।';
+
+  @override
+  String get shopDescCape => 'हिम्मत भरे दिनों के लिए एक छोटा-सा केप।';
+
+  @override
+  String get shopDescLeafWings => 'दो पत्ते, जो पंखों की तरह फड़फड़ाते हैं।';
+
+  @override
+  String get shopDescLantern => 'देर शाम की सैर के लिए एक नन्ही लालटेन।';
+
+  @override
+  String get shopDescBook => 'सुकून के पलों के लिए एक छोटी-सी किताब।';
+
+  @override
+  String get shopDescLanternPost => 'पगडंडी के किनारे एक गुनगुनी रोशनी।';
+
+  @override
+  String get shopDescFlowerBed => 'सुकून भरे फूलों की एक छोटी क्यारी।';
+
+  @override
+  String get shopDescBench => 'कुछ देर बैठकर सुस्ताने की जगह।';
+
+  @override
+  String get shopDescStonePath => 'घास के बीच से गुज़रते पत्थर।';
+
+  @override
+  String get shopDescStarMobile => 'हवा में धीरे-धीरे घूमते नन्हे तारे।';
+
+  @override
+  String get shopDescKoi => 'तालाब के लिए एक धीमी, खुशमिज़ाज मछली।';
+
+  @override
+  String get shopSlotNeck => 'गले में पहनने के लिए';
+
+  @override
+  String get shopSlotBack => 'पीठ पर पहनने के लिए';
+
+  @override
+  String get shopSlotHeld => 'Pip के हाथ में';
+
+  @override
+  String get shopDecorationNote => 'Pip की बगिया में रखा जाएगा';
+
+  @override
+  String shopPreviewAccessory(String item) {
+    return '$item पहने हुए Pip';
+  }
+
+  @override
+  String shopBuyButton(int price) {
+    return '$price चमकियों में ख़रीदें';
+  }
+
+  @override
+  String shopBuyConfirmTitle(String item) {
+    return '$item ख़रीदें?';
+  }
+
+  @override
+  String shopBuyConfirmBody(int price, int left) {
+    return 'इसकी क़ीमत $price चमकियाँ है। इसके बाद आपके पास $left बचेंगी।';
+  }
+
+  @override
+  String get shopBuyConfirm => 'ख़रीदें';
+
+  @override
+  String shopResultOk(String item) {
+    return '$item अब आपके पास है!';
+  }
+
+  @override
+  String get shopResultNotEnough => 'अभी चमकियाँ काफ़ी नहीं हैं।';
+
+  @override
+  String shopResultRankLocked(String letter) {
+    return 'यह $letter-रैंक पर अनलॉक होगा।';
+  }
+
+  @override
+  String get shopResultAlreadyOwned => 'यह पहले से आपके पास है।';
+
+  @override
+  String get shopResultUnknown => 'यह चीज़ अब दुकान में नहीं है।';
+
+  @override
+  String shopNotEnoughHint(int balance) {
+    return 'आपके पास $balance चमकियाँ हैं। बगिया में इनाम वाले खेलों और हफ़्ते के बॉस से और चमकियाँ मिलती हैं।';
+  }
+
+  @override
+  String shopLockedHint(String letter, int level) {
+    return 'इसे ख़रीदने के लिए $letter-रैंक (लेवल $level) तक पहुँचें।';
+  }
+
+  @override
+  String shopWaitingHint(int price) {
+    return 'दूसरे डिवाइस पर ख़रीदा गया। $price चमकियाँ होते ही यह अनलॉक हो जाएगा।';
+  }
+
+  @override
+  String get shopLockedButton => 'लॉक है';
+
+  @override
+  String get shopWear => 'पहनाएँ';
+
+  @override
+  String get shopTakeOff => 'उतारें';
+
+  @override
+  String shopWearReplaces(String item) {
+    return 'इसे पहनने के लिए Pip को $item उतारना होगा।';
+  }
+
+  @override
+  String get shopShowInGrove => 'बगिया में रखें';
+
+  @override
+  String get shopHideFromGrove => 'बगिया से हटाएँ';
+
+  @override
+  String pipSemantics(String name, String mood, String form) {
+    return '$name, $mood, $form रूप';
+  }
+
+  @override
+  String get pipMoodNeutral => 'शांत';
+
+  @override
+  String get pipMoodHappy => 'खुश';
+
+  @override
+  String get pipMoodCheer => 'जोश में';
+
+  @override
+  String get pipMoodThinking => 'सोच में';
+
+  @override
+  String get pipMoodSleepy => 'नींद में';
+
+  @override
+  String get pipFormSprout => 'अंकुर';
+
+  @override
+  String get pipFormTwoLeaves => 'दो पत्तियाँ';
+
+  @override
+  String get pipFormBud => 'कली';
+
+  @override
+  String get pipFormBloom => 'फूल';
+
+  @override
+  String get pipFormLeafCrown => 'पत्तों का ताज';
+
+  @override
+  String get pipFormCrown => 'ताज';
+
+  @override
+  String pipNoticeHint(String name) {
+    return '$name की बगिया खोलें';
+  }
+
+  @override
+  String get pipLineAllDone => 'आज का सब पूरा हो गया। बहुत बढ़िया।';
+
+  @override
+  String pipLineStreakAtRisk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आज बस $count आदतें और, फिर उनकी स्ट्रीक बनी रहेंगी।',
+      one: 'आज बस एक आदत और, फिर उसकी स्ट्रीक बनी रहेगी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineLateNight =>
+      'काफ़ी देर हो गई है। जो बचा है, वह कल तक रुक सकता है।';
+
+  @override
+  String get pipLineMissedYesterday =>
+      'कल छूट गया? एक बार चूकना चलता है। बस लगातार दो बार नहीं।';
+
+  @override
+  String get pipLineMealNotLogged =>
+      'आज अभी तक कोई खाना दर्ज नहीं हुआ। एक जोड़ें?';
+
+  @override
+  String pipLineCloseToLevel(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return 'लेवल $level तक बस $xpString XP। आप करीब हैं।';
+  }
+
+  @override
+  String pipLineEvolutionSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'मेरे अगले रूप तक बस $count लेवल और।',
+      one: 'मेरे अगले रूप तक बस एक लेवल और।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineRestDay => 'आज कोई आदत तय नहीं है। आराम भी मायने रखता है।';
+
+  @override
+  String get pipLineNewUser =>
+      'किसी एक छोटी चीज़ से शुरू करें। हिसाब रखना मेरा काम।';
+
+  @override
+  String pipLineQuestsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'रोज़ की $count क्वेस्ट बाकी हैं। छोटे कदम भी गिने जाते हैं।',
+      one: 'रोज़ की $count क्वेस्ट बाकी है। छोटे कदम भी गिने जाते हैं।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayDateLabel(String weekday, String date) {
+    return '$weekday · $date';
+  }
+
+  @override
+  String todayGreetingMorning(String name) {
+    return 'सुप्रभात, $name';
+  }
+
+  @override
+  String todayGreetingAfternoon(String name) {
+    return 'नमस्ते, $name';
+  }
+
+  @override
+  String todayGreetingEvening(String name) {
+    return 'शुभ संध्या, $name';
+  }
+
+  @override
+  String get todayGreetingMorningPlain => 'सुप्रभात';
+
+  @override
+  String get todayGreetingAfternoonPlain => 'नमस्ते';
+
+  @override
+  String get todayGreetingEveningPlain => 'शुभ संध्या';
+
+  @override
+  String get todayProfileTooltip => 'प्रोफ़ाइल';
+
+  @override
+  String get todayStatusLabel => 'स्टेटस';
+
+  @override
+  String get todayLevelLabel => 'लेवल';
+
+  @override
+  String todayXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String todayXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return 'लेवल $level तक $xpString XP और';
+  }
+
+  @override
+  String todayXpBarLabel(int level) {
+    return 'लेवल $level की ओर XP';
+  }
+
+  @override
+  String todayStatHabitsValue(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String todayStatHabitsSemantics(int done, int total) {
+    return 'आदतें: आज $total में से $done पूरी';
+  }
+
+  @override
+  String todayStatHealthSemantics(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'सेहत: आज $kcalString kcal दर्ज';
+  }
+
+  @override
+  String todayStatMoneySemantics(String amount) {
+    return 'पैसा: इस महीने नेट $amount';
+  }
+
+  @override
+  String todayStatQuestsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'क्वेस्ट: $count चालू',
+      one: 'क्वेस्ट: $count चालू',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayStatNone => '–';
+
+  @override
+  String todayStatNoneSemantics(String area) {
+    return '$area: अभी कुछ नहीं';
+  }
+
+  @override
+  String get todayDailyQuests => 'रोज़ की क्वेस्ट';
+
+  @override
+  String todayQuestsProgress(int done, int total) {
+    return '$total में से $done पूरी';
+  }
+
+  @override
+  String get todayQuestsEmpty => 'आज की सूची खाली है। इस सुकून का मज़ा लें।';
+
+  @override
+  String get todayQuestMeal => 'खाना दर्ज करें';
+
+  @override
+  String todayQuestMove(int minutes) {
+    return '$minutes मिनट एक्टिव रहें';
+  }
+
+  @override
+  String get todayQuestSpend => 'आज का खर्च दर्ज करें';
+
+  @override
+  String get todayQuestSetupHabit => 'अपनी पहली आदत शुरू करें';
+
+  @override
+  String get todayQuestSetupHabitSubtitle => 'कुछ छोटा, जो आप रोज़ कर सकें';
+
+  @override
+  String get todayQuestSetupQuest => 'एक क्वेस्ट शुरू करें';
+
+  @override
+  String get todayQuestSetupQuestSubtitle =>
+      'एक बड़ा लक्ष्य, छोटे कदमों में बँटा';
+
+  @override
+  String get todayQuestSetupMoney => 'पैसों का हिसाब सेट करें';
+
+  @override
+  String get todayQuestSetupMoneySubtitle => 'लगभग एक मिनट लगता है';
+
+  @override
+  String todayRewardXp(int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '+$xpString XP';
+  }
+
+  @override
+  String todayCompleteAction(String title) {
+    return 'पूरा करें: $title';
+  }
+
+  @override
+  String todayDoneStatus(String title) {
+    return '$title, पूरा हुआ';
+  }
+
+  @override
+  String todayUndoAction(String title) {
+    return 'अधूरा मार्क करें: $title';
+  }
+
+  @override
+  String todayQuestDoneSnack(String title) {
+    return '$title पूरा हुआ';
+  }
+
+  @override
+  String todayQuestDoneXpSnack(String title, int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$title पूरा हुआ · +$xpString XP';
+  }
+
+  @override
+  String onboardingStep(int step, int total) {
+    return '$total में से चरण $step';
+  }
+
+  @override
+  String get onboardingSkip => 'छोड़ें';
+
+  @override
+  String get onboardingBack => 'पीछे';
+
+  @override
+  String get onboardingContinue => 'आगे बढ़ें';
+
+  @override
+  String onboardingMeetPip(String name) {
+    return 'नमस्ते, मैं $name हूँ! आपकी प्रगति पर मेरी नज़र रहेगी, और समय-समय पर प्यार भरी याद भी।';
+  }
+
+  @override
+  String onboardingPipForm(String rank, String form) {
+    return '$rank-रैंक · $form';
+  }
+
+  @override
+  String get onboardingNameQuestion => 'मैं आपको क्या कहकर बुलाऊँ?';
+
+  @override
+  String get onboardingNameHint => 'आपका नाम';
+
+  @override
+  String get onboardingNameNote => 'आप इसे बाद में प्रोफ़ाइल में बदल सकते हैं।';
+
+  @override
+  String onboardingFocusGreeting(String name) {
+    return 'आपसे मिलकर अच्छा लगा, $name।';
+  }
+
+  @override
+  String get onboardingFocusQuestion => 'आप किस पर काम करना चाहेंगे?';
+
+  @override
+  String get onboardingFocusNote =>
+      'जितने चाहें चुनें। आपकी रोज़ की क्वेस्ट इन्हीं पर आधारित होंगी; कुछ न चुनें तो सभी शामिल होंगे।';
+
+  @override
+  String get onboardingHabitQuestion => 'पहली आदत चुनें';
+
+  @override
+  String get onboardingHabitNote =>
+      'छोटा रखना ही असली बात है। आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get onboardingHabitStart => 'इस आदत से शुरू करें';
+
+  @override
+  String get onboardingFinish => 'चलिए शुरू करें';
+
+  @override
+  String get onboardingHabitRead => '10 पन्ने पढ़ें';
+
+  @override
+  String get onboardingHabitWater => 'एक गिलास पानी पिएँ';
+
+  @override
+  String get onboardingHabitWalk => '10 मिनट टहलें';
+
+  @override
+  String get onboardingHabitStretch => '5 मिनट स्ट्रेच करें';
+
+  @override
+  String get onboardingHabitMeditate => '5 मिनट ध्यान करें';
+
+  @override
+  String get onboardingHabitPlan => 'कल की योजना बनाएँ';
+
+  @override
+  String onboardingHabitMeta(String category, int minutes) {
+    return '$category · रोज़ $minutes मिनट';
+  }
+
+  @override
+  String get onboardingHabitCreateError =>
+      'आदत नहीं जुड़ सकी। आप इसे बाद में आदतें टैब से जोड़ सकते हैं।';
+
+  @override
+  String get groveHud => 'Pip की बगिया';
+
+  @override
+  String get groveTitle => 'थोड़ा सुस्ता लें';
+
+  @override
+  String get groveSceneLabel =>
+      'Pip की बगिया: एक तालाब, एक चमकता पेड़ और हफ़्ते का नोटिस बोर्ड';
+
+  @override
+  String get groveHop => 'Pip की छलाँग';
+
+  @override
+  String get groveHopHint => 'तालाब पर छलाँग वाला खेल खेलें';
+
+  @override
+  String get groveBreathe => 'साँस लें';
+
+  @override
+  String get groveBreatheHint => 'Pip के साथ धीरे-धीरे साँस लें';
+
+  @override
+  String get groveBoss => 'हफ़्ते का बॉस';
+
+  @override
+  String get groveBossHint => 'इस हफ़्ते का बॉस देखें';
+
+  @override
+  String get groveShop => 'दुकान';
+
+  @override
+  String get groveShopHint => 'सजावट और एक्सेसरीज़ पर चमकियाँ खर्च करें';
+
+  @override
+  String get grovePlaysTitle => 'आज के इनाम वाले खेल';
+
+  @override
+  String grovePlaysCount(int left, int max) {
+    return '$max में से $left';
+  }
+
+  @override
+  String grovePlaysSemantics(int left, int max, int used) {
+    return 'आज बचे इनाम वाले खेल: $max में से $left। आज खेले गए: $used।';
+  }
+
+  @override
+  String get grovePlaysBody =>
+      'रोज़ की हर पूरी क्वेस्ट पर एक खेल मिलता है। खेलों से Pip की बगिया के लिए चमकियाँ मिलती हैं, XP कभी नहीं।';
+
+  @override
+  String groveMotesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चमकियाँ',
+      one: '$count चमकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groveMotesUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'चमकियाँ',
+      one: 'चमकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groveRewardSaving => 'आपका खेल सेव हो रहा है…';
+
+  @override
+  String groveRewardEarned(int motes) {
+    return 'Pip की बगिया के लिए +$motes चमकियाँ';
+  }
+
+  @override
+  String get groveRewardPractice =>
+      'प्रैक्टिस राउंड। इनाम वाला खेल पाने के लिए रोज़ की एक क्वेस्ट पूरी करें।';
+
+  @override
+  String groveRewardAllUsed(int max) {
+    return 'प्रैक्टिस राउंड। आज के सभी $max इनाम वाले खेल हो चुके हैं।';
+  }
+
+  @override
+  String get groveBackToGrove => 'बगिया में लौटें';
+
+  @override
+  String get grovePause => 'रोकें';
+
+  @override
+  String get grovePaused => 'रुका हुआ';
+
+  @override
+  String get groveResume => 'जारी रखें';
+
+  @override
+  String get groveStartOver => 'फिर से शुरू करें';
+
+  @override
+  String get hopHint => 'फुदकने के लिए टैप करें · ऊँची छलाँग के लिए दबाए रखें';
+
+  @override
+  String get hopGameLabel =>
+      'Pip की छलाँग। फुदकने के लिए टैप करें, ऊँची छलाँग के लिए दबाए रखें।';
+
+  @override
+  String hopTimeLeft(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds सेकंड बाकी',
+      one: '$seconds सेकंड बाकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hopHearts(int left, int total) {
+    return '$total में से $left दिल बाकी';
+  }
+
+  @override
+  String get hopTimeUp => 'समय पूरा!';
+
+  @override
+  String get hopOutOfHearts => 'दिल ख़त्म';
+
+  @override
+  String get hopScore => 'स्कोर';
+
+  @override
+  String get hopMotes => 'चमकियाँ';
+
+  @override
+  String get hopPads => 'पत्ते';
+
+  @override
+  String get hopBest => 'रिकॉर्ड';
+
+  @override
+  String get hopNewBest => 'नया रिकॉर्ड!';
+
+  @override
+  String get hopPlayAgain => 'फिर से खेलें';
+
+  @override
+  String get breatheHud => 'Pip के साथ साँस लें';
+
+  @override
+  String get breathePattern => 'बॉक्स · 4-4-4-4';
+
+  @override
+  String get breathePatternLabel =>
+      'बॉक्स ब्रीदिंग: साँस लें, रोकें, छोड़ें और फिर रोकें, हर बार 4 सेकंड';
+
+  @override
+  String get breatheGetReady => 'तैयार हो जाइए';
+
+  @override
+  String get breatheIn => 'साँस लें';
+
+  @override
+  String get breatheHold => 'रोकें';
+
+  @override
+  String get breatheOut => 'साँस छोड़ें';
+
+  @override
+  String breatheCycle(int current, int total) {
+    return 'साँस $current/$total';
+  }
+
+  @override
+  String get breatheHint =>
+      'साँस लेते समय स्क्रीन पर कहीं भी दबाए रखें।\nसाँस छोड़ते समय उँगली हटा लें।';
+
+  @override
+  String breatheCountsToward(String habit) {
+    return 'पूरा करने पर यह $habit में गिना जाएगा';
+  }
+
+  @override
+  String get breatheFinishedTitle => 'बहुत बढ़िया';
+
+  @override
+  String breatheFinishedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pip के साथ $count धीमी साँसें।',
+      one: 'Pip के साथ $count धीमी साँस।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breatheMarkDone(String habit) {
+    return '$habit पूरा मार्क करें';
+  }
+
+  @override
+  String breatheMarkedDone(String habit) {
+    return '$habit आज के लिए पूरा हुआ';
+  }
+
+  @override
+  String get breatheAgain => 'फिर से साँस लें';
+
+  @override
+  String get celebrateLevelUp => 'लेवल अप';
+
+  @override
+  String get celebrateLevel => 'लेवल';
+
+  @override
+  String celebrateLevelShort(int level) {
+    return 'लेवल $level';
+  }
+
+  @override
+  String celebratePipGrewLabel(String name, int from, int to) {
+    return '$name: लेवल $from से लेवल $to तक';
+  }
+
+  @override
+  String get celebrateMarkSpot => 'बिंदी';
+
+  @override
+  String get celebrateMarkSash => 'पटका';
+
+  @override
+  String get celebrateMarkSpark => 'चिंगारी';
+
+  @override
+  String get celebrateMarkArms => 'नन्हे हाथ';
+
+  @override
+  String get celebrateMarkTassel => 'फुँदना';
+
+  @override
+  String get celebrateMarkEyeGlint => 'आँखों की चमक';
+
+  @override
+  String get celebrateMarkBlush => 'गालों की लाली';
+
+  @override
+  String get celebrateMarkRankPin => 'रैंक पिन';
+
+  @override
+  String get celebrateMarkAura => 'आभा';
+
+  @override
+  String get celebrateMarkGoldRim => 'सुनहरा किनारा';
+
+  @override
+  String celebrateMarkGained(String mark) {
+    return '+ $mark';
+  }
+
+  @override
+  String celebrateFoundSpot(String name) {
+    return '$name को एक नई बिंदी मिली';
+  }
+
+  @override
+  String celebrateFoundSash(String name) {
+    return '$name को एक पटका मिला';
+  }
+
+  @override
+  String celebrateFoundSpark(String name) {
+    return '$name को एक चिंगारी मिली';
+  }
+
+  @override
+  String celebrateFoundArms(String name) {
+    return '$name के नन्हे हाथ निकल आए';
+  }
+
+  @override
+  String celebrateFoundTassel(String name) {
+    return '$name को एक फुँदना मिला';
+  }
+
+  @override
+  String celebrateFoundEyeGlint(String name) {
+    return '$name की आँखों में चमक आ गई';
+  }
+
+  @override
+  String celebrateFoundBlush(String name) {
+    return '$name के गालों पर हल्की लाली आ गई';
+  }
+
+  @override
+  String celebrateFoundRankPin(String name) {
+    return '$name ने रैंक पिन कमाया';
+  }
+
+  @override
+  String celebrateFoundAura(String name) {
+    return '$name को एक हल्की-सी आभा मिली';
+  }
+
+  @override
+  String celebrateFoundGoldRim(String name) {
+    return '$name ने सुनहरा किनारा कमाया';
+  }
+
+  @override
+  String celebrateFoundMarks(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name को $count नए निशान मिले',
+      one: '$name को $count नया निशान मिला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFullyGrown(String name) {
+    return '$name का विकास पूरा हुआ, और उसे आप पर गर्व है';
+  }
+
+  @override
+  String get celebrateMarkPerLevel => 'हर लेवल पर एक नया निशान।';
+
+  @override
+  String celebrateUntilTwoLeaves(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$letter-रैंक पर $name की दो पत्तियाँ निकलने में $count लेवल बाकी।',
+      one:
+          '$letter-रैंक पर $name की दो पत्तियाँ निकलने में बस $count लेवल बाकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBud(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$letter-रैंक पर $name की कली निकलने में $count लेवल बाकी।',
+      one: '$letter-रैंक पर $name की कली निकलने में बस $count लेवल बाकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBloom(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$letter-रैंक पर $name के खिलने में $count लेवल बाकी।',
+      one: '$letter-रैंक पर $name के खिलने में बस $count लेवल बाकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilLeafCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$letter-रैंक पर $name को पत्तों का ताज मिलने में $count लेवल बाकी।',
+      one:
+          '$letter-रैंक पर $name को पत्तों का ताज मिलने में बस $count लेवल बाकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$letter-रैंक पर $name को ताज मिलने में $count लेवल बाकी।',
+      one: '$letter-रैंक पर $name को ताज मिलने में बस $count लेवल बाकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFinalForm(String name) {
+    return '$name अपने आख़िरी रूप में है। फिर भी हर लेवल एक नया निशान जोड़ता है।';
+  }
+
+  @override
+  String celebrateXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String celebrateToLevel(int level) {
+    return 'लेवल $level तक';
+  }
+
+  @override
+  String get celebrateNice => 'बढ़िया';
+
+  @override
+  String get celebrateSystemNotice => 'सिस्टम सूचना';
+
+  @override
+  String get celebrateRankUp => 'रैंक अप';
+
+  @override
+  String celebrateRankReached(int level) {
+    return 'आपने लेवल $level पा लिया। आपकी दर्ज की हर आदत, हर खाना, हर खर्च और हर माइलस्टोन आपको यहाँ तक लाया है।';
+  }
+
+  @override
+  String celebrateGrewTwoLeaves(String name) {
+    return '$name की दो पत्तियाँ निकल आईं';
+  }
+
+  @override
+  String celebrateGrewBud(String name) {
+    return '$name की कली निकल आई';
+  }
+
+  @override
+  String celebrateGrewBloom(String name) {
+    return '$name पर फूल खिल गया';
+  }
+
+  @override
+  String celebrateGrewLeafCrown(String name) {
+    return '$name को पत्तों का ताज मिला';
+  }
+
+  @override
+  String celebrateGrewCrown(String name) {
+    return '$name को ताज मिला';
+  }
+
+  @override
+  String get celebrateGrowthRule => 'हर रैंक पर नया रूप, हर लेवल पर नया निशान।';
+
+  @override
+  String get celebrateTotalXp => 'कुल XP';
+
+  @override
+  String get celebrateNextRank => 'अगली रैंक';
+
+  @override
+  String get celebrateTopRank => 'सबसे ऊँची रैंक मिल गई';
+
+  @override
+  String get celebrateContinue => 'आगे बढ़ें';
+
+  @override
+  String get celebrateSkip => 'छोड़ें';
+
+  @override
+  String celebrateLevelUpAnnouncement(int level) {
+    return 'लेवल अप! आपने लेवल $level पा लिया।';
+  }
+
+  @override
+  String celebrateRankUpAnnouncement(String rank) {
+    return 'रैंक अप! अब आप $rank हैं।';
+  }
+
+  @override
+  String get todayQuestMealHint => 'कोई भी खाना या नाश्ता';
+
+  @override
+  String get todayQuestMoveHint => 'टहलना भी गिना जाता है';
+
+  @override
+  String get todayQuestSpendHint => 'जो भी खर्च किया या कमाया';
+
+  @override
+  String get todayAttrSetUp => 'सेट करें';
+
+  @override
+  String get todayAttrStartOne => 'शुरू करें';
 }

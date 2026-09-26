@@ -53,12 +53,17 @@ Firebase project: `leveling-solo-2685a` (one project for DEV, UAT and PROD; ever
       `firebase crashlytics:symbols:upload --app=1:900943292419:android:3977f78fbcacc311400636 build/symbols/prod`
       Keep `build/symbols/prod` for each released version.
 - [ ] Smoke-test the release build on a real device:
-  - first launch in airplane mode reaches the dashboard as a guest;
+  - first launch in airplane mode shows the welcome flow, then Today, as a guest; an existing user with data goes straight to Today;
   - a reminder set two minutes ahead arrives at local time, including after a reboot;
   - the notification permission is only asked when a reminder is set;
   - Google sign-in works, and a guest's data is kept after signing in;
   - sign out, then sign in again: data comes back;
-  - delete account removes the account (check Firebase Console).
+  - delete account removes the account (check Firebase Console);
+  - a level-up shows the level-up sheet once, and a rank-up shows the full celebration; neither replays after a restart or on a second device;
+  - Pip's Grove, Pip Hop and Breathe run smoothly, pause and resume, and the grove's rewarded plays follow finished daily quests (up to 3);
+  - with Sound on, effects play (the first one too) and stay quiet with Sound off; haptics follow their switch;
+  - with the system's reduce-motion setting on, celebrations and games use their calm fallbacks;
+  - two devices on one account: a purchase or rewarded play made offline on both settles to the same motes balance after syncing.
 - [ ] Upload `build/app/outputs/bundle/release/app-release.aab` to the internal testing track, then promote.
 - [ ] Web: `powershell scripts/flutter_env.ps1 -Action web -AppEnv PROD -Mode release`, then `firebase deploy --only hosting`.
 

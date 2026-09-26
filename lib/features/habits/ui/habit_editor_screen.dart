@@ -4,15 +4,19 @@ import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/app_choice_chip.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/notification_permission.dart';
+import '../../../shared/widgets/pixel_art.dart';
 import '../data/habit.dart';
 import '../domain/habit_framework.dart';
 import '../state/habits_controller.dart';
+import 'habit_glyphs.dart';
 import 'habit_labels.dart';
 
 enum _ScheduleKind { daily, timesPerWeek, weekdays }
@@ -155,25 +159,23 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
     final levelInfo = HabitFramework.forLevel(_level);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _isEditing ? l10n.habitsEditorTitleEdit : l10n.habitsEditorTitleNew,
-        ),
+      appBar: CustomAppBar(
+        title: _isEditing
+            ? l10n.habitsEditorTitleEdit
+            : l10n.habitsEditorTitleNew,
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.sm,
-            AppSpacing.lg,
-            96,
-          ),
+          padding: const EdgeInsets.fromLTRB(20, AppSpacing.sm, 20, 32),
           children: [
             TextFormField(
               controller: _name,
+              textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 labelText: l10n.habitsNameLabel,
                 hintText: l10n.habitsNameHint,
@@ -182,41 +184,39 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
                   ? l10n.habitsNameRequired
                   : null,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.xl),
             FieldLabel(l10n.habitsCategoryLabel),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
               children: [
                 for (final c in HabitCategory.values)
-                  ChoiceChip(
-                    label: Text(c.title),
-                    avatar: Icon(
-                      c.icon,
-                      size: 18,
-                      color: _category == c ? Colors.white : c.color,
-                    ),
+                  _CategoryChip(
+                    category: c,
                     selected: _category == c,
-                    onSelected: (_) => setState(() => _category = c),
+                    onSelected: () => setState(() => _category = c),
                   ),
               ],
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.xl),
             FieldLabel(l10n.habitsScheduleLabel),
             const SizedBox(height: AppSpacing.sm),
             SegmentedButton<_ScheduleKind>(
+              showSelectedIcon: false,
+              expandedInsets: EdgeInsets.zero,
               segments: [
                 ButtonSegment(
                   value: _ScheduleKind.daily,
-                  label: Text(l10n.habitsScheduleDaily),
+                  label: _SegmentLabel(l10n.habitsScheduleDaily),
                 ),
                 ButtonSegment(
                   value: _ScheduleKind.timesPerWeek,
-                  label: Text(l10n.habitsSchedulePerWeek),
+                  label: _SegmentLabel(l10n.habitsSchedulePerWeek),
                 ),
                 ButtonSegment(
                   value: _ScheduleKind.weekdays,
-                  label: Text(l10n.habitsScheduleWeekdays),
+                  label: _SegmentLabel(l10n.habitsScheduleWeekdays),
                 ),
               ],
               selected: {_scheduleKind},
@@ -228,16 +228,20 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
               Row(
                 children: [
                   IconButton(
+                    tooltip: l10n.habitsFewerTimesPerWeek,
                     onPressed: _timesPerWeek > 1
                         ? () => setState(() => _timesPerWeek--)
                         : null,
                     icon: const Icon(Icons.remove_circle_outline_rounded),
                   ),
-                  Text(
-                    l10n.habitsTimesPerWeek(_timesPerWeek),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  Flexible(
+                    child: Text(
+                      l10n.habitsTimesPerWeek(_timesPerWeek),
+                      style: context.textStyles.stat,
+                    ),
                   ),
                   IconButton(
+                    tooltip: l10n.habitsMoreTimesPerWeek,
                     onPressed: _timesPerWeek < 6
                         ? () => setState(() => _timesPerWeek++)
                         : null,
@@ -245,16 +249,17 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
                   ),
                 ],
               ),
-            if (_scheduleKind == _ScheduleKind.weekdays)
+            if (_scheduleKind == _ScheduleKind.weekdays) ...[
               Wrap(
                 spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
                 children: [
                   for (final weekday in isoWeekdays)
-                    FilterChip(
-                      label: Text(weekdayShortName(weekday)),
+                    AppChoiceChip(
+                      label: weekdayShortName(weekday),
                       selected: _weekdays.contains(weekday),
-                      onSelected: (selected) => setState(() {
-                        if (selected) {
+                      onSelected: () => setState(() {
+                        if (!_weekdays.contains(weekday)) {
                           _weekdays.add(weekday);
                         } else if (_weekdays.length > 1) {
                           _weekdays.remove(weekday);
@@ -263,67 +268,62 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
                     ),
                 ],
               ),
+              const SizedBox(height: AppSpacing.sm),
+            ],
             Text(
               levelUpRequirement(
                 _schedule,
                 HabitRules.periodsRequired(_schedule, _level),
               ),
-              style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+              style: text.bodySmall!.copyWith(fontSize: 12, color: t.muted),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.xl),
             GlassCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     l10n.habitsLevelWithTitle(_level, levelInfo.title),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: text.titleSmall,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     levelInfo.goal,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13,
-                    ),
+                    style: text.bodySmall!.copyWith(color: t.text2),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     levelInfo.activity,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13,
-                    ),
+                    style: text.bodySmall!.copyWith(color: t.text2),
                   ),
                   if (!_isEditing) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Text(
                       l10n.habitsStartsAtLevelOne,
-                      style: const TextStyle(
-                        color: AppColors.textMuted,
+                      style: text.bodySmall!.copyWith(
                         fontSize: 12,
+                        color: t.muted,
                       ),
                     ),
                   ],
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.lg),
-            FieldLabel(l10n.habitsTargetMinutesLabel),
-            Slider(
-              value: _targetMinutes.toDouble().clamp(1, 60),
+            const SizedBox(height: AppSpacing.xl),
+            TargetSlider(
+              label: l10n.habitsTargetMinutesLabel,
+              value: _targetMinutes.toDouble(),
               min: 1,
               max: 60,
-              divisions: 59,
-              label: l10n.commonMinutes(_targetMinutes),
+              step: 1,
+              format: (v) => l10n.commonMinutes(v.round()),
+              color: t.mana,
               onChanged: (v) => setState(() => _targetMinutes = v.round()),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             TextFormField(
               controller: _anchor,
+              textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 labelText: l10n.habitsAnchorLabel,
                 hintText: l10n.habitsAnchorHint,
@@ -333,6 +333,7 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
               const SizedBox(height: AppSpacing.lg),
               TextFormField(
                 controller: _ifThen,
+                textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
                   labelText: l10n.habitsIfThenLabel,
                   hintText: l10n.habitsIfThenHint,
@@ -345,27 +346,34 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
               const SizedBox(height: AppSpacing.lg),
               GlassCard(
                 onTap: _pickReminder,
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.notifications_active_rounded,
-                      color: AppColors.primaryBright,
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Text(
-                        _reminder == null
-                            ? l10n.habitsAddReminder
-                            : l10n.habitsReminderAt(_reminder!.format(context)),
+                padding: const EdgeInsetsDirectional.only(
+                  start: AppSpacing.lg,
+                  end: AppSpacing.xs,
+                ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 56),
+                  child: Row(
+                    children: [
+                      Icon(Icons.notifications_active_rounded, color: t.mana),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Text(
+                          _reminder == null
+                              ? l10n.habitsAddReminder
+                              : l10n.habitsReminderAt(
+                                  _reminder!.format(context),
+                                ),
+                          style: text.bodyMedium,
+                        ),
                       ),
-                    ),
-                    if (_reminder != null)
-                      IconButton(
-                        tooltip: l10n.habitsRemoveReminder,
-                        icon: const Icon(Icons.close_rounded),
-                        onPressed: () => setState(() => _reminder = null),
-                      ),
-                  ],
+                      if (_reminder != null)
+                        IconButton(
+                          tooltip: l10n.habitsRemoveReminder,
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: () => setState(() => _reminder = null),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -377,6 +385,91 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A segment label that ellipsizes instead of overflowing at large text
+/// sizes.
+class _SegmentLabel extends StatelessWidget {
+  const _SegmentLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, softWrap: false);
+}
+
+/// A category choice: its pixel icon and name. Selected, it takes the
+/// category colour (tinted fill, a coloured edge and a tick) and bold text.
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({
+    required this.category,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final HabitCategory category;
+  final bool selected;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final color = category.colorIn(t);
+    final shape = StadiumBorder(
+      side: BorderSide(color: selected ? color : t.raised, width: 1.5),
+    );
+    return MergeSemantics(
+      child: Semantics(
+        selected: selected,
+        button: true,
+        inMutuallyExclusiveGroup: true,
+        child: Material(
+          color: selected
+              ? Color.alphaBlend(
+                  color.withValues(alpha: t.isNight ? 0.16 : 0.12),
+                  t.surface,
+                )
+              : t.raised,
+          shape: shape,
+          child: InkWell(
+            customBorder: shape,
+            onTap: onSelected,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 12, end: 14),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    PixelIcon(category.glyph, color: color),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        category.title,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                          fontSize: 13,
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: selected ? t.text : t.text2,
+                        ),
+                      ),
+                    ),
+                    if (selected) ...[
+                      const SizedBox(width: 6),
+                      Icon(Icons.check_rounded, size: 16, color: color),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

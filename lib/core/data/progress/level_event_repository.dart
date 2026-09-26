@@ -80,6 +80,29 @@ class LevelEventRepository implements SyncableRepository, XpSourceProvider {
     return {for (final event in events) event.date};
   }
 
+  /// Undoes [deleteForSubject]: revives the subject's tombstoned events (only
+  /// those deleted at exactly [deletedAt] when given) and returns the dates
+  /// whose XP must be re-derived.
+  Future<Set<LocalDate>> restoreForSubject(
+    LevelDomain domain,
+    String subjectUid, {
+    String? deletedAt,
+    required String nowIso,
+  }) async {
+    final tombstones = await _events.deleted(
+      _appDb.db,
+      where: [
+        'domain = ${sqlString(domain.name)}',
+        'subject_uid = ${sqlString(subjectUid)}',
+        if (deletedAt != null) 'deleted_at = ${sqlString(deletedAt)}',
+      ].join(' AND '),
+    );
+    return {
+      for (final event in tombstones)
+        ...await _events.restoreXpDates(_appDb.db, event.uid, nowIso),
+    };
+  }
+
   @override
   Future<List<XpSource>> xpSourcesOn(LocalDate date) async => [
     for (final event in await _events.live(

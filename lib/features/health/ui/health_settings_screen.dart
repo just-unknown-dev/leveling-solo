@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
-import '../../../shared/widgets/form_widgets.dart';
+import '../../../shared/widgets/pixel_art.dart';
 import '../state/health_controller.dart';
+import 'widgets/health_widgets.dart';
 
-/// Set the daily calorie and protein targets used by the nutrition rings.
+/// Set the daily calorie and protein targets used by the nutrition panel.
 class HealthSettingsScreen extends StatefulWidget {
   const HealthSettingsScreen({super.key});
 
@@ -17,10 +18,23 @@ class HealthSettingsScreen extends StatefulWidget {
 }
 
 class _HealthSettingsScreenState extends State<HealthSettingsScreen> {
+  static const int _minCalories = 1200;
+  static const int _maxCalories = 4000;
+  static const int _calorieStep = 50;
+  static const int _minProtein = 40;
+  static const int _maxProtein = 250;
+  static const int _proteinStep = 5;
+
   final HealthController _controller = JustDi.get<HealthController>();
 
-  late int _calories = _controller.calorieTarget.value;
-  late int _protein = _controller.proteinTarget.value;
+  late int _calories = _controller.calorieTarget.value.clamp(
+    _minCalories,
+    _maxCalories,
+  );
+  late int _protein = _controller.proteinTarget.value.clamp(
+    _minProtein,
+    _maxProtein,
+  );
 
   Future<void> _save() async {
     await _controller.setTargets(calories: _calories, protein: _protein);
@@ -30,34 +44,51 @@ class _HealthSettingsScreenState extends State<HealthSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final t = context.tokens;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.healthDailyTargets)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+      body: Column(
         children: [
-          TargetSlider(
-            label: l10n.healthDailyCalories,
-            value: _calories.toDouble(),
-            min: 1200,
-            max: 4000,
-            step: 50,
-            format: (v) => l10n.commonKcal(v.round()),
-            color: AppColors.health,
-            onChanged: (v) => setState(() => _calories = v.round()),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.md,
+                AppSpacing.lg,
+                AppSpacing.xl,
+              ),
+              children: [
+                TargetStepper(
+                  label: l10n.healthDailyCalories,
+                  value: _calories,
+                  min: _minCalories,
+                  max: _maxCalories,
+                  step: _calorieStep,
+                  format: l10n.commonKcal,
+                  color: t.areaHealth,
+                  glyph: PixelGlyph.heart,
+                  onChanged: (v) => setState(() => _calories = v),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                TargetStepper(
+                  label: l10n.healthDailyProtein,
+                  value: _protein,
+                  min: _minProtein,
+                  max: _maxProtein,
+                  step: _proteinStep,
+                  format: l10n.commonGrams,
+                  glyph: PixelGlyph.bolt,
+                  onChanged: (v) => setState(() => _protein = v),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: AppSpacing.xl),
-          TargetSlider(
-            label: l10n.healthDailyProtein,
-            value: _protein.toDouble(),
-            min: 40,
-            max: 250,
-            step: 5,
-            format: (v) => l10n.commonGrams(v.round()),
-            color: AppColors.secondary,
-            onChanged: (v) => setState(() => _protein = v.round()),
+          HealthBottomBar(
+            child: FilledButton(
+              onPressed: _save,
+              child: Text(l10n.healthSaveTargets),
+            ),
           ),
-          const SizedBox(height: AppSpacing.xxl),
-          FilledButton(onPressed: _save, child: Text(l10n.healthSaveTargets)),
         ],
       ),
     );

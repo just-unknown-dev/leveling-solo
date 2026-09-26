@@ -26,9 +26,16 @@ jobs:
 
       - run: flutter pub get
       - run: flutter gen-l10n
+      - name: Translations are complete
+        run: |
+          for lang in de fr hi ja ko pt sv zh; do
+            python3 tool/l10n_check.py "$lang"
+          done
       - run: flutter analyze
       - name: Privacy page matches the policy
         run: dart run tool/generate_privacy_html.dart --check
+      - name: Sound effects match the generator
+        run: dart run tool/generate_sfx.dart --check
       - run: flutter test
       - name: Game rules (VM + Chrome)
         working-directory: packages/leveling_core

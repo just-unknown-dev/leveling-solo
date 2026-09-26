@@ -1,19 +1,35 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
+import '../../../app/router/routes.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
+import '../../../core/game/haptics_service.dart';
+import '../../../core/game/sfx_service.dart';
 import '../../../l10n/l10n.dart';
-import '../../../shared/widgets/glass_card.dart';
+import '../../../shared/widgets/confirm_dialog.dart';
+import '../../../shared/widgets/form_widgets.dart';
+import '../../../shared/widgets/game_tile.dart';
+import '../../../shared/widgets/hud_label.dart';
+import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/status_panel.dart';
+import '../../../shared/widgets/undo_snackbar.dart';
 import '../data/quest.dart';
 import '../data/quest_milestone.dart';
 import '../state/custom_controller.dart';
+import 'quest_widgets.dart';
 
-/// Detail screen for one custom quest: the current level's milestones, the
-/// level-up / completion action and the history of earlier levels.
+enum _QuestAction { archive, unarchive, delete }
+
+enum _MilestoneAction { rename, delete }
+
+/// One quest: its level and the level-up action, the current level's
+/// milestones and the history of earlier levels.
 class QuestDetailScreen extends StatefulWidget {
   const QuestDetailScreen({super.key, required this.questUid});
 
@@ -25,7 +41,12 @@ class QuestDetailScreen extends StatefulWidget {
 
 class _QuestDetailScreenState extends State<QuestDetailScreen> {
   final CustomController _controller = JustDi.get<CustomController>();
+  final HapticsService _haptics = JustDi.get<HapticsService>();
+  final SfxService _sfx = JustDi.get<SfxService>();
   final TextEditingController _newMilestone = TextEditingController();
+
+  /// The quest being deleted: still shown while the page closes.
+  Quest? _deleted;
 
   @override
   void dispose() {
@@ -33,7 +54,85 @@ class _QuestDetailScreenState extends State<QuestDetailScreen> {
     super.dispose();
   }
 
-  Future<void> _showRenameMilestoneDialog(QuestMilestone milestone) async {
+  void _close() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.quests);
+    }
+  }
+
+  void _toast(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _toggle(QuestMilestone milestone) async {
+    if (milestone.completed) {
+      _haptics.selection();
+    } else {
+      _haptics.light();
+      unawaited(_sfx.play(Sfx.questDone));
+    }
+    await _controller.toggleMilestone(milestone);
+  }
+
+  Future<void> _levelUp(Quest quest) async {
+    _haptics.medium();
+    await _controller.levelUpQuest(quest);
+    if (!mounted) return;
+    _toast(context.l10n.questsLevelUpToast(quest.level + 1));
+  }
+
+  Future<void> _complete(Quest quest) async {
+    _haptics.medium();
+    unawaited(_sfx.play(Sfx.questDone));
+    await _controller.completeQuest(quest);
+    if (!mounted) return;
+    _toast(context.l10n.questsCompleteToast);
+  }
+
+  Future<void> _onQuestAction(Quest quest, _QuestAction action) async {
+    switch (action) {
+      case _QuestAction.archive:
+        await _controller.archiveQuest(quest);
+        if (!mounted) return;
+        showUndoSnackBar(
+          context,
+          message: context.l10n.questsArchivedToast,
+          onUndo: () => _controller.unarchiveQuest(quest),
+        );
+        _close();
+      case _QuestAction.unarchive:
+        await _controller.unarchiveQuest(quest);
+      case _QuestAction.delete:
+        await _deleteQuest(quest);
+    }
+  }
+
+  Future<void> _deleteQuest(Quest quest) async {
+    final l10n = context.l10n;
+    final confirmed = await confirmDialog(
+      context,
+      title: l10n.questsDeleteDialogTitle,
+      body: l10n.questsDeleteDialogBody(quest.title),
+      confirmLabel: l10n.commonDelete,
+      destructive: true,
+    );
+    if (!confirmed || !mounted) return;
+    _deleted = quest;
+    await _controller.deleteQuest(quest);
+    if (!mounted) return;
+    showUndoSnackBar(
+      context,
+      message: l10n.questsDeletedToast,
+      onUndo: () => _controller.restoreQuest(quest.uid),
+    );
+    _close();
+  }
+
+  Future<void> _renameMilestone(QuestMilestone milestone) async {
     final renamed = await showDialog<String>(
       context: context,
       builder: (context) => _RenameMilestoneDialog(initial: milestone.title),
@@ -42,28 +141,14 @@ class _QuestDetailScreenState extends State<QuestDetailScreen> {
     await _controller.renameMilestone(milestone, renamed);
   }
 
-  Future<void> _confirmDeleteQuest(Quest quest) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.questsDeleteDialogTitle),
-        content: Text(context.l10n.questsDeleteDialogBody(quest.title)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.commonDelete),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    await _controller.deleteQuest(quest);
+  Future<void> _deleteMilestone(QuestMilestone milestone) async {
+    await _controller.deleteMilestone(milestone);
     if (!mounted) return;
-    context.pop();
+    showUndoSnackBar(
+      context,
+      message: context.l10n.questsMilestoneDeletedToast,
+      onUndo: () => _controller.restoreMilestone(milestone),
+    );
   }
 
   Future<void> _addMilestone(Quest quest) async {
@@ -73,309 +158,454 @@ class _QuestDetailScreenState extends State<QuestDetailScreen> {
     _newMilestone.clear();
   }
 
-  void _toast(String message) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.questsDetailTitle)),
-      body: SignalConsumer(
-        signals: [
-          _controller.activeQuests,
-          _controller.archivedQuests,
-          _controller.milestonesByQuest,
-        ],
-        builder: (context, _) {
-          final quest = _controller.questByUid(widget.questUid);
-          if (quest == null) {
-            return Center(child: Text(l10n.questsNotFound));
-          }
-          final milestones = _controller.currentMilestones(quest);
-          final past = _controller.pastMilestones(quest);
-          final editable = _controller.isEditable(quest);
-          return ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            children: [
-              _HeaderCard(
-                quest: quest,
-                controller: _controller,
-                onLevelUp: () async {
-                  await _controller.levelUpQuest(quest);
-                  _toast(l10n.questsLevelUpToast(quest.level + 1));
-                },
-                onComplete: () async {
-                  await _controller.completeQuest(quest);
-                  _toast(l10n.questsCompleteToast);
-                },
-                onDelete: () => _confirmDeleteQuest(quest),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                l10n.questsLevelMilestonesHeader(quest.level),
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              if (editable) ...[
-                TextField(
-                  controller: _newMilestone,
-                  onSubmitted: (_) => _addMilestone(quest),
-                  decoration: InputDecoration(
-                    labelText: l10n.questsAddMilestoneLabel,
-                    suffixIcon: IconButton(
-                      onPressed: () => _addMilestone(quest),
-                      icon: const Icon(Icons.add_rounded),
+    return SignalConsumer(
+      signals: [
+        _controller.activeQuests,
+        _controller.archivedQuests,
+        _controller.milestonesByQuest,
+      ],
+      builder: (context, _) {
+        final quest = _controller.questByUid(widget.questUid) ?? _deleted;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(l10n.questsDetailTitle),
+            actions: quest == null || _deleted != null
+                ? null
+                : [
+                    IconButton(
+                      tooltip: l10n.commonEdit,
+                      onPressed: () =>
+                          context.push(Routes.questEdit(quest.uid)),
+                      icon: const Icon(Icons.edit_outlined),
                     ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-              ],
-              if (milestones.isEmpty)
-                Text(
-                  l10n.questsNoMilestonesHint,
-                  style: const TextStyle(color: AppColors.textMuted),
-                )
-              else
-                ...milestones.map(
-                  (milestone) => Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: _MilestoneTile(
-                      milestone: milestone,
-                      onToggle: editable
-                          ? () => _controller.toggleMilestone(milestone)
-                          : null,
-                      onEdit: editable
-                          ? () => _showRenameMilestoneDialog(milestone)
-                          : null,
-                      onDelete: editable
-                          ? () => _controller.deleteMilestone(milestone)
-                          : null,
-                    ),
-                  ),
-                ),
-              if (past.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.xl),
-                Text(
-                  l10n.questsEarlierLevelsHeader,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                for (final milestone in past)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.check_circle_rounded,
-                          size: 16,
-                          color: AppColors.textMuted,
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            l10n.questsPastMilestone(
-                              milestone.level,
-                              milestone.title,
+                    PopupMenuButton<_QuestAction>(
+                      tooltip: l10n.questsQuestMenuTooltip,
+                      icon: const Icon(Icons.more_vert_rounded),
+                      onSelected: (action) => _onQuestAction(quest, action),
+                      itemBuilder: (context) => [
+                        if (quest.archived)
+                          PopupMenuItem(
+                            value: _QuestAction.unarchive,
+                            child: _MenuRow(
+                              icon: Icons.unarchive_outlined,
+                              label: l10n.questsUnarchiveQuestButton,
                             ),
-                            style: const TextStyle(color: AppColors.textMuted),
+                          )
+                        else
+                          PopupMenuItem(
+                            value: _QuestAction.archive,
+                            child: _MenuRow(
+                              icon: Icons.archive_outlined,
+                              label: l10n.questsArchiveQuestButton,
+                            ),
+                          ),
+                        PopupMenuItem(
+                          value: _QuestAction.delete,
+                          child: _MenuRow(
+                            icon: Icons.delete_outline_rounded,
+                            label: l10n.questsDeleteQuestButton,
+                            color: context.tokens.danger,
                           ),
                         ),
                       ],
                     ),
+                    const SizedBox(width: AppSpacing.xs),
+                  ],
+          ),
+          body: quest == null
+              ? Center(child: MutedHint(l10n.questsNotFound))
+              : _body(context, quest),
+        );
+      },
+    );
+  }
+
+  Widget _body(BuildContext context, Quest quest) {
+    final l10n = context.l10n;
+    final t = context.tokens;
+    final milestones = _controller.currentMilestones(quest);
+    final past = _controller.pastMilestones(quest);
+    final editable = _deleted == null && _controller.isEditable(quest);
+    final done = _controller.completedAtCurrentLevel(quest);
+    final accent = quest.archived ? t.muted : t.areaQuests;
+    // The next thing to do: the first open milestone.
+    final next = editable
+        ? milestones.where((m) => !m.completed).firstOrNull
+        : null;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, AppSpacing.sm, 20, 40),
+      children: [
+        _Header(
+          quest: quest,
+          controller: _controller,
+          onLevelUp: () => _levelUp(quest),
+          onComplete: () => _complete(quest),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        Row(
+          children: [
+            Expanded(
+              child: HudLabel(
+                l10n.questsLevelMilestonesHeader(quest.level),
+                color: accent,
+              ),
+            ),
+            if (milestones.isNotEmpty)
+              Text(
+                l10n.questsCardMilestones(done, milestones.length),
+                style: context.textStyles.stat.copyWith(
+                  fontSize: 12,
+                  color: t.muted,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        if (milestones.isEmpty) MutedHint(l10n.questsNoMilestonesYet),
+        for (final milestone in milestones)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: _MilestoneTile(
+              milestone: milestone,
+              color: accent,
+              isNext: milestone.uid == next?.uid,
+              onToggle: editable ? () => _toggle(milestone) : null,
+              onRename: editable ? () => _renameMilestone(milestone) : null,
+              onDelete: editable ? () => _deleteMilestone(milestone) : null,
+            ),
+          ),
+        if (editable) ...[
+          const SizedBox(height: AppSpacing.xs),
+          if (_controller.canAddMilestone(quest))
+            TextField(
+              controller: _newMilestone,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _addMilestone(quest),
+              decoration: InputDecoration(
+                labelText: l10n.questsAddMilestoneLabel,
+                suffixIcon: IconButton(
+                  tooltip: l10n.questsAddMilestoneLabel,
+                  onPressed: () => _addMilestone(quest),
+                  icon: const Icon(Icons.add_rounded),
+                ),
+              ),
+            )
+          else
+            MutedHint(
+              l10n.questsMilestoneLimitHint(
+                CustomController.maxMilestonesPerLevel,
+              ),
+            ),
+        ],
+        if (past.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xl),
+          HudLabel(l10n.questsEarlierLevelsHeader),
+          const SizedBox(height: 10),
+          for (final milestone in past)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: PixelIcon(PixelGlyph.tick, color: t.muted),
                   ),
-              ],
-            ],
-          );
-        },
-      ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.questsPastMilestone(
+                        milestone.level,
+                        milestone.title,
+                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium!.copyWith(color: t.muted),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ],
     );
   }
 }
 
-class _HeaderCard extends StatelessWidget {
-  const _HeaderCard({
+class _Header extends StatelessWidget {
+  const _Header({
     required this.quest,
     required this.controller,
     required this.onLevelUp,
     required this.onComplete,
-    required this.onDelete,
   });
 
   final Quest quest;
   final CustomController controller;
   final VoidCallback onLevelUp;
   final VoidCallback onComplete;
-  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final atMax = quest.level >= QuestRules.maxLevel;
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
+    final styles = context.textStyles;
+    const maxLevel = QuestRules.maxLevel;
+    final atMax = quest.level >= maxLevel;
     final String requirement;
     if (quest.isCompleted) {
       requirement = l10n.questsCompletedOn(quest.completedOn!.toDateTime());
+    } else if (quest.archived) {
+      requirement = l10n.questsArchivedNote;
     } else if (atMax) {
       requirement = l10n.questsFinalLevelRequirement;
     } else {
       requirement = l10n.questsLevelRequirement(quest.level, quest.level + 1);
     }
 
-    return GlassCard(
-      padding: const EdgeInsets.all(AppSpacing.xl),
+    final Widget action;
+    if (atMax) {
+      action = FilledButton.icon(
+        onPressed: controller.canComplete(quest) ? onComplete : null,
+        icon: const Icon(Icons.emoji_events_outlined),
+        label: Text(
+          quest.isCompleted
+              ? l10n.questsCompletedButton
+              : l10n.questsCompleteQuestButton,
+        ),
+      );
+    } else {
+      action = FilledButton.icon(
+        onPressed: controller.canLevelUp(quest) ? onLevelUp : null,
+        icon: const Icon(Icons.arrow_upward_rounded),
+        label: Text(l10n.questsLevelUpButton),
+      );
+    }
+
+    final accent = quest.archived ? t.muted : t.areaQuests;
+    return StatusPanel(
+      accent: accent,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            quest.title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l10n.questsLevelOfMax(quest.level, QuestRules.maxLevel),
-            style: const TextStyle(
-              color: AppColors.custom,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (quest.description.trim().isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              quest.description,
-              style: const TextStyle(color: AppColors.textSecondary),
-            ),
-          ],
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            requirement,
-            style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
-          ),
-          const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
-              Expanded(
-                child: atMax
-                    ? FilledButton.icon(
-                        onPressed: controller.canComplete(quest)
-                            ? onComplete
-                            : null,
-                        icon: const Icon(Icons.emoji_events_rounded),
-                        label: Text(
-                          quest.isCompleted
-                              ? l10n.questsCompletedButton
-                              : l10n.questsCompleteQuestButton,
-                        ),
-                      )
-                    : FilledButton.icon(
-                        onPressed: controller.canLevelUp(quest)
-                            ? onLevelUp
-                            : null,
-                        icon: const Icon(Icons.arrow_upward_rounded),
-                        label: Text(l10n.questsLevelUpButton),
-                      ),
+              AreaIconTile(
+                glyph: quest.isCompleted ? PixelGlyph.star : PixelGlyph.flag,
+                color: accent,
+                size: 44,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => context.push('/custom/${quest.uid}/edit'),
-                  icon: const Icon(Icons.edit_outlined),
-                  label: Text(l10n.commonEdit),
+                child: Semantics(
+                  header: true,
+                  child: Text(quest.title, style: text.headlineSmall),
+                ),
+              ),
+            ],
+          ),
+          if (quest.description.trim().isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              quest.description,
+              style: text.bodyMedium!.copyWith(color: t.text2),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.lg),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Semantics(
+                label: l10n.questsLevelOfMax(quest.level, maxLevel),
+                excludeSemantics: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    HudLabel(l10n.questsLevelLabel, color: accent),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text.rich(
+                      TextSpan(
+                        text: '${quest.level}',
+                        style: styles.statLarge,
+                        children: [
+                          TextSpan(
+                            text: '/$maxLevel',
+                            style: styles.stat.copyWith(color: t.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: QuestSegments(
+                    total: maxLevel,
+                    done: quest.isCompleted ? maxLevel : quest.level,
+                    color: accent,
+                    height: 7,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          OutlinedButton.icon(
-            onPressed: () => quest.archived
-                ? controller.restoreQuest(quest)
-                : controller.archiveQuest(quest),
-            icon: Icon(
-              quest.archived
-                  ? Icons.unarchive_outlined
-                  : Icons.archive_outlined,
-            ),
-            label: Text(
-              quest.archived
-                  ? l10n.questsRestoreQuestButton
-                  : l10n.questsArchiveQuestButton,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          OutlinedButton.icon(
-            onPressed: onDelete,
-            icon: const Icon(Icons.delete_outline_rounded),
-            label: Text(l10n.questsDeleteQuestButton),
-          ),
+          Text(requirement, style: text.bodySmall!.copyWith(color: t.muted)),
+          const SizedBox(height: AppSpacing.lg),
+          action,
         ],
       ),
     );
   }
 }
 
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({required this.icon, required this.label, this.color});
+
+  final IconData icon;
+  final String label;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = color ?? context.tokens.text;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 20, color: fg),
+        const SizedBox(width: AppSpacing.md),
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: fg),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One milestone as a tile: a round check in the Quests colour and its
+/// title, with a menu to rename or delete it. Done it turns quieter;
+/// [isNext] lifts the first open one.
 class _MilestoneTile extends StatelessWidget {
   const _MilestoneTile({
     required this.milestone,
+    required this.color,
+    required this.isNext,
     required this.onToggle,
-    required this.onEdit,
+    required this.onRename,
     required this.onDelete,
   });
 
   final QuestMilestone milestone;
+  final Color color;
+  final bool isNext;
   final VoidCallback? onToggle;
-  final VoidCallback? onEdit;
+  final VoidCallback? onRename;
   final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
-      ),
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final done = milestone.completed;
+    final toggle = onToggle;
+
+    return GameTile(
+      state: done
+          ? GameTileState.done
+          : (isNext ? GameTileState.active : GameTileState.plain),
+      accent: color,
+      padding: const EdgeInsetsDirectional.fromSTEB(2, 2, 0, 2),
       child: Row(
         children: [
-          Checkbox(
-            value: milestone.completed,
-            activeColor: AppColors.custom,
-            onChanged: onToggle == null ? null : (_) => onToggle!(),
-          ),
           Expanded(
-            child: Text(
-              milestone.title,
-              style: TextStyle(
-                color: milestone.completed
-                    ? AppColors.textSecondary
-                    : AppColors.textPrimary,
-                decoration: milestone.completed
-                    ? TextDecoration.lineThrough
-                    : TextDecoration.none,
-                fontWeight: FontWeight.w700,
+            // One checkbox for screen readers: the title, checked or not.
+            child: MergeSemantics(
+              child: Semantics(
+                checked: done,
+                enabled: toggle != null,
+                child: InkWell(
+                  onTap: toggle,
+                  borderRadius: BorderRadius.circular(GameTile.radius - 2),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 52),
+                    child: Row(
+                      children: [
+                        ExcludeSemantics(
+                          child: GameCheckButton(
+                            done: done,
+                            color: color,
+                            semanticLabel: milestone.title,
+                            onPressed: toggle,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Text(
+                              milestone.title,
+                              style: Theme.of(context).textTheme.bodyMedium!
+                                  .copyWith(
+                                    fontWeight: done
+                                        ? FontWeight.w500
+                                        : FontWeight.w600,
+                                    color: done ? t.text2 : t.text,
+                                  ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
-          IconButton(
-            onPressed: onEdit,
-            icon: const Icon(Icons.edit_outlined, color: AppColors.textMuted),
-          ),
-          IconButton(
-            onPressed: onDelete,
-            icon: const Icon(
-              Icons.delete_outline_rounded,
-              color: AppColors.textMuted,
-            ),
-          ),
+          if (onRename != null || onDelete != null)
+            PopupMenuButton<_MilestoneAction>(
+              tooltip: l10n.questsMilestoneMenuTooltip,
+              icon: Icon(Icons.more_vert_rounded, color: t.muted),
+              onSelected: (action) {
+                switch (action) {
+                  case _MilestoneAction.rename:
+                    onRename?.call();
+                  case _MilestoneAction.delete:
+                    onDelete?.call();
+                }
+              },
+              itemBuilder: (context) => [
+                if (onRename != null)
+                  PopupMenuItem(
+                    value: _MilestoneAction.rename,
+                    child: _MenuRow(
+                      icon: Icons.edit_outlined,
+                      label: l10n.questsRenameMilestoneAction,
+                    ),
+                  ),
+                if (onDelete != null)
+                  PopupMenuItem(
+                    value: _MilestoneAction.delete,
+                    child: _MenuRow(
+                      icon: Icons.delete_outline_rounded,
+                      label: l10n.commonDelete,
+                      color: t.danger,
+                    ),
+                  ),
+              ],
+            )
+          else
+            const SizedBox(width: AppSpacing.md),
         ],
       ),
     );
@@ -412,6 +642,8 @@ class _RenameMilestoneDialogState extends State<_RenameMilestoneDialog> {
       content: TextField(
         controller: _title,
         autofocus: true,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (value) => Navigator.of(context).pop(value),
         decoration: InputDecoration(labelText: l10n.questsMilestoneTitleLabel),
       ),
       actions: [

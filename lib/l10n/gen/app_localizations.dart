@@ -148,29 +148,11 @@ abstract class AppLocalizations {
   /// **'Add'**
   String get commonAdd;
 
-  /// No description provided for @commonDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get commonDone;
-
   /// No description provided for @commonClose.
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get commonClose;
-
-  /// No description provided for @commonRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get commonRetry;
-
-  /// No description provided for @commonConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm'**
-  String get commonConfirm;
 
   /// No description provided for @commonNotNow.
   ///
@@ -201,12 +183,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Level {level}'**
   String commonLevel(int level);
-
-  /// Compact level label, e.g. Lv3
-  ///
-  /// In en, this message translates to:
-  /// **'Lv{level}'**
-  String commonLevelShort(int level);
 
   /// No description provided for @commonXp.
   ///
@@ -249,336 +225,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get commonSomethingWrong;
-
-  /// Home dashboard section heading above the four task columns (Habits, Health, Finances, Custom). A lane is one life area the user levels up.
-  ///
-  /// In en, this message translates to:
-  /// **'Focus lanes'**
-  String get dashboardFocusLanesTitle;
-
-  /// Explanation below the 'Focus lanes' heading on the home dashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the area that needs attention today and keep the rest moving in parallel.'**
-  String get dashboardFocusLanesSubtitle;
-
-  /// Greeting at the top of the home dashboard. {name} is the user's display name, or the default name 'Hero'.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome back, {name}'**
-  String dashboardWelcomeBack(String name);
-
-  /// Name used to address the user on the home dashboard when they have no display name (the app is a self-improvement game; the user is the hero).
-  ///
-  /// In en, this message translates to:
-  /// **'Hero'**
-  String get dashboardDefaultName;
-
-  /// Tagline under the greeting on the home dashboard. A lane is one life area (habits, health, finances, custom quests).
-  ///
-  /// In en, this message translates to:
-  /// **'A lighter workspace for building momentum across every lane.'**
-  String get dashboardHeaderTagline;
-
-  /// Motivational line on the home dashboard hero card when the user is close to the next level. XP = experience points. A lane is one life area (habits, health, finances, custom quests).
-  ///
-  /// In en, this message translates to:
-  /// **'{name} is {xpLeft} XP from level {nextLevel}. One clean push across any lane gets you there right now.'**
-  String dashboardNarrativeNearLevelUp(String name, int xpLeft, int nextLevel);
-
-  /// Motivational line on the home dashboard hero card when all four life areas (lanes) are on track. 'Green' means on track. XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'All lanes are green, {name}. Level {level} fully operational — {xpLeft} XP until the next milestone. Use the surplus to go deeper.'**
-  String dashboardNarrativeAllGreen(String name, int level, int xpLeft);
-
-  /// Motivational line on the home dashboard hero card when all habits are done but the calorie target is not yet reached. 'Habit stack' is the user's set of daily habits. XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'Habit stack complete, {name}. {kcalLeft} kcal left to log closes the health lane — {xpLeft} XP still waiting at level {level}.'**
-  String dashboardNarrativeHabitsDoneHealthOpen(
-    String name,
-    int kcalLeft,
-    int xpLeft,
-    int level,
-  );
-
-  /// Motivational line on the home dashboard hero card when all habits are done but this month's finances are negative. XP = experience points; {xpLeft} is an XP amount.
-  ///
-  /// In en, this message translates to:
-  /// **'Habits locked in, {name}. Flip the finance lane positive and you pocket the XP — {xpLeft} to level {nextLevel}.'**
-  String dashboardNarrativeHabitsDoneFinanceNegative(
-    String name,
-    int xpLeft,
-    int nextLevel,
-  );
-
-  /// Motivational line on the home dashboard hero card when all habits are done but the user has no custom quest (personal goal). 'Open' means create/start. XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'Habits clear, {name}. Open a custom quest to push the fourth lane and accelerate the {xpLeft} XP climb.'**
-  String dashboardNarrativeHabitsDoneNoQuests(String name, int xpLeft);
-
-  /// Motivational line on the home dashboard hero card when some habits are still open and the user is well into the current level. 'The stack' is the user's set of daily habits. XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'{remaining, plural, =1{{remaining} habit left} other{{remaining} habits left}}, {name}. Level {level} is {xpLeft} XP from the next — close the stack and let momentum carry the other lanes.'**
-  String dashboardNarrativeHabitsNearlyDone(
-    int remaining,
-    String name,
-    int level,
-    int xpLeft,
-  );
-
-  /// Motivational line on the home dashboard hero card when some habits are still open today. A 'rep' is one completion of a habit. XP = experience points; {xpLeft} is an XP amount.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} has {remaining, plural, =1{{remaining} habit} other{{remaining} habits}} still open today. At level {level}, every consistent rep moves the XP counter — {xpLeft} to go.'**
-  String dashboardNarrativeHabitsOpen(
-    String name,
-    int remaining,
-    int level,
-    int xpLeft,
-  );
-
-  /// Motivational line on the home dashboard hero card when this month's finances are negative. XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover the month, {name} — the finance gap is the clearest win right now. {xpLeft} XP to level {nextLevel} and the lane metrics compound fast once the trend turns positive.'**
-  String dashboardNarrativeFinanceGap(String name, int xpLeft, int nextLevel);
-
-  /// Motivational line on the home dashboard hero card when the user has finished quest milestones (steps toward a personal goal). XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} milestone done} other{{count} milestones done}}, {name}. Keep the quest chain moving alongside your habits — {xpLeft} XP left at level {level}.'**
-  String dashboardNarrativeMilestones(
-    int count,
-    String name,
-    int xpLeft,
-    int level,
-  );
-
-  /// Default motivational line on the home dashboard hero card. 'The next' means the next level. XP = experience points. A lane is one life area.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} is level {level}. {xpLeft} XP to the next — today is about clean execution across every lane. Stack them one at a time.'**
-  String dashboardNarrativeDefault(String name, int level, int xpLeft);
-
-  /// Title of the home dashboard card that summarizes today's progress in each life area.
-  ///
-  /// In en, this message translates to:
-  /// **'Snapshot'**
-  String get dashboardSnapshotTitle;
-
-  /// Subtitle of the Snapshot card on the home dashboard. 'Systems' are the life areas (habits, health, finances, custom quests).
-  ///
-  /// In en, this message translates to:
-  /// **'A quick read on the systems currently moving.'**
-  String get dashboardSnapshotSubtitle;
-
-  /// Habits progress on the home dashboard: habits completed today out of habits due today, e.g. '2/5 completed today'.
-  ///
-  /// In en, this message translates to:
-  /// **'{completed}/{total} completed today'**
-  String dashboardHabitsCompletedToday(int completed, int total);
-
-  /// Health progress on the home dashboard: calories logged today out of the daily calorie target, e.g. '1200/2000 kcal tracked'.
-  ///
-  /// In en, this message translates to:
-  /// **'{consumed}/{target} kcal tracked'**
-  String dashboardKcalTracked(int consumed, int target);
-
-  /// Finances progress in the Snapshot card: this month's income minus spending. {amount} is a formatted, signed money amount, e.g. '+$120' or '-€45'.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} net this month'**
-  String dashboardNetThisMonth(String amount);
-
-  /// Custom-quest progress in the Snapshot card: number of quests (personal goals) in progress, then number of milestones (steps toward a quest) finished. Use the correct plural forms for your language.
-  ///
-  /// In en, this message translates to:
-  /// **'{quests, plural, =1{{quests} active quest} other{{quests} active quests}} · {milestones, plural, =1{{milestones} milestone finished} other{{milestones} milestones finished}}'**
-  String dashboardSnapshotQuests(int quests, int milestones);
-
-  /// Short finances metric on the home dashboard: this month's income minus spending. {amount} is a formatted, signed money amount, e.g. '+$120' or '-€45'.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} net'**
-  String dashboardNet(String amount);
-
-  /// Short metric on the Custom category card of the home dashboard: number of quests (personal goals) in progress. Use the correct plural forms for your language.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} quest active} other{{count} quests active}}'**
-  String dashboardQuestsActive(int count);
-
-  /// Home dashboard task in the Habits column, shown as done when every habit due today is completed.
-  ///
-  /// In en, this message translates to:
-  /// **'All habits completed'**
-  String get dashboardTaskAllHabitsCompleted;
-
-  /// Home dashboard task in the Habits column: the next habit still to complete today. {habit} is the habit's name.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish: {habit}'**
-  String dashboardTaskFinishHabit(String habit);
-
-  /// Subtitle of a Habits task on the home dashboard: habits completed today out of habits due today.
-  ///
-  /// In en, this message translates to:
-  /// **'{completed}/{total} done today'**
-  String dashboardTaskDoneToday(int completed, int total);
-
-  /// Subtitle of a Habits task on the home dashboard: how many habits are still open today.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} habit remaining today} other{{count} habits remaining today}}'**
-  String dashboardTaskHabitsRemaining(int count);
-
-  /// Home dashboard task in the Habits column once today's habits are all done. 'Habit stack' is the user's set of daily habits.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan tomorrow habit stack'**
-  String get dashboardTaskPlanTomorrow;
-
-  /// Home dashboard task in the Habits column while some habits are still open today.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete all remaining habits'**
-  String get dashboardTaskCompleteRemainingHabits;
-
-  /// Home dashboard task in the Health column, shown as done when today's logged calories reach the daily target.
-  ///
-  /// In en, this message translates to:
-  /// **'Calorie target reached'**
-  String get dashboardTaskCalorieTargetReached;
-
-  /// Home dashboard task in the Health column: roughly how many more calories to log to reach today's target.
-  ///
-  /// In en, this message translates to:
-  /// **'Log about {kcal} kcal more'**
-  String dashboardTaskLogMoreKcal(int kcal);
-
-  /// Subtitle of a Health task on the home dashboard when no food has been logged today.
-  ///
-  /// In en, this message translates to:
-  /// **'No food entries yet today'**
-  String get dashboardTaskNoFoodYet;
-
-  /// Subtitle of a Health task on the home dashboard: number of food items logged today.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} food entry today} other{{count} food entries today}}'**
-  String dashboardTaskFoodEntriesToday(int count);
-
-  /// Home dashboard task in the Health column when no physical activity (exercise) has been logged today.
-  ///
-  /// In en, this message translates to:
-  /// **'Log your first activity today'**
-  String get dashboardTaskLogFirstActivity;
-
-  /// Home dashboard task in the Health column: number of physical activities (exercise sessions) logged today.
-  ///
-  /// In en, this message translates to:
-  /// **'Activity streak: {count} logged today'**
-  String dashboardTaskActivityStreak(int count);
-
-  /// Subtitle of the activity task in the Health column of the home dashboard. XP = experience points.
-  ///
-  /// In en, this message translates to:
-  /// **'Movement log keeps health XP compounding'**
-  String get dashboardTaskMovementSubtitle;
-
-  /// Home dashboard task in the Finances column when no income or expense has been recorded today.
-  ///
-  /// In en, this message translates to:
-  /// **'Log today\'s first transaction'**
-  String get dashboardTaskLogFirstTransaction;
-
-  /// Home dashboard task in the Finances column: number of income/expense entries recorded today.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Today: {count} transaction tracked} other{Today: {count} transactions tracked}}'**
-  String dashboardTaskTransactionsToday(int count);
-
-  /// Subtitle of a Finances task on the home dashboard, encouraging the user to record transactions every day.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily capture keeps your budget accurate'**
-  String get dashboardTaskDailyCaptureSubtitle;
-
-  /// Subtitle of a Finances task on the home dashboard showing today's first transaction. {kind} is its type (e.g. 'Expense', 'Income'); {label} is the user's note for it.
-  ///
-  /// In en, this message translates to:
-  /// **'{kind}: {label}'**
-  String dashboardTaskTransactionSummary(String kind, String label);
-
-  /// Home dashboard task in the Finances column while income exceeds spending this month.
-  ///
-  /// In en, this message translates to:
-  /// **'Stay in surplus this month'**
-  String get dashboardTaskStayInSurplus;
-
-  /// Home dashboard task in the Finances column when spending exceeds income this month. {amount} is the formatted money shortfall, e.g. '$45'.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover {amount} to break even'**
-  String dashboardTaskRecoverToBreakEven(String amount);
-
-  /// Home dashboard task in the Custom column when the user has no active quest (personal goal).
-  ///
-  /// In en, this message translates to:
-  /// **'Create a quest for today'**
-  String get dashboardTaskCreateQuest;
-
-  /// Home dashboard task in the Custom column: make progress on this quest (personal goal). {quest} is the quest's title.
-  ///
-  /// In en, this message translates to:
-  /// **'Advance: {quest}'**
-  String dashboardTaskAdvanceQuest(String quest);
-
-  /// Subtitle of a Custom task on the home dashboard: number of quests (personal goals) in progress. Use the correct plural forms for your language.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} active quest} other{{count} active quests}}'**
-  String dashboardTaskActiveQuests(int count);
-
-  /// Home dashboard task in the Custom column. A milestone is one step toward a quest (personal goal).
-  ///
-  /// In en, this message translates to:
-  /// **'Complete one open milestone'**
-  String get dashboardTaskCompleteOpenMilestone;
-
-  /// Home dashboard task in the Custom column, shown as done when every milestone (step toward a quest) is finished.
-  ///
-  /// In en, this message translates to:
-  /// **'All milestones complete'**
-  String get dashboardTaskAllMilestonesComplete;
-
-  /// Home dashboard task in the Custom column when the user's quest (personal goal) has no milestones (steps) yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Add milestones to your quest'**
-  String get dashboardTaskAddMilestones;
-
-  /// Subtitle of a Custom task on the home dashboard: total number of milestones (steps toward quests) finished. Use the correct plural forms for your language.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} milestone completed total} other{{count} milestones completed total}}'**
-  String dashboardTaskMilestonesCompletedTotal(int count);
-
-  /// Subtitle of a task column on the home dashboard: tasks done out of the column's tasks, e.g. '1/2 tasks complete'. Use the correct plural forms for your language.
-  ///
-  /// In en, this message translates to:
-  /// **'{total, plural, =1{{completed}/{total} task complete} other{{completed}/{total} tasks complete}}'**
-  String dashboardTasksComplete(int completed, int total);
-
-  /// Button at the bottom of a task column on the home dashboard that opens that life area's screen (e.g. Habits). A lane is one life area.
-  ///
-  /// In en, this message translates to:
-  /// **'Open lane'**
-  String get dashboardOpenLane;
 
   /// Transaction type: money received (salary, business, gifts). Used on buttons and the type selector.
   ///
@@ -682,12 +328,6 @@ abstract class AppLocalizations {
   /// **'Savings & investing'**
   String get financeCategorySavings;
 
-  /// Title of the Finances screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Finances'**
-  String get financeTitle;
-
   /// Title of the finance settings screen, also the tooltip of the button that opens it.
   ///
   /// In en, this message translates to:
@@ -711,18 +351,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have spent more than you earned this month.'**
   String get financeAlertSpendingAboveIncome;
-
-  /// Alert when the user spent in a category that belongs to a higher money-path level.
-  ///
-  /// In en, this message translates to:
-  /// **'{category} spending belongs to Level {level} — it may slow this level\'s goals.'**
-  String financeAlertLockedCategory(String category, int level);
-
-  /// Heading of the card showing the user's level on the 5-level money path.
-  ///
-  /// In en, this message translates to:
-  /// **'Money path · Level {level}'**
-  String financeLevelCardTitle(int level);
 
   /// Checklist item for reaching the next level: log transactions on at least this many days each month.
   ///
@@ -790,18 +418,6 @@ abstract class AppLocalizations {
   /// **'Claim Level {level}'**
   String financeClaimLevel(int level);
 
-  /// Section label about credit cards/loans at this level. status is a short status text from the level data.
-  ///
-  /// In en, this message translates to:
-  /// **'Credit — {status}'**
-  String financeCreditStatus(String status);
-
-  /// Section label about debit/bank account use at this level. status is a short status text from the level data.
-  ///
-  /// In en, this message translates to:
-  /// **'Debit — {status}'**
-  String financeDebitStatus(String status);
-
   /// Heading of the card showing spending per category (pie chart).
   ///
   /// In en, this message translates to:
@@ -837,12 +453,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Income vs spending'**
   String get financeIncomeVsSpending;
-
-  /// Heading of the month summary card; the big number below it is the money not spent that month. month is a month and year, e.g. September 2026.
-  ///
-  /// In en, this message translates to:
-  /// **'{month} · not spent'**
-  String financeSummaryTitle(String month);
 
   /// Tooltip of the button that shows the previous month.
   ///
@@ -891,18 +501,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to this month'**
   String get financeBackToThisMonth;
-
-  /// No description provided for @financeDeleteTransactionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete transaction?'**
-  String get financeDeleteTransactionTitle;
-
-  /// Delete confirmation. label is the transaction's note or category; amount is a formatted money amount.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} · {amount}. The XP it earned is removed too.'**
-  String financeDeleteTransactionBody(String label, String amount);
 
   /// No description provided for @financeNoTransactions.
   ///
@@ -1060,29 +658,11 @@ abstract class AppLocalizations {
   /// **'Add savings'**
   String get financeAddSavings;
 
-  /// Tooltip on a locked category chip: the category belongs to this money-path level.
-  ///
-  /// In en, this message translates to:
-  /// **'Part of Level {level}'**
-  String financeCategoryLockedTooltip(int level);
-
-  /// Dialog title when logging spending in a category that belongs to a higher level.
-  ///
-  /// In en, this message translates to:
-  /// **'{category} is a Level {level} category'**
-  String financeLockedCategoryTitle(String category, int level);
-
   /// Dialog title when an expense goes over the category's monthly limit.
   ///
   /// In en, this message translates to:
   /// **'Monthly cap reached'**
   String get financeCapReachedTitle;
-
-  /// Dialog text when logging spending in a category that belongs to a higher level. level is the user's current level.
-  ///
-  /// In en, this message translates to:
-  /// **'At Level {level} the path focuses on essentials. Logging this is fine — it just counts against this level\'s goals.'**
-  String financeLockedCategoryBody(int level);
 
   /// Dialog text when an expense goes over the category's monthly limit. cap is a formatted money amount.
   ///
@@ -1107,12 +687,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid amount'**
   String get financeEnterValidAmount;
-
-  /// Small label at the top of the finance setup screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Finance Onboarding'**
-  String get financeOnboardingLabel;
 
   /// Headline of the finance setup screen.
   ///
@@ -1191,12 +765,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New habit'**
   String get habitsNewHabitButton;
-
-  /// Heading above the progress bar showing how many of today's habits are done.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s momentum'**
-  String get habitsTodaysMomentum;
 
   /// Below the daily progress bar: how many of the habits scheduled for today are done, e.g. '2 of 5 habits due today completed'.
   ///
@@ -1279,19 +847,19 @@ abstract class AppLocalizations {
   /// Button that moves the habit to the next level. Lv is the short form of Level.
   ///
   /// In en, this message translates to:
-  /// **'Level up to Lv{level}'**
+  /// **'Level up to Lv {level}'**
   String habitsLevelUpButton(int level);
 
   /// Button shown after two missed periods in a row, suggesting to move the habit down one level. Lv is the short form of Level.
   ///
   /// In en, this message translates to:
-  /// **'Missed twice — drop to Lv{level}'**
+  /// **'Missed twice — drop to Lv {level}'**
   String habitsDropLevelSuggested(int level);
 
   /// Button that moves the habit down one level. Lv is the short form of Level.
   ///
   /// In en, this message translates to:
-  /// **'Drop to Lv{level}'**
+  /// **'Drop to Lv {level}'**
   String habitsDropLevelButton(int level);
 
   /// Heading above the user's backup plan for busy days (e.g. 'If I am traveling, then I will do 10 air squats').
@@ -1300,16 +868,16 @@ abstract class AppLocalizations {
   /// **'If-Then fallback'**
   String get habitsIfThenTitle;
 
-  /// Button that marks the habit as done today.
+  /// Main button at the top of a habit's page: mark it done for today.
   ///
   /// In en, this message translates to:
-  /// **'Complete for today'**
+  /// **'Complete today'**
   String get habitsCompleteForToday;
 
-  /// Shown instead of the complete button once the habit is done today.
+  /// Shown at the top of a habit's page once it is done today, after a check-mark icon and next to an Undo button.
   ///
   /// In en, this message translates to:
-  /// **'Completed today ✓'**
+  /// **'Done today'**
   String get habitsCompletedToday;
 
   /// Button that hides the habit from the active list.
@@ -1468,29 +1036,23 @@ abstract class AppLocalizations {
   /// **'Create habit'**
   String get habitsCreateHabit;
 
-  /// Subtitle on a habit card: short level, level stage name and schedule, e.g. 'Lv2 · Anchor & Stack · Every day'. Lv is the short form of Level.
+  /// Second line of a habit card: level number, level title and schedule, e.g. 'Lv 2 · Anchor & Stack · Every day'.
   ///
   /// In en, this message translates to:
-  /// **'Lv{level} · {title} · {schedule}'**
+  /// **'Lv {level} · {title} · {schedule}'**
   String habitsCardSubtitle(int level, String title, String schedule);
 
-  /// Current streak of a daily habit on its card: consecutive days done.
+  /// A daily habit's current streak on its card, e.g. '12-day streak'.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} day streak} other{{count} days streak}}'**
+  /// **'{count, plural, =0{No streak yet} =1{{count}-day streak} other{{count}-day streak}}'**
   String habitsStreakDays(int count);
 
-  /// Current streak of a weekly habit on its card: consecutive weeks where the weekly target was met.
+  /// A weekly habit's current streak on its card, e.g. '3-week streak'.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} week streak} other{{count} weeks streak}}'**
+  /// **'{count, plural, =0{No streak yet} =1{{count}-week streak} other{{count}-week streak}}'**
   String habitsStreakWeeks(int count);
-
-  /// Streak label on a habit card when the habit is not scheduled today. streak is the translated streak text, e.g. '5 days streak'.
-  ///
-  /// In en, this message translates to:
-  /// **'{streak} · rest day'**
-  String habitsStreakRestDay(String streak);
 
   /// Small badge on a habit card when the habit can move to the next level.
   ///
@@ -1801,12 +1363,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manual'**
   String get healthFoodManual;
-
-  /// Field label above the meal choice chips (breakfast, lunch, ...).
-  ///
-  /// In en, this message translates to:
-  /// **'Meal'**
-  String get healthMeal;
 
   /// Save button of the food entry editor.
   ///
@@ -2183,7 +1739,7 @@ abstract class AppLocalizations {
   /// Name of the finances life area (money, budgeting).
   ///
   /// In en, this message translates to:
-  /// **'Finances'**
+  /// **'Money'**
   String get categoryFinances;
 
   /// Name of the health life area (food and physical activity).
@@ -2201,7 +1757,7 @@ abstract class AppLocalizations {
   /// Name of the life area for the user's own quests.
   ///
   /// In en, this message translates to:
-  /// **'Custom'**
+  /// **'Quests'**
   String get categoryCustom;
 
   /// Short tagline under the Finances area name.
@@ -2288,12 +1844,6 @@ abstract class AppLocalizations {
   /// **'This page does not exist.'**
   String get sharedPageNotFound;
 
-  /// Button that returns to the main dashboard screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to dashboard'**
-  String get sharedBackToDashboard;
-
   /// Very short uppercase abbreviation of 'level' shown above the level number in a progress ring.
   ///
   /// In en, this message translates to:
@@ -2311,12 +1861,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} / {target}'**
   String sharedValueOfTarget(String value, String target);
-
-  /// Celebration banner shown when the player's overall level rises.
-  ///
-  /// In en, this message translates to:
-  /// **'LEVEL UP! You reached Level {level}.'**
-  String sharedLevelUpBanner(int level);
 
   /// Title of the dialog shown before the system notification permission prompt.
   ///
@@ -2497,18 +2041,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hero'**
   String get profileDefaultName;
-
-  /// Shown under the name on the profile when the user has no account.
-  ///
-  /// In en, this message translates to:
-  /// **'Guest'**
-  String get profileGuest;
-
-  /// Section heading listing XP earned in each life area.
-  ///
-  /// In en, this message translates to:
-  /// **'XP by category'**
-  String get profileXpByCategory;
 
   /// Subtitle of the 'Account & sync' link for signed-in users.
   ///
@@ -2702,17 +2234,11 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get privacyTitle;
 
-  /// App bar title of the Custom tab, where the user manages personal quests (self-set goals in a self-improvement game).
+  /// Title of the Quests tab, where the user manages personal quests (big self-set goals split into small steps, in a self-improvement game).
   ///
   /// In en, this message translates to:
-  /// **'Custom'**
+  /// **'Quests'**
   String get questsScreenTitle;
-
-  /// Shown on the Custom tab when the user has no active quests. A quest is a personal goal.
-  ///
-  /// In en, this message translates to:
-  /// **'No custom quests yet. Create one to start earning XP.'**
-  String get questsEmptyHint;
 
   /// Section header above the list of archived quests.
   ///
@@ -2720,52 +2246,11 @@ abstract class AppLocalizations {
   /// **'Archived'**
   String get questsArchivedHeader;
 
-  /// Floating action button that opens the editor to create a new quest (personal goal).
+  /// Button in the Quests tab header that opens the editor to create a new quest (personal goal).
   ///
   /// In en, this message translates to:
   /// **'New quest'**
   String get questsNewQuestButton;
-
-  /// Heading of the intro card on the Custom tab. A questline is a chain of personal goals the user sets up.
-  ///
-  /// In en, this message translates to:
-  /// **'Design your own questline'**
-  String get questsSummaryTitle;
-
-  /// Explanation on the Custom tab intro card. A milestone is one step toward the quest (personal goal).
-  ///
-  /// In en, this message translates to:
-  /// **'Create a personal objective, break each level into milestones, and level it up by finishing them. Five levels complete a quest.'**
-  String get questsSummaryBody;
-
-  /// Label of a statistic: number of quests in progress. The number is shown below it.
-  ///
-  /// In en, this message translates to:
-  /// **'Active quests'**
-  String get questsActiveQuestsStat;
-
-  /// Label of a statistic: number of finished milestones (steps toward a quest). The number is shown below it.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed milestones'**
-  String get questsCompletedMilestonesStat;
-
-  /// Status line on a finished quest's card.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed · Level {level}'**
-  String questsCardStatusCompleted(int level);
-
-  /// Status line on a quest card: current level out of the maximum, then milestones (steps) finished out of the milestones of this level, e.g. 'Level 2/5 · 1/3 milestones'.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level}/{maxLevel} · {total, plural, =1{{completed}/{total} milestone} other{{completed}/{total} milestones}}'**
-  String questsCardStatusProgress(
-    int level,
-    int maxLevel,
-    int completed,
-    int total,
-  );
 
   /// App bar title of the screen showing one quest (personal goal).
   ///
@@ -2815,12 +2300,6 @@ abstract class AppLocalizations {
   /// **'Add milestone'**
   String get questsAddMilestoneLabel;
 
-  /// Shown when the current quest level has no milestones; the add field is above this text.
-  ///
-  /// In en, this message translates to:
-  /// **'No milestones for this level yet. Add one above.'**
-  String get questsNoMilestonesHint;
-
   /// Header above milestones of quest levels that are already done.
   ///
   /// In en, this message translates to:
@@ -2830,7 +2309,7 @@ abstract class AppLocalizations {
   /// Row in the history of earlier levels: compact level label, then the milestone name the user typed.
   ///
   /// In en, this message translates to:
-  /// **'Lv{level} · {title}'**
+  /// **'Lv {level} · {title}'**
   String questsPastMilestone(int level, String title);
 
   /// Shown on a finished quest. date is the completion date, formatted for the locale.
@@ -2874,12 +2353,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Level up'**
   String get questsLevelUpButton;
-
-  /// Button that moves an archived quest back to the active list.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore quest'**
-  String get questsRestoreQuestButton;
 
   /// Button that archives a quest (hides it from the active list without deleting it).
   ///
@@ -2959,12 +2432,6 @@ abstract class AppLocalizations {
   /// **'Milestone {number}'**
   String questsMilestoneNumberLabel(int number);
 
-  /// Hint in an empty field that may be left blank.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional'**
-  String get questsOptionalHint;
-
   /// Button that saves edits to an existing quest.
   ///
   /// In en, this message translates to:
@@ -2976,6 +2443,2814 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create quest'**
   String get questsCreateQuestButton;
+
+  /// Bottom navigation tab: the daily overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get navToday;
+
+  /// Bottom navigation tab: habits.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get navHabits;
+
+  /// Bottom navigation tab: food and activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get navHealth;
+
+  /// Bottom navigation tab: finances. Keep it short (one word).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get navMoney;
+
+  /// Bottom navigation tab: personal quests (goals with milestones).
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get navQuests;
+
+  /// Snack bar action that reverts the action just taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
+
+  /// Screen reader label of the rank gem, e.g. 'C-rank'.
+  ///
+  /// In en, this message translates to:
+  /// **'{letter}-rank'**
+  String appRankGemLabel(String letter);
+
+  /// Button on the not-found page that opens the Today tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Today'**
+  String get appBackToToday;
+
+  /// Small HUD label above the Habits page title (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Discipline'**
+  String get habitsDisciplineLabel;
+
+  /// Habits page: how many of today's habits are done, next to the progress bar, e.g. '3 of 5 done'.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String habitsTodayDone(int done, int total);
+
+  /// Screen reader label and tooltip of a habit's round check button before it is done today.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete {name}'**
+  String habitsCompleteHabitAction(String name);
+
+  /// Screen reader label and tooltip of a habit's round check button once it is done today.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, done today'**
+  String habitsDoneTodayStatus(String name);
+
+  /// Rest-day habit card: how often a weekly habit was done this week (its target is already met).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{done once this week} =2{done twice this week} other{done {count} times this week}}'**
+  String habitsDoneThisWeek(int count);
+
+  /// Second line of a rest-day habit card: the schedule, then a detail such as 'done twice this week' or the streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{schedule} · {detail}'**
+  String habitsRestMeta(String schedule, String detail);
+
+  /// Snack bar after checking off a habit from the list (with an Undo action).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} done for today'**
+  String habitsCompletedSnack(String name);
+
+  /// Snack bar after archiving a habit (with an Undo action).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} archived'**
+  String habitsArchivedSnack(String name);
+
+  /// Tooltip of the habit page's overflow menu button (it holds 'Archive habit').
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get habitsMoreOptions;
+
+  /// Tooltip of the minus button next to a weekly habit's 'N× a week' count in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer times a week'**
+  String get habitsFewerTimesPerWeek;
+
+  /// Tooltip of the plus button next to a weekly habit's 'N× a week' count in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'More times a week'**
+  String get habitsMoreTimesPerWeek;
+
+  /// Title of the Settings screen and the profile link to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Subtitle of the Settings link on the profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, sound and companion'**
+  String get settingsSubtitle;
+
+  /// Settings section header: how the app looks.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Label above the Night/Day theme picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// Theme option: follow the device's light/dark setting. Keep it short (segmented button).
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// Theme option: the dark theme. Keep it short (segmented button).
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get settingsThemeNight;
+
+  /// Theme option: the light theme. Keep it short (segmented button).
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get settingsThemeDay;
+
+  /// One-line explanation under the theme picker.
+  ///
+  /// In en, this message translates to:
+  /// **'System follows your device\'s light or dark setting.'**
+  String get settingsThemeHint;
+
+  /// Settings section header: sound and vibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and haptics'**
+  String get settingsFeedback;
+
+  /// Switch label: play sound effects.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get settingsSound;
+
+  /// One-line explanation under the sound switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft sounds when you finish something.'**
+  String get settingsSoundHint;
+
+  /// Shown under the disabled sound switch in the web version.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound isn\'t available on the web yet'**
+  String get settingsSoundWebNote;
+
+  /// Switch label: vibrate on taps and rewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get settingsHaptics;
+
+  /// One-line explanation under the haptics switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle vibrations on taps and rewards.'**
+  String get settingsHapticsHint;
+
+  /// Settings section header: Pip, the companion character.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion'**
+  String get settingsCompanion;
+
+  /// Switch label: show the companion character. name is the companion's name (default Pip).
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}'**
+  String settingsCompanionShow(String name);
+
+  /// One-line explanation under the companion switch. name is the companion's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} leaves one short, friendly line on some screens.'**
+  String settingsCompanionHint(String name);
+
+  /// Label of the text field for the companion's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion\'s name'**
+  String get settingsPipName;
+
+  /// Helper text under the companion name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves when you finish typing.'**
+  String get settingsPipNameHelper;
+
+  /// Snackbar after renaming the companion, e.g. 'Mochi it is.'
+  ///
+  /// In en, this message translates to:
+  /// **'{name} it is.'**
+  String settingsPipNameSaved(String name);
+
+  /// Settings section header with links to Account & sync and the privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and privacy'**
+  String get settingsAccountSection;
+
+  /// HUD label at the top of the profile's status panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get profileStatus;
+
+  /// HUD label before the player's level number.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get profileLevelLabel;
+
+  /// XP earned in the current level out of the XP needed for the next level.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total} XP'**
+  String profileXpProgress(int current, int total);
+
+  /// XP still needed for the next level.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String profileXpToNext(int xp, int level);
+
+  /// Profile section header: XP earned in each life area.
+  ///
+  /// In en, this message translates to:
+  /// **'XP by area'**
+  String get profileXpByArea;
+
+  /// Profile section header: earned achievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get profileBadges;
+
+  /// How many achievements are earned, next to the Badges header.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total}'**
+  String profileBadgesCount(int earned, int total);
+
+  /// Button opening the full achievements list.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get profileBadgesSeeAll;
+
+  /// Shown in the Badges section before any achievement is earned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first badge is one small step away.'**
+  String get profileBadgesEmpty;
+
+  /// Profile link to the shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get profileShop;
+
+  /// Subtitle of the shop link on the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend motes on treats for your companion'**
+  String get profileShopSubtitle;
+
+  /// Title of the achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achTitle;
+
+  /// Summary at the top of the achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} earned'**
+  String achEarnedCount(int earned, int total);
+
+  /// Explains how to choose a profile title on the achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Some badges come with a title. Tap one you\'ve earned to wear it.'**
+  String get achTitleHint;
+
+  /// The title currently shown under the player's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your title: {title}'**
+  String achCurrentTitle(String title);
+
+  /// When an achievement was earned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned {date}'**
+  String achEarnedOn(DateTime date);
+
+  /// Screen-reader label for an achievement not earned yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get achLocked;
+
+  /// On an achievement card: the profile title it grants.
+  ///
+  /// In en, this message translates to:
+  /// **'Title: {title}'**
+  String achUnlocksTitle(String title);
+
+  /// Screen-reader label for the check on the badge whose title is worn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your title'**
+  String get achWearing;
+
+  /// Button: show this achievement's title under the player's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as title'**
+  String get achUseTitle;
+
+  /// Button: remove the title shown under the player's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop using title'**
+  String get achRemoveTitle;
+
+  /// Snackbar after choosing a title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re now {title}.'**
+  String achTitleSet(String title);
+
+  /// Snackbar after removing the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title removed.'**
+  String get achTitleCleared;
+
+  /// Achievement tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get achTierBronze;
+
+  /// Achievement tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get achTierSilver;
+
+  /// Achievement tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get achTierGold;
+
+  /// Achievement tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Platinum'**
+  String get achTierPlatinum;
+
+  /// Achievement name: first habit completed.
+  ///
+  /// In en, this message translates to:
+  /// **'First step'**
+  String get achFirstHabitName;
+
+  /// Achievement name: a 7-long habit streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get achStreak7Name;
+
+  /// Achievement name: a 30-long habit streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbroken'**
+  String get achStreak30Name;
+
+  /// Achievement name: many meals logged.
+  ///
+  /// In en, this message translates to:
+  /// **'Well fed'**
+  String get achMeals50Name;
+
+  /// Achievement name: many activities logged.
+  ///
+  /// In en, this message translates to:
+  /// **'On the move'**
+  String get achMoves25Name;
+
+  /// Achievement name: many transactions logged.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookkeeper'**
+  String get achSpends100Name;
+
+  /// Achievement name: many quest milestones reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone maker'**
+  String get achMilestones10Name;
+
+  /// Achievement name: first quest finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest complete'**
+  String get achQuestCompleteName;
+
+  /// Achievement name: reaching a player rank, e.g. 'C-rank'.
+  ///
+  /// In en, this message translates to:
+  /// **'{letter}-rank'**
+  String achRankName(String letter);
+
+  /// Achievement name: first weekly boss defeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Boss down'**
+  String get achFirstBossName;
+
+  /// Achievement name: several weekly bosses defeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Boss hunter'**
+  String get achBossHunterName;
+
+  /// Achievement name: first rewarded mini-game played.
+  ///
+  /// In en, this message translates to:
+  /// **'Play time'**
+  String get achFirstPlayName;
+
+  /// Achievement name: first shop purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'First treasure'**
+  String get achFirstPurchaseName;
+
+  /// Achievement name: the companion reached its final form.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully grown'**
+  String get achFullyGrownName;
+
+  /// Achievement goal: habit completions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Complete a habit for the first time.} other{Complete {count} habits.}}'**
+  String achHabitsDesc(int count);
+
+  /// Achievement goal: the longest habit streak (in the habit's own days or weeks).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a streak of {count} on any habit.'**
+  String achStreakDesc(int count);
+
+  /// Achievement goal: meals logged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Log a meal.} other{Log {count} meals.}}'**
+  String achMealsDesc(int count);
+
+  /// Achievement goal: activities logged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Log an activity that earns XP.} other{Log {count} activities that earn XP.}}'**
+  String achMovesDesc(int count);
+
+  /// Achievement goal: money transactions logged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Log a transaction.} other{Log {count} transactions.}}'**
+  String achTransactionsDesc(int count);
+
+  /// Achievement goal: quest milestones reached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Reach a quest milestone.} other{Reach {count} quest milestones.}}'**
+  String achMilestonesDesc(int count);
+
+  /// Achievement goal: quests finished.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Finish a quest.} other{Finish {count} quests.}}'**
+  String achQuestsDesc(int count);
+
+  /// Achievement goal: the player level.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach level {level}.'**
+  String achLevelDesc(int level);
+
+  /// Achievement goal: weekly bosses defeated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Defeat a weekly boss.} other{Defeat {count} weekly bosses.}}'**
+  String achBossesDesc(int count);
+
+  /// Achievement goal: rewarded mini-game plays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Finish a rewarded game in the Grove.} other{Finish {count} rewarded games in the Grove.}}'**
+  String achPlaysDesc(int count);
+
+  /// Achievement goal: shop purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Buy something in the shop.} other{Buy {count} things in the shop.}}'**
+  String achPurchasesDesc(int count);
+
+  /// Achievement goal: the level at which the companion is fully grown.
+  ///
+  /// In en, this message translates to:
+  /// **'Help your companion grow all the way: reach level {level}.'**
+  String achFullyGrownDesc(int level);
+
+  /// Profile title granted by the 7-streak achievement.
+  ///
+  /// In en, this message translates to:
+  /// **'The Steady'**
+  String get achTitleSteady;
+
+  /// Profile title granted by the 30-streak achievement.
+  ///
+  /// In en, this message translates to:
+  /// **'The Unbroken'**
+  String get achTitleUnbroken;
+
+  /// Profile title granted by finishing a first quest.
+  ///
+  /// In en, this message translates to:
+  /// **'Pathfinder'**
+  String get achTitlePathfinder;
+
+  /// Profile title granted by defeating a first weekly boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Bossbreaker'**
+  String get achTitleBossbreaker;
+
+  /// Profile title granted by defeating several weekly bosses.
+  ///
+  /// In en, this message translates to:
+  /// **'Boss Hunter'**
+  String get achTitleBossHunter;
+
+  /// Profile title granted when the companion is fully grown.
+  ///
+  /// In en, this message translates to:
+  /// **'Grove Keeper'**
+  String get achTitleGroveKeeper;
+
+  /// Divider between Google sign-in and the email form.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// Tooltip of the button revealing the password.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// Tooltip of the button hiding the password.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// Under the 'Continue as guest' button.
+  ///
+  /// In en, this message translates to:
+  /// **'You can sign in any time from your profile.'**
+  String get authGuestNote;
+
+  /// HUD label above who is signed in on the Account & sync screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountStatus;
+
+  /// HUD label above the sync status on the Account & sync screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get accountSync;
+
+  /// Big number on the Health nutrition panel: calories still available today before reaching the daily target.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal left'**
+  String healthKcalLeft(int value);
+
+  /// Big number on the Health nutrition panel when today's calories are above the daily target. Neutral and factual, not a warning.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal over'**
+  String healthKcalOver(int value);
+
+  /// Section heading (shown in small capitals) above today's logged food, grouped by meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s meals'**
+  String get healthMealsToday;
+
+  /// Section heading (shown in small capitals) above the list of recent physical-activity sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent sessions'**
+  String get healthRecentSessions;
+
+  /// Tooltip and screen reader label of the delete button on a logged food entry or activity session.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String healthDeleteTooltip(String name);
+
+  /// Snack bar after deleting a food entry or activity session; it has an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name}'**
+  String healthEntryRemoved(String name);
+
+  /// Heading (shown in small capitals) above foods logged in the last two weeks, at the top of the food picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get healthRecentFoods;
+
+  /// Heading (shown in small capitals) above the built-in list of foods in the food picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Food library'**
+  String get healthFoodLibrary;
+
+  /// Label before the portion size choices (half, one, two servings) in the food editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion'**
+  String get healthPortion;
+
+  /// Portion choice: half a serving. Keep it this short.
+  ///
+  /// In en, this message translates to:
+  /// **'×½'**
+  String get healthPortionHalf;
+
+  /// Portion choice: one serving. Keep it this short.
+  ///
+  /// In en, this message translates to:
+  /// **'×1'**
+  String get healthPortionOne;
+
+  /// Portion choice: two servings. Keep it this short.
+  ///
+  /// In en, this message translates to:
+  /// **'×2'**
+  String get healthPortionTwo;
+
+  /// Tooltip of the minus button next to a daily target or duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease by {amount}'**
+  String healthStepDown(String amount);
+
+  /// Tooltip of the plus button next to a daily target or duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase by {amount}'**
+  String healthStepUp(String amount);
+
+  /// Small label above the Quests tab title (shown in capitals). A questline is the user's chain of personal quests.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline'**
+  String get questsHudLabel;
+
+  /// Speech bubble of Pip, the app's friendly mascot, on the empty Quests tab. Below it are three example quests to pick from.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests are big goals split into small steps. Pick one to start, or make your own.'**
+  String get questsPipIntro;
+
+  /// Small label (shown in capitals) above the list of example quests on the empty Quests tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with'**
+  String get questsStartWithHeader;
+
+  /// Subtitle of an example quest: how many levels it has and how many steps (milestones) its first level starts with, e.g. '5 levels · starts with 3 steps'.
+  ///
+  /// In en, this message translates to:
+  /// **'{levels} levels · starts with {steps, plural, =1{{steps} step} other{{steps} steps}}'**
+  String questsTemplateMeta(int levels, int steps);
+
+  /// Example quest (personal goal): be able to run a 10-kilometre race.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a 10K'**
+  String get questsTemplateRunTitle;
+
+  /// First step of the example quest 'Run a 10K'.
+  ///
+  /// In en, this message translates to:
+  /// **'Run 2 km without stopping'**
+  String get questsTemplateRunStep1;
+
+  /// Second step of the example quest 'Run a 10K'.
+  ///
+  /// In en, this message translates to:
+  /// **'Go for three runs in one week'**
+  String get questsTemplateRunStep2;
+
+  /// Third step of the example quest 'Run a 10K': choose when to run it (a race or a personal date).
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date for your 10K'**
+  String get questsTemplateRunStep3;
+
+  /// Example quest (personal goal): read twelve books within the year.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 12 books this year'**
+  String get questsTemplateReadTitle;
+
+  /// First step of the example quest 'Read 12 books this year'.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your first book'**
+  String get questsTemplateReadStep1;
+
+  /// Second step of the example quest 'Read 12 books this year'.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 20 pages a day for a week'**
+  String get questsTemplateReadStep2;
+
+  /// Third step of the example quest 'Read 12 books this year'.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first book'**
+  String get questsTemplateReadStep3;
+
+  /// Example quest (personal goal): save enough money to cover three months of essential costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a 3-month emergency fund'**
+  String get questsTemplateFundTitle;
+
+  /// First step of the example quest 'Build a 3-month emergency fund': work out what one month of rent, food, bills etc. costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up one month of essential costs'**
+  String get questsTemplateFundStep1;
+
+  /// Second step of the example quest 'Build a 3-month emergency fund'.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a separate savings account'**
+  String get questsTemplateFundStep2;
+
+  /// Third step of the example quest 'Build a 3-month emergency fund': a standing order into the savings account.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up an automatic monthly transfer'**
+  String get questsTemplateFundStep3;
+
+  /// Button on the empty Quests tab that opens an empty quest editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your own quest'**
+  String get questsCreateOwnButton;
+
+  /// Short level indicator on a quest card: current level out of the maximum, e.g. 'Lv 2/5'. 'Lv' abbreviates 'Level'.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {level}/{maxLevel}'**
+  String questsCardLevel(int level, int maxLevel);
+
+  /// Milestones (steps) finished out of the milestones of the quest's current level, e.g. '1/3 milestones'.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =0{No milestones yet} =1{{done}/{total} milestone} other{{done}/{total} milestones}}'**
+  String questsCardMilestones(int done, int total);
+
+  /// Status on the card of a quest that has been finished at its last level.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get questsStatusCompleted;
+
+  /// Shown on a quest card when every milestone of its level is done and it can move to the next level.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to level up'**
+  String get questsCardReadyToLevelUp;
+
+  /// Shown on a quest card at its last level when every milestone is done and the quest can be finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to complete'**
+  String get questsCardReadyToComplete;
+
+  /// Screen reader text of a quest's milestone progress bar.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{{done} of 1 milestone done} other{{done} of {total} milestones done}}'**
+  String questsMilestonesDoneSemantics(int done, int total);
+
+  /// Small label (shown in capitals) above the quest's level number on the quest screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get questsLevelLabel;
+
+  /// Tooltip of the menu button on the quest screen (archive, delete).
+  ///
+  /// In en, this message translates to:
+  /// **'Quest options'**
+  String get questsQuestMenuTooltip;
+
+  /// Tooltip of the menu button next to a milestone (rename, delete).
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone options'**
+  String get questsMilestoneMenuTooltip;
+
+  /// Menu item that moves an archived quest back to the active quests.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive quest'**
+  String get questsUnarchiveQuestButton;
+
+  /// Snack bar after archiving a quest; it has an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest archived'**
+  String get questsArchivedToast;
+
+  /// Snack bar after deleting a quest; it has an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest deleted'**
+  String get questsDeletedToast;
+
+  /// Snack bar after deleting a milestone (a step of a quest); it has an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone deleted'**
+  String get questsMilestoneDeletedToast;
+
+  /// Note on the screen of an archived quest; unarchiving is in the quest's options menu.
+  ///
+  /// In en, this message translates to:
+  /// **'This quest is archived. Unarchive it to keep going.'**
+  String get questsArchivedNote;
+
+  /// Shown on the quest screen when the current level has no milestones (steps); an 'Add milestone' field follows.
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones for this level yet.'**
+  String get questsNoMilestonesYet;
+
+  /// Shown when a quest level already has the most milestones (steps) allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} milestones per level.'**
+  String questsMilestoneLimitHint(int max);
+
+  /// Menu item that renames a milestone (a step of a quest).
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get questsRenameMilestoneAction;
+
+  /// Tooltip of the button that removes a milestone field in the quest editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove milestone {number}'**
+  String questsRemoveMilestoneTooltip(int number);
+
+  /// Error in the quest editor when every milestone (step) field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one milestone'**
+  String get questsMilestoneRequired;
+
+  /// Small uppercase HUD label on the card showing the user's stage on the 5-level money path.
+  ///
+  /// In en, this message translates to:
+  /// **'Money path'**
+  String get financeMoneyPathLabel;
+
+  /// Small uppercase HUD label above the list of tips for the current money level.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get financeTipsLabel;
+
+  /// Title of a collapsible section with advice on credit cards/loans and on day-to-day spending at the current money level.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards, loans and everyday spending'**
+  String get financeLevelGuideTitle;
+
+  /// Heading of the advice on credit cards and loans at this level. status is a short status text from the level data.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards & loans · {status}'**
+  String financeCardsLoansStatus(String status);
+
+  /// Heading of the advice on day-to-day spending at this level. status is a short status text from the level data.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday spending · {status}'**
+  String financeEverydaySpendingStatus(String status);
+
+  /// Small uppercase HUD label above the month's big number: income minus spending (money not spent).
+  ///
+  /// In en, this message translates to:
+  /// **'Not spent'**
+  String get financeNotSpentLabel;
+
+  /// Small uppercase HUD label above the list of logged transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get financeTransactionsTitle;
+
+  /// Snack bar after deleting a transaction (it has an Undo action). label is the transaction's note or category.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} deleted'**
+  String financeTransactionDeleted(String label);
+
+  /// Label above the date choices (Today, Yesterday, Earlier) in the transaction editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get financeDateLabel;
+
+  /// Chip in the transaction editor that opens a date picker for a day before yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get financeDateEarlier;
+
+  /// Heading of the date picker in the transaction editor: how far back a transaction can be dated.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Log up to {days} day back} other{Log up to {days} days back}}'**
+  String financeDatePickerHelp(int days);
+
+  /// Title of the collapsed section in the transaction editor that holds tags and an optional note.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags & note'**
+  String get financeTagsAndNote;
+
+  /// Title of the card on the Money screen (and of the page it opens) where the user enters monthly income and bank balance to get a starting level.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your baseline'**
+  String get financeBaselineTitle;
+
+  /// Text of the 'Set your baseline' card on the Money screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your monthly income and bank balance to find your starting level. It takes a minute.'**
+  String get financeBaselineBody;
+
+  /// Button on the 'Set your baseline' card that opens the baseline page.
+  ///
+  /// In en, this message translates to:
+  /// **'Set baseline'**
+  String get financeBaselineAction;
+
+  /// One-line privacy note on the baseline page, below the income and balance questions' introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Your numbers stay on your device and in your private backup.'**
+  String get financeOnboardingPrivacy;
+
+  /// Shown on the baseline page: the suggested monthly spending budget and savings goal. budget and savings are formatted money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting targets: spend up to {budget} and save {savings} a month. You can change them any time.'**
+  String financeOnboardingTargets(String budget, String savings);
+
+  /// Name of a weekly boss: a sleepy slime standing for oversleeping. Playful, never scary.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze Slime'**
+  String get bossNameSnoozeSlime;
+
+  /// Name of a weekly boss: a glowing wisp standing for endless phone scrolling.
+  ///
+  /// In en, this message translates to:
+  /// **'Doomscroll Wisp'**
+  String get bossNameDoomscrollWisp;
+
+  /// Name of a weekly boss: a friendly heap of things standing for clutter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clutter Golem'**
+  String get bossNameClutterGolem;
+
+  /// Name of a weekly boss: a tiny imp standing for impulse buying.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse Imp'**
+  String get bossNameImpulseImp;
+
+  /// One-line description of the Snooze Slime boss.
+  ///
+  /// In en, this message translates to:
+  /// **'It loves the snooze button a little too much.'**
+  String get bossFlavourSnoozeSlime;
+
+  /// One-line description of the Doomscroll Wisp boss.
+  ///
+  /// In en, this message translates to:
+  /// **'It glows brighter with every “one more scroll”.'**
+  String get bossFlavourDoomscrollWisp;
+
+  /// One-line description of the Clutter Golem boss.
+  ///
+  /// In en, this message translates to:
+  /// **'A friendly heap of things that never got put away.'**
+  String get bossFlavourClutterGolem;
+
+  /// One-line description of the Impulse Imp boss.
+  ///
+  /// In en, this message translates to:
+  /// **'It grabs coins for things you didn’t need.'**
+  String get bossFlavourImpulseImp;
+
+  /// Screen reader description of the Snooze Slime pixel art.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze Slime, a sleepy slime in a nightcap'**
+  String get bossSpriteSnoozeSlime;
+
+  /// Screen reader description of the Doomscroll Wisp pixel art.
+  ///
+  /// In en, this message translates to:
+  /// **'Doomscroll Wisp, a little wisp lit up by a phone'**
+  String get bossSpriteDoomscrollWisp;
+
+  /// Screen reader description of the Clutter Golem pixel art.
+  ///
+  /// In en, this message translates to:
+  /// **'Clutter Golem, a friendly pile of boxes and books'**
+  String get bossSpriteClutterGolem;
+
+  /// Screen reader description of the Impulse Imp pixel art.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse Imp, a small imp hugging a coin'**
+  String get bossSpriteImpulseImp;
+
+  /// Small HUD label above the boss's name (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly boss'**
+  String get bossScreenLabel;
+
+  /// Days left to beat this week's boss, counting today (the week ends on Sunday).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Last day} other{{count} days left}}'**
+  String bossDaysLeft(int count);
+
+  /// Short label of the boss's health bar (hit points).
+  ///
+  /// In en, this message translates to:
+  /// **'HP'**
+  String get bossHpLabel;
+
+  /// The boss's hit points left out of its maximum, e.g. '36 / 100'.
+  ///
+  /// In en, this message translates to:
+  /// **'{hp} / {max}'**
+  String bossHpValue(int hp, int max);
+
+  /// Screen reader label of the boss's health bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Boss health {hp} of {max}'**
+  String bossHpSemantics(int hp, int max);
+
+  /// How the weekly boss takes damage. cap is the most damage per day.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits, meals, workouts and money you log this week all hit the boss, and finished quests and level-ups hit hardest. The boss takes at most {cap} damage a day.'**
+  String bossRule(int cap);
+
+  /// HUD label above the list of this week's latest hits on the boss (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Last hits'**
+  String get bossLastHits;
+
+  /// Shown instead of the hit list before anything hit the boss this week.
+  ///
+  /// In en, this message translates to:
+  /// **'No hits yet. Finish a habit or log a meal to land the first one.'**
+  String get bossNoHits;
+
+  /// Damage dealt to the boss, shown with a minus sign, e.g. '−8'.
+  ///
+  /// In en, this message translates to:
+  /// **'−{damage}'**
+  String bossDamage(int damage);
+
+  /// Screen reader text of one hit in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {damage} damage'**
+  String bossHitSemantics(String label, int damage);
+
+  /// Hit list label for a habit completion whose habit no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit done'**
+  String get bossHitHabit;
+
+  /// Hit list label: a logged meal hit the boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal logged'**
+  String get bossHitMeal;
+
+  /// Hit list label: a logged workout or activity hit the boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get bossHitActivity;
+
+  /// Hit list label: a logged transaction hit the boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Money logged'**
+  String get bossHitMoney;
+
+  /// Hit list label: a finished quest milestone hit the boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get bossHitMilestone;
+
+  /// Hit list label: a level-up hit the boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get bossHitLevelUp;
+
+  /// Hit list label: a completed quest hit the boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest complete'**
+  String get bossHitQuest;
+
+  /// Hit list label for any other kind of progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get bossHitOther;
+
+  /// Reward card title: the boss must be beaten before the week ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat it by Sunday'**
+  String get bossRewardTitle;
+
+  /// Reward card body: what beating the boss pays. Motes are the shop currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{motes} motes. Your first boss, and your fourth, also earn a title.'**
+  String bossRewardBody(int motes);
+
+  /// Shown once this week's boss is beaten; date is the weekday it fell.
+  ///
+  /// In en, this message translates to:
+  /// **'Defeated on {date}'**
+  String bossDefeatedTitle(DateTime date);
+
+  /// Reward line under 'Defeated on …'.
+  ///
+  /// In en, this message translates to:
+  /// **'+{motes} motes for Pip’s grove. A new boss arrives on Monday.'**
+  String bossDefeatedBody(int motes);
+
+  /// Small badge on the battle stage once the boss is beaten.
+  ///
+  /// In en, this message translates to:
+  /// **'Defeated'**
+  String get bossDefeatedBadge;
+
+  /// HUD label of the recap of last week's boss (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get bossLastWeekLabel;
+
+  /// Recap: last week's boss was defeated. name is a boss name.
+  ///
+  /// In en, this message translates to:
+  /// **'You beat the {name}.'**
+  String bossLastWeekBeaten(String name);
+
+  /// Recap: last week's boss survived. Calm, never scolding.
+  ///
+  /// In en, this message translates to:
+  /// **'The {name} got away with {hp} HP left. This week is a fresh start.'**
+  String bossLastWeekEscaped(String name, int hp);
+
+  /// Small HUD label above the shop title (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopScreenLabel;
+
+  /// Title of the shop, where motes buy Pip accessories and grove decorations.
+  ///
+  /// In en, this message translates to:
+  /// **'Treats for Pip'**
+  String get shopTitle;
+
+  /// Screen reader text of a mote amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} mote} other{{count} motes}}'**
+  String shopMotesSemantics(int count);
+
+  /// Shop section: things Pip wears.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessories'**
+  String get shopTabAccessories;
+
+  /// Shop section: things placed in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorations'**
+  String get shopTabDecorations;
+
+  /// Explains where motes come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Motes come from rewarded plays in Pip’s grove, achievements and the weekly boss. They never change your XP.'**
+  String get shopHint;
+
+  /// Title of a gentle notice about a purchase that couldn't be paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'A purchase is waiting for motes'**
+  String get shopUnfundedTitle;
+
+  /// Explains an unpaid purchase made on another device. items is one or more item names.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for motes: {items}. Purchases made on another device before there were enough motes unlock on their own once you have enough.'**
+  String shopUnfundedBody(String items);
+
+  /// Item card state: Pip is wearing this accessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Wearing'**
+  String get shopStateWearing;
+
+  /// Item card state: bought, not in use.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get shopStateOwned;
+
+  /// Item card state: this decoration is shown in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'In the grove'**
+  String get shopStateInGrove;
+
+  /// Item card state: this owned decoration is hidden from the grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get shopStateHidden;
+
+  /// Item card state: the player's rank is too low to buy it.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at {letter}-rank'**
+  String shopStateLocked(String letter);
+
+  /// Item card state: motes still needed to buy it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} more mote} other{{count} more motes}}'**
+  String shopStateNeedMore(int count);
+
+  /// Item card state: bought on another device, not paid for yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for motes'**
+  String get shopStateWaiting;
+
+  /// Shop accessory for Pip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bandana'**
+  String get shopItemBandana;
+
+  /// Shop accessory for Pip: a small bell on a ribbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell'**
+  String get shopItemBell;
+
+  /// Shop accessory for Pip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cape'**
+  String get shopItemCape;
+
+  /// Shop accessory for Pip: two leaves worn like wings.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf wings'**
+  String get shopItemLeafWings;
+
+  /// Shop accessory Pip holds: a small lantern.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern'**
+  String get shopItemLantern;
+
+  /// Shop accessory Pip holds: a small book.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get shopItemBook;
+
+  /// Grove decoration: a lamp post.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern post'**
+  String get shopItemLanternPost;
+
+  /// Grove decoration.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower bed'**
+  String get shopItemFlowerBed;
+
+  /// Grove decoration: a small wooden bench.
+  ///
+  /// In en, this message translates to:
+  /// **'Bench'**
+  String get shopItemBench;
+
+  /// Grove decoration: stepping stones.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone path'**
+  String get shopItemStonePath;
+
+  /// Grove decoration: hanging stars that turn in the breeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Star mobile'**
+  String get shopItemStarMobile;
+
+  /// Grove decoration: a koi fish for the pond.
+  ///
+  /// In en, this message translates to:
+  /// **'Koi'**
+  String get shopItemKoi;
+
+  /// Shop description of the bandana.
+  ///
+  /// In en, this message translates to:
+  /// **'A soft scarf for small adventures.'**
+  String get shopDescBandana;
+
+  /// Shop description of the bell.
+  ///
+  /// In en, this message translates to:
+  /// **'A little bell that jingles when Pip hops.'**
+  String get shopDescBell;
+
+  /// Shop description of the cape.
+  ///
+  /// In en, this message translates to:
+  /// **'A short cape for brave days.'**
+  String get shopDescCape;
+
+  /// Shop description of the leaf wings.
+  ///
+  /// In en, this message translates to:
+  /// **'Two leaves that flutter like wings.'**
+  String get shopDescLeafWings;
+
+  /// Shop description of the lantern.
+  ///
+  /// In en, this message translates to:
+  /// **'A tiny lantern for late walks.'**
+  String get shopDescLantern;
+
+  /// Shop description of the book.
+  ///
+  /// In en, this message translates to:
+  /// **'A pocket book for quiet moments.'**
+  String get shopDescBook;
+
+  /// Shop description of the lantern post.
+  ///
+  /// In en, this message translates to:
+  /// **'A warm light beside the path.'**
+  String get shopDescLanternPost;
+
+  /// Shop description of the flower bed.
+  ///
+  /// In en, this message translates to:
+  /// **'A patch of calm blooms.'**
+  String get shopDescFlowerBed;
+
+  /// Shop description of the bench.
+  ///
+  /// In en, this message translates to:
+  /// **'A place to sit and rest a while.'**
+  String get shopDescBench;
+
+  /// Shop description of the stone path.
+  ///
+  /// In en, this message translates to:
+  /// **'Stepping stones through the grass.'**
+  String get shopDescStonePath;
+
+  /// Shop description of the star mobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Little stars that turn in the breeze.'**
+  String get shopDescStarMobile;
+
+  /// Shop description of the koi.
+  ///
+  /// In en, this message translates to:
+  /// **'A slow, happy koi for the pond.'**
+  String get shopDescKoi;
+
+  /// Where Pip wears this accessory. Pip wears one accessory per spot.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn at the neck'**
+  String get shopSlotNeck;
+
+  /// Where Pip wears this accessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn on the back'**
+  String get shopSlotBack;
+
+  /// Where Pip wears this accessory: carried in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Held by Pip'**
+  String get shopSlotHeld;
+
+  /// Where a decoration goes once bought.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed in Pip’s grove'**
+  String get shopDecorationNote;
+
+  /// Screen reader label of an accessory preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pip wearing the {item}'**
+  String shopPreviewAccessory(String item);
+
+  /// Button that buys the item.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy for {price} motes'**
+  String shopBuyButton(int price);
+
+  /// Title of the purchase confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy the {item}?'**
+  String shopBuyConfirmTitle(String item);
+
+  /// Body of the purchase confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'It costs {price} motes. You’ll have {left} left.'**
+  String shopBuyConfirmBody(int price, int left);
+
+  /// Confirm button of the purchase dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get shopBuyConfirm;
+
+  /// Snack bar after a successful purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'The {item} is yours!'**
+  String shopResultOk(String item);
+
+  /// Snack bar when a purchase fails for lack of motes.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough motes yet.'**
+  String get shopResultNotEnough;
+
+  /// Snack bar when the player's rank is too low.
+  ///
+  /// In en, this message translates to:
+  /// **'This unlocks at {letter}-rank.'**
+  String shopResultRankLocked(String letter);
+
+  /// Snack bar when the item was already bought.
+  ///
+  /// In en, this message translates to:
+  /// **'You already own this.'**
+  String get shopResultAlreadyOwned;
+
+  /// Snack bar when the item is not sold.
+  ///
+  /// In en, this message translates to:
+  /// **'This item isn’t in the shop any more.'**
+  String get shopResultUnknown;
+
+  /// Shown when the player can't afford an item.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {balance} motes. Rewarded plays in the grove and the weekly boss earn more.'**
+  String shopNotEnoughHint(int balance);
+
+  /// Shown on an item the player's rank can't buy yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {letter}-rank (level {level}) to buy this.'**
+  String shopLockedHint(String letter, int level);
+
+  /// Shown on an item bought elsewhere that isn't paid for yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought on another device. It unlocks once you have {price} motes.'**
+  String shopWaitingHint(int price);
+
+  /// Disabled buy button of an item the player can't buy yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get shopLockedButton;
+
+  /// Button: Pip puts on this accessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Wear'**
+  String get shopWear;
+
+  /// Button: Pip takes off this accessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Take off'**
+  String get shopTakeOff;
+
+  /// Hint: wearing this replaces the accessory in the same spot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pip takes off the {item} to wear this.'**
+  String shopWearReplaces(String item);
+
+  /// Button: show this decoration in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in grove'**
+  String get shopShowInGrove;
+
+  /// Button: hide this decoration from Pip's grove (it stays owned).
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from grove'**
+  String get shopHideFromGrove;
+
+  /// Screen reader label of Pip, the pixel companion, e.g. 'Pip, happy, Bud form'.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {mood}, {form} form'**
+  String pipSemantics(String name, String mood, String form);
+
+  /// Pip's calm expression, used inside the screen reader label 'Pip, calm, Sprout form'.
+  ///
+  /// In en, this message translates to:
+  /// **'calm'**
+  String get pipMoodNeutral;
+
+  /// Pip's happy expression, used inside the screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'happy'**
+  String get pipMoodHappy;
+
+  /// Pip's cheering expression (level ups, quest done), used inside the screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'cheering'**
+  String get pipMoodCheer;
+
+  /// Pip's thinking expression (tips), used inside the screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'thinking'**
+  String get pipMoodThinking;
+
+  /// Pip's sleepy expression (rest days, late nights), used inside the screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'sleepy'**
+  String get pipMoodSleepy;
+
+  /// Name of Pip's E-rank form: a single sprout on its head.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprout'**
+  String get pipFormSprout;
+
+  /// Name of Pip's D-rank form: two leaves on its head.
+  ///
+  /// In en, this message translates to:
+  /// **'Two leaves'**
+  String get pipFormTwoLeaves;
+
+  /// Name of Pip's C-rank form: a flower bud on its head.
+  ///
+  /// In en, this message translates to:
+  /// **'Bud'**
+  String get pipFormBud;
+
+  /// Name of Pip's B-rank form: an open flower on its head.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom'**
+  String get pipFormBloom;
+
+  /// Name of Pip's A-rank form: a crown of leaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf crown'**
+  String get pipFormLeafCrown;
+
+  /// Name of Pip's S-rank form: a golden crown.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown'**
+  String get pipFormCrown;
+
+  /// Screen reader hint on Pip's one-line message row: tapping it opens Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {name}\'s grove'**
+  String pipNoticeHint(String name);
+
+  /// Pip's line on Today when every daily quest is done.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today. Nice work.'**
+  String get pipLineAllDone;
+
+  /// Pip's line on Today in the evening, when habits with a running streak are still open. Encouraging, never guilt.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One more habit today keeps its streak going.} other{{count} more habits today keep their streaks going.}}'**
+  String pipLineStreakAtRisk(int count);
+
+  /// Pip's line on Today late at night while daily quests are still open. Gentle, no guilt.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s late. Whatever\'s left can wait for tomorrow.'**
+  String get pipLineLateNight;
+
+  /// Pip's line on Today when a habit was missed once (the 'never miss twice' rule).
+  ///
+  /// In en, this message translates to:
+  /// **'Missed yesterday? One miss is fine. Just don\'t miss twice.'**
+  String get pipLineMissedYesterday;
+
+  /// Pip's line on Today in the afternoon when no food has been logged.
+  ///
+  /// In en, this message translates to:
+  /// **'No meal logged yet today. Want to add one?'**
+  String get pipLineMealNotLogged;
+
+  /// Pip's line on Today when the player is close to the next level.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}. You\'re close.'**
+  String pipLineCloseToLevel(int xp, int level);
+
+  /// Pip (speaking as itself) on Today when its next evolution (a new form at the next rank) is a level or two away.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One more level until my next form.} other{{count} levels until my next form.}}'**
+  String pipLineEvolutionSoon(int count);
+
+  /// Pip's line on Today when the user has habits but none is scheduled today.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits due today. Rest counts too.'**
+  String get pipLineRestDay;
+
+  /// Pip's line on Today for a new user who has not set anything up yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with one small thing. I\'ll keep track.'**
+  String get pipLineNewUser;
+
+  /// Pip's default line on Today: how many daily quests are still open.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One daily quest left. Small steps count.} other{{count} daily quests left. Small steps count.}}'**
+  String pipLineQuestsLeft(int count);
+
+  /// Small HUD label at the top of Today (shown in capitals), e.g. 'Saturday · September 26'.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} · {date}'**
+  String todayDateLabel(String weekday, String date);
+
+  /// Today page heading before noon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String todayGreetingMorning(String name);
+
+  /// Today page heading in the afternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String todayGreetingAfternoon(String name);
+
+  /// Today page heading in the evening and at night.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String todayGreetingEvening(String name);
+
+  /// Today page heading before noon when the user's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get todayGreetingMorningPlain;
+
+  /// Today page heading in the afternoon when the user's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get todayGreetingAfternoonPlain;
+
+  /// Today page heading in the evening when the user's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get todayGreetingEveningPlain;
+
+  /// Tooltip and screen reader label of the round profile button on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get todayProfileTooltip;
+
+  /// HUD label (shown in capitals) at the top of the status panel on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get todayStatusLabel;
+
+  /// HUD label (shown in capitals) next to the big player level number.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get todayLevelLabel;
+
+  /// Under the XP bar: XP earned in the current level out of what the level needs, e.g. '740 / 1,200 XP'.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total} XP'**
+  String todayXpProgress(int current, int total);
+
+  /// Under the XP bar: XP still needed for the next level.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String todayXpToNext(int xp, int level);
+
+  /// Screen reader label of the XP progress bar on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'XP toward level {level}'**
+  String todayXpBarLabel(int level);
+
+  /// Status panel stat under 'Habits': habits done today out of habits due today, e.g. '3/5'.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total}'**
+  String todayStatHabitsValue(int done, int total);
+
+  /// Screen reader label of the Habits stat in the status panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits: {done} of {total} done today'**
+  String todayStatHabitsSemantics(int done, int total);
+
+  /// Screen reader label of the Health stat (calories eaten today) in the status panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Health: {kcal} kcal logged today'**
+  String todayStatHealthSemantics(int kcal);
+
+  /// Screen reader label of the Money stat (income minus spending this month) in the status panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Money: {amount} net this month'**
+  String todayStatMoneySemantics(String amount);
+
+  /// Screen reader label of the Quests stat (active quests) in the status panel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Quests: {count} active} other{Quests: {count} active}}'**
+  String todayStatQuestsSemantics(int count);
+
+  /// Status panel stat when there is nothing to show yet for an area (a dash).
+  ///
+  /// In en, this message translates to:
+  /// **'–'**
+  String get todayStatNone;
+
+  /// Screen reader label of a status panel stat with nothing to show yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{area}: nothing yet'**
+  String todayStatNoneSemantics(String area);
+
+  /// HUD section label (shown in capitals) above today's checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily quests'**
+  String get todayDailyQuests;
+
+  /// Next to the 'Daily quests' label: how many of today's quests are done.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String todayQuestsProgress(int done, int total);
+
+  /// Shown instead of the daily quest list when it is empty (e.g. the chosen focus areas have nothing today).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on today\'s list. Enjoy the quiet.'**
+  String get todayQuestsEmpty;
+
+  /// Daily quest: log any food today.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a meal'**
+  String get todayQuestMeal;
+
+  /// Daily quest: log an activity of at least this many minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Move for {minutes} minutes'**
+  String todayQuestMove(int minutes);
+
+  /// Daily quest: log a money transaction today.
+  ///
+  /// In en, this message translates to:
+  /// **'Log today\'s spending'**
+  String get todayQuestSpend;
+
+  /// Daily quest list invitation for users without habits (opens the habit editor).
+  ///
+  /// In en, this message translates to:
+  /// **'Start your first habit'**
+  String get todayQuestSetupHabit;
+
+  /// Second line of the 'Start your first habit' invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Something small you can do every day'**
+  String get todayQuestSetupHabitSubtitle;
+
+  /// Daily quest list invitation for users without an active quest (opens the quest editor).
+  ///
+  /// In en, this message translates to:
+  /// **'Start a quest'**
+  String get todayQuestSetupQuest;
+
+  /// Second line of the 'Start a quest' invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'A big goal, split into small steps'**
+  String get todayQuestSetupQuestSubtitle;
+
+  /// Daily quest list invitation for users who have not set up money tracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up money tracking'**
+  String get todayQuestSetupMoney;
+
+  /// Second line of the 'Set up money tracking' invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about a minute'**
+  String get todayQuestSetupMoneySubtitle;
+
+  /// Reward chip on a daily quest, and the XP orb after completing one.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String todayRewardXp(int xp);
+
+  /// Tooltip and screen reader label of the round tick button of an open daily quest.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete: {title}'**
+  String todayCompleteAction(String title);
+
+  /// Screen reader label of the tick of a daily quest that is done (and cannot be undone here).
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, done'**
+  String todayDoneStatus(String title);
+
+  /// Tooltip and screen reader label of the tick of a done habit or milestone; tapping it takes the completion back.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not done: {title}'**
+  String todayUndoAction(String title);
+
+  /// Snack bar (with Undo) after completing a daily quest that earned no XP (e.g. daily cap reached).
+  ///
+  /// In en, this message translates to:
+  /// **'{title} done'**
+  String todayQuestDoneSnack(String title);
+
+  /// Snack bar (with Undo) after completing a daily quest: the XP it earned.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} done · +{xp} XP'**
+  String todayQuestDoneXpSnack(String title, int xp);
+
+  /// Screen reader label of the step dots on the welcome flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String onboardingStep(int step, int total);
+
+  /// Welcome flow: skips the current step.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Welcome flow: tooltip of the back button (previous step).
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// Welcome flow: main button to the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// Welcome flow, first step: Pip introduces itself in a speech bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I\'m {name}. I\'ll keep track of your progress and nudge you, gently.'**
+  String onboardingMeetPip(String name);
+
+  /// HUD label (shown in capitals) under Pip on the welcome flow, e.g. 'E-rank · Sprout'.
+  ///
+  /// In en, this message translates to:
+  /// **'{rank}-rank · {form}'**
+  String onboardingPipForm(String rank, String form);
+
+  /// Welcome flow: Pip asks for the user's name (label of the name field).
+  ///
+  /// In en, this message translates to:
+  /// **'What should I call you?'**
+  String get onboardingNameQuestion;
+
+  /// Placeholder of the name field on the welcome flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get onboardingNameHint;
+
+  /// Small note under the name field on the welcome flow.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Profile.'**
+  String get onboardingNameNote;
+
+  /// Pip's speech bubble on the focus step once the user gave a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to meet you, {name}.'**
+  String onboardingFocusGreeting(String name);
+
+  /// Welcome flow: heading of the focus areas step.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to work on?'**
+  String get onboardingFocusQuestion;
+
+  /// Welcome flow: note under the focus area chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any. Your daily quests follow them; none picked means all.'**
+  String get onboardingFocusNote;
+
+  /// Welcome flow: heading of the first-habit step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a first habit'**
+  String get onboardingHabitQuestion;
+
+  /// Welcome flow: note under the first-habit heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Small is the point. You can change it anytime.'**
+  String get onboardingHabitNote;
+
+  /// Welcome flow: button that creates the chosen habit and finishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with this habit'**
+  String get onboardingHabitStart;
+
+  /// Welcome flow: finishes the flow without a habit (opens Today).
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get onboardingFinish;
+
+  /// First-habit template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 10 pages'**
+  String get onboardingHabitRead;
+
+  /// First-habit template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink a glass of water'**
+  String get onboardingHabitWater;
+
+  /// First-habit template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk for 10 minutes'**
+  String get onboardingHabitWalk;
+
+  /// First-habit template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch for 5 minutes'**
+  String get onboardingHabitStretch;
+
+  /// First-habit template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditate for 5 minutes'**
+  String get onboardingHabitMeditate;
+
+  /// First-habit template name.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan tomorrow'**
+  String get onboardingHabitPlan;
+
+  /// Second line of a first-habit template: its category and daily minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · {minutes} min a day'**
+  String onboardingHabitMeta(String category, int minutes);
+
+  /// Snack bar when the first habit could not be created on the welcome flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the habit. You can add it later from Habits.'**
+  String get onboardingHabitCreateError;
+
+  /// Small HUD label above the grove title (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Pip’s grove'**
+  String get groveHud;
+
+  /// Title of Pip's Grove, the calm mini-game hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break'**
+  String get groveTitle;
+
+  /// Screen reader description of the pixel-art grove scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Pip’s grove: a pond, a glowing tree and the weekly notice board'**
+  String get groveSceneLabel;
+
+  /// Name of the hopping mini game; hotspot button by the pond.
+  ///
+  /// In en, this message translates to:
+  /// **'Pip Hop'**
+  String get groveHop;
+
+  /// Screen reader hint of the Pip Hop hotspot.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a hopping game at the pond'**
+  String get groveHopHint;
+
+  /// Hotspot button by the tree that opens the breathing exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe'**
+  String get groveBreathe;
+
+  /// Screen reader hint of the Breathe hotspot.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe slowly with Pip'**
+  String get groveBreatheHint;
+
+  /// Hotspot button on the notice board that opens the weekly boss.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Boss'**
+  String get groveBoss;
+
+  /// Screen reader hint of the Weekly Boss hotspot.
+  ///
+  /// In en, this message translates to:
+  /// **'See this week’s boss'**
+  String get groveBossHint;
+
+  /// Button that opens the shop (decorations and accessories bought with motes).
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get groveShop;
+
+  /// Screen reader hint of the Shop button.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend motes on decorations and accessories'**
+  String get groveShopHint;
+
+  /// Title of the panel counting today's mini-game plays that pay motes.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded plays today'**
+  String get grovePlaysTitle;
+
+  /// Rewarded plays still available today out of the daily maximum, e.g. '2 of 3'.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {max}'**
+  String grovePlaysCount(int left, int max);
+
+  /// Screen reader summary of the rewarded plays panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewarded plays left today: {left} of {max}. Used today: {used}.'**
+  String grovePlaysSemantics(int left, int max, int used);
+
+  /// Explains how rewarded plays are earned and that games never give XP.
+  ///
+  /// In en, this message translates to:
+  /// **'Each daily quest you finish earns a play. Games give motes for Pip’s grove, never XP.'**
+  String get grovePlaysBody;
+
+  /// A number of motes (the grove currency), for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} mote} other{{count} motes}}'**
+  String groveMotesLabel(int count);
+
+  /// The word after a motes number in the motes chip ('240 motes').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{mote} other{motes}}'**
+  String groveMotesUnit(int count);
+
+  /// Shown while a finished mini-game play is being recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your play…'**
+  String get groveRewardSaving;
+
+  /// Motes a rewarded mini-game play paid.
+  ///
+  /// In en, this message translates to:
+  /// **'+{motes} motes for Pip’s grove'**
+  String groveRewardEarned(int motes);
+
+  /// A finished play paid nothing because no rewarded play is unlocked right now.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice run. Finish a daily quest to earn a rewarded play.'**
+  String get groveRewardPractice;
+
+  /// A finished play paid nothing because all of today's rewarded plays are used.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice run. All {max} rewarded plays are used today.'**
+  String groveRewardAllUsed(int max);
+
+  /// Button that leaves a mini game and returns to Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to grove'**
+  String get groveBackToGrove;
+
+  /// Tooltip of the button that pauses a mini game.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get grovePause;
+
+  /// Title of the sheet shown while a mini game is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get grovePaused;
+
+  /// Continues a paused mini game.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get groveResume;
+
+  /// Restarts a paused mini game from the beginning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get groveStartOver;
+
+  /// How to play Pip Hop, shown at the bottom of the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to hop · hold for a higher jump'**
+  String get hopHint;
+
+  /// Screen reader label of the Pip Hop play area.
+  ///
+  /// In en, this message translates to:
+  /// **'Pip Hop. Tap to hop, hold for a higher jump.'**
+  String get hopGameLabel;
+
+  /// Screen reader text of the Pip Hop timer.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =1{{seconds} second left} other{{seconds} seconds left}}'**
+  String hopTimeLeft(int seconds);
+
+  /// Screen reader text of the Pip Hop hearts (lives).
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {total} hearts left'**
+  String hopHearts(int left, int total);
+
+  /// Pip Hop results title when the 60 seconds are over.
+  ///
+  /// In en, this message translates to:
+  /// **'Time’s up!'**
+  String get hopTimeUp;
+
+  /// Pip Hop results title when Pip fell in the water too often.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of hearts'**
+  String get hopOutOfHearts;
+
+  /// Label of the Pip Hop score (motes collected plus pads landed).
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get hopScore;
+
+  /// Label: motes collected in a Pip Hop run.
+  ///
+  /// In en, this message translates to:
+  /// **'Motes'**
+  String get hopMotes;
+
+  /// Label: lily pads landed on in a Pip Hop run.
+  ///
+  /// In en, this message translates to:
+  /// **'Pads'**
+  String get hopPads;
+
+  /// Label: best Pip Hop score on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get hopBest;
+
+  /// Shown when a Pip Hop run beat the best score.
+  ///
+  /// In en, this message translates to:
+  /// **'New best!'**
+  String get hopNewBest;
+
+  /// Starts another Pip Hop run.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get hopPlayAgain;
+
+  /// HUD title of the breathing exercise (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe with Pip'**
+  String get breatheHud;
+
+  /// Chip naming the breathing pattern: box breathing, 4 seconds per step.
+  ///
+  /// In en, this message translates to:
+  /// **'Box · 4-4-4-4'**
+  String get breathePattern;
+
+  /// Screen reader text of the breathing pattern chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Box breathing: breathe in, hold, breathe out and hold, 4 seconds each'**
+  String get breathePatternLabel;
+
+  /// Shown during the short countdown before the first breath.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready'**
+  String get breatheGetReady;
+
+  /// Breathing phase: inhale.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in'**
+  String get breatheIn;
+
+  /// Breathing phase: hold the breath.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get breatheHold;
+
+  /// Breathing phase: exhale.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out'**
+  String get breatheOut;
+
+  /// Which breath of the exercise this is (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Breath {current} of {total}'**
+  String breatheCycle(int current, int total);
+
+  /// How to follow the breathing guide; holding is optional guidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold anywhere while you breathe in.\nLet go to breathe out.'**
+  String get breatheHint;
+
+  /// Chip naming a mindfulness habit due today that this exercise can count for.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing counts toward {habit}'**
+  String breatheCountsToward(String habit);
+
+  /// Title of the sheet after the breathing exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Nicely done'**
+  String get breatheFinishedTitle;
+
+  /// Summary after the breathing exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One slow breath with Pip.} other{{count} slow breaths with Pip.}}'**
+  String breatheFinishedBody(int count);
+
+  /// Button that completes today's mindfulness habit after breathing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {habit} done'**
+  String breatheMarkDone(String habit);
+
+  /// Confirmation after marking the habit done.
+  ///
+  /// In en, this message translates to:
+  /// **'{habit} is done for today'**
+  String breatheMarkedDone(String habit);
+
+  /// Starts the breathing exercise again.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe again'**
+  String get breatheAgain;
+
+  /// Small HUD label at the top of the level-up sheet (shown in capitals). Also the sheet's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get celebrateLevelUp;
+
+  /// Small HUD label before the big new level number on the level-up sheet (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get celebrateLevel;
+
+  /// Compact level under the small 'before' Pip on the level-up sheet, e.g. 'Lv 12'.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv {level}'**
+  String celebrateLevelShort(int level);
+
+  /// Screen reader label for the before and after pictures of Pip, the pixel companion, on the level-up sheet. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} went from level {from} to level {to}'**
+  String celebratePipGrewLabel(String name, int from, int to);
+
+  /// Name of a growth mark Pip (the pixel companion) gains at a level-up: a small spot on its body.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot'**
+  String get celebrateMarkSpot;
+
+  /// Name of a growth mark Pip gains at a level-up: a sash across its body.
+  ///
+  /// In en, this message translates to:
+  /// **'Sash'**
+  String get celebrateMarkSash;
+
+  /// Name of a growth mark Pip gains at a level-up: a little sparkle next to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Spark'**
+  String get celebrateMarkSpark;
+
+  /// Name of a growth mark Pip gains at a level-up: little arms.
+  ///
+  /// In en, this message translates to:
+  /// **'Arms'**
+  String get celebrateMarkArms;
+
+  /// Name of a growth mark Pip gains at a level-up: a tassel on its head.
+  ///
+  /// In en, this message translates to:
+  /// **'Tassel'**
+  String get celebrateMarkTassel;
+
+  /// Name of a growth mark Pip gains at a level-up: a shine in its eyes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye glint'**
+  String get celebrateMarkEyeGlint;
+
+  /// Name of a growth mark Pip gains at a level-up: rosy cheeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Blush'**
+  String get celebrateMarkBlush;
+
+  /// Name of a growth mark Pip gains at a level-up: a small pin showing the rank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank pin'**
+  String get celebrateMarkRankPin;
+
+  /// Name of a growth mark Pip gains at a level-up: a soft glow around it.
+  ///
+  /// In en, this message translates to:
+  /// **'Aura'**
+  String get celebrateMarkAura;
+
+  /// Name of a growth mark Pip gains at a level-up: a golden outline.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold rim'**
+  String get celebrateMarkGoldRim;
+
+  /// Small tag under Pip naming the growth mark just gained, e.g. '+ Spark'.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {mark}'**
+  String celebrateMarkGained(String mark);
+
+  /// Level-up sheet headline when Pip, the pixel companion, gains a spot mark. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found a new spot'**
+  String celebrateFoundSpot(String name);
+
+  /// Level-up sheet headline when Pip gains its sash mark. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found a sash'**
+  String celebrateFoundSash(String name);
+
+  /// Level-up sheet headline when Pip gains a spark (sparkle) mark. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found a spark'**
+  String celebrateFoundSpark(String name);
+
+  /// Level-up sheet headline when Pip gains its arms. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} grew little arms'**
+  String celebrateFoundArms(String name);
+
+  /// Level-up sheet headline when Pip gains a tassel. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found a tassel'**
+  String celebrateFoundTassel(String name);
+
+  /// Level-up sheet headline when Pip gains a shine in its eyes. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s eyes found a glint'**
+  String celebrateFoundEyeGlint(String name);
+
+  /// Level-up sheet headline when Pip gains rosy cheeks. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found a soft blush'**
+  String celebrateFoundBlush(String name);
+
+  /// Level-up sheet headline when Pip gains a rank pin. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} earned a rank pin'**
+  String celebrateFoundRankPin(String name);
+
+  /// Level-up sheet headline when Pip gains a soft glow around it. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} found a gentle aura'**
+  String celebrateFoundAura(String name);
+
+  /// Level-up sheet headline when Pip gains a golden outline. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} earned a gold rim'**
+  String celebrateFoundGoldRim(String name);
+
+  /// Level-up sheet headline when several levels were gained at once and Pip gained several growth marks. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{name} found a new mark} other{{name} found {count} new marks}}'**
+  String celebrateFoundMarks(String name, int count);
+
+  /// Level-up sheet headline once Pip has every growth mark (no new mark to show). {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is fully grown and proud of you'**
+  String celebrateFullyGrown(String name);
+
+  /// Level-up sheet: explains that Pip gains one small detail (growth mark) per level. Followed by how far the next form is.
+  ///
+  /// In en, this message translates to:
+  /// **'One new growth mark per level.'**
+  String get celebrateMarkPerLevel;
+
+  /// Level-up sheet: levels left until Pip evolves into its next form (two leaves) at the next rank. letter is the rank letter (E, D, C, B, A, S) and stays as is. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} more level until {name} grows two leaves at {letter}-rank.} other{{count} more levels until {name} grows two leaves at {letter}-rank.}}'**
+  String celebrateUntilTwoLeaves(String name, int count, String letter);
+
+  /// Level-up sheet: levels left until Pip evolves into its next form (a flower bud) at the next rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} more level until {name} grows a bud at {letter}-rank.} other{{count} more levels until {name} grows a bud at {letter}-rank.}}'**
+  String celebrateUntilBud(String name, int count, String letter);
+
+  /// Level-up sheet: levels left until Pip evolves into its next form (a bloom) at the next rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} more level until {name} blooms at {letter}-rank.} other{{count} more levels until {name} blooms at {letter}-rank.}}'**
+  String celebrateUntilBloom(String name, int count, String letter);
+
+  /// Level-up sheet: levels left until Pip evolves into its next form (a crown of leaves) at the next rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} more level until {name} grows a leaf crown at {letter}-rank.} other{{count} more levels until {name} grows a leaf crown at {letter}-rank.}}'**
+  String celebrateUntilLeafCrown(String name, int count, String letter);
+
+  /// Level-up sheet: levels left until Pip evolves into its final form (a crown) at the top rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} more level until {name} earns its crown at {letter}-rank.} other{{count} more levels until {name} earns its crown at {letter}-rank.}}'**
+  String celebrateUntilCrown(String name, int count, String letter);
+
+  /// Level-up sheet: Pip has reached its last form (top rank) but still gains growth marks. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in its final form. Every level still adds a mark.'**
+  String celebrateFinalForm(String name);
+
+  /// XP earned toward the next level out of the XP needed, e.g. '0 / 1,300 XP'.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total} XP'**
+  String celebrateXpProgress(int current, int total);
+
+  /// Next to the XP bar on the level-up sheet: the level the bar leads to, e.g. 'to level 14'.
+  ///
+  /// In en, this message translates to:
+  /// **'to level {level}'**
+  String celebrateToLevel(int level);
+
+  /// Button that closes the level-up sheet. Short and warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice'**
+  String get celebrateNice;
+
+  /// Small game-style HUD label at the top of the rank-up card (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'System notice'**
+  String get celebrateSystemNotice;
+
+  /// HUD label on the rank-up card announcing a new player rank (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Rank up'**
+  String get celebrateRankUp;
+
+  /// Rank-up card: congratulates the player on the level that earned the new rank.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}. Every habit, meal, expense and milestone you logged got you here.'**
+  String celebrateRankReached(int level);
+
+  /// Rank-up card: Pip, the pixel companion, evolved into its two-leaves form. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} grew two leaves'**
+  String celebrateGrewTwoLeaves(String name);
+
+  /// Rank-up card: Pip evolved into its bud form. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} grew a bud'**
+  String celebrateGrewBud(String name);
+
+  /// Rank-up card: Pip evolved into its bloom form. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} grew a bloom'**
+  String celebrateGrewBloom(String name);
+
+  /// Rank-up card: Pip evolved into its leaf-crown form. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} grew a leaf crown'**
+  String celebrateGrewLeafCrown(String name);
+
+  /// Rank-up card: Pip evolved into its final crown form. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'{name} grew a crown'**
+  String celebrateGrewCrown(String name);
+
+  /// Rank-up card: how Pip grows (a new body form at each rank, a small new detail at each level).
+  ///
+  /// In en, this message translates to:
+  /// **'A new form every rank, a new mark every level.'**
+  String get celebrateGrowthRule;
+
+  /// Rank-up card: label of the player's total XP.
+  ///
+  /// In en, this message translates to:
+  /// **'Total XP'**
+  String get celebrateTotalXp;
+
+  /// Rank-up card: label of the level needed for the next rank.
+  ///
+  /// In en, this message translates to:
+  /// **'Next rank'**
+  String get celebrateNextRank;
+
+  /// Rank-up card: shown instead of the next rank once the player is at the highest rank (S).
+  ///
+  /// In en, this message translates to:
+  /// **'Top rank reached'**
+  String get celebrateTopRank;
+
+  /// Button that closes the rank-up card.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get celebrateContinue;
+
+  /// Button that skips the short rank-up animation and shows the rank card.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get celebrateSkip;
+
+  /// Screen reader announcement when the player's level rises.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up! You reached level {level}.'**
+  String celebrateLevelUpAnnouncement(int level);
+
+  /// Screen reader announcement when the player reaches a new rank. rank is the rank badge text, e.g. 'B-rank · Veteran'.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank up! You are now {rank}.'**
+  String celebrateRankUpAnnouncement(String rank);
+
+  /// Line under the 'Log a meal' daily quest on Today once the day's calories are used up (the area icon already shows it is Health). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Any meal or snack'**
+  String get todayQuestMealHint;
+
+  /// Line under the 'Move for N minutes' daily quest on Today: any walk qualifies (the area icon already shows it is Health). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'A walk counts'**
+  String get todayQuestMoveHint;
+
+  /// Line under the 'Log today's spending' daily quest on Today (the area icon already shows it is Money). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you spent or earned'**
+  String get todayQuestSpendHint;
+
+  /// Value of the Money attribute on the Today character card before money tracking is set up; tapping it starts the setup. Very short (fits beside the MONEY label in half a small phone card).
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get todayAttrSetUp;
+
+  /// Value of the Habits or Quests attribute on the Today character card when the user has none yet; tapping it creates the first one. Very short (fits beside the label in half a small phone card).
+  ///
+  /// In en, this message translates to:
+  /// **'Start one'**
+  String get todayAttrStartOne;
 }
 
 class _AppLocalizationsDelegate

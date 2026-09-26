@@ -43,11 +43,36 @@ class HealthRepository implements SyncableRepository, XpSourceProvider {
   Future<void> deleteFood(String uid, String nowIso) =>
       _food.softDelete(_appDb.db, uid, nowIso);
 
+  /// Undoes [deleteFood]. Returns the days whose XP must be re-derived
+  /// (empty when there was nothing to restore).
+  Future<Set<LocalDate>> restoreFood(String uid, String nowIso) =>
+      _food.restoreXpDates(_appDb.db, uid, nowIso);
+
   Future<List<FoodEntry>> foodForDate(LocalDate date) => _food.live(
     _appDb.db,
     where: 'date = ${sqlString(date.key)}',
     orderBy: 'created_at',
   );
+
+  /// Foods logged on or after [since], newest first, keeping only the latest
+  /// entry per name (case-insensitive); at most [limit] of them.
+  Future<List<FoodEntry>> recentFoods(LocalDate since, {int limit = 8}) async {
+    final entries = await _food.live(
+      _appDb.db,
+      where: 'date >= ${sqlString(since.key)}',
+      orderBy: 'created_at',
+      descending: true,
+    );
+    final seen = <String>{};
+    final distinct = <FoodEntry>[];
+    for (final entry in entries) {
+      final key = entry.name.trim().toLowerCase();
+      if (key.isEmpty || !seen.add(key)) continue;
+      distinct.add(entry);
+      if (distinct.length == limit) break;
+    }
+    return distinct;
+  }
 
   // --- Activity ---
 
@@ -56,6 +81,11 @@ class HealthRepository implements SyncableRepository, XpSourceProvider {
 
   Future<void> deleteActivity(String uid, String nowIso) =>
       _activities.softDelete(_appDb.db, uid, nowIso);
+
+  /// Undoes [deleteActivity]. Returns the days whose XP must be re-derived
+  /// (empty when there was nothing to restore).
+  Future<Set<LocalDate>> restoreActivity(String uid, String nowIso) =>
+      _activities.restoreXpDates(_appDb.db, uid, nowIso);
 
   Future<List<ActivityLog>> activitiesForDate(LocalDate date) =>
       _activities.live(

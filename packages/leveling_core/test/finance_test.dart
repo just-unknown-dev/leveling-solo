@@ -71,9 +71,11 @@ void main() {
   });
 
   group('FinancePolicy', () {
-    test('savings transfers are allowed at every level', () {
+    test('every category can be logged at every level', () {
       for (final level in FinancePolicy.levels) {
-        expect(level.isUnlocked(FinanceCategory.savings), isTrue);
+        for (final category in FinanceCategory.values) {
+          expect(level.isUnlocked(category), isTrue, reason: '$category');
+        }
       }
       expect(FinancePolicy.forLevel(5).monthlyCapsInr, isEmpty);
       expect(FinancePolicy.forLevel(5).levelUp, isNull);
@@ -231,7 +233,7 @@ void main() {
   });
 
   group('financeAlerts', () {
-    test('flags caps, overspending and locked categories', () {
+    test('flags caps and overspending, never category use', () {
       final month = YearMonth(2026, 9);
       final summary = FinanceMonthSummary.of(month, [
         fact(month.firstDay, FinanceCategory.salary, 10000),
@@ -247,8 +249,18 @@ void main() {
         (FinanceAlertKind.overCap, FinanceCategory.food),
         (FinanceAlertKind.nearCap, FinanceCategory.transport),
         (FinanceAlertKind.spendingAboveIncome, null),
-        (FinanceAlertKind.lockedCategory, FinanceCategory.shopping),
       });
+    });
+
+    test('categories introduced at later levels raise no alert', () {
+      final month = YearMonth(2026, 9);
+      final summary = FinanceMonthSummary.of(month, [
+        fact(month.firstDay, FinanceCategory.business, 50000),
+        fact(month.firstDay, FinanceCategory.investment, 2000),
+        fact(month.firstDay, FinanceCategory.shopping, 300),
+        fact(month.firstDay, FinanceCategory.entertainment, 200),
+      ]);
+      expect(financeAlerts(level: 1, month: summary), isEmpty);
     });
   });
 }

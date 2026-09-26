@@ -1,6 +1,9 @@
+import 'package:just_signals/just_signals.dart';
+
 import '../data/database/app_database.dart';
 import '../data/database/sync_record.dart';
 import '../data/storage/kv_service.dart';
+import '../data/storage/storage_keys.dart';
 
 /// Owns the question "whose data is on this device?".
 ///
@@ -13,6 +16,12 @@ class LocalDataScope {
   final AppDatabase _db;
   final KvService _kv;
 
+  /// Bumped when a wipe starts. Controllers that write records derived from
+  /// in-memory state (achievements, boss defeats) compare it with the value
+  /// at their last load, so they never write the previous account's progress
+  /// into the wiped database before the app has reloaded.
+  final Signal<int> epoch = Signal<int>(0);
+
   /// Every table that syncs.
   static const List<String> syncedTables = [
     'habits',
@@ -24,6 +33,9 @@ class LocalDataScope {
     'transactions',
     'level_events',
     'xp_ledger',
+    'game_sessions',
+    'unlocks',
+    'purchases',
   ];
 
   /// Moves rows owned by any other uid (a guest session on this device) to
@@ -44,7 +56,11 @@ class LocalDataScope {
 
   /// Removes all of the user's data from this device.
   Future<void> wipe() async {
+    epoch.value++;
     await _db.wipe(syncedTables);
     await _kv.clearSyncedSettings();
+    for (final key in StorageKeys.deviceGameState) {
+      await _kv.delete(key);
+    }
   }
 }

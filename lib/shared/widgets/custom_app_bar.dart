@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:leveling_solo/app/theme/app_spacing.dart';
 
-/// Reusable app bar with optional back button and title tap-to-go-back behavior.
+/// Reusable app bar with an optional back button.
+///
+/// The back arrow only shows when there is a page to go back to (a deep
+/// link opened straight onto this page has none).
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({
     super.key,
@@ -19,40 +21,19 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final canPop =
+        showBackButton && (Navigator.maybeOf(context)?.canPop() ?? false);
     return AppBar(
-      title: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
-          vertical: AppSpacing.lg,
-        ),
-        child: InkWell(
-          onTap: showBackButton ? () => Navigator.of(context).maybePop() : null,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-            child: Row(
-              spacing: AppSpacing.md,
-              children: [
-                if (showBackButton)
-                  const Icon(Icons.arrow_back_ios_new_rounded, size: 15),
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      leading:
-          SizedBox.shrink(), // Remove default leading to avoid double back button
-      automaticallyImplyLeading: false, // Prevent default back button
-      leadingWidth: 0,
-      titleSpacing: 0,
+      automaticallyImplyLeading: false,
+      leading: canPop
+          ? IconButton(
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
+              onPressed: () => Navigator.of(context).maybePop(),
+            )
+          : null,
+      titleSpacing: canPop ? 0 : NavigationToolbar.kMiddleSpacing + 4,
+      title: Text(title, overflow: TextOverflow.ellipsis),
       actions: actions,
     );
   }

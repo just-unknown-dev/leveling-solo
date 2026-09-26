@@ -296,4 +296,31 @@ abstract final class FoodLibrary {
   /// All items within a given [region].
   static List<FoodItem> byRegion(FoodRegion region) =>
       items.where((f) => f.region == region).toList();
+
+  /// Regions in the order a speaker of [languageCode] most likely wants
+  /// them: their own cuisine first (Hindi: South Asian; Chinese, Japanese,
+  /// Korean: East Asian), otherwise Global, then the rest in enum order.
+  static List<FoodRegion> regionOrder(String languageCode) {
+    final first = switch (languageCode) {
+      'hi' => FoodRegion.southAsian,
+      'zh' || 'ja' || 'ko' => FoodRegion.eastAsian,
+      _ => FoodRegion.global,
+    };
+    return [first, ...FoodRegion.values.where((r) => r != first)];
+  }
+
+  /// [search] results for [query], limited to [region] when given and
+  /// grouped by [regionOrder] for [languageCode].
+  static List<FoodItem> browse({
+    String query = '',
+    FoodRegion? region,
+    String languageCode = 'en',
+  }) {
+    final matches = search(query);
+    return [
+      for (final r in regionOrder(languageCode))
+        if (region == null || region == r)
+          ...matches.where((f) => f.region == r),
+    ];
+  }
 }

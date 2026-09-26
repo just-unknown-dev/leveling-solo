@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+
+import '../../../app/theme/app_tokens.dart';
+import '../../../l10n/l10n.dart';
+import '../../games/widgets/game_widgets.dart';
+import '../art/grove_art.dart';
+
+enum _Spot { shop, breathe, boss, hop }
+
+/// The grove's buttons over the scene: Pip Hop at the pond, Breathe at the
+/// tree, the Weekly Boss at the notice board and the Shop in the sky.
+///
+/// Buttons sit at their grid anchors scaled to the scene; when large text
+/// makes two overlap, the later one moves below (or above) the other.
+class GroveHotspots extends StatelessWidget {
+  const GroveHotspots({
+    super.key,
+    required this.onHop,
+    required this.onBreathe,
+    required this.onBoss,
+    required this.onShop,
+  });
+
+  final VoidCallback onHop;
+  final VoidCallback onBreathe;
+  final VoidCallback onBoss;
+  final VoidCallback onShop;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    return CustomMultiChildLayout(
+      delegate: _HotspotLayout(),
+      children: [
+        LayoutId(
+          id: _Spot.shop,
+          child: GamePillButton(
+            label: l10n.groveShop,
+            hint: l10n.groveShopHint,
+            icon: Icon(Icons.storefront_outlined, size: 16, color: t.reward),
+            onPressed: onShop,
+          ),
+        ),
+        LayoutId(
+          id: _Spot.breathe,
+          child: GamePillButton(
+            label: l10n.groveBreathe,
+            hint: l10n.groveBreatheHint,
+            icon: LineIcon(LineIcon.breathe, color: t.mana),
+            onPressed: onBreathe,
+          ),
+        ),
+        LayoutId(
+          id: _Spot.boss,
+          child: GamePillButton(
+            label: l10n.groveBoss,
+            hint: l10n.groveBossHint,
+            icon: LineIcon(LineIcon.boss, color: t.danger),
+            borderColor: t.danger.withValues(alpha: 0.45),
+            onPressed: onBoss,
+          ),
+        ),
+        LayoutId(
+          id: _Spot.hop,
+          child: GamePillButton(
+            label: l10n.groveHop,
+            hint: l10n.groveHopHint,
+            icon: LineIcon(LineIcon.hop, color: t.areaHealth),
+            onPressed: onHop,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HotspotLayout extends MultiChildLayoutDelegate {
+  static const double _margin = 6;
+  static const double _gap = 6;
+
+  static Offset _anchor(_Spot spot) => switch (spot) {
+    _Spot.shop => const Offset(6, 6),
+    _Spot.breathe => GroveArt.hotspotAnchor(GroveHotspot.breathe),
+    _Spot.boss => GroveArt.hotspotAnchor(GroveHotspot.boss),
+    _Spot.hop => GroveArt.hotspotAnchor(GroveHotspot.hop),
+  };
+
+  @override
+  void performLayout(Size size) {
+    final scale = size.width / GroveArt.width;
+    final placed = <Rect>[];
+    final maxWidth = (size.width - 2 * _margin).clamp(0.0, double.infinity);
+    for (final spot in _Spot.values) {
+      if (!hasChild(spot)) continue;
+      final child = layoutChild(
+        spot,
+        BoxConstraints(maxWidth: maxWidth, maxHeight: size.height),
+      );
+      final anchor = _anchor(spot) * scale;
+      double clampX(double x) => x.clamp(
+        _margin,
+        (size.width - child.width - _margin).clamp(_margin, double.infinity),
+      );
+      double clampY(double y) => y.clamp(
+        _margin,
+        (size.height - child.height - _margin).clamp(_margin, double.infinity),
+      );
+      var rect = Offset(clampX(anchor.dx), clampY(anchor.dy)) & child;
+      for (var attempt = 0; attempt < placed.length * 2; attempt++) {
+        final hit = placed
+            .where((r) => r.inflate(_gap / 2).overlaps(rect))
+            .firstOrNull;
+        if (hit == null) break;
+        final below = hit.bottom + _gap;
+        final y = below + child.height <= size.height - _margin
+            ? below
+            : hit.top - _gap - child.height;
+        rect = Offset(rect.left, clampY(y)) & child;
+      }
+      positionChild(spot, rect.topLeft);
+      placed.add(rect);
+    }
+  }
+
+  @override
+  bool shouldRelayout(_HotspotLayout oldDelegate) => false;
+}

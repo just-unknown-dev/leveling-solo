@@ -233,7 +233,11 @@ FinanceMonthCheck _check(
 }
 
 /// A heads-up shown on the finance screen for the current month.
-enum FinanceAlertKind { overCap, nearCap, spendingAboveIncome, lockedCategory }
+enum FinanceAlertKind {
+  overCap,
+  nearCap,
+  spendingAboveIncome,
+}
 
 class FinanceAlert {
   const FinanceAlert(this.kind, {this.category, this.spentInr, this.capInr});
@@ -276,13 +280,6 @@ List<FinanceAlert> financeAlerts({
   }
   if (month.income > 0 && month.spending > month.income) {
     alerts.add(const FinanceAlert(FinanceAlertKind.spendingAboveIncome));
-  }
-  for (final category in month.categoriesUsed) {
-    if (!policy.isUnlocked(category)) {
-      alerts.add(
-        FinanceAlert(FinanceAlertKind.lockedCategory, category: category),
-      );
-    }
   }
   return alerts;
 }

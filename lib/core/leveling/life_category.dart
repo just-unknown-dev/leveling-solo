@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
 
 /// The four top-level life areas the app helps you level up, plus custom.
@@ -31,17 +31,14 @@ enum LifeCategory {
     LifeCategory.custom => Icons.auto_awesome_rounded,
   };
 
-  Color get color => switch (this) {
-    LifeCategory.finances => AppColors.finances,
-    LifeCategory.health => AppColors.health,
-    LifeCategory.habits => AppColors.habits,
-    LifeCategory.custom => AppColors.custom,
-  };
+  /// The area's accent colour in the active theme (`context.tokens`).
+  Color colorIn(AppTokens tokens) => tokens.area(this);
 
+  /// The area's tab in the app shell.
   String get route => switch (this) {
     LifeCategory.finances => '/finances',
     LifeCategory.health => '/health',
     LifeCategory.habits => '/habits',
-    LifeCategory.custom => '/custom',
+    LifeCategory.custom => '/quests',
   };
 }

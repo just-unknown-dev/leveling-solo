@@ -35,9 +35,9 @@ void main() {
       for (final n in [0, 1, 2, 5, 21]) {
         expect(l10n.commonDays(n), isNotEmpty);
         expect(l10n.commonWeeks(n), isNotEmpty);
-        expect(l10n.dashboardTasksComplete(n, n + 1), contains('${n + 1}'));
+        expect(l10n.habitsTodayDone(n, n + 1), contains('${n + 1}'));
         expect(l10n.habitsDueTodayProgress(n, n + 1), contains('$n'));
-        expect(l10n.questsCardStatusProgress(2, 5, n, n + 1), isNotEmpty);
+        expect(l10n.questsCardMilestones(n, n + 1), isNotEmpty);
         expect(l10n.financeQualifyingMonths(n, 3, 'X'), contains('X'));
         expect(l10n.healthActivityProgress(n, 5, 'R'), contains('R'));
       }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
+import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
 
 /// Shows the privacy policy bundled at [assetPath] (also published on the web
@@ -42,7 +42,7 @@ class PrivacyScreen extends StatelessWidget {
   /// `-` bullets and paragraphs.
   static List<Widget> _render(BuildContext context, String markdown) {
     final theme = Theme.of(context).textTheme;
-    const body = TextStyle(color: AppColors.textSecondary, height: 1.45);
+    final body = theme.bodyMedium!.copyWith(color: context.tokens.text2);
     final widgets = <Widget>[];
     for (final line in markdown.split('\n')) {
       final text = line.trimRight();
@@ -54,19 +54,11 @@ class PrivacyScreen extends StatelessWidget {
               top: AppSpacing.lg,
               bottom: AppSpacing.xs,
             ),
-            child: Text(
-              text.substring(3),
-              style: theme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-            ),
+            child: Text(text.substring(3), style: theme.titleMedium),
           ),
         );
       } else if (text.startsWith('# ')) {
-        widgets.add(
-          Text(
-            text.substring(2),
-            style: theme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-          ),
-        );
+        widgets.add(Text(text.substring(2), style: theme.headlineSmall));
       } else if (text.startsWith('- ')) {
         widgets.add(
           Padding(
@@ -77,7 +69,7 @@ class PrivacyScreen extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('•  ', style: body),
+                Text('•  ', style: body),
                 Expanded(child: Text(text.substring(2), style: body)),
               ],
             ),

@@ -73,6 +73,20 @@ class HabitsController {
 
   int get totalToday => dueToday.length;
 
+  /// Whether [habit] asks nothing of today: a weekday habit off its
+  /// schedule, or a weekly habit whose target this week is already met.
+  /// A habit done today is never resting.
+  bool isRestingToday(Habit habit) {
+    final s = statsFor(habit);
+    if (s.doneToday) return false;
+    return !s.isScheduledToday ||
+        (s.unit == PeriodUnit.week && s.currentPeriodDone);
+  }
+
+  /// Habits that are not resting today (see [isRestingToday]), in list order.
+  List<Habit> get activeToday =>
+      habits.value.where((h) => !isRestingToday(h)).toList();
+
   /// Every date [habitUid] was completed on (for the history view).
   Set<LocalDate> completionsFor(String habitUid) =>
       (_completions[habitUid] ?? const []).toSet();
@@ -152,13 +166,31 @@ class HabitsController {
     _syncInBackground();
   }
 
+  /// Hides [habit] from the lists (its history and XP stay); see
+  /// [unarchive].
   Future<void> archiveHabit(Habit habit) async {
     final current = habitByUid(habit.uid);
     if (current == null) return;
-    await _repo.update(
-      current.copyWith(archived: true).withMeta(updatedAt: _clock.nowUtcIso()),
+    await _repo.setArchived(
+      current.uid,
+      archived: true,
+      nowIso: _clock.nowUtcIso(),
     );
     await _cancelReminders(current);
+    await load();
+    _syncInBackground();
+  }
+
+  /// Brings an archived habit back (e.g. undoing [archiveHabit]), with its
+  /// reminders.
+  Future<void> unarchive(String uid) async {
+    final restored = await _repo.setArchived(
+      uid,
+      archived: false,
+      nowIso: _clock.nowUtcIso(),
+    );
+    if (restored == null) return;
+    await _scheduleReminder(restored);
     await load();
     _syncInBackground();
   }
@@ -175,6 +207,33 @@ class HabitsController {
     );
     await _afterChange(today);
   });
+
+  /// [completeToday] for the habit with [uid]; does nothing when it is not
+  /// an active habit.
+  Future<void> completeTodayByUid(String uid) async {
+    final habit = habitByUid(uid);
+    if (habit != null) await completeToday(habit);
+  }
+
+  /// Takes back today's completion of [habit] (a mis-tap) and the XP it
+  /// earned. Does nothing when it is not done today.
+  Future<void> undoCompleteToday(Habit habit) => _guard(habit, (current) async {
+    final dates = await _repo.uncomplete(
+      habitUid: current.uid,
+      date: today,
+      nowIso: _clock.nowUtcIso(),
+    );
+    if (dates.isEmpty) return;
+    await load();
+    await _xp.reconcileDays(dates);
+    _syncInBackground();
+  });
+
+  /// [undoCompleteToday] for the habit with [uid].
+  Future<void> undoCompleteTodayByUid(String uid) async {
+    final habit = habitByUid(uid);
+    if (habit != null) await undoCompleteToday(habit);
+  }
 
   /// Advances [habit] once its level progress is met.
   Future<void> levelUp(Habit habit) => _guard(habit, (current) async {

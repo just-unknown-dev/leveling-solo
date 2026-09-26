@@ -1,18 +1,29 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:just_di/just_di.dart';
 import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
+import '../../../core/game/haptics_service.dart';
+import '../../../core/game/sfx_service.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/app_choice_chip.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/form_widgets.dart';
+import '../../../shared/widgets/game_tile.dart';
 import '../domain/finance_framework.dart';
 import '../state/finances_controller.dart';
 
 /// Add income, an expense, or a transfer into savings / investments.
+///
+/// The amount comes first (focused on open), then the kind and category,
+/// the date (today by default, up to a week back), and an optional,
+/// collapsed "Tags & note" section.
 class TransactionEditorScreen extends StatefulWidget {
   const TransactionEditorScreen({super.key});
 
@@ -35,6 +46,7 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
   String? _subcategory;
   final Set<String> _selectedTags = <String>{};
   bool _kindInitialized = false;
+  late LocalDate _date = _controller.today;
 
   String get _currency => _controller.currencyCode.value;
 
@@ -64,17 +76,19 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
     super.dispose();
   }
 
-  /// Switches the kind and resets the category to the first unlocked one for
-  /// it, so an income is never saved under an expense category.
+  /// Switches the kind and resets the category to the kind's first one, so
+  /// an income is never saved under an expense category.
   void _applyKind(TransactionKind kind) {
     _kind = kind;
-    final all = FinanceCategory.forKind(kind);
-    _category = all.firstWhere(
-      _controller.isCategoryUnlocked,
-      orElse: () => all.first,
-    );
+    final categories = FinanceCategory.forKind(kind);
+    if (!categories.contains(_category)) _category = categories.first;
     _syncSelectionForCategory();
   }
+
+  void _selectCategory(FinanceCategory category) => setState(() {
+    _category = category;
+    _syncSelectionForCategory();
+  });
 
   void _syncSelectionForCategory() {
     final subcategories = _controller.subcategoriesFor(_category);
@@ -85,6 +99,10 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
     }
   }
 
+  void _toggleTag(String tag) => setState(() {
+    if (!_selectedTags.remove(tag)) _selectedTags.add(tag);
+  });
+
   void _addCustomTag() {
     final tag = _customTag.text.trim().replaceAll('#', '');
     if (tag.isEmpty) return;
@@ -92,6 +110,22 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
       _selectedTags.add(tag);
       _customTag.clear();
     });
+  }
+
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _date.toDateTime(),
+      firstDate: _controller.earliestLogDate.toDateTime(),
+      lastDate: _controller.today.toDateTime(),
+      helpText: context.l10n.financeDatePickerHelp(
+        FinancesController.maxBackdateDays,
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(
+      () => _date = _controller.clampLogDate(LocalDate.fromDateTime(picked)),
+    );
   }
 
   Future<void> _save() async {
@@ -107,20 +141,16 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final amount = Money.tryParse(_amount.text, _currency)!;
-    final isLocked = !_controller.isCategoryUnlocked(_category);
     final wouldExceedCap =
         _kind == TransactionKind.expense &&
-        _controller.wouldExceedCap(_category, amount);
+        _controller.wouldExceedCap(_category, amount, on: _date);
 
-    // Soft guard: logging is always allowed, but flag what hurts the level.
-    if (isLocked || wouldExceedCap) {
+    // Soft guard: logging is always allowed, but say when it breaks a cap.
+    if (wouldExceedCap) {
       final proceed = await showDialog<bool>(
         context: context,
-        builder: (ctx) => _CapWarningDialog(
-          controller: _controller,
-          isLocked: isLocked,
-          category: _category,
-        ),
+        builder: (ctx) =>
+            _CapWarningDialog(controller: _controller, category: _category),
       );
       if (proceed != true) return;
     }
@@ -131,17 +161,34 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
       subcategory: _subcategory ?? '',
       tags: _selectedTags.toList(growable: false),
       note: _note.text.trim(),
+      date: _date,
     );
+    JustDi.get<HapticsService>().light();
+    unawaited(JustDi.get<SfxService>().play(Sfx.questDone));
     if (mounted) context.pop();
+  }
+
+  String? _validateAmount(String? value) {
+    final l10n = context.l10n;
+    final digits = CurrencyUnits.minorDigits(_currency);
+    final money = Money.tryParse(value ?? '', _currency);
+    if (money == null) {
+      return digits == 0
+          ? l10n.financeAmountWholeError
+          : l10n.financeAmountDecimalsError(digits);
+    }
+    if (!money.isPositive) return l10n.financeAmountPositiveError;
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
     final categories = FinanceCategory.forKind(_kind);
     final subcategories = _controller.subcategoriesFor(_category);
-    final popularTags = _controller.popularTagsFor(_category);
     final digits = CurrencyUnits.minorDigits(_currency);
-    final l10n = context.l10n;
+    final amountStyle = context.textStyles.statLarge;
     return Scaffold(
       appBar: CustomAppBar(title: l10n.financeAddTransactionTitle),
       body: Form(
@@ -151,72 +198,72 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
             AppSpacing.lg,
             AppSpacing.sm,
             AppSpacing.lg,
-            96,
+            AppSpacing.xxl,
           ),
           children: [
-            SegmentedButton<TransactionKind>(
-              segments: [
-                for (final kind in TransactionKind.values)
-                  ButtonSegment(
-                    value: kind,
-                    label: Text(kind.title),
-                    icon: Icon(kind.icon),
-                  ),
-              ],
-              selected: {_kind},
-              onSelectionChanged: (s) => setState(() => _applyKind(s.first)),
-            ),
-            if (_kind == TransactionKind.transfer) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                l10n.financeTransferExplainer,
-                style: const TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.sm),
             TextFormField(
               controller: _amount,
+              autofocus: true,
+              style: amountStyle,
               keyboardType: TextInputType.numberWithOptions(
                 decimal: digits > 0,
               ),
+              textInputAction: TextInputAction.done,
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\s]')),
               ],
               decoration: InputDecoration(
                 labelText: l10n.financeAmountLabel,
+                floatingLabelBehavior: FloatingLabelBehavior.always,
                 prefixText: '${_controller.currencySymbol} ',
+                prefixStyle: amountStyle.copyWith(color: t.muted),
+                hintText: '0',
+                hintStyle: amountStyle.copyWith(color: t.muted),
                 helperText: _currency,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: 18,
+                ),
               ),
-              validator: (v) {
-                final money = Money.tryParse(v ?? '', _currency);
-                if (money == null) {
-                  return digits == 0
-                      ? l10n.financeAmountWholeError
-                      : l10n.financeAmountDecimalsError(digits);
-                }
-                if (!money.isPositive) return l10n.financeAmountPositiveError;
-                return null;
-              },
+              validator: _validateAmount,
             ),
+            const SizedBox(height: AppSpacing.lg),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final kind in TransactionKind.values)
+                  AppChoiceChip(
+                    label: kind.title,
+                    icon: kind.icon,
+                    selected: _kind == kind,
+                    onSelected: () => setState(() => _applyKind(kind)),
+                  ),
+              ],
+            ),
+            if (_kind == TransactionKind.transfer) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                l10n.financeTransferExplainer,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall!.copyWith(color: t.muted),
+              ),
+            ],
             const SizedBox(height: AppSpacing.lg),
             FieldLabel(l10n.financeCategoryLabel),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
               children: [
                 for (final c in categories)
-                  _CategoryChip(
-                    category: c,
-                    unlocked: _controller.isCategoryUnlocked(c),
-                    minLevel: _controller.minLevelFor(c),
+                  AppChoiceChip(
+                    label: c.title,
+                    icon: c.icon,
                     selected: _category == c,
-                    onTap: () => setState(() {
-                      _category = c;
-                      _syncSelectionForCategory();
-                    }),
+                    onSelected: () => _selectCategory(c),
                   ),
               ],
             ),
@@ -225,92 +272,41 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
               DropdownButtonFormField<String>(
                 key: ValueKey(_category),
                 initialValue: _subcategory,
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.financeSubcategoryLabel,
                 ),
                 items: [
                   for (final sub in subcategories)
-                    DropdownMenuItem(value: sub, child: Text(sub)),
+                    DropdownMenuItem(
+                      value: sub,
+                      child: Text(sub, overflow: TextOverflow.ellipsis),
+                    ),
                 ],
                 onChanged: (value) => setState(() => _subcategory = value),
               ),
             ],
-            if (popularTags.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.lg),
-              FieldLabel(l10n.financePopularTags),
-              const SizedBox(height: AppSpacing.sm),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  for (final tag in popularTags)
-                    FilterChip(
-                      label: Text(tag),
-                      selected: _selectedTags.contains(tag),
-                      onSelected: (selected) => setState(() {
-                        if (selected) {
-                          _selectedTags.add(tag);
-                        } else {
-                          _selectedTags.remove(tag);
-                        }
-                      }),
-                    ),
-                ],
-              ),
-            ],
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: _customTag,
-                    maxLength: 24,
-                    decoration: InputDecoration(
-                      labelText: l10n.financeCustomTagLabel,
-                      hintText: l10n.financeCustomTagHint,
-                      counterText: '',
-                    ),
-                    textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) => _addCustomTag(),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                OutlinedButton(
-                  onPressed: _addCustomTag,
-                  child: Text(l10n.commonAdd),
-                ),
-              ],
-            ),
-            if (_selectedTags.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Wrap(
-                spacing: AppSpacing.xs,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  for (final tag in _selectedTags)
-                    InputChip(
-                      label: Text(tag),
-                      onDeleted: () =>
-                          setState(() => _selectedTags.remove(tag)),
-                    ),
-                ],
-              ),
-            ],
             const SizedBox(height: AppSpacing.lg),
-            TextFormField(
-              controller: _note,
-              decoration: InputDecoration(
-                labelText: l10n.financeNoteLabel,
-                hintText: l10n.financeNoteHint,
-              ),
+            FieldLabel(l10n.financeDateLabel),
+            const SizedBox(height: AppSpacing.sm),
+            _DatePicker(
+              date: _date,
+              today: _controller.today,
+              onSelected: (date) => setState(() => _date = date),
+              onPickEarlier: _pickDate,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            _TagsAndNote(
+              popularTags: _controller.popularTagsFor(_category),
+              selectedTags: _selectedTags,
+              customTag: _customTag,
+              note: _note,
+              onToggleTag: _toggleTag,
+              onAddCustomTag: _addCustomTag,
             ),
             const SizedBox(height: AppSpacing.xl),
             FilledButton(
               onPressed: _saving ? null : _save,
-              style: FilledButton.styleFrom(
-                backgroundColor: _kind.color,
-                foregroundColor: AppColors.onColor,
-              ),
               child: Text(switch (_kind) {
                 TransactionKind.income => l10n.financeAddIncome,
                 TransactionKind.expense => l10n.financeAddExpense,
@@ -324,77 +320,209 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
   }
 }
 
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    required this.category,
-    required this.unlocked,
-    required this.minLevel,
-    required this.selected,
-    required this.onTap,
+/// Today, yesterday, or an earlier day of the last week (date picker).
+class _DatePicker extends StatelessWidget {
+  const _DatePicker({
+    required this.date,
+    required this.today,
+    required this.onSelected,
+    required this.onPickEarlier,
   });
 
-  final FinanceCategory category;
-  final bool unlocked;
-  final int minLevel;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ChoiceChip(
-      label: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(category.title),
-          if (!unlocked) ...[
-            const SizedBox(width: 4),
-            const Icon(Icons.lock_rounded, size: 13),
-          ],
-        ],
-      ),
-      avatar: Icon(category.icon, size: 16),
-      selected: selected,
-      tooltip: unlocked
-          ? null
-          : context.l10n.financeCategoryLockedTooltip(minLevel),
-      onSelected: (_) => onTap(),
-    );
-  }
-}
-
-class _CapWarningDialog extends StatelessWidget {
-  const _CapWarningDialog({
-    required this.controller,
-    required this.isLocked,
-    required this.category,
-  });
-
-  final FinancesController controller;
-  final bool isLocked;
-  final FinanceCategory category;
+  final LocalDate date;
+  final LocalDate today;
+  final ValueChanged<LocalDate> onSelected;
+  final VoidCallback onPickEarlier;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final level = controller.financeLevel.value;
-    final cap = controller.capFor(category);
-    final title = isLocked
-        ? l10n.financeLockedCategoryTitle(
-            category.title,
-            controller.minLevelFor(category),
-          )
-        : l10n.financeCapReachedTitle;
-    final body = isLocked
-        ? l10n.financeLockedCategoryBody(level)
-        : l10n.financeCapReachedBody(
-            category.title,
-            cap == null ? '—' : controller.format(cap, compact: true),
-            level,
-          );
+    final yesterday = today.addDays(-1);
+    final earlier = date.isBefore(yesterday);
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        AppChoiceChip(
+          label: l10n.commonToday,
+          selected: date == today,
+          onSelected: () => onSelected(today),
+        ),
+        AppChoiceChip(
+          label: l10n.commonYesterday,
+          selected: date == yesterday,
+          onSelected: () => onSelected(yesterday),
+        ),
+        AppChoiceChip(
+          label: earlier
+              ? DateFormat.MMMEd().format(date.toDateTime())
+              : l10n.financeDateEarlier,
+          icon: Icons.calendar_today_rounded,
+          selected: earlier,
+          onSelected: onPickEarlier,
+        ),
+      ],
+    );
+  }
+}
 
+/// The optional extras in a tile, collapsed by default: tags and a note.
+class _TagsAndNote extends StatelessWidget {
+  const _TagsAndNote({
+    required this.popularTags,
+    required this.selectedTags,
+    required this.customTag,
+    required this.note,
+    required this.onToggleTag,
+    required this.onAddCustomTag,
+  });
+
+  final List<String> popularTags;
+  final Set<String> selectedTags;
+  final TextEditingController customTag;
+  final TextEditingController note;
+  final ValueChanged<String> onToggleTag;
+  final VoidCallback onAddCustomTag;
+
+  // Rebuilt as the note changes, so the collapsed summary stays current.
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: note,
+    builder: (context, _) => _tile(context),
+  );
+
+  Widget _tile(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    // Custom tags (not in the suggestions) are shown as removable chips.
+    final customTags = [
+      for (final tag in selectedTags)
+        if (!popularTags.contains(tag)) tag,
+    ];
+    final summary = [
+      for (final tag in selectedTags) '#$tag',
+      if (note.text.trim().isNotEmpty) note.text.trim(),
+    ].join(' · ');
+    return GameTile(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 8, 0),
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          shape: const Border(),
+          collapsedShape: const Border(),
+          iconColor: t.text2,
+          collapsedIconColor: t.text2,
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          childrenPadding: const EdgeInsetsDirectional.only(
+            end: 6,
+            bottom: AppSpacing.md,
+          ),
+          title: Text(
+            l10n.financeTagsAndNote,
+            style: text.labelLarge!.copyWith(color: t.text2),
+          ),
+          subtitle: summary.isEmpty
+              ? null
+              : Text(
+                  summary,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: text.bodySmall!.copyWith(color: t.muted),
+                ),
+          children: [
+            if (popularTags.isNotEmpty) ...[
+              FieldLabel(l10n.financePopularTags),
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (final tag in popularTags)
+                    AppChoiceChip(
+                      label: tag,
+                      selected: selectedTags.contains(tag),
+                      onSelected: () => onToggleTag(tag),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: customTag,
+                    maxLength: 24,
+                    decoration: InputDecoration(
+                      labelText: l10n.financeCustomTagLabel,
+                      hintText: l10n.financeCustomTagHint,
+                      counterText: '',
+                    ),
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => onAddCustomTag(),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                OutlinedButton(
+                  onPressed: onAddCustomTag,
+                  child: Text(l10n.commonAdd),
+                ),
+              ],
+            ),
+            if (customTags.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  for (final tag in customTags)
+                    InputChip(
+                      label: Text(tag),
+                      onDeleted: () => onToggleTag(tag),
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: AppSpacing.md),
+            TextField(
+              controller: note,
+              decoration: InputDecoration(
+                labelText: l10n.financeNoteLabel,
+                hintText: l10n.financeNoteHint,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Logging is always allowed; this says when an expense breaks its cap.
+class _CapWarningDialog extends StatelessWidget {
+  const _CapWarningDialog({required this.controller, required this.category});
+
+  final FinancesController controller;
+  final FinanceCategory category;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final cap = controller.capFor(category);
     return AlertDialog(
-      title: Text(title),
-      content: Text(body, style: const TextStyle(height: 1.5)),
+      icon: Icon(Icons.info_outline_rounded, color: t.reward),
+      title: Text(l10n.financeCapReachedTitle),
+      content: Text(
+        l10n.financeCapReachedBody(
+          category.title,
+          cap == null ? '—' : controller.format(cap, compact: true),
+          controller.financeLevel.value,
+        ),
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: t.text2),
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),

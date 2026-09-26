@@ -30,6 +30,11 @@ class FinanceRepository implements SyncableRepository, XpSourceProvider {
   Future<void> delete(String uid, String nowIso) =>
       _transactions.softDelete(_appDb.db, uid, nowIso);
 
+  /// Undoes [delete]. Returns the days whose XP must be re-derived (empty
+  /// when there was nothing to restore).
+  Future<Set<LocalDate>> restoreTransaction(String uid, String nowIso) =>
+      _transactions.restoreXpDates(_appDb.db, uid, nowIso);
+
   /// Transactions dated within [start]..[end] (inclusive), newest first.
   Future<List<MoneyTransaction>> inRange(LocalDate start, LocalDate end) =>
       _transactions.live(

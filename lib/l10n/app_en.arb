@@ -9,10 +9,7 @@
   "commonSave": "Save",
   "commonEdit": "Edit",
   "commonAdd": "Add",
-  "commonDone": "Done",
   "commonClose": "Close",
-  "commonRetry": "Try again",
-  "commonConfirm": "Confirm",
   "commonNotNow": "Not now",
   "commonAllow": "Allow",
   "commonToday": "Today",
@@ -25,20 +22,12 @@
       }
     }
   },
-  "commonLevelShort": "Lv{level}",
-  "@commonLevelShort": {
-    "description": "Compact level label, e.g. Lv3",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
   "commonXp": "{xp} XP",
   "@commonXp": {
     "placeholders": {
       "xp": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -46,7 +35,8 @@
   "@commonKcal": {
     "placeholders": {
       "value": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -83,447 +73,6 @@
     }
   },
   "commonSomethingWrong": "Something went wrong. Please try again.",
-  "dashboardFocusLanesTitle": "Focus lanes",
-  "@dashboardFocusLanesTitle": {
-    "description": "Home dashboard section heading above the four task columns (Habits, Health, Finances, Custom). A lane is one life area the user levels up."
-  },
-  "dashboardFocusLanesSubtitle": "Choose the area that needs attention today and keep the rest moving in parallel.",
-  "@dashboardFocusLanesSubtitle": {
-    "description": "Explanation below the 'Focus lanes' heading on the home dashboard."
-  },
-  "dashboardWelcomeBack": "Welcome back, {name}",
-  "@dashboardWelcomeBack": {
-    "description": "Greeting at the top of the home dashboard. {name} is the user's display name, or the default name 'Hero'.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardDefaultName": "Hero",
-  "@dashboardDefaultName": {
-    "description": "Name used to address the user on the home dashboard when they have no display name (the app is a self-improvement game; the user is the hero)."
-  },
-  "dashboardHeaderTagline": "A lighter workspace for building momentum across every lane.",
-  "@dashboardHeaderTagline": {
-    "description": "Tagline under the greeting on the home dashboard. A lane is one life area (habits, health, finances, custom quests)."
-  },
-  "dashboardNarrativeNearLevelUp": "{name} is {xpLeft} XP from level {nextLevel}. One clean push across any lane gets you there right now.",
-  "@dashboardNarrativeNearLevelUp": {
-    "description": "Motivational line on the home dashboard hero card when the user is close to the next level. XP = experience points. A lane is one life area (habits, health, finances, custom quests).",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "xpLeft": {
-        "type": "int"
-      },
-      "nextLevel": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeAllGreen": "All lanes are green, {name}. Level {level} fully operational — {xpLeft} XP until the next milestone. Use the surplus to go deeper.",
-  "@dashboardNarrativeAllGreen": {
-    "description": "Motivational line on the home dashboard hero card when all four life areas (lanes) are on track. 'Green' means on track. XP = experience points.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "level": {
-        "type": "int"
-      },
-      "xpLeft": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeHabitsDoneHealthOpen": "Habit stack complete, {name}. {kcalLeft} kcal left to log closes the health lane — {xpLeft} XP still waiting at level {level}.",
-  "@dashboardNarrativeHabitsDoneHealthOpen": {
-    "description": "Motivational line on the home dashboard hero card when all habits are done but the calorie target is not yet reached. 'Habit stack' is the user's set of daily habits. XP = experience points.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "kcalLeft": {
-        "type": "int"
-      },
-      "xpLeft": {
-        "type": "int"
-      },
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeHabitsDoneFinanceNegative": "Habits locked in, {name}. Flip the finance lane positive and you pocket the XP — {xpLeft} to level {nextLevel}.",
-  "@dashboardNarrativeHabitsDoneFinanceNegative": {
-    "description": "Motivational line on the home dashboard hero card when all habits are done but this month's finances are negative. XP = experience points; {xpLeft} is an XP amount.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "xpLeft": {
-        "type": "int"
-      },
-      "nextLevel": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeHabitsDoneNoQuests": "Habits clear, {name}. Open a custom quest to push the fourth lane and accelerate the {xpLeft} XP climb.",
-  "@dashboardNarrativeHabitsDoneNoQuests": {
-    "description": "Motivational line on the home dashboard hero card when all habits are done but the user has no custom quest (personal goal). 'Open' means create/start. XP = experience points.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "xpLeft": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeHabitsNearlyDone": "{remaining, plural, =1{{remaining} habit left} other{{remaining} habits left}}, {name}. Level {level} is {xpLeft} XP from the next — close the stack and let momentum carry the other lanes.",
-  "@dashboardNarrativeHabitsNearlyDone": {
-    "description": "Motivational line on the home dashboard hero card when some habits are still open and the user is well into the current level. 'The stack' is the user's set of daily habits. XP = experience points.",
-    "placeholders": {
-      "remaining": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      },
-      "level": {
-        "type": "int"
-      },
-      "xpLeft": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeHabitsOpen": "{name} has {remaining, plural, =1{{remaining} habit} other{{remaining} habits}} still open today. At level {level}, every consistent rep moves the XP counter — {xpLeft} to go.",
-  "@dashboardNarrativeHabitsOpen": {
-    "description": "Motivational line on the home dashboard hero card when some habits are still open today. A 'rep' is one completion of a habit. XP = experience points; {xpLeft} is an XP amount.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "remaining": {
-        "type": "int"
-      },
-      "level": {
-        "type": "int"
-      },
-      "xpLeft": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeFinanceGap": "Recover the month, {name} — the finance gap is the clearest win right now. {xpLeft} XP to level {nextLevel} and the lane metrics compound fast once the trend turns positive.",
-  "@dashboardNarrativeFinanceGap": {
-    "description": "Motivational line on the home dashboard hero card when this month's finances are negative. XP = experience points.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "xpLeft": {
-        "type": "int"
-      },
-      "nextLevel": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeMilestones": "{count, plural, =1{{count} milestone done} other{{count} milestones done}}, {name}. Keep the quest chain moving alongside your habits — {xpLeft} XP left at level {level}.",
-  "@dashboardNarrativeMilestones": {
-    "description": "Motivational line on the home dashboard hero card when the user has finished quest milestones (steps toward a personal goal). XP = experience points.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      },
-      "xpLeft": {
-        "type": "int"
-      },
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNarrativeDefault": "{name} is level {level}. {xpLeft} XP to the next — today is about clean execution across every lane. Stack them one at a time.",
-  "@dashboardNarrativeDefault": {
-    "description": "Default motivational line on the home dashboard hero card. 'The next' means the next level. XP = experience points. A lane is one life area.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "level": {
-        "type": "int"
-      },
-      "xpLeft": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardSnapshotTitle": "Snapshot",
-  "@dashboardSnapshotTitle": {
-    "description": "Title of the home dashboard card that summarizes today's progress in each life area."
-  },
-  "dashboardSnapshotSubtitle": "A quick read on the systems currently moving.",
-  "@dashboardSnapshotSubtitle": {
-    "description": "Subtitle of the Snapshot card on the home dashboard. 'Systems' are the life areas (habits, health, finances, custom quests)."
-  },
-  "dashboardHabitsCompletedToday": "{completed}/{total} completed today",
-  "@dashboardHabitsCompletedToday": {
-    "description": "Habits progress on the home dashboard: habits completed today out of habits due today, e.g. '2/5 completed today'.",
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardKcalTracked": "{consumed}/{target} kcal tracked",
-  "@dashboardKcalTracked": {
-    "description": "Health progress on the home dashboard: calories logged today out of the daily calorie target, e.g. '1200/2000 kcal tracked'.",
-    "placeholders": {
-      "consumed": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNetThisMonth": "{amount} net this month",
-  "@dashboardNetThisMonth": {
-    "description": "Finances progress in the Snapshot card: this month's income minus spending. {amount} is a formatted, signed money amount, e.g. '+$120' or '-€45'.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardSnapshotQuests": "{quests, plural, =1{{quests} active quest} other{{quests} active quests}} · {milestones, plural, =1{{milestones} milestone finished} other{{milestones} milestones finished}}",
-  "@dashboardSnapshotQuests": {
-    "description": "Custom-quest progress in the Snapshot card: number of quests (personal goals) in progress, then number of milestones (steps toward a quest) finished. Use the correct plural forms for your language.",
-    "placeholders": {
-      "quests": {
-        "type": "int"
-      },
-      "milestones": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardNet": "{amount} net",
-  "@dashboardNet": {
-    "description": "Short finances metric on the home dashboard: this month's income minus spending. {amount} is a formatted, signed money amount, e.g. '+$120' or '-€45'.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardQuestsActive": "{count, plural, =1{{count} quest active} other{{count} quests active}}",
-  "@dashboardQuestsActive": {
-    "description": "Short metric on the Custom category card of the home dashboard: number of quests (personal goals) in progress. Use the correct plural forms for your language.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskAllHabitsCompleted": "All habits completed",
-  "@dashboardTaskAllHabitsCompleted": {
-    "description": "Home dashboard task in the Habits column, shown as done when every habit due today is completed."
-  },
-  "dashboardTaskFinishHabit": "Finish: {habit}",
-  "@dashboardTaskFinishHabit": {
-    "description": "Home dashboard task in the Habits column: the next habit still to complete today. {habit} is the habit's name.",
-    "placeholders": {
-      "habit": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardTaskDoneToday": "{completed}/{total} done today",
-  "@dashboardTaskDoneToday": {
-    "description": "Subtitle of a Habits task on the home dashboard: habits completed today out of habits due today.",
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskHabitsRemaining": "{count, plural, =1{{count} habit remaining today} other{{count} habits remaining today}}",
-  "@dashboardTaskHabitsRemaining": {
-    "description": "Subtitle of a Habits task on the home dashboard: how many habits are still open today.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskPlanTomorrow": "Plan tomorrow habit stack",
-  "@dashboardTaskPlanTomorrow": {
-    "description": "Home dashboard task in the Habits column once today's habits are all done. 'Habit stack' is the user's set of daily habits."
-  },
-  "dashboardTaskCompleteRemainingHabits": "Complete all remaining habits",
-  "@dashboardTaskCompleteRemainingHabits": {
-    "description": "Home dashboard task in the Habits column while some habits are still open today."
-  },
-  "dashboardTaskCalorieTargetReached": "Calorie target reached",
-  "@dashboardTaskCalorieTargetReached": {
-    "description": "Home dashboard task in the Health column, shown as done when today's logged calories reach the daily target."
-  },
-  "dashboardTaskLogMoreKcal": "Log about {kcal} kcal more",
-  "@dashboardTaskLogMoreKcal": {
-    "description": "Home dashboard task in the Health column: roughly how many more calories to log to reach today's target.",
-    "placeholders": {
-      "kcal": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskNoFoodYet": "No food entries yet today",
-  "@dashboardTaskNoFoodYet": {
-    "description": "Subtitle of a Health task on the home dashboard when no food has been logged today."
-  },
-  "dashboardTaskFoodEntriesToday": "{count, plural, =1{{count} food entry today} other{{count} food entries today}}",
-  "@dashboardTaskFoodEntriesToday": {
-    "description": "Subtitle of a Health task on the home dashboard: number of food items logged today.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskLogFirstActivity": "Log your first activity today",
-  "@dashboardTaskLogFirstActivity": {
-    "description": "Home dashboard task in the Health column when no physical activity (exercise) has been logged today."
-  },
-  "dashboardTaskActivityStreak": "Activity streak: {count} logged today",
-  "@dashboardTaskActivityStreak": {
-    "description": "Home dashboard task in the Health column: number of physical activities (exercise sessions) logged today.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskMovementSubtitle": "Movement log keeps health XP compounding",
-  "@dashboardTaskMovementSubtitle": {
-    "description": "Subtitle of the activity task in the Health column of the home dashboard. XP = experience points."
-  },
-  "dashboardTaskLogFirstTransaction": "Log today's first transaction",
-  "@dashboardTaskLogFirstTransaction": {
-    "description": "Home dashboard task in the Finances column when no income or expense has been recorded today."
-  },
-  "dashboardTaskTransactionsToday": "{count, plural, =1{Today: {count} transaction tracked} other{Today: {count} transactions tracked}}",
-  "@dashboardTaskTransactionsToday": {
-    "description": "Home dashboard task in the Finances column: number of income/expense entries recorded today.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskDailyCaptureSubtitle": "Daily capture keeps your budget accurate",
-  "@dashboardTaskDailyCaptureSubtitle": {
-    "description": "Subtitle of a Finances task on the home dashboard, encouraging the user to record transactions every day."
-  },
-  "dashboardTaskTransactionSummary": "{kind}: {label}",
-  "@dashboardTaskTransactionSummary": {
-    "description": "Subtitle of a Finances task on the home dashboard showing today's first transaction. {kind} is its type (e.g. 'Expense', 'Income'); {label} is the user's note for it.",
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardTaskStayInSurplus": "Stay in surplus this month",
-  "@dashboardTaskStayInSurplus": {
-    "description": "Home dashboard task in the Finances column while income exceeds spending this month."
-  },
-  "dashboardTaskRecoverToBreakEven": "Recover {amount} to break even",
-  "@dashboardTaskRecoverToBreakEven": {
-    "description": "Home dashboard task in the Finances column when spending exceeds income this month. {amount} is the formatted money shortfall, e.g. '$45'.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardTaskCreateQuest": "Create a quest for today",
-  "@dashboardTaskCreateQuest": {
-    "description": "Home dashboard task in the Custom column when the user has no active quest (personal goal)."
-  },
-  "dashboardTaskAdvanceQuest": "Advance: {quest}",
-  "@dashboardTaskAdvanceQuest": {
-    "description": "Home dashboard task in the Custom column: make progress on this quest (personal goal). {quest} is the quest's title.",
-    "placeholders": {
-      "quest": {
-        "type": "String"
-      }
-    }
-  },
-  "dashboardTaskActiveQuests": "{count, plural, =1{{count} active quest} other{{count} active quests}}",
-  "@dashboardTaskActiveQuests": {
-    "description": "Subtitle of a Custom task on the home dashboard: number of quests (personal goals) in progress. Use the correct plural forms for your language.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTaskCompleteOpenMilestone": "Complete one open milestone",
-  "@dashboardTaskCompleteOpenMilestone": {
-    "description": "Home dashboard task in the Custom column. A milestone is one step toward a quest (personal goal)."
-  },
-  "dashboardTaskAllMilestonesComplete": "All milestones complete",
-  "@dashboardTaskAllMilestonesComplete": {
-    "description": "Home dashboard task in the Custom column, shown as done when every milestone (step toward a quest) is finished."
-  },
-  "dashboardTaskAddMilestones": "Add milestones to your quest",
-  "@dashboardTaskAddMilestones": {
-    "description": "Home dashboard task in the Custom column when the user's quest (personal goal) has no milestones (steps) yet."
-  },
-  "dashboardTaskMilestonesCompletedTotal": "{count, plural, =1{{count} milestone completed total} other{{count} milestones completed total}}",
-  "@dashboardTaskMilestonesCompletedTotal": {
-    "description": "Subtitle of a Custom task on the home dashboard: total number of milestones (steps toward quests) finished. Use the correct plural forms for your language.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardTasksComplete": "{total, plural, =1{{completed}/{total} task complete} other{{completed}/{total} tasks complete}}",
-  "@dashboardTasksComplete": {
-    "description": "Subtitle of a task column on the home dashboard: tasks done out of the column's tasks, e.g. '1/2 tasks complete'. Use the correct plural forms for your language.",
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "dashboardOpenLane": "Open lane",
-  "@dashboardOpenLane": {
-    "description": "Button at the bottom of a task column on the home dashboard that opens that life area's screen (e.g. Habits). A lane is one life area."
-  },
   "financeKindIncome": "Income",
   "@financeKindIncome": {
     "description": "Transaction type: money received (salary, business, gifts). Used on buttons and the type selector."
@@ -592,10 +141,6 @@
   "@financeCategorySavings": {
     "description": "Category of a savings transfer: money moved into savings or investments."
   },
-  "financeTitle": "Finances",
-  "@financeTitle": {
-    "description": "Title of the Finances screen."
-  },
   "financeSettingsTitle": "Budget & currency",
   "@financeSettingsTitle": {
     "description": "Title of the finance settings screen, also the tooltip of the button that opens it."
@@ -637,29 +182,6 @@
     }
   },
   "financeAlertSpendingAboveIncome": "You have spent more than you earned this month.",
-  "financeAlertLockedCategory": "{category} spending belongs to Level {level} — it may slow this level's goals.",
-  "@financeAlertLockedCategory": {
-    "description": "Alert when the user spent in a category that belongs to a higher money-path level.",
-    "placeholders": {
-      "category": {
-        "type": "String",
-        "example": "Fun"
-      },
-      "level": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
-  "financeLevelCardTitle": "Money path · Level {level}",
-  "@financeLevelCardTitle": {
-    "description": "Heading of the card showing the user's level on the 5-level money path.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
   "financeCriteriaLoggingDays": "{days, plural, other{Log money on {days}+ days a month}}",
   "@financeCriteriaLoggingDays": {
     "description": "Checklist item for reaching the next level: log transactions on at least this many days each month.",
@@ -762,26 +284,6 @@
       }
     }
   },
-  "financeCreditStatus": "Credit — {status}",
-  "@financeCreditStatus": {
-    "description": "Section label about credit cards/loans at this level. status is a short status text from the level data.",
-    "placeholders": {
-      "status": {
-        "type": "String",
-        "example": "Avoid"
-      }
-    }
-  },
-  "financeDebitStatus": "Debit — {status}",
-  "@financeDebitStatus": {
-    "description": "Section label about debit/bank account use at this level. status is a short status text from the level data.",
-    "placeholders": {
-      "status": {
-        "type": "String",
-        "example": "Track every payment"
-      }
-    }
-  },
   "financeBreakdownTitle": "Where it goes",
   "@financeBreakdownTitle": {
     "description": "Heading of the card showing spending per category (pie chart)."
@@ -817,16 +319,6 @@
   "@financeIncomeVsSpending": {
     "description": "Label above a bar comparing the month's income and spending."
   },
-  "financeSummaryTitle": "{month} · not spent",
-  "@financeSummaryTitle": {
-    "description": "Heading of the month summary card; the big number below it is the money not spent that month. month is a month and year, e.g. September 2026.",
-    "placeholders": {
-      "month": {
-        "type": "String",
-        "example": "September 2026"
-      }
-    }
-  },
   "financePreviousMonth": "Previous month",
   "@financePreviousMonth": {
     "description": "Tooltip of the button that shows the previous month."
@@ -858,21 +350,6 @@
   "financeBackToThisMonth": "Back to this month",
   "@financeBackToThisMonth": {
     "description": "Button shown while browsing an earlier month; returns to the current month."
-  },
-  "financeDeleteTransactionTitle": "Delete transaction?",
-  "financeDeleteTransactionBody": "{label} · {amount}. The XP it earned is removed too.",
-  "@financeDeleteTransactionBody": {
-    "description": "Delete confirmation. label is the transaction's note or category; amount is a formatted money amount.",
-    "placeholders": {
-      "label": {
-        "type": "String",
-        "example": "Lunch with team"
-      },
-      "amount": {
-        "type": "String",
-        "example": "₹450.00"
-      }
-    }
   },
   "financeNoTransactions": "No transactions logged yet.",
   "financeNoTransactionsForTag": "No transactions found for tag \"{tag}\".",
@@ -997,41 +474,9 @@
   "@financeAddSavings": {
     "description": "Save button in the transaction editor when the type is Savings (a transfer into savings or investments)."
   },
-  "financeCategoryLockedTooltip": "Part of Level {level}",
-  "@financeCategoryLockedTooltip": {
-    "description": "Tooltip on a locked category chip: the category belongs to this money-path level.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "financeLockedCategoryTitle": "{category} is a Level {level} category",
-  "@financeLockedCategoryTitle": {
-    "description": "Dialog title when logging spending in a category that belongs to a higher level.",
-    "placeholders": {
-      "category": {
-        "type": "String",
-        "example": "Fun"
-      },
-      "level": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "financeCapReachedTitle": "Monthly cap reached",
   "@financeCapReachedTitle": {
     "description": "Dialog title when an expense goes over the category's monthly limit."
-  },
-  "financeLockedCategoryBody": "At Level {level} the path focuses on essentials. Logging this is fine — it just counts against this level's goals.",
-  "@financeLockedCategoryBody": {
-    "description": "Dialog text when logging spending in a category that belongs to a higher level. level is the user's current level.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
   },
   "financeCapReachedBody": "{category} has a monthly cap of {cap} at Level {level}, and this entry goes over it. Staying within caps is part of earning the next level.",
   "@financeCapReachedBody": {
@@ -1062,10 +507,6 @@
   "financeEnterValidAmount": "Enter a valid amount",
   "@financeEnterValidAmount": {
     "description": "Validation error for an amount field in finance onboarding."
-  },
-  "financeOnboardingLabel": "Finance Onboarding",
-  "@financeOnboardingLabel": {
-    "description": "Small label at the top of the finance setup screen."
   },
   "financeOnboardingHeadline": "Set your baseline in 60 seconds",
   "@financeOnboardingHeadline": {
@@ -1109,10 +550,6 @@
   "habitsNewHabitButton": "New habit",
   "@habitsNewHabitButton": {
     "description": "Floating action button on the Habits tab that opens the editor to create a habit."
-  },
-  "habitsTodaysMomentum": "Today's momentum",
-  "@habitsTodaysMomentum": {
-    "description": "Heading above the progress bar showing how many of today's habits are done."
   },
   "habitsDueTodayProgress": "{total, plural, =1{{done} of {total} habit due today completed} other{{done} of {total} habits due today completed}}",
   "@habitsDueTodayProgress": {
@@ -1209,7 +646,7 @@
   "@habitsLeveledUpSnack": {
     "description": "Snackbar after the user moves a habit up to the next level."
   },
-  "habitsLevelUpButton": "Level up to Lv{level}",
+  "habitsLevelUpButton": "Level up to Lv {level}",
   "@habitsLevelUpButton": {
     "description": "Button that moves the habit to the next level. Lv is the short form of Level.",
     "placeholders": {
@@ -1218,7 +655,7 @@
       }
     }
   },
-  "habitsDropLevelSuggested": "Missed twice — drop to Lv{level}",
+  "habitsDropLevelSuggested": "Missed twice — drop to Lv {level}",
   "@habitsDropLevelSuggested": {
     "description": "Button shown after two missed periods in a row, suggesting to move the habit down one level. Lv is the short form of Level.",
     "placeholders": {
@@ -1227,7 +664,7 @@
       }
     }
   },
-  "habitsDropLevelButton": "Drop to Lv{level}",
+  "habitsDropLevelButton": "Drop to Lv {level}",
   "@habitsDropLevelButton": {
     "description": "Button that moves the habit down one level. Lv is the short form of Level.",
     "placeholders": {
@@ -1240,13 +677,13 @@
   "@habitsIfThenTitle": {
     "description": "Heading above the user's backup plan for busy days (e.g. 'If I am traveling, then I will do 10 air squats')."
   },
-  "habitsCompleteForToday": "Complete for today",
+  "habitsCompleteForToday": "Complete today",
   "@habitsCompleteForToday": {
-    "description": "Button that marks the habit as done today."
+    "description": "Main button at the top of a habit's page: mark it done for today."
   },
-  "habitsCompletedToday": "Completed today ✓",
+  "habitsCompletedToday": "Done today",
   "@habitsCompletedToday": {
-    "description": "Shown instead of the complete button once the habit is done today."
+    "description": "Shown at the top of a habit's page once it is done today, after a check-mark icon and next to an Undo button."
   },
   "habitsArchiveHabit": "Archive habit",
   "@habitsArchiveHabit": {
@@ -1368,12 +805,13 @@
   "@habitsCreateHabit": {
     "description": "Button that creates the new habit."
   },
-  "habitsCardSubtitle": "Lv{level} · {title} · {schedule}",
+  "habitsCardSubtitle": "Lv {level} · {title} · {schedule}",
   "@habitsCardSubtitle": {
-    "description": "Subtitle on a habit card: short level, level stage name and schedule, e.g. 'Lv2 · Anchor & Stack · Every day'. Lv is the short form of Level.",
+    "description": "Second line of a habit card: level number, level title and schedule, e.g. 'Lv 2 · Anchor & Stack · Every day'.",
     "placeholders": {
       "level": {
-        "type": "int"
+        "type": "int",
+        "example": "2"
       },
       "title": {
         "type": "String",
@@ -1385,31 +823,23 @@
       }
     }
   },
-  "habitsStreakDays": "{count, plural, =1{{count} day streak} other{{count} days streak}}",
+  "habitsStreakDays": "{count, plural, =0{No streak yet} =1{{count}-day streak} other{{count}-day streak}}",
   "@habitsStreakDays": {
-    "description": "Current streak of a daily habit on its card: consecutive days done.",
+    "description": "A daily habit's current streak on its card, e.g. '12-day streak'.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "example": "12"
       }
     }
   },
-  "habitsStreakWeeks": "{count, plural, =1{{count} week streak} other{{count} weeks streak}}",
+  "habitsStreakWeeks": "{count, plural, =0{No streak yet} =1{{count}-week streak} other{{count}-week streak}}",
   "@habitsStreakWeeks": {
-    "description": "Current streak of a weekly habit on its card: consecutive weeks where the weekly target was met.",
+    "description": "A weekly habit's current streak on its card, e.g. '3-week streak'.",
     "placeholders": {
       "count": {
-        "type": "int"
-      }
-    }
-  },
-  "habitsStreakRestDay": "{streak} · rest day",
-  "@habitsStreakRestDay": {
-    "description": "Streak label on a habit card when the habit is not scheduled today. streak is the translated streak text, e.g. '5 days streak'.",
-    "placeholders": {
-      "streak": {
-        "type": "String",
-        "example": "5 days streak"
+        "type": "int",
+        "example": "3"
       }
     }
   },
@@ -1706,10 +1136,6 @@
   "@healthFoodManual": {
     "description": "Segmented-button option: type a food and its macros by hand. Also referred to in healthFoodNoMatches and healthFoodPickRequired."
   },
-  "healthMeal": "Meal",
-  "@healthMeal": {
-    "description": "Field label above the meal choice chips (breakfast, lunch, ...)."
-  },
   "healthAddToLog": "Add to log",
   "@healthAddToLog": {
     "description": "Save button of the food entry editor."
@@ -1975,7 +1401,7 @@
   "@appQuestNotFound": {
     "description": "Shown when a link points to a quest that no longer exists."
   },
-  "categoryFinances": "Finances",
+  "categoryFinances": "Money",
   "@categoryFinances": {
     "description": "Name of the finances life area (money, budgeting)."
   },
@@ -1987,7 +1413,7 @@
   "@categoryHabits": {
     "description": "Name of the habits life area."
   },
-  "categoryCustom": "Custom",
+  "categoryCustom": "Quests",
   "@categoryCustom": {
     "description": "Name of the life area for the user's own quests."
   },
@@ -2060,10 +1486,6 @@
     "description": "App bar title of the page shown for missing pages or records."
   },
   "sharedPageNotFound": "This page does not exist.",
-  "sharedBackToDashboard": "Back to dashboard",
-  "@sharedBackToDashboard": {
-    "description": "Button that returns to the main dashboard screen."
-  },
   "sharedLevelRingLabel": "LVL",
   "@sharedLevelRingLabel": {
     "description": "Very short uppercase abbreviation of 'level' shown above the level number in a progress ring."
@@ -2089,15 +1511,6 @@
       },
       "target": {
         "type": "String"
-      }
-    }
-  },
-  "sharedLevelUpBanner": "LEVEL UP! You reached Level {level}.",
-  "@sharedLevelUpBanner": {
-    "description": "Celebration banner shown when the player's overall level rises.",
-    "placeholders": {
-      "level": {
-        "type": "int"
       }
     }
   },
@@ -2187,14 +1600,6 @@
   "profileDefaultName": "Hero",
   "@profileDefaultName": {
     "description": "Name shown on the profile when the user has none."
-  },
-  "profileGuest": "Guest",
-  "@profileGuest": {
-    "description": "Shown under the name on the profile when the user has no account."
-  },
-  "profileXpByCategory": "XP by category",
-  "@profileXpByCategory": {
-    "description": "Section heading listing XP earned in each life area."
   },
   "profileAccountSubtitleSignedIn": "Backup, sign out, delete account",
   "@profileAccountSubtitleSignedIn": {
@@ -2294,13 +1699,9 @@
   "@privacyTitle": {
     "description": "Title of the privacy policy screen and links to it."
   },
-  "questsScreenTitle": "Custom",
+  "questsScreenTitle": "Quests",
   "@questsScreenTitle": {
-    "description": "App bar title of the Custom tab, where the user manages personal quests (self-set goals in a self-improvement game)."
-  },
-  "questsEmptyHint": "No custom quests yet. Create one to start earning XP.",
-  "@questsEmptyHint": {
-    "description": "Shown on the Custom tab when the user has no active quests. A quest is a personal goal."
+    "description": "Title of the Quests tab, where the user manages personal quests (big self-set goals split into small steps, in a self-improvement game)."
   },
   "questsArchivedHeader": "Archived",
   "@questsArchivedHeader": {
@@ -2308,50 +1709,7 @@
   },
   "questsNewQuestButton": "New quest",
   "@questsNewQuestButton": {
-    "description": "Floating action button that opens the editor to create a new quest (personal goal)."
-  },
-  "questsSummaryTitle": "Design your own questline",
-  "@questsSummaryTitle": {
-    "description": "Heading of the intro card on the Custom tab. A questline is a chain of personal goals the user sets up."
-  },
-  "questsSummaryBody": "Create a personal objective, break each level into milestones, and level it up by finishing them. Five levels complete a quest.",
-  "@questsSummaryBody": {
-    "description": "Explanation on the Custom tab intro card. A milestone is one step toward the quest (personal goal)."
-  },
-  "questsActiveQuestsStat": "Active quests",
-  "@questsActiveQuestsStat": {
-    "description": "Label of a statistic: number of quests in progress. The number is shown below it."
-  },
-  "questsCompletedMilestonesStat": "Completed milestones",
-  "@questsCompletedMilestonesStat": {
-    "description": "Label of a statistic: number of finished milestones (steps toward a quest). The number is shown below it."
-  },
-  "questsCardStatusCompleted": "Completed · Level {level}",
-  "@questsCardStatusCompleted": {
-    "description": "Status line on a finished quest's card.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "questsCardStatusProgress": "Level {level}/{maxLevel} · {total, plural, =1{{completed}/{total} milestone} other{{completed}/{total} milestones}}",
-  "@questsCardStatusProgress": {
-    "description": "Status line on a quest card: current level out of the maximum, then milestones (steps) finished out of the milestones of this level, e.g. 'Level 2/5 · 1/3 milestones'.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      },
-      "maxLevel": {
-        "type": "int"
-      },
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
+    "description": "Button in the Quests tab header that opens the editor to create a new quest (personal goal)."
   },
   "questsDetailTitle": "Quest details",
   "@questsDetailTitle": {
@@ -2401,15 +1759,11 @@
   "@questsAddMilestoneLabel": {
     "description": "Label of the text field for adding a milestone (a step toward the quest)."
   },
-  "questsNoMilestonesHint": "No milestones for this level yet. Add one above.",
-  "@questsNoMilestonesHint": {
-    "description": "Shown when the current quest level has no milestones; the add field is above this text."
-  },
   "questsEarlierLevelsHeader": "Earlier levels",
   "@questsEarlierLevelsHeader": {
     "description": "Header above milestones of quest levels that are already done."
   },
-  "questsPastMilestone": "Lv{level} · {title}",
+  "questsPastMilestone": "Lv {level} · {title}",
   "@questsPastMilestone": {
     "description": "Row in the history of earlier levels: compact level label, then the milestone name the user typed.",
     "placeholders": {
@@ -2472,10 +1826,6 @@
   "@questsLevelUpButton": {
     "description": "Button (verb) that moves a quest to its next level."
   },
-  "questsRestoreQuestButton": "Restore quest",
-  "@questsRestoreQuestButton": {
-    "description": "Button that moves an archived quest back to the active list."
-  },
   "questsArchiveQuestButton": "Archive quest",
   "@questsArchiveQuestButton": {
     "description": "Button that archives a quest (hides it from the active list without deleting it)."
@@ -2533,10 +1883,6 @@
       }
     }
   },
-  "questsOptionalHint": "Optional",
-  "@questsOptionalHint": {
-    "description": "Hint in an empty field that may be left blank."
-  },
   "questsSaveChangesButton": "Save changes",
   "@questsSaveChangesButton": {
     "description": "Button that saves edits to an existing quest."
@@ -2544,5 +1890,2940 @@
   "questsCreateQuestButton": "Create quest",
   "@questsCreateQuestButton": {
     "description": "Button that creates the new quest."
+  },
+  "navToday": "Today",
+  "@navToday": {
+    "description": "Bottom navigation tab: the daily overview."
+  },
+  "navHabits": "Habits",
+  "@navHabits": {
+    "description": "Bottom navigation tab: habits."
+  },
+  "navHealth": "Health",
+  "@navHealth": {
+    "description": "Bottom navigation tab: food and activity."
+  },
+  "navMoney": "Money",
+  "@navMoney": {
+    "description": "Bottom navigation tab: finances. Keep it short (one word)."
+  },
+  "navQuests": "Quests",
+  "@navQuests": {
+    "description": "Bottom navigation tab: personal quests (goals with milestones)."
+  },
+  "undoAction": "Undo",
+  "@undoAction": {
+    "description": "Snack bar action that reverts the action just taken."
+  },
+  "appRankGemLabel": "{letter}-rank",
+  "@appRankGemLabel": {
+    "description": "Screen reader label of the rank gem, e.g. 'C-rank'.",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "C"
+      }
+    }
+  },
+  "appBackToToday": "Back to Today",
+  "@appBackToToday": {
+    "description": "Button on the not-found page that opens the Today tab."
+  },
+  "habitsDisciplineLabel": "Discipline",
+  "@habitsDisciplineLabel": {
+    "description": "Small HUD label above the Habits page title (shown in capitals)."
+  },
+  "habitsTodayDone": "{done} of {total} done",
+  "@habitsTodayDone": {
+    "description": "Habits page: how many of today's habits are done, next to the progress bar, e.g. '3 of 5 done'.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "habitsCompleteHabitAction": "Complete {name}",
+  "@habitsCompleteHabitAction": {
+    "description": "Screen reader label and tooltip of a habit's round check button before it is done today.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "habitsDoneTodayStatus": "{name}, done today",
+  "@habitsDoneTodayStatus": {
+    "description": "Screen reader label and tooltip of a habit's round check button once it is done today.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "habitsDoneThisWeek": "{count, plural, =1{done once this week} =2{done twice this week} other{done {count} times this week}}",
+  "@habitsDoneThisWeek": {
+    "description": "Rest-day habit card: how often a weekly habit was done this week (its target is already met).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "habitsRestMeta": "{schedule} · {detail}",
+  "@habitsRestMeta": {
+    "description": "Second line of a rest-day habit card: the schedule, then a detail such as 'done twice this week' or the streak.",
+    "placeholders": {
+      "schedule": {
+        "type": "String",
+        "example": "3× a week"
+      },
+      "detail": {
+        "type": "String",
+        "example": "done 3 times this week"
+      }
+    }
+  },
+  "habitsCompletedSnack": "{name} done for today",
+  "@habitsCompletedSnack": {
+    "description": "Snack bar after checking off a habit from the list (with an Undo action).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "habitsArchivedSnack": "{name} archived",
+  "@habitsArchivedSnack": {
+    "description": "Snack bar after archiving a habit (with an Undo action).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "habitsMoreOptions": "More options",
+  "@habitsMoreOptions": {
+    "description": "Tooltip of the habit page's overflow menu button (it holds 'Archive habit')."
+  },
+  "habitsFewerTimesPerWeek": "Fewer times a week",
+  "@habitsFewerTimesPerWeek": {
+    "description": "Tooltip of the minus button next to a weekly habit's 'N× a week' count in the editor."
+  },
+  "habitsMoreTimesPerWeek": "More times a week",
+  "@habitsMoreTimesPerWeek": {
+    "description": "Tooltip of the plus button next to a weekly habit's 'N× a week' count in the editor."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the Settings screen and the profile link to it."
+  },
+  "settingsSubtitle": "Theme, sound and companion",
+  "@settingsSubtitle": {
+    "description": "Subtitle of the Settings link on the profile screen."
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings section header: how the app looks."
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Label above the Night/Day theme picker."
+  },
+  "settingsThemeSystem": "System",
+  "@settingsThemeSystem": {
+    "description": "Theme option: follow the device's light/dark setting. Keep it short (segmented button)."
+  },
+  "settingsThemeNight": "Night",
+  "@settingsThemeNight": {
+    "description": "Theme option: the dark theme. Keep it short (segmented button)."
+  },
+  "settingsThemeDay": "Day",
+  "@settingsThemeDay": {
+    "description": "Theme option: the light theme. Keep it short (segmented button)."
+  },
+  "settingsThemeHint": "System follows your device's light or dark setting.",
+  "@settingsThemeHint": {
+    "description": "One-line explanation under the theme picker."
+  },
+  "settingsFeedback": "Sound and haptics",
+  "@settingsFeedback": {
+    "description": "Settings section header: sound and vibration."
+  },
+  "settingsSound": "Sound effects",
+  "@settingsSound": {
+    "description": "Switch label: play sound effects."
+  },
+  "settingsSoundHint": "Soft sounds when you finish something.",
+  "@settingsSoundHint": {
+    "description": "One-line explanation under the sound switch."
+  },
+  "settingsSoundWebNote": "Sound isn't available on the web yet",
+  "@settingsSoundWebNote": {
+    "description": "Shown under the disabled sound switch in the web version."
+  },
+  "settingsHaptics": "Haptics",
+  "@settingsHaptics": {
+    "description": "Switch label: vibrate on taps and rewards."
+  },
+  "settingsHapticsHint": "Gentle vibrations on taps and rewards.",
+  "@settingsHapticsHint": {
+    "description": "One-line explanation under the haptics switch."
+  },
+  "settingsCompanion": "Companion",
+  "@settingsCompanion": {
+    "description": "Settings section header: Pip, the companion character."
+  },
+  "settingsCompanionShow": "Show {name}",
+  "@settingsCompanionShow": {
+    "description": "Switch label: show the companion character. name is the companion's name (default Pip).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "settingsCompanionHint": "{name} leaves one short, friendly line on some screens.",
+  "@settingsCompanionHint": {
+    "description": "One-line explanation under the companion switch. name is the companion's name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "settingsPipName": "Companion's name",
+  "@settingsPipName": {
+    "description": "Label of the text field for the companion's name."
+  },
+  "settingsPipNameHelper": "Saves when you finish typing.",
+  "@settingsPipNameHelper": {
+    "description": "Helper text under the companion name field."
+  },
+  "settingsPipNameSaved": "{name} it is.",
+  "@settingsPipNameSaved": {
+    "description": "Snackbar after renaming the companion, e.g. 'Mochi it is.'",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Mochi"
+      }
+    }
+  },
+  "settingsAccountSection": "Account and privacy",
+  "@settingsAccountSection": {
+    "description": "Settings section header with links to Account & sync and the privacy policy."
+  },
+  "profileStatus": "Status",
+  "@profileStatus": {
+    "description": "HUD label at the top of the profile's status panel."
+  },
+  "profileLevelLabel": "Level",
+  "@profileLevelLabel": {
+    "description": "HUD label before the player's level number."
+  },
+  "profileXpProgress": "{current} / {total} XP",
+  "@profileXpProgress": {
+    "description": "XP earned in the current level out of the XP needed for the next level.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "profileXpToNext": "{xp} XP to level {level}",
+  "@profileXpToNext": {
+    "description": "XP still needed for the next level.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "profileXpByArea": "XP by area",
+  "@profileXpByArea": {
+    "description": "Profile section header: XP earned in each life area."
+  },
+  "profileBadges": "Badges",
+  "@profileBadges": {
+    "description": "Profile section header: earned achievements."
+  },
+  "profileBadgesCount": "{earned} of {total}",
+  "@profileBadgesCount": {
+    "description": "How many achievements are earned, next to the Badges header.",
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "profileBadgesSeeAll": "See all",
+  "@profileBadgesSeeAll": {
+    "description": "Button opening the full achievements list."
+  },
+  "profileBadgesEmpty": "Your first badge is one small step away.",
+  "@profileBadgesEmpty": {
+    "description": "Shown in the Badges section before any achievement is earned."
+  },
+  "profileShop": "Shop",
+  "@profileShop": {
+    "description": "Profile link to the shop."
+  },
+  "profileShopSubtitle": "Spend motes on treats for your companion",
+  "@profileShopSubtitle": {
+    "description": "Subtitle of the shop link on the profile."
+  },
+  "achTitle": "Achievements",
+  "@achTitle": {
+    "description": "Title of the achievements screen."
+  },
+  "achEarnedCount": "{earned} of {total} earned",
+  "@achEarnedCount": {
+    "description": "Summary at the top of the achievements screen.",
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "achTitleHint": "Some badges come with a title. Tap one you've earned to wear it.",
+  "@achTitleHint": {
+    "description": "Explains how to choose a profile title on the achievements screen."
+  },
+  "achCurrentTitle": "Your title: {title}",
+  "@achCurrentTitle": {
+    "description": "The title currently shown under the player's name.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "The Steady"
+      }
+    }
+  },
+  "achEarnedOn": "Earned {date}",
+  "@achEarnedOn": {
+    "description": "When an achievement was earned.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "achLocked": "Locked",
+  "@achLocked": {
+    "description": "Screen-reader label for an achievement not earned yet."
+  },
+  "achUnlocksTitle": "Title: {title}",
+  "@achUnlocksTitle": {
+    "description": "On an achievement card: the profile title it grants.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "The Steady"
+      }
+    }
+  },
+  "achWearing": "Your title",
+  "@achWearing": {
+    "description": "Screen-reader label for the check on the badge whose title is worn."
+  },
+  "achUseTitle": "Use as title",
+  "@achUseTitle": {
+    "description": "Button: show this achievement's title under the player's name."
+  },
+  "achRemoveTitle": "Stop using title",
+  "@achRemoveTitle": {
+    "description": "Button: remove the title shown under the player's name."
+  },
+  "achTitleSet": "You're now {title}.",
+  "@achTitleSet": {
+    "description": "Snackbar after choosing a title.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "The Steady"
+      }
+    }
+  },
+  "achTitleCleared": "Title removed.",
+  "@achTitleCleared": {
+    "description": "Snackbar after removing the title."
+  },
+  "achTierBronze": "Bronze",
+  "@achTierBronze": {
+    "description": "Achievement tier."
+  },
+  "achTierSilver": "Silver",
+  "@achTierSilver": {
+    "description": "Achievement tier."
+  },
+  "achTierGold": "Gold",
+  "@achTierGold": {
+    "description": "Achievement tier."
+  },
+  "achTierPlatinum": "Platinum",
+  "@achTierPlatinum": {
+    "description": "Achievement tier."
+  },
+  "achFirstHabitName": "First step",
+  "@achFirstHabitName": {
+    "description": "Achievement name: first habit completed."
+  },
+  "achStreak7Name": "Steady",
+  "@achStreak7Name": {
+    "description": "Achievement name: a 7-long habit streak."
+  },
+  "achStreak30Name": "Unbroken",
+  "@achStreak30Name": {
+    "description": "Achievement name: a 30-long habit streak."
+  },
+  "achMeals50Name": "Well fed",
+  "@achMeals50Name": {
+    "description": "Achievement name: many meals logged."
+  },
+  "achMoves25Name": "On the move",
+  "@achMoves25Name": {
+    "description": "Achievement name: many activities logged."
+  },
+  "achSpends100Name": "Bookkeeper",
+  "@achSpends100Name": {
+    "description": "Achievement name: many transactions logged."
+  },
+  "achMilestones10Name": "Milestone maker",
+  "@achMilestones10Name": {
+    "description": "Achievement name: many quest milestones reached."
+  },
+  "achQuestCompleteName": "Quest complete",
+  "@achQuestCompleteName": {
+    "description": "Achievement name: first quest finished."
+  },
+  "achRankName": "{letter}-rank",
+  "@achRankName": {
+    "description": "Achievement name: reaching a player rank, e.g. 'C-rank'.",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "C"
+      }
+    }
+  },
+  "achFirstBossName": "Boss down",
+  "@achFirstBossName": {
+    "description": "Achievement name: first weekly boss defeated."
+  },
+  "achBossHunterName": "Boss hunter",
+  "@achBossHunterName": {
+    "description": "Achievement name: several weekly bosses defeated."
+  },
+  "achFirstPlayName": "Play time",
+  "@achFirstPlayName": {
+    "description": "Achievement name: first rewarded mini-game played."
+  },
+  "achFirstPurchaseName": "First treasure",
+  "@achFirstPurchaseName": {
+    "description": "Achievement name: first shop purchase."
+  },
+  "achFullyGrownName": "Fully grown",
+  "@achFullyGrownName": {
+    "description": "Achievement name: the companion reached its final form."
+  },
+  "achHabitsDesc": "{count, plural, =1{Complete a habit for the first time.} other{Complete {count} habits.}}",
+  "@achHabitsDesc": {
+    "description": "Achievement goal: habit completions.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achStreakDesc": "Reach a streak of {count} on any habit.",
+  "@achStreakDesc": {
+    "description": "Achievement goal: the longest habit streak (in the habit's own days or weeks).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achMealsDesc": "{count, plural, =1{Log a meal.} other{Log {count} meals.}}",
+  "@achMealsDesc": {
+    "description": "Achievement goal: meals logged.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achMovesDesc": "{count, plural, =1{Log an activity that earns XP.} other{Log {count} activities that earn XP.}}",
+  "@achMovesDesc": {
+    "description": "Achievement goal: activities logged.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achTransactionsDesc": "{count, plural, =1{Log a transaction.} other{Log {count} transactions.}}",
+  "@achTransactionsDesc": {
+    "description": "Achievement goal: money transactions logged.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achMilestonesDesc": "{count, plural, =1{Reach a quest milestone.} other{Reach {count} quest milestones.}}",
+  "@achMilestonesDesc": {
+    "description": "Achievement goal: quest milestones reached.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achQuestsDesc": "{count, plural, =1{Finish a quest.} other{Finish {count} quests.}}",
+  "@achQuestsDesc": {
+    "description": "Achievement goal: quests finished.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achLevelDesc": "Reach level {level}.",
+  "@achLevelDesc": {
+    "description": "Achievement goal: the player level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "achBossesDesc": "{count, plural, =1{Defeat a weekly boss.} other{Defeat {count} weekly bosses.}}",
+  "@achBossesDesc": {
+    "description": "Achievement goal: weekly bosses defeated.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achPlaysDesc": "{count, plural, =1{Finish a rewarded game in the Grove.} other{Finish {count} rewarded games in the Grove.}}",
+  "@achPlaysDesc": {
+    "description": "Achievement goal: rewarded mini-game plays.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achPurchasesDesc": "{count, plural, =1{Buy something in the shop.} other{Buy {count} things in the shop.}}",
+  "@achPurchasesDesc": {
+    "description": "Achievement goal: shop purchases.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achFullyGrownDesc": "Help your companion grow all the way: reach level {level}.",
+  "@achFullyGrownDesc": {
+    "description": "Achievement goal: the level at which the companion is fully grown.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "achTitleSteady": "The Steady",
+  "@achTitleSteady": {
+    "description": "Profile title granted by the 7-streak achievement."
+  },
+  "achTitleUnbroken": "The Unbroken",
+  "@achTitleUnbroken": {
+    "description": "Profile title granted by the 30-streak achievement."
+  },
+  "achTitlePathfinder": "Pathfinder",
+  "@achTitlePathfinder": {
+    "description": "Profile title granted by finishing a first quest."
+  },
+  "achTitleBossbreaker": "Bossbreaker",
+  "@achTitleBossbreaker": {
+    "description": "Profile title granted by defeating a first weekly boss."
+  },
+  "achTitleBossHunter": "Boss Hunter",
+  "@achTitleBossHunter": {
+    "description": "Profile title granted by defeating several weekly bosses."
+  },
+  "achTitleGroveKeeper": "Grove Keeper",
+  "@achTitleGroveKeeper": {
+    "description": "Profile title granted when the companion is fully grown."
+  },
+  "authOr": "or",
+  "@authOr": {
+    "description": "Divider between Google sign-in and the email form."
+  },
+  "authShowPassword": "Show password",
+  "@authShowPassword": {
+    "description": "Tooltip of the button revealing the password."
+  },
+  "authHidePassword": "Hide password",
+  "@authHidePassword": {
+    "description": "Tooltip of the button hiding the password."
+  },
+  "authGuestNote": "You can sign in any time from your profile.",
+  "@authGuestNote": {
+    "description": "Under the 'Continue as guest' button."
+  },
+  "accountStatus": "Account",
+  "@accountStatus": {
+    "description": "HUD label above who is signed in on the Account & sync screen."
+  },
+  "accountSync": "Sync",
+  "@accountSync": {
+    "description": "HUD label above the sync status on the Account & sync screen."
+  },
+  "healthKcalLeft": "{value} kcal left",
+  "@healthKcalLeft": {
+    "description": "Big number on the Health nutrition panel: calories still available today before reaching the daily target.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "760",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "healthKcalOver": "{value} kcal over",
+  "@healthKcalOver": {
+    "description": "Big number on the Health nutrition panel when today's calories are above the daily target. Neutral and factual, not a warning.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "example": "120",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "healthMealsToday": "Today's meals",
+  "@healthMealsToday": {
+    "description": "Section heading (shown in small capitals) above today's logged food, grouped by meal."
+  },
+  "healthRecentSessions": "Recent sessions",
+  "@healthRecentSessions": {
+    "description": "Section heading (shown in small capitals) above the list of recent physical-activity sessions."
+  },
+  "healthDeleteTooltip": "Delete {name}",
+  "@healthDeleteTooltip": {
+    "description": "Tooltip and screen reader label of the delete button on a logged food entry or activity session.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Banana"
+      }
+    }
+  },
+  "healthEntryRemoved": "Removed {name}",
+  "@healthEntryRemoved": {
+    "description": "Snack bar after deleting a food entry or activity session; it has an Undo action.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Banana"
+      }
+    }
+  },
+  "healthRecentFoods": "Recent",
+  "@healthRecentFoods": {
+    "description": "Heading (shown in small capitals) above foods logged in the last two weeks, at the top of the food picker."
+  },
+  "healthFoodLibrary": "Food library",
+  "@healthFoodLibrary": {
+    "description": "Heading (shown in small capitals) above the built-in list of foods in the food picker."
+  },
+  "healthPortion": "Portion",
+  "@healthPortion": {
+    "description": "Label before the portion size choices (half, one, two servings) in the food editor."
+  },
+  "healthPortionHalf": "×½",
+  "@healthPortionHalf": {
+    "description": "Portion choice: half a serving. Keep it this short."
+  },
+  "healthPortionOne": "×1",
+  "@healthPortionOne": {
+    "description": "Portion choice: one serving. Keep it this short."
+  },
+  "healthPortionTwo": "×2",
+  "@healthPortionTwo": {
+    "description": "Portion choice: two servings. Keep it this short."
+  },
+  "healthStepDown": "Decrease by {amount}",
+  "@healthStepDown": {
+    "description": "Tooltip of the minus button next to a daily target or duration.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "50 kcal"
+      }
+    }
+  },
+  "healthStepUp": "Increase by {amount}",
+  "@healthStepUp": {
+    "description": "Tooltip of the plus button next to a daily target or duration.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "50 kcal"
+      }
+    }
+  },
+  "questsHudLabel": "Questline",
+  "@questsHudLabel": {
+    "description": "Small label above the Quests tab title (shown in capitals). A questline is the user's chain of personal quests."
+  },
+  "questsPipIntro": "Quests are big goals split into small steps. Pick one to start, or make your own.",
+  "@questsPipIntro": {
+    "description": "Speech bubble of Pip, the app's friendly mascot, on the empty Quests tab. Below it are three example quests to pick from."
+  },
+  "questsStartWithHeader": "Start with",
+  "@questsStartWithHeader": {
+    "description": "Small label (shown in capitals) above the list of example quests on the empty Quests tab."
+  },
+  "questsTemplateMeta": "{levels} levels · starts with {steps, plural, =1{{steps} step} other{{steps} steps}}",
+  "@questsTemplateMeta": {
+    "description": "Subtitle of an example quest: how many levels it has and how many steps (milestones) its first level starts with, e.g. '5 levels · starts with 3 steps'.",
+    "placeholders": {
+      "levels": {
+        "type": "int",
+        "example": "5"
+      },
+      "steps": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "questsTemplateRunTitle": "Run a 10K",
+  "@questsTemplateRunTitle": {
+    "description": "Example quest (personal goal): be able to run a 10-kilometre race."
+  },
+  "questsTemplateRunStep1": "Run 2 km without stopping",
+  "@questsTemplateRunStep1": {
+    "description": "First step of the example quest 'Run a 10K'."
+  },
+  "questsTemplateRunStep2": "Go for three runs in one week",
+  "@questsTemplateRunStep2": {
+    "description": "Second step of the example quest 'Run a 10K'."
+  },
+  "questsTemplateRunStep3": "Pick a date for your 10K",
+  "@questsTemplateRunStep3": {
+    "description": "Third step of the example quest 'Run a 10K': choose when to run it (a race or a personal date)."
+  },
+  "questsTemplateReadTitle": "Read 12 books this year",
+  "@questsTemplateReadTitle": {
+    "description": "Example quest (personal goal): read twelve books within the year."
+  },
+  "questsTemplateReadStep1": "Choose your first book",
+  "@questsTemplateReadStep1": {
+    "description": "First step of the example quest 'Read 12 books this year'."
+  },
+  "questsTemplateReadStep2": "Read 20 pages a day for a week",
+  "@questsTemplateReadStep2": {
+    "description": "Second step of the example quest 'Read 12 books this year'."
+  },
+  "questsTemplateReadStep3": "Finish your first book",
+  "@questsTemplateReadStep3": {
+    "description": "Third step of the example quest 'Read 12 books this year'."
+  },
+  "questsTemplateFundTitle": "Build a 3-month emergency fund",
+  "@questsTemplateFundTitle": {
+    "description": "Example quest (personal goal): save enough money to cover three months of essential costs."
+  },
+  "questsTemplateFundStep1": "Add up one month of essential costs",
+  "@questsTemplateFundStep1": {
+    "description": "First step of the example quest 'Build a 3-month emergency fund': work out what one month of rent, food, bills etc. costs."
+  },
+  "questsTemplateFundStep2": "Open a separate savings account",
+  "@questsTemplateFundStep2": {
+    "description": "Second step of the example quest 'Build a 3-month emergency fund'."
+  },
+  "questsTemplateFundStep3": "Set up an automatic monthly transfer",
+  "@questsTemplateFundStep3": {
+    "description": "Third step of the example quest 'Build a 3-month emergency fund': a standing order into the savings account."
+  },
+  "questsCreateOwnButton": "Create your own quest",
+  "@questsCreateOwnButton": {
+    "description": "Button on the empty Quests tab that opens an empty quest editor."
+  },
+  "questsCardLevel": "Lv {level}/{maxLevel}",
+  "@questsCardLevel": {
+    "description": "Short level indicator on a quest card: current level out of the maximum, e.g. 'Lv 2/5'. 'Lv' abbreviates 'Level'.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "2"
+      },
+      "maxLevel": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "questsCardMilestones": "{total, plural, =0{No milestones yet} =1{{done}/{total} milestone} other{{done}/{total} milestones}}",
+  "@questsCardMilestones": {
+    "description": "Milestones (steps) finished out of the milestones of the quest's current level, e.g. '1/3 milestones'.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "questsStatusCompleted": "Completed",
+  "@questsStatusCompleted": {
+    "description": "Status on the card of a quest that has been finished at its last level."
+  },
+  "questsCardReadyToLevelUp": "Ready to level up",
+  "@questsCardReadyToLevelUp": {
+    "description": "Shown on a quest card when every milestone of its level is done and it can move to the next level."
+  },
+  "questsCardReadyToComplete": "Ready to complete",
+  "@questsCardReadyToComplete": {
+    "description": "Shown on a quest card at its last level when every milestone is done and the quest can be finished."
+  },
+  "questsMilestonesDoneSemantics": "{total, plural, =1{{done} of 1 milestone done} other{{done} of {total} milestones done}}",
+  "@questsMilestonesDoneSemantics": {
+    "description": "Screen reader text of a quest's milestone progress bar.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "questsLevelLabel": "Level",
+  "@questsLevelLabel": {
+    "description": "Small label (shown in capitals) above the quest's level number on the quest screen."
+  },
+  "questsQuestMenuTooltip": "Quest options",
+  "@questsQuestMenuTooltip": {
+    "description": "Tooltip of the menu button on the quest screen (archive, delete)."
+  },
+  "questsMilestoneMenuTooltip": "Milestone options",
+  "@questsMilestoneMenuTooltip": {
+    "description": "Tooltip of the menu button next to a milestone (rename, delete)."
+  },
+  "questsUnarchiveQuestButton": "Unarchive quest",
+  "@questsUnarchiveQuestButton": {
+    "description": "Menu item that moves an archived quest back to the active quests."
+  },
+  "questsArchivedToast": "Quest archived",
+  "@questsArchivedToast": {
+    "description": "Snack bar after archiving a quest; it has an Undo action."
+  },
+  "questsDeletedToast": "Quest deleted",
+  "@questsDeletedToast": {
+    "description": "Snack bar after deleting a quest; it has an Undo action."
+  },
+  "questsMilestoneDeletedToast": "Milestone deleted",
+  "@questsMilestoneDeletedToast": {
+    "description": "Snack bar after deleting a milestone (a step of a quest); it has an Undo action."
+  },
+  "questsArchivedNote": "This quest is archived. Unarchive it to keep going.",
+  "@questsArchivedNote": {
+    "description": "Note on the screen of an archived quest; unarchiving is in the quest's options menu."
+  },
+  "questsNoMilestonesYet": "No milestones for this level yet.",
+  "@questsNoMilestonesYet": {
+    "description": "Shown on the quest screen when the current level has no milestones (steps); an 'Add milestone' field follows."
+  },
+  "questsMilestoneLimitHint": "Up to {max} milestones per level.",
+  "@questsMilestoneLimitHint": {
+    "description": "Shown when a quest level already has the most milestones (steps) allowed.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "questsRenameMilestoneAction": "Rename",
+  "@questsRenameMilestoneAction": {
+    "description": "Menu item that renames a milestone (a step of a quest)."
+  },
+  "questsRemoveMilestoneTooltip": "Remove milestone {number}",
+  "@questsRemoveMilestoneTooltip": {
+    "description": "Tooltip of the button that removes a milestone field in the quest editor.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "questsMilestoneRequired": "Add at least one milestone",
+  "@questsMilestoneRequired": {
+    "description": "Error in the quest editor when every milestone (step) field is empty."
+  },
+  "financeMoneyPathLabel": "Money path",
+  "@financeMoneyPathLabel": {
+    "description": "Small uppercase HUD label on the card showing the user's stage on the 5-level money path."
+  },
+  "financeTipsLabel": "Tips",
+  "@financeTipsLabel": {
+    "description": "Small uppercase HUD label above the list of tips for the current money level."
+  },
+  "financeLevelGuideTitle": "Cards, loans and everyday spending",
+  "@financeLevelGuideTitle": {
+    "description": "Title of a collapsible section with advice on credit cards/loans and on day-to-day spending at the current money level."
+  },
+  "financeCardsLoansStatus": "Cards & loans · {status}",
+  "@financeCardsLoansStatus": {
+    "description": "Heading of the advice on credit cards and loans at this level. status is a short status text from the level data.",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Restrictive / Defensive"
+      }
+    }
+  },
+  "financeEverydaySpendingStatus": "Everyday spending · {status}",
+  "@financeEverydaySpendingStatus": {
+    "description": "Heading of the advice on day-to-day spending at this level. status is a short status text from the level data.",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Aggressive Reduction"
+      }
+    }
+  },
+  "financeNotSpentLabel": "Not spent",
+  "@financeNotSpentLabel": {
+    "description": "Small uppercase HUD label above the month's big number: income minus spending (money not spent)."
+  },
+  "financeTransactionsTitle": "Transactions",
+  "@financeTransactionsTitle": {
+    "description": "Small uppercase HUD label above the list of logged transactions."
+  },
+  "financeTransactionDeleted": "{label} deleted",
+  "@financeTransactionDeleted": {
+    "description": "Snack bar after deleting a transaction (it has an Undo action). label is the transaction's note or category.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Lunch with team"
+      }
+    }
+  },
+  "financeDateLabel": "Date",
+  "@financeDateLabel": {
+    "description": "Label above the date choices (Today, Yesterday, Earlier) in the transaction editor."
+  },
+  "financeDateEarlier": "Earlier",
+  "@financeDateEarlier": {
+    "description": "Chip in the transaction editor that opens a date picker for a day before yesterday."
+  },
+  "financeDatePickerHelp": "{days, plural, =1{Log up to {days} day back} other{Log up to {days} days back}}",
+  "@financeDatePickerHelp": {
+    "description": "Heading of the date picker in the transaction editor: how far back a transaction can be dated.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "financeTagsAndNote": "Tags & note",
+  "@financeTagsAndNote": {
+    "description": "Title of the collapsed section in the transaction editor that holds tags and an optional note."
+  },
+  "financeBaselineTitle": "Set your baseline",
+  "@financeBaselineTitle": {
+    "description": "Title of the card on the Money screen (and of the page it opens) where the user enters monthly income and bank balance to get a starting level."
+  },
+  "financeBaselineBody": "Add your monthly income and bank balance to find your starting level. It takes a minute.",
+  "@financeBaselineBody": {
+    "description": "Text of the 'Set your baseline' card on the Money screen."
+  },
+  "financeBaselineAction": "Set baseline",
+  "@financeBaselineAction": {
+    "description": "Button on the 'Set your baseline' card that opens the baseline page."
+  },
+  "financeOnboardingPrivacy": "Your numbers stay on your device and in your private backup.",
+  "@financeOnboardingPrivacy": {
+    "description": "One-line privacy note on the baseline page, below the income and balance questions' introduction."
+  },
+  "financeOnboardingTargets": "Starting targets: spend up to {budget} and save {savings} a month. You can change them any time.",
+  "@financeOnboardingTargets": {
+    "description": "Shown on the baseline page: the suggested monthly spending budget and savings goal. budget and savings are formatted money amounts.",
+    "placeholders": {
+      "budget": {
+        "type": "String",
+        "example": "₹20,000"
+      },
+      "savings": {
+        "type": "String",
+        "example": "₹5,000"
+      }
+    }
+  },
+  "bossNameSnoozeSlime": "Snooze Slime",
+  "@bossNameSnoozeSlime": {
+    "description": "Name of a weekly boss: a sleepy slime standing for oversleeping. Playful, never scary."
+  },
+  "bossNameDoomscrollWisp": "Doomscroll Wisp",
+  "@bossNameDoomscrollWisp": {
+    "description": "Name of a weekly boss: a glowing wisp standing for endless phone scrolling."
+  },
+  "bossNameClutterGolem": "Clutter Golem",
+  "@bossNameClutterGolem": {
+    "description": "Name of a weekly boss: a friendly heap of things standing for clutter."
+  },
+  "bossNameImpulseImp": "Impulse Imp",
+  "@bossNameImpulseImp": {
+    "description": "Name of a weekly boss: a tiny imp standing for impulse buying."
+  },
+  "bossFlavourSnoozeSlime": "It loves the snooze button a little too much.",
+  "@bossFlavourSnoozeSlime": {
+    "description": "One-line description of the Snooze Slime boss."
+  },
+  "bossFlavourDoomscrollWisp": "It glows brighter with every “one more scroll”.",
+  "@bossFlavourDoomscrollWisp": {
+    "description": "One-line description of the Doomscroll Wisp boss."
+  },
+  "bossFlavourClutterGolem": "A friendly heap of things that never got put away.",
+  "@bossFlavourClutterGolem": {
+    "description": "One-line description of the Clutter Golem boss."
+  },
+  "bossFlavourImpulseImp": "It grabs coins for things you didn’t need.",
+  "@bossFlavourImpulseImp": {
+    "description": "One-line description of the Impulse Imp boss."
+  },
+  "bossSpriteSnoozeSlime": "Snooze Slime, a sleepy slime in a nightcap",
+  "@bossSpriteSnoozeSlime": {
+    "description": "Screen reader description of the Snooze Slime pixel art."
+  },
+  "bossSpriteDoomscrollWisp": "Doomscroll Wisp, a little wisp lit up by a phone",
+  "@bossSpriteDoomscrollWisp": {
+    "description": "Screen reader description of the Doomscroll Wisp pixel art."
+  },
+  "bossSpriteClutterGolem": "Clutter Golem, a friendly pile of boxes and books",
+  "@bossSpriteClutterGolem": {
+    "description": "Screen reader description of the Clutter Golem pixel art."
+  },
+  "bossSpriteImpulseImp": "Impulse Imp, a small imp hugging a coin",
+  "@bossSpriteImpulseImp": {
+    "description": "Screen reader description of the Impulse Imp pixel art."
+  },
+  "bossScreenLabel": "Weekly boss",
+  "@bossScreenLabel": {
+    "description": "Small HUD label above the boss's name (shown in capitals)."
+  },
+  "bossDaysLeft": "{count, plural, =1{Last day} other{{count} days left}}",
+  "@bossDaysLeft": {
+    "description": "Days left to beat this week's boss, counting today (the week ends on Sunday).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bossHpLabel": "HP",
+  "@bossHpLabel": {
+    "description": "Short label of the boss's health bar (hit points)."
+  },
+  "bossHpValue": "{hp} / {max}",
+  "@bossHpValue": {
+    "description": "The boss's hit points left out of its maximum, e.g. '36 / 100'.",
+    "placeholders": {
+      "hp": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "bossHpSemantics": "Boss health {hp} of {max}",
+  "@bossHpSemantics": {
+    "description": "Screen reader label of the boss's health bar.",
+    "placeholders": {
+      "hp": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "bossRule": "Habits, meals, workouts and money you log this week all hit the boss, and finished quests and level-ups hit hardest. The boss takes at most {cap} damage a day.",
+  "@bossRule": {
+    "description": "How the weekly boss takes damage. cap is the most damage per day.",
+    "placeholders": {
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "bossLastHits": "Last hits",
+  "@bossLastHits": {
+    "description": "HUD label above the list of this week's latest hits on the boss (shown in capitals)."
+  },
+  "bossNoHits": "No hits yet. Finish a habit or log a meal to land the first one.",
+  "@bossNoHits": {
+    "description": "Shown instead of the hit list before anything hit the boss this week."
+  },
+  "bossDamage": "−{damage}",
+  "@bossDamage": {
+    "description": "Damage dealt to the boss, shown with a minus sign, e.g. '−8'.",
+    "placeholders": {
+      "damage": {
+        "type": "int"
+      }
+    }
+  },
+  "bossHitSemantics": "{label}, {damage} damage",
+  "@bossHitSemantics": {
+    "description": "Screen reader text of one hit in the list.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "damage": {
+        "type": "int"
+      }
+    }
+  },
+  "bossHitHabit": "Habit done",
+  "@bossHitHabit": {
+    "description": "Hit list label for a habit completion whose habit no longer exists."
+  },
+  "bossHitMeal": "Meal logged",
+  "@bossHitMeal": {
+    "description": "Hit list label: a logged meal hit the boss."
+  },
+  "bossHitActivity": "Activity",
+  "@bossHitActivity": {
+    "description": "Hit list label: a logged workout or activity hit the boss."
+  },
+  "bossHitMoney": "Money logged",
+  "@bossHitMoney": {
+    "description": "Hit list label: a logged transaction hit the boss."
+  },
+  "bossHitMilestone": "Milestone",
+  "@bossHitMilestone": {
+    "description": "Hit list label: a finished quest milestone hit the boss."
+  },
+  "bossHitLevelUp": "Level up",
+  "@bossHitLevelUp": {
+    "description": "Hit list label: a level-up hit the boss."
+  },
+  "bossHitQuest": "Quest complete",
+  "@bossHitQuest": {
+    "description": "Hit list label: a completed quest hit the boss."
+  },
+  "bossHitOther": "Progress",
+  "@bossHitOther": {
+    "description": "Hit list label for any other kind of progress."
+  },
+  "bossRewardTitle": "Defeat it by Sunday",
+  "@bossRewardTitle": {
+    "description": "Reward card title: the boss must be beaten before the week ends."
+  },
+  "bossRewardBody": "{motes} motes. Your first boss, and your fourth, also earn a title.",
+  "@bossRewardBody": {
+    "description": "Reward card body: what beating the boss pays. Motes are the shop currency.",
+    "placeholders": {
+      "motes": {
+        "type": "int"
+      }
+    }
+  },
+  "bossDefeatedTitle": "Defeated on {date}",
+  "@bossDefeatedTitle": {
+    "description": "Shown once this week's boss is beaten; date is the weekday it fell.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "EEEE"
+      }
+    }
+  },
+  "bossDefeatedBody": "+{motes} motes for Pip’s grove. A new boss arrives on Monday.",
+  "@bossDefeatedBody": {
+    "description": "Reward line under 'Defeated on …'.",
+    "placeholders": {
+      "motes": {
+        "type": "int"
+      }
+    }
+  },
+  "bossDefeatedBadge": "Defeated",
+  "@bossDefeatedBadge": {
+    "description": "Small badge on the battle stage once the boss is beaten."
+  },
+  "bossLastWeekLabel": "Last week",
+  "@bossLastWeekLabel": {
+    "description": "HUD label of the recap of last week's boss (shown in capitals)."
+  },
+  "bossLastWeekBeaten": "You beat the {name}.",
+  "@bossLastWeekBeaten": {
+    "description": "Recap: last week's boss was defeated. name is a boss name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bossLastWeekEscaped": "The {name} got away with {hp} HP left. This week is a fresh start.",
+  "@bossLastWeekEscaped": {
+    "description": "Recap: last week's boss survived. Calm, never scolding.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hp": {
+        "type": "int"
+      }
+    }
+  },
+  "shopScreenLabel": "Shop",
+  "@shopScreenLabel": {
+    "description": "Small HUD label above the shop title (shown in capitals)."
+  },
+  "shopTitle": "Treats for Pip",
+  "@shopTitle": {
+    "description": "Title of the shop, where motes buy Pip accessories and grove decorations."
+  },
+  "shopMotesSemantics": "{count, plural, =1{{count} mote} other{{count} motes}}",
+  "@shopMotesSemantics": {
+    "description": "Screen reader text of a mote amount.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopTabAccessories": "Accessories",
+  "@shopTabAccessories": {
+    "description": "Shop section: things Pip wears."
+  },
+  "shopTabDecorations": "Decorations",
+  "@shopTabDecorations": {
+    "description": "Shop section: things placed in Pip's grove."
+  },
+  "shopHint": "Motes come from rewarded plays in Pip’s grove, achievements and the weekly boss. They never change your XP.",
+  "@shopHint": {
+    "description": "Explains where motes come from."
+  },
+  "shopUnfundedTitle": "A purchase is waiting for motes",
+  "@shopUnfundedTitle": {
+    "description": "Title of a gentle notice about a purchase that couldn't be paid yet."
+  },
+  "shopUnfundedBody": "Waiting for motes: {items}. Purchases made on another device before there were enough motes unlock on their own once you have enough.",
+  "@shopUnfundedBody": {
+    "description": "Explains an unpaid purchase made on another device. items is one or more item names.",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "shopStateWearing": "Wearing",
+  "@shopStateWearing": {
+    "description": "Item card state: Pip is wearing this accessory."
+  },
+  "shopStateOwned": "Owned",
+  "@shopStateOwned": {
+    "description": "Item card state: bought, not in use."
+  },
+  "shopStateInGrove": "In the grove",
+  "@shopStateInGrove": {
+    "description": "Item card state: this decoration is shown in Pip's grove."
+  },
+  "shopStateHidden": "Hidden",
+  "@shopStateHidden": {
+    "description": "Item card state: this owned decoration is hidden from the grove."
+  },
+  "shopStateLocked": "Unlocks at {letter}-rank",
+  "@shopStateLocked": {
+    "description": "Item card state: the player's rank is too low to buy it.",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "D"
+      }
+    }
+  },
+  "shopStateNeedMore": "{count, plural, =1{{count} more mote} other{{count} more motes}}",
+  "@shopStateNeedMore": {
+    "description": "Item card state: motes still needed to buy it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopStateWaiting": "Waiting for motes",
+  "@shopStateWaiting": {
+    "description": "Item card state: bought on another device, not paid for yet."
+  },
+  "shopItemBandana": "Bandana",
+  "@shopItemBandana": {
+    "description": "Shop accessory for Pip."
+  },
+  "shopItemBell": "Bell",
+  "@shopItemBell": {
+    "description": "Shop accessory for Pip: a small bell on a ribbon."
+  },
+  "shopItemCape": "Cape",
+  "@shopItemCape": {
+    "description": "Shop accessory for Pip."
+  },
+  "shopItemLeafWings": "Leaf wings",
+  "@shopItemLeafWings": {
+    "description": "Shop accessory for Pip: two leaves worn like wings."
+  },
+  "shopItemLantern": "Lantern",
+  "@shopItemLantern": {
+    "description": "Shop accessory Pip holds: a small lantern."
+  },
+  "shopItemBook": "Book",
+  "@shopItemBook": {
+    "description": "Shop accessory Pip holds: a small book."
+  },
+  "shopItemLanternPost": "Lantern post",
+  "@shopItemLanternPost": {
+    "description": "Grove decoration: a lamp post."
+  },
+  "shopItemFlowerBed": "Flower bed",
+  "@shopItemFlowerBed": {
+    "description": "Grove decoration."
+  },
+  "shopItemBench": "Bench",
+  "@shopItemBench": {
+    "description": "Grove decoration: a small wooden bench."
+  },
+  "shopItemStonePath": "Stone path",
+  "@shopItemStonePath": {
+    "description": "Grove decoration: stepping stones."
+  },
+  "shopItemStarMobile": "Star mobile",
+  "@shopItemStarMobile": {
+    "description": "Grove decoration: hanging stars that turn in the breeze."
+  },
+  "shopItemKoi": "Koi",
+  "@shopItemKoi": {
+    "description": "Grove decoration: a koi fish for the pond."
+  },
+  "shopDescBandana": "A soft scarf for small adventures.",
+  "@shopDescBandana": {
+    "description": "Shop description of the bandana."
+  },
+  "shopDescBell": "A little bell that jingles when Pip hops.",
+  "@shopDescBell": {
+    "description": "Shop description of the bell."
+  },
+  "shopDescCape": "A short cape for brave days.",
+  "@shopDescCape": {
+    "description": "Shop description of the cape."
+  },
+  "shopDescLeafWings": "Two leaves that flutter like wings.",
+  "@shopDescLeafWings": {
+    "description": "Shop description of the leaf wings."
+  },
+  "shopDescLantern": "A tiny lantern for late walks.",
+  "@shopDescLantern": {
+    "description": "Shop description of the lantern."
+  },
+  "shopDescBook": "A pocket book for quiet moments.",
+  "@shopDescBook": {
+    "description": "Shop description of the book."
+  },
+  "shopDescLanternPost": "A warm light beside the path.",
+  "@shopDescLanternPost": {
+    "description": "Shop description of the lantern post."
+  },
+  "shopDescFlowerBed": "A patch of calm blooms.",
+  "@shopDescFlowerBed": {
+    "description": "Shop description of the flower bed."
+  },
+  "shopDescBench": "A place to sit and rest a while.",
+  "@shopDescBench": {
+    "description": "Shop description of the bench."
+  },
+  "shopDescStonePath": "Stepping stones through the grass.",
+  "@shopDescStonePath": {
+    "description": "Shop description of the stone path."
+  },
+  "shopDescStarMobile": "Little stars that turn in the breeze.",
+  "@shopDescStarMobile": {
+    "description": "Shop description of the star mobile."
+  },
+  "shopDescKoi": "A slow, happy koi for the pond.",
+  "@shopDescKoi": {
+    "description": "Shop description of the koi."
+  },
+  "shopSlotNeck": "Worn at the neck",
+  "@shopSlotNeck": {
+    "description": "Where Pip wears this accessory. Pip wears one accessory per spot."
+  },
+  "shopSlotBack": "Worn on the back",
+  "@shopSlotBack": {
+    "description": "Where Pip wears this accessory."
+  },
+  "shopSlotHeld": "Held by Pip",
+  "@shopSlotHeld": {
+    "description": "Where Pip wears this accessory: carried in hand."
+  },
+  "shopDecorationNote": "Placed in Pip’s grove",
+  "@shopDecorationNote": {
+    "description": "Where a decoration goes once bought."
+  },
+  "shopPreviewAccessory": "Pip wearing the {item}",
+  "@shopPreviewAccessory": {
+    "description": "Screen reader label of an accessory preview.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "shopBuyButton": "Buy for {price} motes",
+  "@shopBuyButton": {
+    "description": "Button that buys the item.",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "shopBuyConfirmTitle": "Buy the {item}?",
+  "@shopBuyConfirmTitle": {
+    "description": "Title of the purchase confirmation dialog.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "shopBuyConfirmBody": "It costs {price} motes. You’ll have {left} left.",
+  "@shopBuyConfirmBody": {
+    "description": "Body of the purchase confirmation dialog.",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "shopBuyConfirm": "Buy",
+  "@shopBuyConfirm": {
+    "description": "Confirm button of the purchase dialog."
+  },
+  "shopResultOk": "The {item} is yours!",
+  "@shopResultOk": {
+    "description": "Snack bar after a successful purchase.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "shopResultNotEnough": "Not enough motes yet.",
+  "@shopResultNotEnough": {
+    "description": "Snack bar when a purchase fails for lack of motes."
+  },
+  "shopResultRankLocked": "This unlocks at {letter}-rank.",
+  "@shopResultRankLocked": {
+    "description": "Snack bar when the player's rank is too low.",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "D"
+      }
+    }
+  },
+  "shopResultAlreadyOwned": "You already own this.",
+  "@shopResultAlreadyOwned": {
+    "description": "Snack bar when the item was already bought."
+  },
+  "shopResultUnknown": "This item isn’t in the shop any more.",
+  "@shopResultUnknown": {
+    "description": "Snack bar when the item is not sold."
+  },
+  "shopNotEnoughHint": "You have {balance} motes. Rewarded plays in the grove and the weekly boss earn more.",
+  "@shopNotEnoughHint": {
+    "description": "Shown when the player can't afford an item.",
+    "placeholders": {
+      "balance": {
+        "type": "int"
+      }
+    }
+  },
+  "shopLockedHint": "Reach {letter}-rank (level {level}) to buy this.",
+  "@shopLockedHint": {
+    "description": "Shown on an item the player's rank can't buy yet.",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "D"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "shopWaitingHint": "Bought on another device. It unlocks once you have {price} motes.",
+  "@shopWaitingHint": {
+    "description": "Shown on an item bought elsewhere that isn't paid for yet.",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "shopLockedButton": "Locked",
+  "@shopLockedButton": {
+    "description": "Disabled buy button of an item the player can't buy yet."
+  },
+  "shopWear": "Wear",
+  "@shopWear": {
+    "description": "Button: Pip puts on this accessory."
+  },
+  "shopTakeOff": "Take off",
+  "@shopTakeOff": {
+    "description": "Button: Pip takes off this accessory."
+  },
+  "shopWearReplaces": "Pip takes off the {item} to wear this.",
+  "@shopWearReplaces": {
+    "description": "Hint: wearing this replaces the accessory in the same spot.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "shopShowInGrove": "Show in grove",
+  "@shopShowInGrove": {
+    "description": "Button: show this decoration in Pip's grove."
+  },
+  "shopHideFromGrove": "Hide from grove",
+  "@shopHideFromGrove": {
+    "description": "Button: hide this decoration from Pip's grove (it stays owned)."
+  },
+  "pipSemantics": "{name}, {mood}, {form} form",
+  "@pipSemantics": {
+    "description": "Screen reader label of Pip, the pixel companion, e.g. 'Pip, happy, Bud form'.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "mood": {
+        "type": "String",
+        "example": "happy"
+      },
+      "form": {
+        "type": "String",
+        "example": "Bud"
+      }
+    }
+  },
+  "pipMoodNeutral": "calm",
+  "@pipMoodNeutral": {
+    "description": "Pip's calm expression, used inside the screen reader label 'Pip, calm, Sprout form'."
+  },
+  "pipMoodHappy": "happy",
+  "@pipMoodHappy": {
+    "description": "Pip's happy expression, used inside the screen reader label."
+  },
+  "pipMoodCheer": "cheering",
+  "@pipMoodCheer": {
+    "description": "Pip's cheering expression (level ups, quest done), used inside the screen reader label."
+  },
+  "pipMoodThinking": "thinking",
+  "@pipMoodThinking": {
+    "description": "Pip's thinking expression (tips), used inside the screen reader label."
+  },
+  "pipMoodSleepy": "sleepy",
+  "@pipMoodSleepy": {
+    "description": "Pip's sleepy expression (rest days, late nights), used inside the screen reader label."
+  },
+  "pipFormSprout": "Sprout",
+  "@pipFormSprout": {
+    "description": "Name of Pip's E-rank form: a single sprout on its head."
+  },
+  "pipFormTwoLeaves": "Two leaves",
+  "@pipFormTwoLeaves": {
+    "description": "Name of Pip's D-rank form: two leaves on its head."
+  },
+  "pipFormBud": "Bud",
+  "@pipFormBud": {
+    "description": "Name of Pip's C-rank form: a flower bud on its head."
+  },
+  "pipFormBloom": "Bloom",
+  "@pipFormBloom": {
+    "description": "Name of Pip's B-rank form: an open flower on its head."
+  },
+  "pipFormLeafCrown": "Leaf crown",
+  "@pipFormLeafCrown": {
+    "description": "Name of Pip's A-rank form: a crown of leaves."
+  },
+  "pipFormCrown": "Crown",
+  "@pipFormCrown": {
+    "description": "Name of Pip's S-rank form: a golden crown."
+  },
+  "pipNoticeHint": "Opens {name}'s grove",
+  "@pipNoticeHint": {
+    "description": "Screen reader hint on Pip's one-line message row: tapping it opens Pip's grove.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "pipLineAllDone": "All done for today. Nice work.",
+  "@pipLineAllDone": {
+    "description": "Pip's line on Today when every daily quest is done."
+  },
+  "pipLineStreakAtRisk": "{count, plural, =1{One more habit today keeps its streak going.} other{{count} more habits today keep their streaks going.}}",
+  "@pipLineStreakAtRisk": {
+    "description": "Pip's line on Today in the evening, when habits with a running streak are still open. Encouraging, never guilt.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pipLineLateNight": "It's late. Whatever's left can wait for tomorrow.",
+  "@pipLineLateNight": {
+    "description": "Pip's line on Today late at night while daily quests are still open. Gentle, no guilt."
+  },
+  "pipLineMissedYesterday": "Missed yesterday? One miss is fine. Just don't miss twice.",
+  "@pipLineMissedYesterday": {
+    "description": "Pip's line on Today when a habit was missed once (the 'never miss twice' rule)."
+  },
+  "pipLineMealNotLogged": "No meal logged yet today. Want to add one?",
+  "@pipLineMealNotLogged": {
+    "description": "Pip's line on Today in the afternoon when no food has been logged."
+  },
+  "pipLineCloseToLevel": "{xp} XP to level {level}. You're close.",
+  "@pipLineCloseToLevel": {
+    "description": "Pip's line on Today when the player is close to the next level.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "40"
+      },
+      "level": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "pipLineEvolutionSoon": "{count, plural, =1{One more level until my next form.} other{{count} levels until my next form.}}",
+  "@pipLineEvolutionSoon": {
+    "description": "Pip (speaking as itself) on Today when its next evolution (a new form at the next rank) is a level or two away.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pipLineRestDay": "No habits due today. Rest counts too.",
+  "@pipLineRestDay": {
+    "description": "Pip's line on Today when the user has habits but none is scheduled today."
+  },
+  "pipLineNewUser": "Start with one small thing. I'll keep track.",
+  "@pipLineNewUser": {
+    "description": "Pip's line on Today for a new user who has not set anything up yet."
+  },
+  "pipLineQuestsLeft": "{count, plural, =1{One daily quest left. Small steps count.} other{{count} daily quests left. Small steps count.}}",
+  "@pipLineQuestsLeft": {
+    "description": "Pip's default line on Today: how many daily quests are still open.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "todayDateLabel": "{weekday} · {date}",
+  "@todayDateLabel": {
+    "description": "Small HUD label at the top of Today (shown in capitals), e.g. 'Saturday · September 26'.",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "example": "Saturday"
+      },
+      "date": {
+        "type": "String",
+        "example": "September 26"
+      }
+    }
+  },
+  "todayGreetingMorning": "Good morning, {name}",
+  "@todayGreetingMorning": {
+    "description": "Today page heading before noon.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Aarav"
+      }
+    }
+  },
+  "todayGreetingAfternoon": "Good afternoon, {name}",
+  "@todayGreetingAfternoon": {
+    "description": "Today page heading in the afternoon.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Aarav"
+      }
+    }
+  },
+  "todayGreetingEvening": "Good evening, {name}",
+  "@todayGreetingEvening": {
+    "description": "Today page heading in the evening and at night.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Aarav"
+      }
+    }
+  },
+  "todayGreetingMorningPlain": "Good morning",
+  "@todayGreetingMorningPlain": {
+    "description": "Today page heading before noon when the user's name is unknown."
+  },
+  "todayGreetingAfternoonPlain": "Good afternoon",
+  "@todayGreetingAfternoonPlain": {
+    "description": "Today page heading in the afternoon when the user's name is unknown."
+  },
+  "todayGreetingEveningPlain": "Good evening",
+  "@todayGreetingEveningPlain": {
+    "description": "Today page heading in the evening when the user's name is unknown."
+  },
+  "todayProfileTooltip": "Profile",
+  "@todayProfileTooltip": {
+    "description": "Tooltip and screen reader label of the round profile button on Today."
+  },
+  "todayStatusLabel": "Status",
+  "@todayStatusLabel": {
+    "description": "HUD label (shown in capitals) at the top of the status panel on Today."
+  },
+  "todayLevelLabel": "Level",
+  "@todayLevelLabel": {
+    "description": "HUD label (shown in capitals) next to the big player level number."
+  },
+  "todayXpProgress": "{current} / {total} XP",
+  "@todayXpProgress": {
+    "description": "Under the XP bar: XP earned in the current level out of what the level needs, e.g. '740 / 1,200 XP'.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "740"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "1200"
+      }
+    }
+  },
+  "todayXpToNext": "{xp} XP to level {level}",
+  "@todayXpToNext": {
+    "description": "Under the XP bar: XP still needed for the next level.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "460"
+      },
+      "level": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "todayXpBarLabel": "XP toward level {level}",
+  "@todayXpBarLabel": {
+    "description": "Screen reader label of the XP progress bar on Today.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "todayStatHabitsValue": "{done}/{total}",
+  "@todayStatHabitsValue": {
+    "description": "Status panel stat under 'Habits': habits done today out of habits due today, e.g. '3/5'.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "todayStatHabitsSemantics": "Habits: {done} of {total} done today",
+  "@todayStatHabitsSemantics": {
+    "description": "Screen reader label of the Habits stat in the status panel.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "todayStatHealthSemantics": "Health: {kcal} kcal logged today",
+  "@todayStatHealthSemantics": {
+    "description": "Screen reader label of the Health stat (calories eaten today) in the status panel.",
+    "placeholders": {
+      "kcal": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "1240"
+      }
+    }
+  },
+  "todayStatMoneySemantics": "Money: {amount} net this month",
+  "@todayStatMoneySemantics": {
+    "description": "Screen reader label of the Money stat (income minus spending this month) in the status panel.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "+₹8,400"
+      }
+    }
+  },
+  "todayStatQuestsSemantics": "{count, plural, =1{Quests: {count} active} other{Quests: {count} active}}",
+  "@todayStatQuestsSemantics": {
+    "description": "Screen reader label of the Quests stat (active quests) in the status panel.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "todayStatNone": "–",
+  "@todayStatNone": {
+    "description": "Status panel stat when there is nothing to show yet for an area (a dash)."
+  },
+  "todayStatNoneSemantics": "{area}: nothing yet",
+  "@todayStatNoneSemantics": {
+    "description": "Screen reader label of a status panel stat with nothing to show yet.",
+    "placeholders": {
+      "area": {
+        "type": "String",
+        "example": "Money"
+      }
+    }
+  },
+  "todayDailyQuests": "Daily quests",
+  "@todayDailyQuests": {
+    "description": "HUD section label (shown in capitals) above today's checklist."
+  },
+  "todayQuestsProgress": "{done} of {total} done",
+  "@todayQuestsProgress": {
+    "description": "Next to the 'Daily quests' label: how many of today's quests are done.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "todayQuestsEmpty": "Nothing on today's list. Enjoy the quiet.",
+  "@todayQuestsEmpty": {
+    "description": "Shown instead of the daily quest list when it is empty (e.g. the chosen focus areas have nothing today)."
+  },
+  "todayQuestMeal": "Log a meal",
+  "@todayQuestMeal": {
+    "description": "Daily quest: log any food today."
+  },
+  "todayQuestMove": "Move for {minutes} minutes",
+  "@todayQuestMove": {
+    "description": "Daily quest: log an activity of at least this many minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "todayQuestSpend": "Log today's spending",
+  "@todayQuestSpend": {
+    "description": "Daily quest: log a money transaction today."
+  },
+  "todayQuestSetupHabit": "Start your first habit",
+  "@todayQuestSetupHabit": {
+    "description": "Daily quest list invitation for users without habits (opens the habit editor)."
+  },
+  "todayQuestSetupHabitSubtitle": "Something small you can do every day",
+  "@todayQuestSetupHabitSubtitle": {
+    "description": "Second line of the 'Start your first habit' invitation."
+  },
+  "todayQuestSetupQuest": "Start a quest",
+  "@todayQuestSetupQuest": {
+    "description": "Daily quest list invitation for users without an active quest (opens the quest editor)."
+  },
+  "todayQuestSetupQuestSubtitle": "A big goal, split into small steps",
+  "@todayQuestSetupQuestSubtitle": {
+    "description": "Second line of the 'Start a quest' invitation."
+  },
+  "todayQuestSetupMoney": "Set up money tracking",
+  "@todayQuestSetupMoney": {
+    "description": "Daily quest list invitation for users who have not set up money tracking."
+  },
+  "todayQuestSetupMoneySubtitle": "Takes about a minute",
+  "@todayQuestSetupMoneySubtitle": {
+    "description": "Second line of the 'Set up money tracking' invitation."
+  },
+  "todayRewardXp": "+{xp} XP",
+  "@todayRewardXp": {
+    "description": "Reward chip on a daily quest, and the XP orb after completing one.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "10"
+      }
+    }
+  },
+  "todayCompleteAction": "Complete: {title}",
+  "@todayCompleteAction": {
+    "description": "Tooltip and screen reader label of the round tick button of an open daily quest.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Meditate 5 min"
+      }
+    }
+  },
+  "todayDoneStatus": "{title}, done",
+  "@todayDoneStatus": {
+    "description": "Screen reader label of the tick of a daily quest that is done (and cannot be undone here).",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "todayUndoAction": "Mark as not done: {title}",
+  "@todayUndoAction": {
+    "description": "Tooltip and screen reader label of the tick of a done habit or milestone; tapping it takes the completion back.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "todayQuestDoneSnack": "{title} done",
+  "@todayQuestDoneSnack": {
+    "description": "Snack bar (with Undo) after completing a daily quest that earned no XP (e.g. daily cap reached).",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Read 10 pages"
+      }
+    }
+  },
+  "todayQuestDoneXpSnack": "{title} done · +{xp} XP",
+  "@todayQuestDoneXpSnack": {
+    "description": "Snack bar (with Undo) after completing a daily quest: the XP it earned.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Read 10 pages"
+      },
+      "xp": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "10"
+      }
+    }
+  },
+  "onboardingStep": "Step {step} of {total}",
+  "@onboardingStep": {
+    "description": "Screen reader label of the step dots on the welcome flow.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Welcome flow: skips the current step."
+  },
+  "onboardingBack": "Back",
+  "@onboardingBack": {
+    "description": "Welcome flow: tooltip of the back button (previous step)."
+  },
+  "onboardingContinue": "Continue",
+  "@onboardingContinue": {
+    "description": "Welcome flow: main button to the next step."
+  },
+  "onboardingMeetPip": "Hi, I'm {name}. I'll keep track of your progress and nudge you, gently.",
+  "@onboardingMeetPip": {
+    "description": "Welcome flow, first step: Pip introduces itself in a speech bubble.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "onboardingPipForm": "{rank}-rank · {form}",
+  "@onboardingPipForm": {
+    "description": "HUD label (shown in capitals) under Pip on the welcome flow, e.g. 'E-rank · Sprout'.",
+    "placeholders": {
+      "rank": {
+        "type": "String",
+        "example": "E"
+      },
+      "form": {
+        "type": "String",
+        "example": "Sprout"
+      }
+    }
+  },
+  "onboardingNameQuestion": "What should I call you?",
+  "@onboardingNameQuestion": {
+    "description": "Welcome flow: Pip asks for the user's name (label of the name field)."
+  },
+  "onboardingNameHint": "Your name",
+  "@onboardingNameHint": {
+    "description": "Placeholder of the name field on the welcome flow."
+  },
+  "onboardingNameNote": "You can change this later in Profile.",
+  "@onboardingNameNote": {
+    "description": "Small note under the name field on the welcome flow."
+  },
+  "onboardingFocusGreeting": "Nice to meet you, {name}.",
+  "@onboardingFocusGreeting": {
+    "description": "Pip's speech bubble on the focus step once the user gave a name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Aarav"
+      }
+    }
+  },
+  "onboardingFocusQuestion": "What would you like to work on?",
+  "@onboardingFocusQuestion": {
+    "description": "Welcome flow: heading of the focus areas step."
+  },
+  "onboardingFocusNote": "Pick any. Your daily quests follow them; none picked means all.",
+  "@onboardingFocusNote": {
+    "description": "Welcome flow: note under the focus area chips."
+  },
+  "onboardingHabitQuestion": "Pick a first habit",
+  "@onboardingHabitQuestion": {
+    "description": "Welcome flow: heading of the first-habit step."
+  },
+  "onboardingHabitNote": "Small is the point. You can change it anytime.",
+  "@onboardingHabitNote": {
+    "description": "Welcome flow: note under the first-habit heading."
+  },
+  "onboardingHabitStart": "Start with this habit",
+  "@onboardingHabitStart": {
+    "description": "Welcome flow: button that creates the chosen habit and finishes."
+  },
+  "onboardingFinish": "Let's go",
+  "@onboardingFinish": {
+    "description": "Welcome flow: finishes the flow without a habit (opens Today)."
+  },
+  "onboardingHabitRead": "Read 10 pages",
+  "@onboardingHabitRead": {
+    "description": "First-habit template name."
+  },
+  "onboardingHabitWater": "Drink a glass of water",
+  "@onboardingHabitWater": {
+    "description": "First-habit template name."
+  },
+  "onboardingHabitWalk": "Walk for 10 minutes",
+  "@onboardingHabitWalk": {
+    "description": "First-habit template name."
+  },
+  "onboardingHabitStretch": "Stretch for 5 minutes",
+  "@onboardingHabitStretch": {
+    "description": "First-habit template name."
+  },
+  "onboardingHabitMeditate": "Meditate for 5 minutes",
+  "@onboardingHabitMeditate": {
+    "description": "First-habit template name."
+  },
+  "onboardingHabitPlan": "Plan tomorrow",
+  "@onboardingHabitPlan": {
+    "description": "First-habit template name."
+  },
+  "onboardingHabitMeta": "{category} · {minutes} min a day",
+  "@onboardingHabitMeta": {
+    "description": "Second line of a first-habit template: its category and daily minutes.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Learning"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "onboardingHabitCreateError": "Couldn't add the habit. You can add it later from Habits.",
+  "@onboardingHabitCreateError": {
+    "description": "Snack bar when the first habit could not be created on the welcome flow."
+  },
+  "groveHud": "Pip’s grove",
+  "@groveHud": {
+    "description": "Small HUD label above the grove title (shown in capitals)."
+  },
+  "groveTitle": "Take a break",
+  "@groveTitle": {
+    "description": "Title of Pip's Grove, the calm mini-game hub."
+  },
+  "groveSceneLabel": "Pip’s grove: a pond, a glowing tree and the weekly notice board",
+  "@groveSceneLabel": {
+    "description": "Screen reader description of the pixel-art grove scene."
+  },
+  "groveHop": "Pip Hop",
+  "@groveHop": {
+    "description": "Name of the hopping mini game; hotspot button by the pond."
+  },
+  "groveHopHint": "Play a hopping game at the pond",
+  "@groveHopHint": {
+    "description": "Screen reader hint of the Pip Hop hotspot."
+  },
+  "groveBreathe": "Breathe",
+  "@groveBreathe": {
+    "description": "Hotspot button by the tree that opens the breathing exercise."
+  },
+  "groveBreatheHint": "Breathe slowly with Pip",
+  "@groveBreatheHint": {
+    "description": "Screen reader hint of the Breathe hotspot."
+  },
+  "groveBoss": "Weekly Boss",
+  "@groveBoss": {
+    "description": "Hotspot button on the notice board that opens the weekly boss."
+  },
+  "groveBossHint": "See this week’s boss",
+  "@groveBossHint": {
+    "description": "Screen reader hint of the Weekly Boss hotspot."
+  },
+  "groveShop": "Shop",
+  "@groveShop": {
+    "description": "Button that opens the shop (decorations and accessories bought with motes)."
+  },
+  "groveShopHint": "Spend motes on decorations and accessories",
+  "@groveShopHint": {
+    "description": "Screen reader hint of the Shop button."
+  },
+  "grovePlaysTitle": "Rewarded plays today",
+  "@grovePlaysTitle": {
+    "description": "Title of the panel counting today's mini-game plays that pay motes."
+  },
+  "grovePlaysCount": "{left} of {max}",
+  "@grovePlaysCount": {
+    "description": "Rewarded plays still available today out of the daily maximum, e.g. '2 of 3'.",
+    "placeholders": {
+      "left": {
+        "type": "int",
+        "example": "2"
+      },
+      "max": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "grovePlaysSemantics": "Rewarded plays left today: {left} of {max}. Used today: {used}.",
+  "@grovePlaysSemantics": {
+    "description": "Screen reader summary of the rewarded plays panel.",
+    "placeholders": {
+      "left": {
+        "type": "int",
+        "example": "2"
+      },
+      "max": {
+        "type": "int",
+        "example": "3"
+      },
+      "used": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "grovePlaysBody": "Each daily quest you finish earns a play. Games give motes for Pip’s grove, never XP.",
+  "@grovePlaysBody": {
+    "description": "Explains how rewarded plays are earned and that games never give XP."
+  },
+  "groveMotesLabel": "{count, plural, =1{{count} mote} other{{count} motes}}",
+  "@groveMotesLabel": {
+    "description": "A number of motes (the grove currency), for screen readers.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "240"
+      }
+    }
+  },
+  "groveMotesUnit": "{count, plural, =1{mote} other{motes}}",
+  "@groveMotesUnit": {
+    "description": "The word after a motes number in the motes chip ('240 motes').",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "240"
+      }
+    }
+  },
+  "groveRewardSaving": "Saving your play…",
+  "@groveRewardSaving": {
+    "description": "Shown while a finished mini-game play is being recorded."
+  },
+  "groveRewardEarned": "+{motes} motes for Pip’s grove",
+  "@groveRewardEarned": {
+    "description": "Motes a rewarded mini-game play paid.",
+    "placeholders": {
+      "motes": {
+        "type": "int",
+        "example": "18"
+      }
+    }
+  },
+  "groveRewardPractice": "Practice run. Finish a daily quest to earn a rewarded play.",
+  "@groveRewardPractice": {
+    "description": "A finished play paid nothing because no rewarded play is unlocked right now."
+  },
+  "groveRewardAllUsed": "Practice run. All {max} rewarded plays are used today.",
+  "@groveRewardAllUsed": {
+    "description": "A finished play paid nothing because all of today's rewarded plays are used.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "groveBackToGrove": "Back to grove",
+  "@groveBackToGrove": {
+    "description": "Button that leaves a mini game and returns to Pip's grove."
+  },
+  "grovePause": "Pause",
+  "@grovePause": {
+    "description": "Tooltip of the button that pauses a mini game."
+  },
+  "grovePaused": "Paused",
+  "@grovePaused": {
+    "description": "Title of the sheet shown while a mini game is paused."
+  },
+  "groveResume": "Resume",
+  "@groveResume": {
+    "description": "Continues a paused mini game."
+  },
+  "groveStartOver": "Start over",
+  "@groveStartOver": {
+    "description": "Restarts a paused mini game from the beginning."
+  },
+  "hopHint": "Tap to hop · hold for a higher jump",
+  "@hopHint": {
+    "description": "How to play Pip Hop, shown at the bottom of the game."
+  },
+  "hopGameLabel": "Pip Hop. Tap to hop, hold for a higher jump.",
+  "@hopGameLabel": {
+    "description": "Screen reader label of the Pip Hop play area."
+  },
+  "hopTimeLeft": "{seconds, plural, =1{{seconds} second left} other{{seconds} seconds left}}",
+  "@hopTimeLeft": {
+    "description": "Screen reader text of the Pip Hop timer.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "hopHearts": "{left} of {total} hearts left",
+  "@hopHearts": {
+    "description": "Screen reader text of the Pip Hop hearts (lives).",
+    "placeholders": {
+      "left": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "hopTimeUp": "Time’s up!",
+  "@hopTimeUp": {
+    "description": "Pip Hop results title when the 60 seconds are over."
+  },
+  "hopOutOfHearts": "Out of hearts",
+  "@hopOutOfHearts": {
+    "description": "Pip Hop results title when Pip fell in the water too often."
+  },
+  "hopScore": "Score",
+  "@hopScore": {
+    "description": "Label of the Pip Hop score (motes collected plus pads landed)."
+  },
+  "hopMotes": "Motes",
+  "@hopMotes": {
+    "description": "Label: motes collected in a Pip Hop run."
+  },
+  "hopPads": "Pads",
+  "@hopPads": {
+    "description": "Label: lily pads landed on in a Pip Hop run."
+  },
+  "hopBest": "Best",
+  "@hopBest": {
+    "description": "Label: best Pip Hop score on this device."
+  },
+  "hopNewBest": "New best!",
+  "@hopNewBest": {
+    "description": "Shown when a Pip Hop run beat the best score."
+  },
+  "hopPlayAgain": "Play again",
+  "@hopPlayAgain": {
+    "description": "Starts another Pip Hop run."
+  },
+  "breatheHud": "Breathe with Pip",
+  "@breatheHud": {
+    "description": "HUD title of the breathing exercise (shown in capitals)."
+  },
+  "breathePattern": "Box · 4-4-4-4",
+  "@breathePattern": {
+    "description": "Chip naming the breathing pattern: box breathing, 4 seconds per step."
+  },
+  "breathePatternLabel": "Box breathing: breathe in, hold, breathe out and hold, 4 seconds each",
+  "@breathePatternLabel": {
+    "description": "Screen reader text of the breathing pattern chip."
+  },
+  "breatheGetReady": "Get ready",
+  "@breatheGetReady": {
+    "description": "Shown during the short countdown before the first breath."
+  },
+  "breatheIn": "Breathe in",
+  "@breatheIn": {
+    "description": "Breathing phase: inhale."
+  },
+  "breatheHold": "Hold",
+  "@breatheHold": {
+    "description": "Breathing phase: hold the breath."
+  },
+  "breatheOut": "Breathe out",
+  "@breatheOut": {
+    "description": "Breathing phase: exhale."
+  },
+  "breatheCycle": "Breath {current} of {total}",
+  "@breatheCycle": {
+    "description": "Which breath of the exercise this is (shown in capitals).",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "breatheHint": "Hold anywhere while you breathe in.\nLet go to breathe out.",
+  "@breatheHint": {
+    "description": "How to follow the breathing guide; holding is optional guidance."
+  },
+  "breatheCountsToward": "Finishing counts toward {habit}",
+  "@breatheCountsToward": {
+    "description": "Chip naming a mindfulness habit due today that this exercise can count for.",
+    "placeholders": {
+      "habit": {
+        "type": "String",
+        "example": "Meditate 5 min"
+      }
+    }
+  },
+  "breatheFinishedTitle": "Nicely done",
+  "@breatheFinishedTitle": {
+    "description": "Title of the sheet after the breathing exercise."
+  },
+  "breatheFinishedBody": "{count, plural, =1{One slow breath with Pip.} other{{count} slow breaths with Pip.}}",
+  "@breatheFinishedBody": {
+    "description": "Summary after the breathing exercise.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "breatheMarkDone": "Mark {habit} done",
+  "@breatheMarkDone": {
+    "description": "Button that completes today's mindfulness habit after breathing.",
+    "placeholders": {
+      "habit": {
+        "type": "String",
+        "example": "Meditate 5 min"
+      }
+    }
+  },
+  "breatheMarkedDone": "{habit} is done for today",
+  "@breatheMarkedDone": {
+    "description": "Confirmation after marking the habit done.",
+    "placeholders": {
+      "habit": {
+        "type": "String",
+        "example": "Meditate 5 min"
+      }
+    }
+  },
+  "breatheAgain": "Breathe again",
+  "@breatheAgain": {
+    "description": "Starts the breathing exercise again."
+  },
+  "celebrateLevelUp": "Level up",
+  "@celebrateLevelUp": {
+    "description": "Small HUD label at the top of the level-up sheet (shown in capitals). Also the sheet's screen reader label."
+  },
+  "celebrateLevel": "Level",
+  "@celebrateLevel": {
+    "description": "Small HUD label before the big new level number on the level-up sheet (shown in capitals)."
+  },
+  "celebrateLevelShort": "Lv {level}",
+  "@celebrateLevelShort": {
+    "description": "Compact level under the small 'before' Pip on the level-up sheet, e.g. 'Lv 12'.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "celebratePipGrewLabel": "{name} went from level {from} to level {to}",
+  "@celebratePipGrewLabel": {
+    "description": "Screen reader label for the before and after pictures of Pip, the pixel companion, on the level-up sheet. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "from": {
+        "type": "int",
+        "example": "12"
+      },
+      "to": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "celebrateMarkSpot": "Spot",
+  "@celebrateMarkSpot": {
+    "description": "Name of a growth mark Pip (the pixel companion) gains at a level-up: a small spot on its body."
+  },
+  "celebrateMarkSash": "Sash",
+  "@celebrateMarkSash": {
+    "description": "Name of a growth mark Pip gains at a level-up: a sash across its body."
+  },
+  "celebrateMarkSpark": "Spark",
+  "@celebrateMarkSpark": {
+    "description": "Name of a growth mark Pip gains at a level-up: a little sparkle next to it."
+  },
+  "celebrateMarkArms": "Arms",
+  "@celebrateMarkArms": {
+    "description": "Name of a growth mark Pip gains at a level-up: little arms."
+  },
+  "celebrateMarkTassel": "Tassel",
+  "@celebrateMarkTassel": {
+    "description": "Name of a growth mark Pip gains at a level-up: a tassel on its head."
+  },
+  "celebrateMarkEyeGlint": "Eye glint",
+  "@celebrateMarkEyeGlint": {
+    "description": "Name of a growth mark Pip gains at a level-up: a shine in its eyes."
+  },
+  "celebrateMarkBlush": "Blush",
+  "@celebrateMarkBlush": {
+    "description": "Name of a growth mark Pip gains at a level-up: rosy cheeks."
+  },
+  "celebrateMarkRankPin": "Rank pin",
+  "@celebrateMarkRankPin": {
+    "description": "Name of a growth mark Pip gains at a level-up: a small pin showing the rank."
+  },
+  "celebrateMarkAura": "Aura",
+  "@celebrateMarkAura": {
+    "description": "Name of a growth mark Pip gains at a level-up: a soft glow around it."
+  },
+  "celebrateMarkGoldRim": "Gold rim",
+  "@celebrateMarkGoldRim": {
+    "description": "Name of a growth mark Pip gains at a level-up: a golden outline."
+  },
+  "celebrateMarkGained": "+ {mark}",
+  "@celebrateMarkGained": {
+    "description": "Small tag under Pip naming the growth mark just gained, e.g. '+ Spark'.",
+    "placeholders": {
+      "mark": {
+        "type": "String",
+        "example": "Spark"
+      }
+    }
+  },
+  "celebrateFoundSpot": "{name} found a new spot",
+  "@celebrateFoundSpot": {
+    "description": "Level-up sheet headline when Pip, the pixel companion, gains a spot mark. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundSash": "{name} found a sash",
+  "@celebrateFoundSash": {
+    "description": "Level-up sheet headline when Pip gains its sash mark. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundSpark": "{name} found a spark",
+  "@celebrateFoundSpark": {
+    "description": "Level-up sheet headline when Pip gains a spark (sparkle) mark. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundArms": "{name} grew little arms",
+  "@celebrateFoundArms": {
+    "description": "Level-up sheet headline when Pip gains its arms. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundTassel": "{name} found a tassel",
+  "@celebrateFoundTassel": {
+    "description": "Level-up sheet headline when Pip gains a tassel. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundEyeGlint": "{name}'s eyes found a glint",
+  "@celebrateFoundEyeGlint": {
+    "description": "Level-up sheet headline when Pip gains a shine in its eyes. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundBlush": "{name} found a soft blush",
+  "@celebrateFoundBlush": {
+    "description": "Level-up sheet headline when Pip gains rosy cheeks. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundRankPin": "{name} earned a rank pin",
+  "@celebrateFoundRankPin": {
+    "description": "Level-up sheet headline when Pip gains a rank pin. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundAura": "{name} found a gentle aura",
+  "@celebrateFoundAura": {
+    "description": "Level-up sheet headline when Pip gains a soft glow around it. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundGoldRim": "{name} earned a gold rim",
+  "@celebrateFoundGoldRim": {
+    "description": "Level-up sheet headline when Pip gains a golden outline. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateFoundMarks": "{count, plural, =1{{name} found a new mark} other{{name} found {count} new marks}}",
+  "@celebrateFoundMarks": {
+    "description": "Level-up sheet headline when several levels were gained at once and Pip gained several growth marks. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "celebrateFullyGrown": "{name} is fully grown and proud of you",
+  "@celebrateFullyGrown": {
+    "description": "Level-up sheet headline once Pip has every growth mark (no new mark to show). {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateMarkPerLevel": "One new growth mark per level.",
+  "@celebrateMarkPerLevel": {
+    "description": "Level-up sheet: explains that Pip gains one small detail (growth mark) per level. Followed by how far the next form is."
+  },
+  "celebrateUntilTwoLeaves": "{count, plural, =1{{count} more level until {name} grows two leaves at {letter}-rank.} other{{count} more levels until {name} grows two leaves at {letter}-rank.}}",
+  "@celebrateUntilTwoLeaves": {
+    "description": "Level-up sheet: levels left until Pip evolves into its next form (two leaves) at the next rank. letter is the rank letter (E, D, C, B, A, S) and stays as is. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "letter": {
+        "type": "String",
+        "example": "D"
+      }
+    }
+  },
+  "celebrateUntilBud": "{count, plural, =1{{count} more level until {name} grows a bud at {letter}-rank.} other{{count} more levels until {name} grows a bud at {letter}-rank.}}",
+  "@celebrateUntilBud": {
+    "description": "Level-up sheet: levels left until Pip evolves into its next form (a flower bud) at the next rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "letter": {
+        "type": "String",
+        "example": "C"
+      }
+    }
+  },
+  "celebrateUntilBloom": "{count, plural, =1{{count} more level until {name} blooms at {letter}-rank.} other{{count} more levels until {name} blooms at {letter}-rank.}}",
+  "@celebrateUntilBloom": {
+    "description": "Level-up sheet: levels left until Pip evolves into its next form (a bloom) at the next rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "letter": {
+        "type": "String",
+        "example": "B"
+      }
+    }
+  },
+  "celebrateUntilLeafCrown": "{count, plural, =1{{count} more level until {name} grows a leaf crown at {letter}-rank.} other{{count} more levels until {name} grows a leaf crown at {letter}-rank.}}",
+  "@celebrateUntilLeafCrown": {
+    "description": "Level-up sheet: levels left until Pip evolves into its next form (a crown of leaves) at the next rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "letter": {
+        "type": "String",
+        "example": "A"
+      }
+    }
+  },
+  "celebrateUntilCrown": "{count, plural, =1{{count} more level until {name} earns its crown at {letter}-rank.} other{{count} more levels until {name} earns its crown at {letter}-rank.}}",
+  "@celebrateUntilCrown": {
+    "description": "Level-up sheet: levels left until Pip evolves into its final form (a crown) at the top rank. letter is the rank letter and stays as is. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      },
+      "count": {
+        "type": "int",
+        "example": "9"
+      },
+      "letter": {
+        "type": "String",
+        "example": "S"
+      }
+    }
+  },
+  "celebrateFinalForm": "{name} is in its final form. Every level still adds a mark.",
+  "@celebrateFinalForm": {
+    "description": "Level-up sheet: Pip has reached its last form (top rank) but still gains growth marks. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateXpProgress": "{current} / {total} XP",
+  "@celebrateXpProgress": {
+    "description": "XP earned toward the next level out of the XP needed, e.g. '0 / 1,300 XP'.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "0"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "1300"
+      }
+    }
+  },
+  "celebrateToLevel": "to level {level}",
+  "@celebrateToLevel": {
+    "description": "Next to the XP bar on the level-up sheet: the level the bar leads to, e.g. 'to level 14'.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "celebrateNice": "Nice",
+  "@celebrateNice": {
+    "description": "Button that closes the level-up sheet. Short and warm."
+  },
+  "celebrateSystemNotice": "System notice",
+  "@celebrateSystemNotice": {
+    "description": "Small game-style HUD label at the top of the rank-up card (shown in capitals)."
+  },
+  "celebrateRankUp": "Rank up",
+  "@celebrateRankUp": {
+    "description": "HUD label on the rank-up card announcing a new player rank (shown in capitals)."
+  },
+  "celebrateRankReached": "You reached level {level}. Every habit, meal, expense and milestone you logged got you here.",
+  "@celebrateRankReached": {
+    "description": "Rank-up card: congratulates the player on the level that earned the new rank.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "celebrateGrewTwoLeaves": "{name} grew two leaves",
+  "@celebrateGrewTwoLeaves": {
+    "description": "Rank-up card: Pip, the pixel companion, evolved into its two-leaves form. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateGrewBud": "{name} grew a bud",
+  "@celebrateGrewBud": {
+    "description": "Rank-up card: Pip evolved into its bud form. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateGrewBloom": "{name} grew a bloom",
+  "@celebrateGrewBloom": {
+    "description": "Rank-up card: Pip evolved into its bloom form. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateGrewLeafCrown": "{name} grew a leaf crown",
+  "@celebrateGrewLeafCrown": {
+    "description": "Rank-up card: Pip evolved into its leaf-crown form. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateGrewCrown": "{name} grew a crown",
+  "@celebrateGrewCrown": {
+    "description": "Rank-up card: Pip evolved into its final crown form. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "celebrateGrowthRule": "A new form every rank, a new mark every level.",
+  "@celebrateGrowthRule": {
+    "description": "Rank-up card: how Pip grows (a new body form at each rank, a small new detail at each level)."
+  },
+  "celebrateTotalXp": "Total XP",
+  "@celebrateTotalXp": {
+    "description": "Rank-up card: label of the player's total XP."
+  },
+  "celebrateNextRank": "Next rank",
+  "@celebrateNextRank": {
+    "description": "Rank-up card: label of the level needed for the next rank."
+  },
+  "celebrateTopRank": "Top rank reached",
+  "@celebrateTopRank": {
+    "description": "Rank-up card: shown instead of the next rank once the player is at the highest rank (S)."
+  },
+  "celebrateContinue": "Continue",
+  "@celebrateContinue": {
+    "description": "Button that closes the rank-up card."
+  },
+  "celebrateSkip": "Skip",
+  "@celebrateSkip": {
+    "description": "Button that skips the short rank-up animation and shows the rank card."
+  },
+  "celebrateLevelUpAnnouncement": "Level up! You reached level {level}.",
+  "@celebrateLevelUpAnnouncement": {
+    "description": "Screen reader announcement when the player's level rises.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "celebrateRankUpAnnouncement": "Rank up! You are now {rank}.",
+  "@celebrateRankUpAnnouncement": {
+    "description": "Screen reader announcement when the player reaches a new rank. rank is the rank badge text, e.g. 'B-rank · Veteran'.",
+    "placeholders": {
+      "rank": {
+        "type": "String",
+        "example": "B-rank · Veteran"
+      }
+    }
+  },
+  "todayQuestMealHint": "Any meal or snack",
+  "@todayQuestMealHint": {
+    "description": "Line under the 'Log a meal' daily quest on Today once the day's calories are used up (the area icon already shows it is Health). Short."
+  },
+  "todayQuestMoveHint": "A walk counts",
+  "@todayQuestMoveHint": {
+    "description": "Line under the 'Move for N minutes' daily quest on Today: any walk qualifies (the area icon already shows it is Health). Short."
+  },
+  "todayQuestSpendHint": "Anything you spent or earned",
+  "@todayQuestSpendHint": {
+    "description": "Line under the 'Log today's spending' daily quest on Today (the area icon already shows it is Money). Short."
+  },
+  "todayAttrSetUp": "Set up",
+  "@todayAttrSetUp": {
+    "description": "Value of the Money attribute on the Today character card before money tracking is set up; tapping it starts the setup. Very short (fits beside the MONEY label in half a small phone card)."
+  },
+  "todayAttrStartOne": "Start one",
+  "@todayAttrStartOne": {
+    "description": "Value of the Habits or Quests attribute on the Today character card when the user has none yet; tapping it creates the first one. Very short (fits beside the label in half a small phone card)."
   }
 }

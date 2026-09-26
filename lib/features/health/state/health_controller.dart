@@ -47,6 +47,9 @@ class HealthController {
   final UuidV7 _uuid;
   final String Function() _ownerUid;
 
+  /// How far back [recentFoods] looks, in days (today included).
+  static const int recentFoodDays = 14;
+
   static const int _defaultCalorieTarget = 2000;
   static const int _defaultProteinTarget = 120;
 
@@ -176,6 +179,17 @@ class HealthController {
     await _afterChange(entry.date);
   }
 
+  /// Undoes [deleteFood]: the entry comes back and earns its XP again.
+  Future<void> restoreFood(FoodEntry entry) async {
+    final dates = await _repo.restoreFood(entry.uid, _clock.nowUtcIso());
+    await _afterRestore(dates);
+  }
+
+  /// Distinct foods logged in the last [recentFoodDays] days, most recent
+  /// first: quick picks for the food editor.
+  Future<List<FoodEntry>> recentFoods({int limit = 8}) =>
+      _repo.recentFoods(_today.addDays(1 - recentFoodDays), limit: limit);
+
   Future<void> setTargets({required int calories, required int protein}) async {
     calorieTarget.value = calories;
     proteinTarget.value = protein;
@@ -216,6 +230,12 @@ class HealthController {
     await _afterChange(log.date);
   }
 
+  /// Undoes [deleteActivity]: the session counts and earns XP again.
+  Future<void> restoreActivity(ActivityLog log) async {
+    final dates = await _repo.restoreActivity(log.uid, _clock.nowUtcIso());
+    await _afterRestore(dates);
+  }
+
   /// Advances the activity level once enough qualifying days are logged.
   Future<void> levelUpActivity() async {
     if (_levelingUp || !canLevelUpActivity) return;
@@ -239,6 +259,13 @@ class HealthController {
   Future<void> _afterChange(LocalDate date) async {
     await _refreshDay();
     await _xp.reconcileDay(date);
+    unawaited(_sync.pushAll());
+  }
+
+  Future<void> _afterRestore(Set<LocalDate> dates) async {
+    if (dates.isEmpty) return;
+    await _refreshDay();
+    await _xp.reconcileDays(dates);
     unawaited(_sync.pushAll());
   }
 }

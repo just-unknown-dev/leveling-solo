@@ -4,12 +4,16 @@ import 'package:intl/intl.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/router/routes.dart';
 import '../../app/theme/app_spacing.dart';
+import '../../app/theme/app_tokens.dart';
 import '../../core/account/account_service.dart';
 import '../../core/data/sync/sync_service.dart';
 import '../../l10n/l10n.dart';
-import '../../shared/widgets/glass_card.dart';
+import '../../shared/widgets/confirm_dialog.dart';
+import '../../shared/widgets/game_tile.dart';
+import '../../shared/widgets/hud_label.dart';
+import '../../shared/widgets/pixel_stars.dart';
 import '../auth/app_user.dart';
 import '../auth/auth_controller.dart';
 
@@ -33,64 +37,61 @@ class AccountScreen extends StatelessWidget {
         title: Text(
           focusDeletion ? l10n.accountDeleteTitle : l10n.accountTitle,
         ),
+        flexibleSpace: const PixelStars(child: SizedBox.expand()),
       ),
       body: SignalBuilder<AppUser?>(
         signal: auth.currentUser,
-        builder: (context, user, _) => ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            _IdentityCard(auth: auth, user: user),
-            const SizedBox(height: AppSpacing.md),
-            _SyncCard(sync: sync),
-            const SizedBox(height: AppSpacing.lg),
-            if (!auth.hasAccount && auth.cloudAvailable && !focusDeletion)
-              FilledButton.icon(
-                onPressed: () => context.push('/auth'),
-                icon: const Icon(Icons.login_rounded),
-                label: Text(l10n.accountSignInOrCreate),
-              ),
-            if (auth.hasAccount && !focusDeletion)
-              OutlinedButton.icon(
-                onPressed: () => _confirmSignOut(context),
-                icon: const Icon(Icons.logout_rounded),
-                label: Text(l10n.accountSignOut),
-              ),
-            const SizedBox(height: AppSpacing.xl),
-            _DeleteSection(auth: auth, emphasised: focusDeletion),
-            const SizedBox(height: AppSpacing.xl),
-            TextButton.icon(
-              onPressed: () => context.push('/privacy'),
-              icon: const Icon(Icons.privacy_tip_outlined),
-              label: Text(l10n.privacyTitle),
+        builder: (context, user, _) => Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: ListView(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              children: [
+                HudLabel(l10n.accountStatus),
+                const SizedBox(height: AppSpacing.sm),
+                _IdentityCard(auth: auth, user: user),
+                const SizedBox(height: AppSpacing.lg),
+                HudLabel(l10n.accountSync),
+                const SizedBox(height: AppSpacing.sm),
+                _SyncCard(sync: sync),
+                const SizedBox(height: AppSpacing.lg),
+                if (!auth.hasAccount && auth.cloudAvailable && !focusDeletion)
+                  FilledButton.icon(
+                    onPressed: () => context.push(Routes.auth),
+                    icon: const Icon(Icons.login_rounded),
+                    label: Text(l10n.accountSignInOrCreate),
+                  ),
+                if (auth.hasAccount && !focusDeletion)
+                  OutlinedButton.icon(
+                    onPressed: () => _confirmSignOut(context),
+                    icon: const Icon(Icons.logout_rounded),
+                    label: Text(l10n.accountSignOut),
+                  ),
+                const SizedBox(height: AppSpacing.xl),
+                _DeleteSection(auth: auth, emphasised: focusDeletion),
+                const SizedBox(height: AppSpacing.xl),
+                TextButton.icon(
+                  onPressed: () => context.push(Routes.privacy),
+                  icon: const Icon(Icons.privacy_tip_outlined),
+                  label: Text(l10n.privacyTitle),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
   }
 
   Future<void> _confirmSignOut(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) {
-        final l10n = context.l10n;
-        return AlertDialog(
-          title: Text(l10n.accountSignOutConfirmTitle),
-          content: Text(l10n.accountSignOutConfirmBody),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(l10n.commonCancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(l10n.accountSignOut),
-            ),
-          ],
-        );
-      },
+    final l10n = context.l10n;
+    final confirmed = await confirmDialog(
+      context,
+      title: l10n.accountSignOutConfirmTitle,
+      body: l10n.accountSignOutConfirmBody,
+      confirmLabel: l10n.accountSignOut,
     );
-    if (confirmed != true) return;
+    if (!confirmed) return;
     await JustDi.get<AccountService>().signOut();
     if (context.mounted) {
       ScaffoldMessenger.of(
@@ -109,6 +110,8 @@ class _IdentityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
     final String title;
     final String subtitle;
     if (auth.hasAccount) {
@@ -121,36 +124,25 @@ class _IdentityCard extends StatelessWidget {
       title = l10n.accountGuestLocalTitle;
       subtitle = l10n.accountGuestLocalBody;
     }
-    return GlassCard(
+    return GameTile(
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
         children: [
-          Icon(
-            auth.hasAccount
+          AreaIconTile.icon(
+            icon: auth.hasAccount
                 ? Icons.verified_user_rounded
                 : Icons.person_outline_rounded,
-            color: AppColors.primary,
-            size: 32,
+            color: t.mana,
+            size: 44,
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
+                Text(title, style: text.titleSmall),
                 const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
-                  ),
-                ),
+                Text(subtitle, style: text.bodySmall!.copyWith(color: t.text2)),
               ],
             ),
           ),
@@ -172,44 +164,48 @@ class _SyncCard extends StatelessWidget {
       signal2: sync.lastSyncedAt,
       builder: (context, state, lastSynced, _) {
         final l10n = context.l10n;
+        final t = context.tokens;
         final (icon, color, label) = switch (state) {
           SyncState.off => (
             Icons.cloud_off_rounded,
-            AppColors.textMuted,
+            t.muted,
             l10n.accountSyncOff,
           ),
           SyncState.offline => (
             Icons.cloud_queue_rounded,
-            AppColors.warning,
+            t.reward,
             l10n.accountSyncOffline,
           ),
           SyncState.syncing => (
             Icons.sync_rounded,
-            AppColors.primary,
+            t.mana,
             l10n.accountSyncing,
           ),
           SyncState.idle => (
             Icons.cloud_done_rounded,
-            AppColors.success,
+            t.positive,
             lastSynced == null
                 ? l10n.accountUpToDate
                 : l10n.accountUpToDateAt(DateFormat.jm().format(lastSynced)),
           ),
           SyncState.error => (
             Icons.cloud_sync_rounded,
-            AppColors.danger,
+            t.danger,
             l10n.accountSyncError,
           ),
         };
-        return GlassCard(
+        return GameTile(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
           child: Row(
             children: [
-              Icon(icon, color: color),
+              AreaIconTile.icon(icon: icon, color: color),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium!.copyWith(color: t.text2),
                 ),
               ),
               if (state == SyncState.error || state == SyncState.idle)
@@ -239,6 +235,7 @@ class _DeleteSection extends StatelessWidget {
       context: context,
       builder: (context) {
         final l10n = context.l10n;
+        final scheme = Theme.of(context).colorScheme;
         return AlertDialog(
           title: Text(l10n.accountDeleteConfirmTitle),
           content: Column(
@@ -250,7 +247,7 @@ class _DeleteSection extends StatelessWidget {
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   l10n.accountDeleteGoogleReauth,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: context.tokens.text2),
                 ),
               ],
               if (needsPassword) ...[
@@ -271,7 +268,10 @@ class _DeleteSection extends StatelessWidget {
               child: Text(l10n.commonCancel),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.danger),
+              style: FilledButton.styleFrom(
+                backgroundColor: scheme.error,
+                foregroundColor: scheme.onError,
+              ),
               onPressed: () => Navigator.of(context).pop(true),
               child: Text(l10n.accountDeleteForever),
             ),
@@ -301,29 +301,30 @@ class _DeleteSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return GlassCard(
-      borderColor: emphasised ? AppColors.danger.withValues(alpha: 0.6) : null,
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
+    return GameTile(
+      state: emphasised ? GameTileState.active : GameTileState.plain,
+      accent: t.danger,
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.accountDeleteTitle,
-            style: const TextStyle(
-              fontWeight: FontWeight.w800,
-              color: AppColors.danger,
-            ),
+            style: text.titleSmall!.copyWith(color: t.danger),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             l10n.accountDeleteDescription,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 13,
-            ),
+            style: text.bodySmall!.copyWith(color: t.text2),
           ),
           const SizedBox(height: AppSpacing.md),
           OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(foregroundColor: AppColors.danger),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: t.danger,
+              side: BorderSide(color: t.danger.withValues(alpha: 0.6)),
+            ),
             onPressed: () => _delete(context),
             icon: const Icon(Icons.delete_forever_rounded),
             label: Text(l10n.accountDeleteButton),

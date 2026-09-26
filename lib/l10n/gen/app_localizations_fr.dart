@@ -27,16 +27,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonAdd => 'Ajouter';
 
   @override
-  String get commonDone => 'Terminé';
-
-  @override
   String get commonClose => 'Fermer';
-
-  @override
-  String get commonRetry => 'Réessayer';
-
-  @override
-  String get commonConfirm => 'Confirmer';
 
   @override
   String get commonNotNow => 'Pas maintenant';
@@ -56,18 +47,22 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String commonLevelShort(int level) {
-    return 'Niv. $level';
-  }
-
-  @override
   String commonXp(int xp) {
-    return '$xp XP';
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP';
   }
 
   @override
   String commonKcal(int value) {
-    return '$value kcal';
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal';
   }
 
   @override
@@ -104,325 +99,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonSomethingWrong => 'Un problème est survenu. Réessaie.';
-
-  @override
-  String get dashboardFocusLanesTitle => 'Domaines clés';
-
-  @override
-  String get dashboardFocusLanesSubtitle =>
-      'Choisis le domaine qui a besoin d’attention aujourd’hui et fais avancer les autres en parallèle.';
-
-  @override
-  String dashboardWelcomeBack(String name) {
-    return 'Bon retour, $name';
-  }
-
-  @override
-  String get dashboardDefaultName => 'Héros';
-
-  @override
-  String get dashboardHeaderTagline =>
-      'Un espace léger pour prendre de l’élan dans tous les domaines.';
-
-  @override
-  String dashboardNarrativeNearLevelUp(String name, int xpLeft, int nextLevel) {
-    return '$name, tu es à $xpLeft XP du niveau $nextLevel. Un bon effort dans n’importe quel domaine et tu y es.';
-  }
-
-  @override
-  String dashboardNarrativeAllGreen(String name, int level, int xpLeft) {
-    return 'Tous les domaines sont au vert, $name. Niveau $level pleinement opérationnel — encore $xpLeft XP avant le prochain palier. Profite de cette avance pour aller plus loin.';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneHealthOpen(
-    String name,
-    int kcalLeft,
-    int xpLeft,
-    int level,
-  ) {
-    return 'Habitudes bouclées, $name. Plus que $kcalLeft kcal à enregistrer pour boucler la santé — $xpLeft XP t’attendent encore au niveau $level.';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneFinanceNegative(
-    String name,
-    int xpLeft,
-    int nextLevel,
-  ) {
-    return 'Habitudes validées, $name. Repasse tes finances dans le positif et empoche l’XP — encore $xpLeft XP avant le niveau $nextLevel.';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneNoQuests(String name, int xpLeft) {
-    return 'Habitudes réglées, $name. Lance une quête perso pour faire avancer le quatrième domaine et avaler plus vite les $xpLeft XP qui restent.';
-  }
-
-  @override
-  String dashboardNarrativeHabitsNearlyDone(
-    int remaining,
-    String name,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: 'Plus que $remaining habitudes',
-      one: 'Plus que $remaining habitude',
-    );
-    return '$_temp0, $name. Niveau $level, encore $xpLeft XP avant le suivant — termine tes habitudes et laisse l’élan porter les autres domaines.';
-  }
-
-  @override
-  String dashboardNarrativeHabitsOpen(
-    String name,
-    int remaining,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '$remaining habitudes',
-      one: '$remaining habitude',
-    );
-    return '$name, il te reste $_temp0 à faire aujourd’hui. Au niveau $level, chaque répétition fait grimper le compteur d’XP — encore $xpLeft XP.';
-  }
-
-  @override
-  String dashboardNarrativeFinanceGap(String name, int xpLeft, int nextLevel) {
-    return 'Redresse le mois, $name — combler le déficit est ta victoire la plus évidente pour l’instant. Encore $xpLeft XP avant le niveau $nextLevel, et tes indicateurs financiers s’envolent dès que la tendance repasse au positif.';
-  }
-
-  @override
-  String dashboardNarrativeMilestones(
-    int count,
-    String name,
-    int xpLeft,
-    int level,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count étapes terminées',
-      one: '$count étape terminée',
-    );
-    return '$_temp0, $name. Fais avancer tes quêtes en parallèle de tes habitudes — encore $xpLeft XP au niveau $level.';
-  }
-
-  @override
-  String dashboardNarrativeDefault(String name, int level, int xpLeft) {
-    return '$name, tu es niveau $level. Encore $xpLeft XP avant le suivant — aujourd’hui, on avance proprement dans chaque domaine. Enchaîne-les un par un.';
-  }
-
-  @override
-  String get dashboardSnapshotTitle => 'Aperçu';
-
-  @override
-  String get dashboardSnapshotSubtitle =>
-      'Un coup d’œil rapide sur ce qui avance en ce moment.';
-
-  @override
-  String dashboardHabitsCompletedToday(int completed, int total) {
-    return '$completed/$total faites aujourd’hui';
-  }
-
-  @override
-  String dashboardKcalTracked(int consumed, int target) {
-    return '$consumed/$target kcal enregistrées';
-  }
-
-  @override
-  String dashboardNetThisMonth(String amount) {
-    return '$amount net ce mois-ci';
-  }
-
-  @override
-  String dashboardSnapshotQuests(int quests, int milestones) {
-    String _temp0 = intl.Intl.pluralLogic(
-      quests,
-      locale: localeName,
-      other: '$quests quêtes actives',
-      one: '$quests quête active',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      milestones,
-      locale: localeName,
-      other: '$milestones étapes terminées',
-      one: '$milestones étape terminée',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String dashboardNet(String amount) {
-    return '$amount net';
-  }
-
-  @override
-  String dashboardQuestsActive(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count quêtes actives',
-      one: '$count quête active',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskAllHabitsCompleted =>
-      'Toutes les habitudes sont faites';
-
-  @override
-  String dashboardTaskFinishHabit(String habit) {
-    return 'À terminer : $habit';
-  }
-
-  @override
-  String dashboardTaskDoneToday(int completed, int total) {
-    return '$completed/$total faites aujourd’hui';
-  }
-
-  @override
-  String dashboardTaskHabitsRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count habitudes restantes aujourd’hui',
-      one: '$count habitude restante aujourd’hui',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskPlanTomorrow => 'Planifie tes habitudes de demain';
-
-  @override
-  String get dashboardTaskCompleteRemainingHabits =>
-      'Termine toutes les habitudes restantes';
-
-  @override
-  String get dashboardTaskCalorieTargetReached => 'Objectif calorique atteint';
-
-  @override
-  String dashboardTaskLogMoreKcal(int kcal) {
-    return 'Enregistre encore environ $kcal kcal';
-  }
-
-  @override
-  String get dashboardTaskNoFoodYet => 'Aucun aliment enregistré aujourd’hui';
-
-  @override
-  String dashboardTaskFoodEntriesToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count aliments enregistrés aujourd’hui',
-      one: '$count aliment enregistré aujourd’hui',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskLogFirstActivity =>
-      'Enregistre ta première activité du jour';
-
-  @override
-  String dashboardTaskActivityStreak(int count) {
-    return 'Série d’activité : $count aujourd’hui';
-  }
-
-  @override
-  String get dashboardTaskMovementSubtitle =>
-      'Chaque séance notée fait grimper ton XP santé';
-
-  @override
-  String get dashboardTaskLogFirstTransaction =>
-      'Enregistre ta première transaction du jour';
-
-  @override
-  String dashboardTaskTransactionsToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Aujourd’hui : $count transactions enregistrées',
-      one: 'Aujourd’hui : $count transaction enregistrée',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskDailyCaptureSubtitle =>
-      'Tout noter chaque jour garde ton budget précis';
-
-  @override
-  String dashboardTaskTransactionSummary(String kind, String label) {
-    return '$kind : $label';
-  }
-
-  @override
-  String get dashboardTaskStayInSurplus => 'Reste dans le positif ce mois-ci';
-
-  @override
-  String dashboardTaskRecoverToBreakEven(String amount) {
-    return 'Récupère $amount pour revenir à l’équilibre';
-  }
-
-  @override
-  String get dashboardTaskCreateQuest => 'Crée une quête pour aujourd’hui';
-
-  @override
-  String dashboardTaskAdvanceQuest(String quest) {
-    return 'Fais avancer : $quest';
-  }
-
-  @override
-  String dashboardTaskActiveQuests(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count quêtes actives',
-      one: '$count quête active',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskCompleteOpenMilestone => 'Termine une étape en cours';
-
-  @override
-  String get dashboardTaskAllMilestonesComplete =>
-      'Toutes les étapes sont terminées';
-
-  @override
-  String get dashboardTaskAddMilestones => 'Ajoute des étapes à ta quête';
-
-  @override
-  String dashboardTaskMilestonesCompletedTotal(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count étapes terminées au total',
-      one: '$count étape terminée au total',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dashboardTasksComplete(int completed, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$completed/$total tâches terminées',
-      one: '$completed/$total tâche terminée',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardOpenLane => 'Voir le domaine';
 
   @override
   String get financeKindIncome => 'Revenu';
@@ -476,9 +152,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeCategorySavings => 'Épargne & placements';
 
   @override
-  String get financeTitle => 'Finances';
-
-  @override
   String get financeSettingsTitle => 'Budget et devise';
 
   @override
@@ -494,16 +167,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get financeAlertSpendingAboveIncome =>
       'Tu as dépensé plus que ce que tu as gagné ce mois-ci.';
-
-  @override
-  String financeAlertLockedCategory(String category, int level) {
-    return 'Les dépenses « $category » relèvent du niveau $level — elles peuvent freiner les objectifs de ton niveau actuel.';
-  }
-
-  @override
-  String financeLevelCardTitle(int level) {
-    return 'Parcours financier · Niveau $level';
-  }
 
   @override
   String financeCriteriaLoggingDays(int days) {
@@ -577,16 +240,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String financeCreditStatus(String status) {
-    return 'Crédit — $status';
-  }
-
-  @override
-  String financeDebitStatus(String status) {
-    return 'Débit — $status';
-  }
-
-  @override
   String get financeBreakdownTitle => 'Où va ton argent';
 
   @override
@@ -606,11 +259,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get financeIncomeVsSpending => 'Revenus vs dépenses';
-
-  @override
-  String financeSummaryTitle(String month) {
-    return '$month · non dépensé';
-  }
 
   @override
   String get financePreviousMonth => 'Mois précédent';
@@ -635,14 +283,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get financeBackToThisMonth => 'Revenir au mois en cours';
-
-  @override
-  String get financeDeleteTransactionTitle => 'Supprimer la transaction ?';
-
-  @override
-  String financeDeleteTransactionBody(String label, String amount) {
-    return '$label · $amount. L’XP gagnée sera aussi retirée.';
-  }
 
   @override
   String get financeNoTransactions =>
@@ -742,22 +382,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get financeAddSavings => 'Ajouter à l’épargne';
 
   @override
-  String financeCategoryLockedTooltip(int level) {
-    return 'Fait partie du niveau $level';
-  }
-
-  @override
-  String financeLockedCategoryTitle(String category, int level) {
-    return '$category est une catégorie du niveau $level';
-  }
-
-  @override
   String get financeCapReachedTitle => 'Plafond mensuel atteint';
-
-  @override
-  String financeLockedCategoryBody(int level) {
-    return 'Au niveau $level, le parcours se concentre sur l’essentiel. Tu peux enregistrer cette dépense — elle pèsera simplement sur les objectifs de ce niveau.';
-  }
 
   @override
   String financeCapReachedBody(String category, String cap, int level) {
@@ -772,9 +397,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get financeEnterValidAmount => 'Saisis un montant valide';
-
-  @override
-  String get financeOnboardingLabel => 'Configuration des finances';
 
   @override
   String get financeOnboardingHeadline => 'Définis ta base en 60 secondes';
@@ -818,9 +440,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get habitsNewHabitButton => 'Nouvelle habitude';
-
-  @override
-  String get habitsTodaysMomentum => 'Ton élan du jour';
 
   @override
   String habitsDueTodayProgress(int done, int total) {
@@ -921,10 +540,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get habitsIfThenTitle => 'Plan B Si-Alors';
 
   @override
-  String get habitsCompleteForToday => 'Valider pour aujourd’hui';
+  String get habitsCompleteForToday => 'Valider aujourd’hui';
 
   @override
-  String get habitsCompletedToday => 'Fait aujourd’hui ✓';
+  String get habitsCompletedToday => 'Fait aujourd’hui';
 
   @override
   String get habitsArchiveHabit => 'Archiver l’habitude';
@@ -1030,6 +649,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Série de $count jours',
       one: 'Série de $count jour',
+      zero: 'Pas encore de série',
     );
     return '$_temp0';
   }
@@ -1041,13 +661,9 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Série de $count semaines',
       one: 'Série de $count semaine',
+      zero: 'Pas encore de série',
     );
     return '$_temp0';
-  }
-
-  @override
-  String habitsStreakRestDay(String streak) {
-    return '$streak · jour de repos';
   }
 
   @override
@@ -1287,9 +903,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get healthFoodManual => 'Manuel';
 
   @override
-  String get healthMeal => 'Repas';
-
-  @override
   String get healthAddToLog => 'Ajouter au journal';
 
   @override
@@ -1493,7 +1106,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appQuestNotFound => 'Quête introuvable.';
 
   @override
-  String get categoryFinances => 'Finances';
+  String get categoryFinances => 'Argent';
 
   @override
   String get categoryHealth => 'Santé';
@@ -1502,7 +1115,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryHabits => 'Habitudes';
 
   @override
-  String get categoryCustom => 'Perso';
+  String get categoryCustom => 'Quêtes';
 
   @override
   String get categoryFinancesTagline => 'De la stabilité à la richesse';
@@ -1552,9 +1165,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sharedPageNotFound => 'Cette page n’existe pas.';
 
   @override
-  String get sharedBackToDashboard => 'Retour au tableau de bord';
-
-  @override
   String get sharedLevelRingLabel => 'NIV';
 
   @override
@@ -1565,11 +1175,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String sharedValueOfTarget(String value, String target) {
     return '$value / $target';
-  }
-
-  @override
-  String sharedLevelUpBanner(int level) {
-    return 'NIVEAU SUPÉRIEUR ! Tu as atteint le niveau $level.';
   }
 
   @override
@@ -1671,12 +1276,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileDefaultName => 'Héros';
-
-  @override
-  String get profileGuest => 'Invité';
-
-  @override
-  String get profileXpByCategory => 'XP par catégorie';
 
   @override
   String get profileAccountSubtitleSignedIn =>
@@ -1790,51 +1389,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyTitle => 'Politique de confidentialité';
 
   @override
-  String get questsScreenTitle => 'Perso';
-
-  @override
-  String get questsEmptyHint =>
-      'Aucune quête perso pour l’instant. Crées-en une pour commencer à gagner de l’XP.';
+  String get questsScreenTitle => 'Quêtes';
 
   @override
   String get questsArchivedHeader => 'Archivées';
 
   @override
   String get questsNewQuestButton => 'Nouvelle quête';
-
-  @override
-  String get questsSummaryTitle => 'Crée ton propre parcours de quêtes';
-
-  @override
-  String get questsSummaryBody =>
-      'Fixe-toi un objectif personnel, découpe chaque niveau en étapes et fais-le monter de niveau en les terminant. Cinq niveaux pour boucler une quête.';
-
-  @override
-  String get questsActiveQuestsStat => 'Quêtes actives';
-
-  @override
-  String get questsCompletedMilestonesStat => 'Étapes terminées';
-
-  @override
-  String questsCardStatusCompleted(int level) {
-    return 'Terminée · Niveau $level';
-  }
-
-  @override
-  String questsCardStatusProgress(
-    int level,
-    int maxLevel,
-    int completed,
-    int total,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$completed/$total étapes',
-      one: '$completed/$total étape',
-    );
-    return 'Niveau $level/$maxLevel · $_temp0';
-  }
 
   @override
   String get questsDetailTitle => 'Détails de la quête';
@@ -1865,10 +1426,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get questsAddMilestoneLabel => 'Ajouter une étape';
-
-  @override
-  String get questsNoMilestonesHint =>
-      'Aucune étape pour ce niveau. Ajoute-en une ci-dessus.';
 
   @override
   String get questsEarlierLevelsHeader => 'Niveaux précédents';
@@ -1908,9 +1465,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get questsLevelUpButton => 'Monter de niveau';
-
-  @override
-  String get questsRestoreQuestButton => 'Restaurer la quête';
 
   @override
   String get questsArchiveQuestButton => 'Archiver la quête';
@@ -1955,11 +1509,2018 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get questsOptionalHint => 'Facultatif';
-
-  @override
   String get questsSaveChangesButton => 'Enregistrer les modifications';
 
   @override
   String get questsCreateQuestButton => 'Créer la quête';
+
+  @override
+  String get navToday => 'Aujourd’hui';
+
+  @override
+  String get navHabits => 'Habitudes';
+
+  @override
+  String get navHealth => 'Santé';
+
+  @override
+  String get navMoney => 'Argent';
+
+  @override
+  String get navQuests => 'Quêtes';
+
+  @override
+  String get undoAction => 'Annuler';
+
+  @override
+  String appRankGemLabel(String letter) {
+    return 'Rang $letter';
+  }
+
+  @override
+  String get appBackToToday => 'Retour à Aujourd’hui';
+
+  @override
+  String get habitsDisciplineLabel => 'Discipline';
+
+  @override
+  String habitsTodayDone(int done, int total) {
+    return '$done sur $total faites';
+  }
+
+  @override
+  String habitsCompleteHabitAction(String name) {
+    return 'Valider $name';
+  }
+
+  @override
+  String habitsDoneTodayStatus(String name) {
+    return '$name, fait aujourd’hui';
+  }
+
+  @override
+  String habitsDoneThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'faite $count fois cette semaine',
+      two: 'faite deux fois cette semaine',
+      one: 'faite une fois cette semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsRestMeta(String schedule, String detail) {
+    return '$schedule · $detail';
+  }
+
+  @override
+  String habitsCompletedSnack(String name) {
+    return '$name : fait pour aujourd’hui';
+  }
+
+  @override
+  String habitsArchivedSnack(String name) {
+    return 'Habitude archivée : $name';
+  }
+
+  @override
+  String get habitsMoreOptions => 'Plus d’options';
+
+  @override
+  String get habitsFewerTimesPerWeek => 'Moins souvent';
+
+  @override
+  String get habitsMoreTimesPerWeek => 'Plus souvent';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get settingsSubtitle => 'Thème, son et compagnon';
+
+  @override
+  String get settingsAppearance => 'Apparence';
+
+  @override
+  String get settingsTheme => 'Thème';
+
+  @override
+  String get settingsThemeSystem => 'Système';
+
+  @override
+  String get settingsThemeNight => 'Nuit';
+
+  @override
+  String get settingsThemeDay => 'Jour';
+
+  @override
+  String get settingsThemeHint =>
+      '« Système » suit le mode clair ou sombre de ton appareil.';
+
+  @override
+  String get settingsFeedback => 'Sons et vibrations';
+
+  @override
+  String get settingsSound => 'Effets sonores';
+
+  @override
+  String get settingsSoundHint =>
+      'Des sons doux quand tu termines quelque chose.';
+
+  @override
+  String get settingsSoundWebNote =>
+      'Le son n’est pas encore disponible sur le web';
+
+  @override
+  String get settingsHaptics => 'Vibrations';
+
+  @override
+  String get settingsHapticsHint =>
+      'De légères vibrations au toucher et lors des récompenses.';
+
+  @override
+  String get settingsCompanion => 'Compagnon';
+
+  @override
+  String settingsCompanionShow(String name) {
+    return 'Afficher $name';
+  }
+
+  @override
+  String settingsCompanionHint(String name) {
+    return '$name laisse un petit mot gentil sur certains écrans.';
+  }
+
+  @override
+  String get settingsPipName => 'Nom du compagnon';
+
+  @override
+  String get settingsPipNameHelper =>
+      'S’enregistre dès que tu as fini d’écrire.';
+
+  @override
+  String settingsPipNameSaved(String name) {
+    return 'Va pour $name.';
+  }
+
+  @override
+  String get settingsAccountSection => 'Compte et confidentialité';
+
+  @override
+  String get profileStatus => 'Statut';
+
+  @override
+  String get profileLevelLabel => 'Niveau';
+
+  @override
+  String profileXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String profileXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP avant le niveau $level';
+  }
+
+  @override
+  String get profileXpByArea => 'XP par domaine';
+
+  @override
+  String get profileBadges => 'Badges';
+
+  @override
+  String profileBadgesCount(int earned, int total) {
+    return '$earned sur $total';
+  }
+
+  @override
+  String get profileBadgesSeeAll => 'Tout voir';
+
+  @override
+  String get profileBadgesEmpty => 'Ton premier badge n’est qu’à un petit pas.';
+
+  @override
+  String get profileShop => 'Boutique';
+
+  @override
+  String get profileShopSubtitle =>
+      'Dépense tes lueurs pour gâter ton compagnon';
+
+  @override
+  String get achTitle => 'Succès';
+
+  @override
+  String achEarnedCount(int earned, int total) {
+    return '$earned sur $total obtenus';
+  }
+
+  @override
+  String get achTitleHint =>
+      'Certains badges donnent un titre. Touche un badge obtenu pour le porter.';
+
+  @override
+  String achCurrentTitle(String title) {
+    return 'Ton titre : $title';
+  }
+
+  @override
+  String achEarnedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Obtenu le $dateString';
+  }
+
+  @override
+  String get achLocked => 'Verrouillé';
+
+  @override
+  String achUnlocksTitle(String title) {
+    return 'Titre : $title';
+  }
+
+  @override
+  String get achWearing => 'Ton titre';
+
+  @override
+  String get achUseTitle => 'Porter ce titre';
+
+  @override
+  String get achRemoveTitle => 'Retirer le titre';
+
+  @override
+  String achTitleSet(String title) {
+    return 'Tu portes désormais le titre « $title ».';
+  }
+
+  @override
+  String get achTitleCleared => 'Titre retiré.';
+
+  @override
+  String get achTierBronze => 'Bronze';
+
+  @override
+  String get achTierSilver => 'Argent';
+
+  @override
+  String get achTierGold => 'Or';
+
+  @override
+  String get achTierPlatinum => 'Platine';
+
+  @override
+  String get achFirstHabitName => 'Premier pas';
+
+  @override
+  String get achStreak7Name => 'Inlassable';
+
+  @override
+  String get achStreak30Name => 'Inébranlable';
+
+  @override
+  String get achMeals50Name => 'Bon appétit';
+
+  @override
+  String get achMoves25Name => 'En mouvement';
+
+  @override
+  String get achSpends100Name => 'Comptable';
+
+  @override
+  String get achMilestones10Name => 'Étape par étape';
+
+  @override
+  String get achQuestCompleteName => 'Quête accomplie';
+
+  @override
+  String achRankName(String letter) {
+    return 'Rang $letter';
+  }
+
+  @override
+  String get achFirstBossName => 'Boss vaincu';
+
+  @override
+  String get achBossHunterName => 'Chasse aux boss';
+
+  @override
+  String get achFirstPlayName => 'C’est la récré';
+
+  @override
+  String get achFirstPurchaseName => 'Premier trésor';
+
+  @override
+  String get achFullyGrownName => 'Épanouissement';
+
+  @override
+  String achHabitsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Valide $count habitudes.',
+      one: 'Valide une habitude pour la première fois.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achStreakDesc(int count) {
+    return 'Atteins une série de $count sur n’importe quelle habitude.';
+  }
+
+  @override
+  String achMealsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enregistre $count repas.',
+      one: 'Enregistre un repas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMovesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enregistre $count activités qui rapportent de l’XP.',
+      one: 'Enregistre une activité qui rapporte de l’XP.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achTransactionsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enregistre $count transactions.',
+      one: 'Enregistre une transaction.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMilestonesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Termine $count étapes de quête.',
+      one: 'Termine une étape de quête.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achQuestsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Termine $count quêtes.',
+      one: 'Termine une quête.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achLevelDesc(int level) {
+    return 'Atteins le niveau $level.';
+  }
+
+  @override
+  String achBossesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bats $count boss de la semaine.',
+      one: 'Bats un boss de la semaine.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPlaysDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Termine $count parties récompensées dans le bosquet.',
+      one: 'Termine une partie récompensée dans le bosquet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPurchasesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Achète $count objets en boutique.',
+      one: 'Achète quelque chose en boutique.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achFullyGrownDesc(int level) {
+    return 'Aide ton compagnon à grandir jusqu’au bout : atteins le niveau $level.';
+  }
+
+  @override
+  String get achTitleSteady => 'L’Inlassable';
+
+  @override
+  String get achTitleUnbroken => 'L’Inébranlable';
+
+  @override
+  String get achTitlePathfinder => 'Ouvre-voie';
+
+  @override
+  String get achTitleBossbreaker => 'Brise-boss';
+
+  @override
+  String get achTitleBossHunter => 'Fléau des boss';
+
+  @override
+  String get achTitleGroveKeeper => 'Garde du bosquet';
+
+  @override
+  String get authOr => 'ou';
+
+  @override
+  String get authShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get authHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get authGuestNote =>
+      'Tu peux te connecter à tout moment depuis ton profil.';
+
+  @override
+  String get accountStatus => 'Compte';
+
+  @override
+  String get accountSync => 'Synchro';
+
+  @override
+  String healthKcalLeft(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal restantes';
+  }
+
+  @override
+  String healthKcalOver(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal en plus';
+  }
+
+  @override
+  String get healthMealsToday => 'Repas du jour';
+
+  @override
+  String get healthRecentSessions => 'Séances récentes';
+
+  @override
+  String healthDeleteTooltip(String name) {
+    return 'Supprimer $name';
+  }
+
+  @override
+  String healthEntryRemoved(String name) {
+    return 'Supprimé : $name';
+  }
+
+  @override
+  String get healthRecentFoods => 'Récents';
+
+  @override
+  String get healthFoodLibrary => 'Bibliothèque';
+
+  @override
+  String get healthPortion => 'Portion';
+
+  @override
+  String get healthPortionHalf => '×½';
+
+  @override
+  String get healthPortionOne => '×1';
+
+  @override
+  String get healthPortionTwo => '×2';
+
+  @override
+  String healthStepDown(String amount) {
+    return 'Diminuer de $amount';
+  }
+
+  @override
+  String healthStepUp(String amount) {
+    return 'Augmenter de $amount';
+  }
+
+  @override
+  String get questsHudLabel => 'Épopée';
+
+  @override
+  String get questsPipIntro =>
+      'Les quêtes, ce sont de grands objectifs découpés en petites étapes. Choisis-en une pour commencer, ou crée la tienne.';
+
+  @override
+  String get questsStartWithHeader => 'Pour commencer';
+
+  @override
+  String questsTemplateMeta(int levels, int steps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps étapes',
+      one: '$steps étape',
+    );
+    return '$levels niveaux · commence par $_temp0';
+  }
+
+  @override
+  String get questsTemplateRunTitle => 'Courir un 10 km';
+
+  @override
+  String get questsTemplateRunStep1 => 'Courir 2 km sans s’arrêter';
+
+  @override
+  String get questsTemplateRunStep2 => 'Courir trois fois dans la semaine';
+
+  @override
+  String get questsTemplateRunStep3 => 'Choisir la date de ton 10 km';
+
+  @override
+  String get questsTemplateReadTitle => 'Lire 12 livres cette année';
+
+  @override
+  String get questsTemplateReadStep1 => 'Choisir ton premier livre';
+
+  @override
+  String get questsTemplateReadStep2 =>
+      'Lire 20 pages par jour pendant une semaine';
+
+  @override
+  String get questsTemplateReadStep3 => 'Finir ton premier livre';
+
+  @override
+  String get questsTemplateFundTitle => 'Créer un fonds d’urgence de 3 mois';
+
+  @override
+  String get questsTemplateFundStep1 =>
+      'Calculer un mois de dépenses essentielles';
+
+  @override
+  String get questsTemplateFundStep2 => 'Ouvrir un compte d’épargne dédié';
+
+  @override
+  String get questsTemplateFundStep3 =>
+      'Mettre en place un virement mensuel automatique';
+
+  @override
+  String get questsCreateOwnButton => 'Créer ma propre quête';
+
+  @override
+  String questsCardLevel(int level, int maxLevel) {
+    return 'Niv. $level/$maxLevel';
+  }
+
+  @override
+  String questsCardMilestones(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$done/$total étapes',
+      one: '$done/$total étape',
+      zero: 'Aucune étape pour l’instant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsStatusCompleted => 'Terminée';
+
+  @override
+  String get questsCardReadyToLevelUp => 'Prête à monter de niveau';
+
+  @override
+  String get questsCardReadyToComplete => 'Prête à être terminée';
+
+  @override
+  String questsMilestonesDoneSemantics(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Étapes terminées : $done sur $total',
+      one: 'Étape terminée : $done sur $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsLevelLabel => 'Niveau';
+
+  @override
+  String get questsQuestMenuTooltip => 'Options de la quête';
+
+  @override
+  String get questsMilestoneMenuTooltip => 'Options de l’étape';
+
+  @override
+  String get questsUnarchiveQuestButton => 'Désarchiver la quête';
+
+  @override
+  String get questsArchivedToast => 'Quête archivée';
+
+  @override
+  String get questsDeletedToast => 'Quête supprimée';
+
+  @override
+  String get questsMilestoneDeletedToast => 'Étape supprimée';
+
+  @override
+  String get questsArchivedNote =>
+      'Cette quête est archivée. Désarchive-la pour continuer.';
+
+  @override
+  String get questsNoMilestonesYet =>
+      'Aucune étape pour ce niveau pour l’instant.';
+
+  @override
+  String questsMilestoneLimitHint(int max) {
+    return 'Jusqu’à $max étapes par niveau.';
+  }
+
+  @override
+  String get questsRenameMilestoneAction => 'Renommer';
+
+  @override
+  String questsRemoveMilestoneTooltip(int number) {
+    return 'Retirer l’étape $number';
+  }
+
+  @override
+  String get questsMilestoneRequired => 'Ajoute au moins une étape';
+
+  @override
+  String get financeMoneyPathLabel => 'Parcours financier';
+
+  @override
+  String get financeTipsLabel => 'Conseils';
+
+  @override
+  String get financeLevelGuideTitle =>
+      'Cartes, crédits et dépenses du quotidien';
+
+  @override
+  String financeCardsLoansStatus(String status) {
+    return 'Cartes et crédits · $status';
+  }
+
+  @override
+  String financeEverydaySpendingStatus(String status) {
+    return 'Dépenses du quotidien · $status';
+  }
+
+  @override
+  String get financeNotSpentLabel => 'Non dépensé';
+
+  @override
+  String get financeTransactionsTitle => 'Transactions';
+
+  @override
+  String financeTransactionDeleted(String label) {
+    return 'Supprimé : $label';
+  }
+
+  @override
+  String get financeDateLabel => 'Date';
+
+  @override
+  String get financeDateEarlier => 'Plus tôt';
+
+  @override
+  String financeDatePickerHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Jusqu’à $days jours en arrière',
+      one: 'Jusqu’à $days jour en arrière',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeTagsAndNote => 'Tags et note';
+
+  @override
+  String get financeBaselineTitle => 'Définis ta base';
+
+  @override
+  String get financeBaselineBody =>
+      'Ajoute tes revenus mensuels et ton solde bancaire pour trouver ton niveau de départ. Ça prend une minute.';
+
+  @override
+  String get financeBaselineAction => 'Définir ma base';
+
+  @override
+  String get financeOnboardingPrivacy =>
+      'Tes chiffres restent sur ton appareil et dans ta sauvegarde privée.';
+
+  @override
+  String financeOnboardingTargets(String budget, String savings) {
+    return 'Objectifs de départ : dépenser au plus $budget et épargner $savings par mois. Tu peux les modifier à tout moment.';
+  }
+
+  @override
+  String get bossNameSnoozeSlime => 'Slime Somnolent';
+
+  @override
+  String get bossNameDoomscrollWisp => 'Feu Follet Scrolleur';
+
+  @override
+  String get bossNameClutterGolem => 'Golem Bazar';
+
+  @override
+  String get bossNameImpulseImp => 'Diablotin Dépensier';
+
+  @override
+  String get bossFlavourSnoozeSlime => 'Il aime un peu trop le bouton snooze.';
+
+  @override
+  String get bossFlavourDoomscrollWisp =>
+      'Il brille un peu plus à chaque « encore un petit scroll ».';
+
+  @override
+  String get bossFlavourClutterGolem =>
+      'Un gentil tas d’affaires jamais rangées.';
+
+  @override
+  String get bossFlavourImpulseImp =>
+      'Il chipe des pièces pour des choses dont tu n’avais pas besoin.';
+
+  @override
+  String get bossSpriteSnoozeSlime =>
+      'Slime Somnolent, un slime endormi coiffé d’un bonnet de nuit';
+
+  @override
+  String get bossSpriteDoomscrollWisp =>
+      'Feu Follet Scrolleur, un petit feu follet éclairé par un téléphone';
+
+  @override
+  String get bossSpriteClutterGolem =>
+      'Golem Bazar, un gentil tas de cartons et de livres';
+
+  @override
+  String get bossSpriteImpulseImp =>
+      'Diablotin Dépensier, un petit diablotin qui serre une pièce';
+
+  @override
+  String get bossScreenLabel => 'Boss de la semaine';
+
+  @override
+  String bossDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours restants',
+      one: 'Dernier jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bossHpLabel => 'PV';
+
+  @override
+  String bossHpValue(int hp, int max) {
+    return '$hp / $max';
+  }
+
+  @override
+  String bossHpSemantics(int hp, int max) {
+    return 'Vie du boss : $hp sur $max';
+  }
+
+  @override
+  String bossRule(int cap) {
+    return 'Habitudes, repas, séances et transactions enregistrés cette semaine frappent tous le boss. Les quêtes terminées et les niveaux gagnés frappent le plus fort. Le boss subit au maximum $cap dégâts par jour.';
+  }
+
+  @override
+  String get bossLastHits => 'Derniers coups';
+
+  @override
+  String get bossNoHits =>
+      'Aucun coup pour l’instant. Valide une habitude ou enregistre un repas pour porter le premier.';
+
+  @override
+  String bossDamage(int damage) {
+    return '−$damage';
+  }
+
+  @override
+  String bossHitSemantics(String label, int damage) {
+    return '$label, $damage dégâts';
+  }
+
+  @override
+  String get bossHitHabit => 'Habitude validée';
+
+  @override
+  String get bossHitMeal => 'Repas noté';
+
+  @override
+  String get bossHitActivity => 'Activité';
+
+  @override
+  String get bossHitMoney => 'Transaction';
+
+  @override
+  String get bossHitMilestone => 'Étape';
+
+  @override
+  String get bossHitLevelUp => 'Niveau gagné';
+
+  @override
+  String get bossHitQuest => 'Quête terminée';
+
+  @override
+  String get bossHitOther => 'Progrès';
+
+  @override
+  String get bossRewardTitle => 'À battre d’ici dimanche';
+
+  @override
+  String bossRewardBody(int motes) {
+    return '$motes lueurs. Ton premier boss, et ton quatrième, rapportent aussi un titre.';
+  }
+
+  @override
+  String bossDefeatedTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Vaincu $dateString';
+  }
+
+  @override
+  String bossDefeatedBody(int motes) {
+    return '+$motes lueurs pour le bosquet de Pip. Un nouveau boss arrive lundi.';
+  }
+
+  @override
+  String get bossDefeatedBadge => 'Vaincu';
+
+  @override
+  String get bossLastWeekLabel => 'Semaine dernière';
+
+  @override
+  String bossLastWeekBeaten(String name) {
+    return 'Tu as vaincu le $name.';
+  }
+
+  @override
+  String bossLastWeekEscaped(String name, int hp) {
+    return 'Le $name s’est enfui avec encore $hp PV. Nouvelle semaine, nouveau départ.';
+  }
+
+  @override
+  String get shopScreenLabel => 'Boutique';
+
+  @override
+  String get shopTitle => 'Cadeaux pour Pip';
+
+  @override
+  String shopMotesSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lueurs',
+      one: '$count lueur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopTabAccessories => 'Accessoires';
+
+  @override
+  String get shopTabDecorations => 'Décorations';
+
+  @override
+  String get shopHint =>
+      'Les lueurs s’obtiennent avec les parties récompensées du bosquet de Pip, les succès et le boss de la semaine. Elles ne changent jamais ton XP.';
+
+  @override
+  String get shopUnfundedTitle => 'Un achat attend des lueurs';
+
+  @override
+  String shopUnfundedBody(String items) {
+    return 'Un achat fait sur un autre appareil n’a pas pu être payé, faute de lueurs : $items. Il se débloquera tout seul dès que tu en auras assez.';
+  }
+
+  @override
+  String get shopStateWearing => 'Porté';
+
+  @override
+  String get shopStateOwned => 'À toi';
+
+  @override
+  String get shopStateInGrove => 'Au bosquet';
+
+  @override
+  String get shopStateHidden => 'Rangé';
+
+  @override
+  String shopStateLocked(String letter) {
+    return 'Rang $letter requis';
+  }
+
+  @override
+  String shopStateNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count lueurs',
+      one: 'Encore $count lueur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopStateWaiting => 'En attente de lueurs';
+
+  @override
+  String get shopItemBandana => 'Bandana';
+
+  @override
+  String get shopItemBell => 'Clochette';
+
+  @override
+  String get shopItemCape => 'Cape';
+
+  @override
+  String get shopItemLeafWings => 'Ailes de feuille';
+
+  @override
+  String get shopItemLantern => 'Lanterne';
+
+  @override
+  String get shopItemBook => 'Livre';
+
+  @override
+  String get shopItemLanternPost => 'Réverbère';
+
+  @override
+  String get shopItemFlowerBed => 'Parterre fleuri';
+
+  @override
+  String get shopItemBench => 'Banc';
+
+  @override
+  String get shopItemStonePath => 'Chemin de pierres';
+
+  @override
+  String get shopItemStarMobile => 'Mobile étoilé';
+
+  @override
+  String get shopItemKoi => 'Koï';
+
+  @override
+  String get shopDescBandana =>
+      'Un foulard tout doux pour les petites aventures.';
+
+  @override
+  String get shopDescBell => 'Une clochette qui tinte quand Pip sautille.';
+
+  @override
+  String get shopDescCape => 'Une petite cape pour les jours de bravoure.';
+
+  @override
+  String get shopDescLeafWings => 'Deux feuilles qui battent comme des ailes.';
+
+  @override
+  String get shopDescLantern =>
+      'Une lanterne minuscule pour les balades du soir.';
+
+  @override
+  String get shopDescBook => 'Un livre de poche pour les moments calmes.';
+
+  @override
+  String get shopDescLanternPost => 'Une douce lumière au bord du chemin.';
+
+  @override
+  String get shopDescFlowerBed => 'Un coin de fleurs apaisantes.';
+
+  @override
+  String get shopDescBench => 'Un endroit où s’asseoir un moment.';
+
+  @override
+  String get shopDescStonePath => 'Des pierres plates à travers l’herbe.';
+
+  @override
+  String get shopDescStarMobile =>
+      'De petites étoiles qui tournent dans la brise.';
+
+  @override
+  String get shopDescKoi => 'Un koï paisible et heureux pour la mare.';
+
+  @override
+  String get shopSlotNeck => 'Se porte au cou';
+
+  @override
+  String get shopSlotBack => 'Se porte sur le dos';
+
+  @override
+  String get shopSlotHeld => 'Se tient à la main';
+
+  @override
+  String get shopDecorationNote => 'Se place dans le bosquet de Pip';
+
+  @override
+  String shopPreviewAccessory(String item) {
+    return 'Pip portant l’accessoire $item';
+  }
+
+  @override
+  String shopBuyButton(int price) {
+    return 'Acheter pour $price lueurs';
+  }
+
+  @override
+  String shopBuyConfirmTitle(String item) {
+    return 'Acheter « $item » ?';
+  }
+
+  @override
+  String shopBuyConfirmBody(int price, int left) {
+    return 'Ça coûte $price lueurs. Il t’en restera $left.';
+  }
+
+  @override
+  String get shopBuyConfirm => 'Acheter';
+
+  @override
+  String shopResultOk(String item) {
+    return '« $item » est à toi !';
+  }
+
+  @override
+  String get shopResultNotEnough => 'Pas encore assez de lueurs.';
+
+  @override
+  String shopResultRankLocked(String letter) {
+    return 'Se débloque au rang $letter.';
+  }
+
+  @override
+  String get shopResultAlreadyOwned => 'Tu l’as déjà.';
+
+  @override
+  String get shopResultUnknown => 'Cet objet n’est plus en boutique.';
+
+  @override
+  String shopNotEnoughHint(int balance) {
+    return 'Tu as $balance lueurs. Les parties récompensées du bosquet et le boss de la semaine t’en rapportent d’autres.';
+  }
+
+  @override
+  String shopLockedHint(String letter, int level) {
+    return 'Atteins le rang $letter (niveau $level) pour l’acheter.';
+  }
+
+  @override
+  String shopWaitingHint(int price) {
+    return 'Acheté sur un autre appareil. Déblocage dès que tu auras $price lueurs.';
+  }
+
+  @override
+  String get shopLockedButton => 'Verrouillé';
+
+  @override
+  String get shopWear => 'Porter';
+
+  @override
+  String get shopTakeOff => 'Retirer';
+
+  @override
+  String shopWearReplaces(String item) {
+    return 'Pip retire « $item » pour porter ceci.';
+  }
+
+  @override
+  String get shopShowInGrove => 'Placer au bosquet';
+
+  @override
+  String get shopHideFromGrove => 'Retirer du bosquet';
+
+  @override
+  String pipSemantics(String name, String mood, String form) {
+    return '$name, $mood, forme $form';
+  }
+
+  @override
+  String get pipMoodNeutral => 'calme';
+
+  @override
+  String get pipMoodHappy => 'joyeux';
+
+  @override
+  String get pipMoodCheer => 'enthousiaste';
+
+  @override
+  String get pipMoodThinking => 'pensif';
+
+  @override
+  String get pipMoodSleepy => 'ensommeillé';
+
+  @override
+  String get pipFormSprout => 'Pousse';
+
+  @override
+  String get pipFormTwoLeaves => 'Deux feuilles';
+
+  @override
+  String get pipFormBud => 'Bourgeon';
+
+  @override
+  String get pipFormBloom => 'Fleur';
+
+  @override
+  String get pipFormLeafCrown => 'Couronne de feuilles';
+
+  @override
+  String get pipFormCrown => 'Couronne';
+
+  @override
+  String pipNoticeHint(String name) {
+    return 'Ouvre le bosquet de $name';
+  }
+
+  @override
+  String get pipLineAllDone => 'Tout est fait pour aujourd’hui. Beau travail.';
+
+  @override
+  String pipLineStreakAtRisk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count habitudes aujourd’hui et leurs séries continuent.',
+      one: 'Encore une habitude aujourd’hui et sa série continue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineLateNight => 'Il est tard. Le reste peut attendre demain.';
+
+  @override
+  String get pipLineMissedYesterday =>
+      'Raté hier ? Une fois, ça arrive. Évite juste de rater deux fois.';
+
+  @override
+  String get pipLineMealNotLogged =>
+      'Pas encore de repas noté aujourd’hui. On en ajoute un ?';
+
+  @override
+  String pipLineCloseToLevel(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP avant le niveau $level. Tu y es presque.';
+  }
+
+  @override
+  String pipLineEvolutionSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count niveaux avant ma prochaine forme.',
+      one: 'Encore un niveau avant ma prochaine forme.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineRestDay =>
+      'Aucune habitude prévue aujourd’hui. Le repos compte aussi.';
+
+  @override
+  String get pipLineNewUser =>
+      'Commence par une petite chose. Je m’occupe du suivi.';
+
+  @override
+  String pipLineQuestsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count quêtes du jour. Chaque petit pas compte.',
+      one: 'Encore $count quête du jour. Chaque petit pas compte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayDateLabel(String weekday, String date) {
+    return '$weekday · $date';
+  }
+
+  @override
+  String todayGreetingMorning(String name) {
+    return 'Bonjour, $name';
+  }
+
+  @override
+  String todayGreetingAfternoon(String name) {
+    return 'Bon après-midi, $name';
+  }
+
+  @override
+  String todayGreetingEvening(String name) {
+    return 'Bonsoir, $name';
+  }
+
+  @override
+  String get todayGreetingMorningPlain => 'Bonjour';
+
+  @override
+  String get todayGreetingAfternoonPlain => 'Bon après-midi';
+
+  @override
+  String get todayGreetingEveningPlain => 'Bonsoir';
+
+  @override
+  String get todayProfileTooltip => 'Profil';
+
+  @override
+  String get todayStatusLabel => 'Statut';
+
+  @override
+  String get todayLevelLabel => 'Niveau';
+
+  @override
+  String todayXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String todayXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP avant le niveau $level';
+  }
+
+  @override
+  String todayXpBarLabel(int level) {
+    return 'XP vers le niveau $level';
+  }
+
+  @override
+  String todayStatHabitsValue(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String todayStatHabitsSemantics(int done, int total) {
+    return 'Habitudes : $done sur $total faites aujourd’hui';
+  }
+
+  @override
+  String todayStatHealthSemantics(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return 'Santé : $kcalString kcal enregistrées aujourd’hui';
+  }
+
+  @override
+  String todayStatMoneySemantics(String amount) {
+    return 'Argent : solde net de $amount ce mois-ci';
+  }
+
+  @override
+  String todayStatQuestsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quêtes : $count actives',
+      one: 'Quêtes : $count active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayStatNone => '–';
+
+  @override
+  String todayStatNoneSemantics(String area) {
+    return '$area : rien pour l’instant';
+  }
+
+  @override
+  String get todayDailyQuests => 'Quêtes du jour';
+
+  @override
+  String todayQuestsProgress(int done, int total) {
+    return '$done sur $total faites';
+  }
+
+  @override
+  String get todayQuestsEmpty =>
+      'Rien au programme aujourd’hui. Profite du calme.';
+
+  @override
+  String get todayQuestMeal => 'Noter un repas';
+
+  @override
+  String todayQuestMove(int minutes) {
+    return 'Bouger $minutes minutes';
+  }
+
+  @override
+  String get todayQuestSpend => 'Noter les dépenses du jour';
+
+  @override
+  String get todayQuestSetupHabit => 'Commence ta première habitude';
+
+  @override
+  String get todayQuestSetupHabitSubtitle =>
+      'Une petite chose à faire chaque jour';
+
+  @override
+  String get todayQuestSetupQuest => 'Commence une quête';
+
+  @override
+  String get todayQuestSetupQuestSubtitle =>
+      'Un grand objectif, découpé en petites étapes';
+
+  @override
+  String get todayQuestSetupMoney => 'Lance ton suivi financier';
+
+  @override
+  String get todayQuestSetupMoneySubtitle => 'Ça prend environ une minute';
+
+  @override
+  String todayRewardXp(int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '+$xpString XP';
+  }
+
+  @override
+  String todayCompleteAction(String title) {
+    return 'Valider : $title';
+  }
+
+  @override
+  String todayDoneStatus(String title) {
+    return '$title, fait';
+  }
+
+  @override
+  String todayUndoAction(String title) {
+    return 'Marquer comme non fait : $title';
+  }
+
+  @override
+  String todayQuestDoneSnack(String title) {
+    return '$title : c’est fait';
+  }
+
+  @override
+  String todayQuestDoneXpSnack(String title, int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$title : c’est fait · +$xpString XP';
+  }
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingBack => 'Retour';
+
+  @override
+  String get onboardingContinue => 'Continuer';
+
+  @override
+  String onboardingMeetPip(String name) {
+    return 'Salut, moi c’est $name. Je garde un œil sur tes progrès et je t’encourage, tout en douceur.';
+  }
+
+  @override
+  String onboardingPipForm(String rank, String form) {
+    return 'Rang $rank · $form';
+  }
+
+  @override
+  String get onboardingNameQuestion => 'Comment dois-je t’appeler ?';
+
+  @override
+  String get onboardingNameHint => 'Ton prénom';
+
+  @override
+  String get onboardingNameNote =>
+      'Tu pourras le changer plus tard dans ton profil.';
+
+  @override
+  String onboardingFocusGreeting(String name) {
+    return 'Enchanté, $name.';
+  }
+
+  @override
+  String get onboardingFocusQuestion => 'Sur quoi aimerais-tu travailler ?';
+
+  @override
+  String get onboardingFocusNote =>
+      'Choisis-en autant que tu veux. Tes quêtes du jour s’y adaptent ; sans choix, tout est inclus.';
+
+  @override
+  String get onboardingHabitQuestion => 'Choisis une première habitude';
+
+  @override
+  String get onboardingHabitNote =>
+      'Petit, c’est tout l’intérêt. Tu pourras la changer à tout moment.';
+
+  @override
+  String get onboardingHabitStart => 'Commencer avec celle-ci';
+
+  @override
+  String get onboardingFinish => 'C’est parti';
+
+  @override
+  String get onboardingHabitRead => 'Lire 10 pages';
+
+  @override
+  String get onboardingHabitWater => 'Boire un verre d’eau';
+
+  @override
+  String get onboardingHabitWalk => 'Marcher 10 minutes';
+
+  @override
+  String get onboardingHabitStretch => 'S’étirer 5 minutes';
+
+  @override
+  String get onboardingHabitMeditate => 'Méditer 5 minutes';
+
+  @override
+  String get onboardingHabitPlan => 'Planifier demain';
+
+  @override
+  String onboardingHabitMeta(String category, int minutes) {
+    return '$category · $minutes min par jour';
+  }
+
+  @override
+  String get onboardingHabitCreateError =>
+      'Impossible d’ajouter l’habitude. Tu pourras l’ajouter plus tard depuis Habitudes.';
+
+  @override
+  String get groveHud => 'Bosquet de Pip';
+
+  @override
+  String get groveTitle => 'Fais une pause';
+
+  @override
+  String get groveSceneLabel =>
+      'Le bosquet de Pip : une mare, un arbre lumineux et le tableau d’affichage de la semaine';
+
+  @override
+  String get groveHop => 'Saute-Pip';
+
+  @override
+  String get groveHopHint => 'Jouer à sauter sur les nénuphars de la mare';
+
+  @override
+  String get groveBreathe => 'Respirer';
+
+  @override
+  String get groveBreatheHint => 'Respirer lentement avec Pip';
+
+  @override
+  String get groveBoss => 'Boss de la semaine';
+
+  @override
+  String get groveBossHint => 'Voir le boss de la semaine';
+
+  @override
+  String get groveShop => 'Boutique';
+
+  @override
+  String get groveShopHint =>
+      'Dépenser des lueurs en décorations et accessoires';
+
+  @override
+  String get grovePlaysTitle => 'Parties récompensées du jour';
+
+  @override
+  String grovePlaysCount(int left, int max) {
+    return '$left sur $max';
+  }
+
+  @override
+  String grovePlaysSemantics(int left, int max, int used) {
+    return 'Parties récompensées restantes aujourd’hui : $left sur $max. Utilisées aujourd’hui : $used.';
+  }
+
+  @override
+  String get grovePlaysBody =>
+      'Chaque quête du jour terminée te donne une partie. Les jeux rapportent des lueurs pour le bosquet de Pip, jamais d’XP.';
+
+  @override
+  String groveMotesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lueurs',
+      one: '$count lueur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groveMotesUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'lueurs',
+      one: 'lueur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groveRewardSaving => 'Sauvegarde de ta partie…';
+
+  @override
+  String groveRewardEarned(int motes) {
+    return '+$motes lueurs pour le bosquet de Pip';
+  }
+
+  @override
+  String get groveRewardPractice =>
+      'Partie d’entraînement. Termine une quête du jour pour gagner une partie récompensée.';
+
+  @override
+  String groveRewardAllUsed(int max) {
+    return 'Partie d’entraînement. Les $max parties récompensées du jour sont déjà jouées.';
+  }
+
+  @override
+  String get groveBackToGrove => 'Retour au bosquet';
+
+  @override
+  String get grovePause => 'Mettre en pause';
+
+  @override
+  String get grovePaused => 'En pause';
+
+  @override
+  String get groveResume => 'Reprendre';
+
+  @override
+  String get groveStartOver => 'Recommencer';
+
+  @override
+  String get hopHint => 'Touche pour sauter · maintiens pour sauter plus haut';
+
+  @override
+  String get hopGameLabel =>
+      'Saute-Pip. Touche pour sauter, maintiens pour sauter plus haut.';
+
+  @override
+  String hopTimeLeft(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds secondes restantes',
+      one: '$seconds seconde restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hopHearts(int left, int total) {
+    return 'Cœurs restants : $left sur $total';
+  }
+
+  @override
+  String get hopTimeUp => 'Temps écoulé !';
+
+  @override
+  String get hopOutOfHearts => 'Plus de cœurs';
+
+  @override
+  String get hopScore => 'Score';
+
+  @override
+  String get hopMotes => 'Lueurs';
+
+  @override
+  String get hopPads => 'Nénuphars';
+
+  @override
+  String get hopBest => 'Record';
+
+  @override
+  String get hopNewBest => 'Nouveau record !';
+
+  @override
+  String get hopPlayAgain => 'Rejouer';
+
+  @override
+  String get breatheHud => 'Respire avec Pip';
+
+  @override
+  String get breathePattern => 'Carré · 4-4-4-4';
+
+  @override
+  String get breathePatternLabel =>
+      'Respiration carrée : inspire, retiens, expire, retiens, 4 secondes par phase';
+
+  @override
+  String get breatheGetReady => 'Prépare-toi';
+
+  @override
+  String get breatheIn => 'Inspire';
+
+  @override
+  String get breatheHold => 'Retiens';
+
+  @override
+  String get breatheOut => 'Expire';
+
+  @override
+  String breatheCycle(int current, int total) {
+    return 'Respiration $current sur $total';
+  }
+
+  @override
+  String get breatheHint =>
+      'Maintiens le doigt n’importe où en inspirant.\nRelâche pour expirer.';
+
+  @override
+  String breatheCountsToward(String habit) {
+    return 'Terminer compte pour $habit';
+  }
+
+  @override
+  String get breatheFinishedTitle => 'Bien joué';
+
+  @override
+  String breatheFinishedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count respirations lentes avec Pip.',
+      one: '$count respiration lente avec Pip.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breatheMarkDone(String habit) {
+    return 'Valider $habit';
+  }
+
+  @override
+  String breatheMarkedDone(String habit) {
+    return '$habit : fait pour aujourd’hui';
+  }
+
+  @override
+  String get breatheAgain => 'Respirer encore';
+
+  @override
+  String get celebrateLevelUp => 'Niveau supérieur';
+
+  @override
+  String get celebrateLevel => 'Niveau';
+
+  @override
+  String celebrateLevelShort(int level) {
+    return 'Niv. $level';
+  }
+
+  @override
+  String celebratePipGrewLabel(String name, int from, int to) {
+    return '$name est passé du niveau $from au niveau $to';
+  }
+
+  @override
+  String get celebrateMarkSpot => 'Tache';
+
+  @override
+  String get celebrateMarkSash => 'Écharpe';
+
+  @override
+  String get celebrateMarkSpark => 'Étincelle';
+
+  @override
+  String get celebrateMarkArms => 'Bras';
+
+  @override
+  String get celebrateMarkTassel => 'Pompon';
+
+  @override
+  String get celebrateMarkEyeGlint => 'Regard pétillant';
+
+  @override
+  String get celebrateMarkBlush => 'Joues roses';
+
+  @override
+  String get celebrateMarkRankPin => 'Insigne de rang';
+
+  @override
+  String get celebrateMarkAura => 'Aura';
+
+  @override
+  String get celebrateMarkGoldRim => 'Liseré doré';
+
+  @override
+  String celebrateMarkGained(String mark) {
+    return '+ $mark';
+  }
+
+  @override
+  String celebrateFoundSpot(String name) {
+    return '$name arbore une nouvelle tache';
+  }
+
+  @override
+  String celebrateFoundSash(String name) {
+    return '$name a trouvé une écharpe';
+  }
+
+  @override
+  String celebrateFoundSpark(String name) {
+    return '$name a trouvé une étincelle';
+  }
+
+  @override
+  String celebrateFoundArms(String name) {
+    return '$name a fait pousser de petits bras';
+  }
+
+  @override
+  String celebrateFoundTassel(String name) {
+    return '$name a trouvé un pompon';
+  }
+
+  @override
+  String celebrateFoundEyeGlint(String name) {
+    return 'Les yeux de $name pétillent';
+  }
+
+  @override
+  String celebrateFoundBlush(String name) {
+    return '$name a les joues toutes roses';
+  }
+
+  @override
+  String celebrateFoundRankPin(String name) {
+    return '$name a gagné un insigne de rang';
+  }
+
+  @override
+  String celebrateFoundAura(String name) {
+    return '$name a trouvé une douce aura';
+  }
+
+  @override
+  String celebrateFoundGoldRim(String name) {
+    return '$name a gagné un liseré doré';
+  }
+
+  @override
+  String celebrateFoundMarks(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name a trouvé $count nouvelles marques',
+      one: '$name a trouvé une nouvelle marque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFullyGrown(String name) {
+    return '$name a fini de grandir, et il est fier de toi';
+  }
+
+  @override
+  String get celebrateMarkPerLevel =>
+      'Une nouvelle marque de croissance par niveau.';
+
+  @override
+  String celebrateUntilTwoLeaves(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Encore $count niveaux : au rang $letter, $name aura deux feuilles.',
+      one: 'Encore $count niveau : au rang $letter, $name aura deux feuilles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBud(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count niveaux : au rang $letter, $name aura un bourgeon.',
+      one: 'Encore $count niveau : au rang $letter, $name aura un bourgeon.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBloom(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count niveaux : au rang $letter, $name fleurira.',
+      one: 'Encore $count niveau : au rang $letter, $name fleurira.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilLeafCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Encore $count niveaux : au rang $letter, $name aura une couronne de feuilles.',
+      one:
+          'Encore $count niveau : au rang $letter, $name aura une couronne de feuilles.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Encore $count niveaux : au rang $letter, $name gagnera sa couronne.',
+      one: 'Encore $count niveau : au rang $letter, $name gagnera sa couronne.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFinalForm(String name) {
+    return '$name a atteint sa forme finale. Chaque niveau ajoute encore une marque.';
+  }
+
+  @override
+  String celebrateXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString / $totalString XP';
+  }
+
+  @override
+  String celebrateToLevel(int level) {
+    return 'vers le niveau $level';
+  }
+
+  @override
+  String get celebrateNice => 'Super';
+
+  @override
+  String get celebrateSystemNotice => 'Message du système';
+
+  @override
+  String get celebrateRankUp => 'Rang supérieur';
+
+  @override
+  String celebrateRankReached(int level) {
+    return 'Tu as atteint le niveau $level. Toutes tes habitudes, tes repas, tes dépenses et tes étapes y ont contribué.';
+  }
+
+  @override
+  String celebrateGrewTwoLeaves(String name) {
+    return '$name a fait pousser deux feuilles';
+  }
+
+  @override
+  String celebrateGrewBud(String name) {
+    return '$name a fait pousser un bourgeon';
+  }
+
+  @override
+  String celebrateGrewBloom(String name) {
+    return '$name a fleuri';
+  }
+
+  @override
+  String celebrateGrewLeafCrown(String name) {
+    return '$name a fait pousser une couronne de feuilles';
+  }
+
+  @override
+  String celebrateGrewCrown(String name) {
+    return '$name porte désormais une couronne';
+  }
+
+  @override
+  String get celebrateGrowthRule =>
+      'Une nouvelle forme à chaque rang, une nouvelle marque à chaque niveau.';
+
+  @override
+  String get celebrateTotalXp => 'XP totale';
+
+  @override
+  String get celebrateNextRank => 'Rang suivant';
+
+  @override
+  String get celebrateTopRank => 'Rang maximal atteint';
+
+  @override
+  String get celebrateContinue => 'Continuer';
+
+  @override
+  String get celebrateSkip => 'Passer';
+
+  @override
+  String celebrateLevelUpAnnouncement(int level) {
+    return 'Niveau supérieur ! Tu as atteint le niveau $level.';
+  }
+
+  @override
+  String celebrateRankUpAnnouncement(String rank) {
+    return 'Rang supérieur ! Nouveau rang : $rank.';
+  }
+
+  @override
+  String get todayQuestMealHint => 'Un repas ou un en-cas';
+
+  @override
+  String get todayQuestMoveHint => 'Une marche compte';
+
+  @override
+  String get todayQuestSpendHint => 'Tout ce que tu as dépensé ou gagné';
+
+  @override
+  String get todayAttrSetUp => 'Configurer';
+
+  @override
+  String get todayAttrStartOne => 'En lancer une';
 }

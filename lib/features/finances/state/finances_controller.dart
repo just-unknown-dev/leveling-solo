@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 import 'package:just_signals/just_signals.dart';
@@ -73,6 +74,9 @@ class FinancesController {
   /// Months of history loaded for level evaluation (longest window + 1).
   static const int _historyMonths = 7;
 
+  /// How many days back a transaction can be logged.
+  static const int maxBackdateDays = 7;
+
   final Signal<List<MoneyTransaction>> monthTransactions =
       Signal<List<MoneyTransaction>>([]);
   final Signal<List<MoneyTransaction>> recentTransactions =
@@ -97,7 +101,26 @@ class FinancesController {
   LocalDate _levelStartedOn = LocalDate(1970, 1, 1);
   bool _claiming = false;
 
+  /// Whether the user saved their own budget / savings goal. Until then the
+  /// defaults follow the display currency.
+  bool _targetsCustomized = false;
+
   LocalDate get _today => _clock.today();
+
+  /// Today, by the controller's clock.
+  LocalDate get today => _today;
+
+  /// The earliest date a new transaction can be logged on.
+  LocalDate get earliestLogDate => _today.addDays(-maxBackdateDays);
+
+  /// [date] clamped to the days a transaction can be logged on: from
+  /// [maxBackdateDays] ago up to today.
+  LocalDate clampLogDate(LocalDate date) {
+    final today = _today;
+    if (date.isAfter(today)) return today;
+    final earliest = earliestLogDate;
+    return date.isBefore(earliest) ? earliest : date;
+  }
 
   // --- Formatting ---
 
@@ -184,6 +207,20 @@ class FinancesController {
   double spentThisMonthFor(FinanceCategory category) =>
       currentMonthView.value.sum(TransactionKind.expense, category);
 
+  /// Spending on [category] in [month] (display currency).
+  double spentIn(YearMonth month, FinanceCategory category) {
+    if (month == _today.yearMonth) return spentThisMonthFor(category);
+    var sum = 0.0;
+    for (final t in _history) {
+      if (t.category == category &&
+          t.kind == TransactionKind.expense &&
+          month.contains(t.date)) {
+        sum += _inDisplay(t.amount);
+      }
+    }
+    return sum;
+  }
+
   // --- Level & policy ---
 
   FinanceLevelPolicy get levelPolicy =>
@@ -199,27 +236,21 @@ class FinancesController {
 
   String get frameworkName => _config.config.frameworkName;
 
-  bool isCategoryUnlocked(FinanceCategory category) =>
-      levelPolicy.isUnlocked(category);
-
-  int minLevelFor(FinanceCategory category) {
-    for (final policy in FinancePolicy.levels) {
-      if (policy.isUnlocked(category)) return policy.level;
-    }
-    return FinancePolicy.maxLevel;
-  }
-
-  /// This month's cap for [category] in the display currency; `null` if
-  /// uncapped at the current level.
+  /// The monthly cap for [category] in the display currency; `null` if
+  /// uncapped at the current level. Every category can be logged at every
+  /// level: levels only add caps, targets and insights.
   double? capFor(FinanceCategory category) {
     final capInr = levelPolicy.monthlyCapsInr[category];
     return capInr == null ? null : fromInr(capInr);
   }
 
-  bool wouldExceedCap(FinanceCategory category, Money amount) {
+  /// Whether logging [amount] on [category] (dated [on], today by default)
+  /// takes that month over the category's cap.
+  bool wouldExceedCap(FinanceCategory category, Money amount, {LocalDate? on}) {
     final cap = capFor(category);
     if (cap == null) return false;
-    return spentThisMonthFor(category) + _inDisplay(amount) > cap;
+    final month = clampLogDate(on ?? _today).yearMonth;
+    return spentIn(month, category) + _inDisplay(amount) > cap;
   }
 
   /// Starting level for onboarding answers given in the display currency.
@@ -274,12 +305,12 @@ class FinancesController {
       }
       currencyCode.value = code;
 
-      spendingBudget.value =
-          await _kv.readDouble(StorageKeys.monthlySpendingBudget) ??
-          fromInr(_defaultBudgetInr).roundToDouble();
-      savingsGoal.value =
-          await _kv.readDouble(StorageKeys.monthlySavingsGoal) ??
-          fromInr(_defaultSavingsInr).roundToDouble();
+      final budget = await _kv.readDouble(StorageKeys.monthlySpendingBudget);
+      final savings = await _kv.readDouble(StorageKeys.monthlySavingsGoal);
+      _targetsCustomized = budget != null || savings != null;
+      _applyDefaultTargets();
+      if (budget != null) spendingBudget.value = budget;
+      if (savings != null) savingsGoal.value = savings;
 
       onboardingDone.value =
           (await _kv.readInt(StorageKeys.financeOnboardingDone) ?? 0) == 1;
@@ -389,16 +420,46 @@ class FinancesController {
     );
   }
 
+  // --- Targets ---
+
+  /// [value] rounded to two significant figures (1,008 -> 1,000; 252 -> 250),
+  /// so suggested amounts read as friendly numbers in any currency.
+  static double friendlyAmount(double value) {
+    if (!value.isFinite || value <= 0) return 0;
+    final exponent = (math.log(value) / math.ln10).floor() - 1;
+    if (exponent >= 0) {
+      final unit = math.pow(10, exponent).toDouble();
+      return (value / unit).round() * unit;
+    }
+    final scale = math.pow(10, -exponent).toDouble();
+    return (value * scale).round() / scale;
+  }
+
+  /// The suggested monthly spending budget in the display currency.
+  double get defaultBudget => friendlyAmount(fromInr(_defaultBudgetInr));
+
+  /// The suggested monthly savings goal in the display currency.
+  double get defaultSavingsGoal => friendlyAmount(fromInr(_defaultSavingsInr));
+
+  void _applyDefaultTargets() {
+    spendingBudget.value = defaultBudget;
+    savingsGoal.value = defaultSavingsGoal;
+  }
+
   // --- Actions ---
 
+  /// Logs a transaction on [date] (today by default). The date is clamped to
+  /// the last [maxBackdateDays] days: never in the future, never older.
   Future<void> addTransaction({
     required FinanceCategory category,
     required Money amount,
     String subcategory = '',
     List<String> tags = const [],
     String note = '',
+    LocalDate? date,
   }) async {
     final now = _clock.nowUtcIso();
+    final day = clampLogDate(date ?? _today);
     await _repo.add(
       MoneyTransaction(
         uid: _uuid.next(),
@@ -410,15 +471,25 @@ class FinancesController {
         subcategory: subcategory,
         tags: tags,
         note: note,
-        date: _today,
+        date: day,
       ),
     );
-    await _afterChange(_today);
+    await _afterChange(day);
   }
 
+  /// Deletes [t] and the XP it earned; [restoreTransaction] undoes it.
   Future<void> deleteTransaction(MoneyTransaction t) async {
     await _repo.delete(t.uid, _clock.nowUtcIso());
     await _afterChange(t.date);
+  }
+
+  /// Undoes [deleteTransaction]: the entry and its XP come back.
+  Future<void> restoreTransaction(MoneyTransaction t) async {
+    final dates = await _repo.restoreTransaction(t.uid, _clock.nowUtcIso());
+    if (dates.isEmpty) return;
+    await _refresh();
+    await _xp.reconcileDays(dates);
+    unawaited(_sync.pushAll());
   }
 
   Future<void> setTargets({
@@ -427,6 +498,7 @@ class FinancesController {
   }) async {
     spendingBudget.value = budget;
     savingsGoal.value = savings;
+    _targetsCustomized = true;
     await _kv.writeDouble(StorageKeys.monthlySpendingBudget, budget);
     await _kv.writeDouble(StorageKeys.monthlySavingsGoal, savings);
   }
@@ -437,6 +509,8 @@ class FinancesController {
     final changed = currencyCode.value != normalized;
     currencyCode.value = normalized;
     await _kv.writeString(StorageKeys.currencyCode, normalized);
+    // Suggested targets follow the currency until the user sets their own.
+    if (changed && !_targetsCustomized) _applyDefaultTargets();
     if (changed && !onboardingDone.value) {
       onboardingLevelNeedsRecalc.value = true;
     }

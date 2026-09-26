@@ -4,8 +4,10 @@ import '../../app/di/service_locator.dart';
 import '../../core/firebase/firebase_bootstrap.dart';
 import '../../l10n/l10n.dart';
 import '../app.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_theme.dart';
+import '../theme/app_tokens.dart';
+import '../theme/app_typography.dart';
 
 class AppBootstrapper extends StatefulWidget {
   const AppBootstrapper({super.key});
@@ -29,30 +31,48 @@ class _AppBootstrapperState extends State<AppBootstrapper> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (snapshot.hasError) {
-            return MaterialApp(
-              debugShowCheckedModeBanner: false,
-              localizationsDelegates: L10n.delegates,
-              supportedLocales: L10n.supportedLocales,
-              home: _BootstrapErrorView(error: snapshot.error),
-            );
+            return StartupShell.failed(error: snapshot.error);
           }
           return const LevelingSoloApp();
         }
-
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          localizationsDelegates: L10n.delegates,
-          supportedLocales: L10n.supportedLocales,
-          theme: ThemeData(
-            useMaterial3: true,
-            scaffoldBackgroundColor: AppColors.background,
-          ),
-          home: const _BootstrapLoadingView(),
-        );
+        return const StartupShell.loading();
       },
     );
   }
 }
+
+/// App chrome for the start-up screens (loading, or a start-up failure),
+/// always in Night: settings are not loaded yet.
+///
+/// It uses `builder` and no `home`, so no Navigator exists yet: on the web a
+/// Navigator would report "/" and overwrite the URL the app was opened with
+/// (breaking deep links such as /account/delete) before the router exists.
+class StartupShell extends StatelessWidget {
+  const StartupShell.loading({super.key}) : failed = false, error = null;
+
+  const StartupShell.failed({super.key, this.error}) : failed = true;
+
+  /// Whether start-up failed (shows [error]) rather than still loading.
+  final bool failed;
+  final Object? error;
+
+  static final ThemeData _theme = AppTheme.night();
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      localizationsDelegates: L10n.delegates,
+      supportedLocales: L10n.supportedLocales,
+      theme: _theme,
+      builder: (_, _) => failed
+          ? _BootstrapErrorView(error: error)
+          : const _BootstrapLoadingView(),
+    );
+  }
+}
+
+const AppTokens _t = AppTokens.night;
 
 class _BootstrapLoadingView extends StatelessWidget {
   const _BootstrapLoadingView();
@@ -61,39 +81,46 @@ class _BootstrapLoadingView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      body: DecoratedBox(
-        decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
-        child: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.bolt_rounded,
-                    size: 72,
-                    color: AppColors.primary,
+      backgroundColor: _t.bg,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.bolt_rounded, size: 64, color: _t.mana),
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  l10n.appTitle,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: AppTypography.display,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    color: _t.text,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
-                  Text(
-                    l10n.appTitle,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
-                    ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                SizedBox(
+                  width: 160,
+                  child: LinearProgressIndicator(
+                    minHeight: 4,
+                    borderRadius: BorderRadius.circular(2),
+                    color: _t.mana,
+                    backgroundColor: _t.raised,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
-                  const CircularProgressIndicator(color: AppColors.primary),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    l10n.appStartingUp,
-                    style: const TextStyle(color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  l10n.appStartingUp,
+                  style: TextStyle(
+                    fontFamily: AppTypography.sans,
+                    fontSize: 14,
+                    color: _t.text2,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -110,32 +137,38 @@ class _BootstrapErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.error_outline_rounded,
-                size: 56,
-                color: AppColors.danger,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                context.l10n.appStartupFailed,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
+      backgroundColor: _t.bg,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.error_outline_rounded, size: 56, color: _t.danger),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  context.l10n.appStartupFailed,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: AppTypography.display,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: _t.text,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                error?.toString() ?? context.l10n.appUnknownError,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textSecondary),
-              ),
-            ],
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  error?.toString() ?? context.l10n.appUnknownError,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: AppTypography.sans,
+                    fontSize: 14,
+                    color: _t.text2,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
+import '../../app/theme/app_tokens.dart';
 
-/// A translucent card surface used throughout the app.
+/// The standard card: surface fill, hairline border, radius 16.
 ///
-/// There is deliberately no backdrop blur: screens have a flat background, so
-/// a blur is invisible but costs a save layer per card (dozens per screen).
+/// Night has no shadow (depth comes from the surface colour); Day adds a
+/// faint one. There is deliberately no backdrop blur: it would cost a save
+/// layer per card and be invisible on the flat backgrounds.
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -23,34 +24,41 @@ class GlassCard extends StatelessWidget {
   final Color? borderColor;
   final Gradient? gradient;
 
+  static const double radius = 16;
+
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          child: Ink(
-            padding: padding,
-            decoration: BoxDecoration(
-              gradient: gradient,
-              color: gradient == null ? AppColors.glassFill : null,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-              border: Border.all(
-                color: borderColor ?? AppColors.glassStroke,
-                width: 1,
-              ),
-              boxShadow: [
+    final t = context.tokens;
+    final borderRadius = BorderRadius.circular(radius);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        boxShadow: t.isNight
+            ? null
+            : [
                 BoxShadow(
-                  color: AppColors.shadow.withValues(alpha: 0.08),
-                  blurRadius: 28,
-                  offset: const Offset(0, 12),
+                  color: t.shadow.withValues(alpha: 0.05),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
               ],
+      ),
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            child: Ink(
+              padding: padding,
+              decoration: BoxDecoration(
+                gradient: gradient,
+                color: gradient == null ? t.surface : null,
+                borderRadius: borderRadius,
+                border: Border.all(color: borderColor ?? t.line),
+              ),
+              child: child,
             ),
-            child: child,
           ),
         ),
       ),

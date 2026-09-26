@@ -49,6 +49,9 @@ class CustomController {
 
   final Set<String> _inFlight = {};
 
+  /// Most milestones one quest level can have.
+  static const int maxMilestonesPerLevel = 10;
+
   LocalDate get _today => _clock.today();
 
   int get activeQuestCount => activeQuests.value.length;
@@ -106,6 +109,11 @@ class CustomController {
   /// Whether the current level's milestones can still be edited.
   bool isEditable(Quest quest) => !quest.archived && !quest.isCompleted;
 
+  /// Whether another milestone fits into the quest's current level.
+  bool canAddMilestone(Quest quest) =>
+      isEditable(quest) &&
+      currentMilestones(quest).length < maxMilestonesPerLevel;
+
   Future<void> load() async {
     loading.value = true;
     try {
@@ -123,6 +131,8 @@ class CustomController {
     }
   }
 
+  /// Creates a quest with its level-1 [milestones] (blank titles are
+  /// skipped; at most [maxMilestonesPerLevel] are kept).
   Future<void> addQuest({
     required String title,
     String description = '',
@@ -139,8 +149,11 @@ class CustomController {
         description: description.trim(),
       ),
     );
-    for (final milestone in milestones.map((m) => m.trim())) {
-      if (milestone.isEmpty) continue;
+    final titles = milestones
+        .map((m) => m.trim())
+        .where((m) => m.isNotEmpty)
+        .take(maxMilestonesPerLevel);
+    for (final milestone in titles) {
       await _insertMilestone(quest, milestone);
     }
     await _afterChange();
@@ -160,7 +173,9 @@ class CustomController {
   Future<void> addMilestone(Quest quest, String title) async {
     final trimmed = title.trim();
     final current = questByUid(quest.uid);
-    if (trimmed.isEmpty || current == null || !isEditable(current)) return;
+    if (trimmed.isEmpty || current == null || !canAddMilestone(current)) {
+      return;
+    }
     await _insertMilestone(current, trimmed);
     await _afterChange();
   }
@@ -181,6 +196,17 @@ class CustomController {
     if (!_isCurrent(milestone)) return;
     await _repo.deleteMilestone(milestone.uid, _clock.nowUtcIso());
     await _afterChange(xpDates: [?milestone.completedOn]);
+  }
+
+  /// Undoes [deleteMilestone], giving back the XP the milestone had earned.
+  /// Does nothing once its quest is gone.
+  Future<void> restoreMilestone(QuestMilestone milestone) async {
+    if (questByUid(milestone.questUid) == null) return;
+    final dates = await _repo.restoreMilestone(
+      milestone.uid,
+      _clock.nowUtcIso(),
+    );
+    await _afterChange(xpDates: dates);
   }
 
   /// Checks or unchecks a milestone of the current level.
@@ -228,7 +254,8 @@ class CustomController {
 
   Future<void> archiveQuest(Quest quest) => _setArchived(quest, true);
 
-  Future<void> restoreQuest(Quest quest) => _setArchived(quest, false);
+  /// Brings an archived quest back to the active list.
+  Future<void> unarchiveQuest(Quest quest) => _setArchived(quest, false);
 
   Future<void> _setArchived(Quest quest, bool archived) async {
     final current = questByUid(quest.uid);
@@ -257,6 +284,26 @@ class CustomController {
     );
     await _afterChange(xpDates: dates);
   }
+
+  /// Undoes [deleteQuest]: revives the quest with the milestones and
+  /// level-ups deleted together with it, and gives their XP back.
+  ///
+  /// Not to be confused with [unarchiveQuest].
+  Future<void> restoreQuest(String uid) => _guard(uid, () async {
+    final deletedAt = await _repo.questDeletedAt(uid);
+    if (deletedAt == null) return;
+    final now = _clock.nowUtcIso();
+    final dates = {
+      ...await _repo.restoreQuest(uid, now),
+      ...await _levels.restoreForSubject(
+        LevelDomain.quest,
+        uid,
+        deletedAt: deletedAt,
+        nowIso: now,
+      ),
+    };
+    await _afterChange(xpDates: dates);
+  });
 
   bool _isCurrent(QuestMilestone milestone) {
     final quest = questByUid(milestone.questUid);

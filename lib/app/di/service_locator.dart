@@ -13,12 +13,17 @@ import '../../core/data/sync/firestore_sync_remote.dart';
 import '../../core/data/sync/sync_service.dart';
 import '../../core/env/app_env.dart';
 import '../../core/firebase/firebase_bootstrap.dart';
+import '../../core/game/game_host.dart';
+import '../../core/game/haptics_service.dart';
+import '../../core/game/sfx_service.dart';
 import '../../core/leveling/xp_engine.dart';
 import '../../core/services/app_lifecycle_watcher.dart';
 import '../../core/services/connectivity_service.dart';
 import '../../core/services/locale_currency_service.dart';
 import '../../core/services/notification_service.dart';
+import '../../core/settings/app_settings.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/celebrate/state/celebration_coordinator.dart';
 import '../../features/custom/data/custom_repository.dart';
 import '../../features/custom/state/custom_controller.dart';
 import '../../features/finances/data/finance_config_service.dart';
@@ -29,6 +34,13 @@ import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/data/health_repository.dart';
 import '../../features/health/state/health_controller.dart';
+import '../../features/onboarding/onboarding_gate.dart';
+import '../../features/pip/art/pip_image_cache.dart';
+import '../../features/rewards/data/rewards_repository.dart';
+import '../../features/rewards/state/achievements_controller.dart';
+import '../../features/rewards/state/boss_controller.dart';
+import '../../features/rewards/state/rewards_controller.dart';
+import '../../features/today/state/daily_quests_controller.dart';
 import '../../l10n/l10n.dart';
 
 /// Wires up all singletons via just_di. Call once during bootstrap, after
@@ -53,6 +65,21 @@ Future<void> setupServiceLocator() async {
       await kv.delete(key);
     }
   }
+
+  // --- Preferences, sound, haptics and the game engine host ---
+  final settings = AppSettings(kv);
+  await settings.load();
+  JustDi.registerSingleton<AppSettings>(settings);
+  final sfx = SfxService(settings: settings);
+  final haptics = HapticsService(settings: settings);
+  final pipImages = PipImageCache();
+  JustDi.registerSingleton<SfxService>(sfx);
+  JustDi.registerSingleton<HapticsService>(haptics);
+  JustDi.registerSingleton<PipImageCache>(pipImages);
+  // The engine starts after the first frame (LevelingSoloApp), or on first
+  // need; screens show Flutter fallbacks until it is ready.
+  final gameHost = GameHost(pipImages: pipImages, sfx: sfx, haptics: haptics);
+  JustDi.registerSingleton<GameHost>(gameHost);
 
   // --- Static JSON config ---
   final configRegistry = ConfigRegistry();
@@ -105,6 +132,11 @@ Future<void> setupServiceLocator() async {
   await customRepo.ensureSchema();
   JustDi.registerSingleton<CustomRepository>(customRepo);
 
+  // Game sessions, unlocks and purchases (cosmetic rewards; never XP).
+  final rewardsRepo = RewardsRepository(appDb);
+  await rewardsRepo.ensureSchema();
+  JustDi.registerSingleton<RewardsRepository>(rewardsRepo);
+
   // --- Leveling (XP ledger, derived from every repository's records) ---
   final xpEngine = XpEngine(database: appDb, clock: clock, ownerUid: ownerUid)
     ..registerProviders([
@@ -127,12 +159,21 @@ Future<void> setupServiceLocator() async {
   late final HealthController healthController;
   late final FinancesController financesController;
   late final CustomController customController;
+  late final DailyQuestsController dailyQuests;
+  late final RewardsController rewardsController;
+  late final BossController bossController;
+  late final AchievementsController achievementsController;
 
   Future<void> reloadAll() async {
+    await settings.load();
     await habitsController.load();
     await healthController.load();
     await financesController.load();
     await customController.load();
+    await dailyQuests.load();
+    await rewardsController.load();
+    await bossController.load();
+    await achievementsController.load();
   }
 
   final sync = SyncService(
@@ -142,6 +183,7 @@ Future<void> setupServiceLocator() async {
       financeRepo,
       customRepo,
       levels,
+      rewardsRepo,
       xpEngine,
     ],
     remote: FirebaseBootstrap.isReady ? FirestoreSyncRemote() : null,
@@ -160,6 +202,18 @@ Future<void> setupServiceLocator() async {
     },
   );
   JustDi.registerSingleton<SyncService>(sync);
+
+  // --- Day rollover and app lifecycle ---
+  // Refresh "today" views at midnight, sync on resume, and save to disk
+  // before the OS may kill a backgrounded app. Built before the controllers
+  // that follow its `today`; started once everything exists.
+  final lifecycle = AppLifecycleWatcher(
+    clock: clock,
+    onDayChanged: (_) => reloadAll(),
+    onResumed: sync.pushAll,
+    onPaused: appDb.flush,
+  );
+  JustDi.registerSingleton<AppLifecycleWatcher>(lifecycle);
 
   // --- Feature controllers ---
   habitsController = HabitsController(
@@ -217,6 +271,80 @@ Future<void> setupServiceLocator() async {
   await customController.load();
   JustDi.registerSingleton<CustomController>(customController);
 
+  // Today's checklist; each finished item earns a rewarded play.
+  dailyQuests = DailyQuestsController(
+    habits: habitsController,
+    health: healthController,
+    finances: financesController,
+    custom: customController,
+    kv: kv,
+    clock: clock,
+    today: lifecycle.today,
+  );
+  await dailyQuests.load();
+  JustDi.registerSingleton<DailyQuestsController>(dailyQuests);
+
+  // --- Motes, the weekly boss and achievements (cosmetic; never XP) ---
+  rewardsController = RewardsController(
+    repository: rewardsRepo,
+    xp: xpEngine,
+    clock: clock,
+    kv: kv,
+    dailyQuestsDone: dailyQuests.completedCount,
+    ownerUid: ownerUid,
+    sync: sync,
+  );
+  await rewardsController.load();
+  JustDi.registerSingleton<RewardsController>(rewardsController);
+
+  bossController = BossController(
+    xp: xpEngine,
+    repository: rewardsRepo,
+    rewards: rewardsController,
+    clock: clock,
+    kv: kv,
+    ownerUid: ownerUid,
+    sync: sync,
+    dataEpoch: scope.epoch,
+  );
+  await bossController.load();
+  JustDi.registerSingleton<BossController>(bossController);
+
+  achievementsController = AchievementsController(
+    repository: rewardsRepo,
+    xp: xpEngine,
+    rewards: rewardsController,
+    habits: habitsController,
+    clock: clock,
+    kv: kv,
+    ownerUid: ownerUid,
+    sync: sync,
+    dataEpoch: scope.epoch,
+  );
+  await achievementsController.load();
+  JustDi.registerSingleton<AchievementsController>(achievementsController);
+
+  // Level-up and rank-up moments, once per level per account and device.
+  JustDi.registerSingleton<CelebrationCoordinator>(
+    CelebrationCoordinator(
+      xp: xpEngine,
+      kv: kv,
+      ownerUid: ownerUid,
+      sync: sync,
+      host: gameHost,
+      accountChanges: auth.currentUser,
+    ),
+  );
+
+  // Existing users (data from before the welcome flow) skip onboarding.
+  await ensureOnboardingState(
+    settings: settings,
+    habits: habitsController,
+    health: healthController,
+    finances: financesController,
+    custom: customController,
+  );
+
   JustDi.registerSingleton<AccountService>(
     AccountService(
       auth: auth,
@@ -240,14 +368,5 @@ Future<void> setupServiceLocator() async {
     await financesController.load();
   });
 
-  // --- Day rollover and app lifecycle ---
-  // Refresh "today" views at midnight, sync on resume, and save to disk
-  // before the OS may kill a backgrounded app.
-  final lifecycle = AppLifecycleWatcher(
-    clock: clock,
-    onDayChanged: (_) => reloadAll(),
-    onResumed: sync.pushAll,
-    onPaused: appDb.flush,
-  )..start();
-  JustDi.registerSingleton<AppLifecycleWatcher>(lifecycle);
+  lifecycle.start();
 }

@@ -27,16 +27,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonAdd => '追加';
 
   @override
-  String get commonDone => '完了';
-
-  @override
   String get commonClose => '閉じる';
-
-  @override
-  String get commonRetry => '再試行';
-
-  @override
-  String get commonConfirm => '確認';
 
   @override
   String get commonNotNow => '後で';
@@ -56,18 +47,22 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String commonLevelShort(int level) {
-    return 'Lv$level';
-  }
-
-  @override
   String commonXp(int xp) {
-    return '$xp XP';
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '$xpString XP';
   }
 
   @override
   String commonKcal(int value) {
-    return '$value kcal';
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal';
   }
 
   @override
@@ -102,304 +97,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commonSomethingWrong => '問題が発生しました。もう一度お試しください。';
-
-  @override
-  String get dashboardFocusLanesTitle => 'フォーカスエリア';
-
-  @override
-  String get dashboardFocusLanesSubtitle =>
-      '今日いちばん力を入れたいエリアを選び、ほかのエリアも並行して進めましょう。';
-
-  @override
-  String dashboardWelcomeBack(String name) {
-    return 'おかえりなさい、$name';
-  }
-
-  @override
-  String get dashboardDefaultName => '勇者';
-
-  @override
-  String get dashboardHeaderTagline => 'すべてのエリアで勢いをつけるための、シンプルなワークスペース。';
-
-  @override
-  String dashboardNarrativeNearLevelUp(String name, int xpLeft, int nextLevel) {
-    return '$name、レベル$nextLevelまであと$xpLeft XPです。どのエリアでもひと押しすれば、すぐに到達できます。';
-  }
-
-  @override
-  String dashboardNarrativeAllGreen(String name, int level, int xpLeft) {
-    return '$name、すべてのエリアが順調です。レベル$levelは絶好調 — 次の節目まであと$xpLeft XP。余力を使って、さらに一歩踏み込みましょう。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneHealthOpen(
-    String name,
-    int kcalLeft,
-    int xpLeft,
-    int level,
-  ) {
-    return '習慣はすべて完了です、$name。あと$kcalLeft kcal記録すれば健康エリアもクリア — レベル$levelで$xpLeft XPが待っています。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneFinanceNegative(
-    String name,
-    int xpLeft,
-    int nextLevel,
-  ) {
-    return '習慣はばっちりです、$name。マネーエリアをプラスに転じればXPを獲得 — レベル$nextLevelまであと$xpLeft XP。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsDoneNoQuests(String name, int xpLeft) {
-    return '習慣はクリアです、$name。カスタムクエストを始めて4つ目のエリアを進め、$xpLeft XPへの道のりを加速させましょう。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsNearlyDone(
-    int remaining,
-    String name,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '習慣はあと$remaining個',
-    );
-    return '$_temp0、$name。レベル$levelから次のレベルまであと$xpLeft XP — 残りを片づけて、その勢いでほかのエリアも進めましょう。';
-  }
-
-  @override
-  String dashboardNarrativeHabitsOpen(
-    String name,
-    int remaining,
-    int level,
-    int xpLeft,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '$remaining個の習慣',
-    );
-    return '$nameには今日まだ$_temp0が残っています。レベル$levelでは、一回一回の積み重ねがXPを増やします — あと$xpLeft XP。';
-  }
-
-  @override
-  String dashboardNarrativeFinanceGap(String name, int xpLeft, int nextLevel) {
-    return '今月を立て直しましょう、$name — いま最も確実な一手は収支の赤字を埋めることです。レベル$nextLevelまであと$xpLeft XP。流れがプラスに転じれば、エリアの成果は一気に伸びます。';
-  }
-
-  @override
-  String dashboardNarrativeMilestones(
-    int count,
-    String name,
-    int xpLeft,
-    int level,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'マイルストーンを$count個達成',
-    );
-    return '$_temp0、$name。習慣と並行してクエストを進め続けましょう — レベル$levelで残り$xpLeft XP。';
-  }
-
-  @override
-  String dashboardNarrativeDefault(String name, int level, int xpLeft) {
-    return '$nameはレベル$level。次のレベルまであと$xpLeft XP — 今日はすべてのエリアで着実に実行する日です。ひとつずつ積み上げましょう。';
-  }
-
-  @override
-  String get dashboardSnapshotTitle => 'スナップショット';
-
-  @override
-  String get dashboardSnapshotSubtitle => '進行中の各エリアをひと目で確認できます。';
-
-  @override
-  String dashboardHabitsCompletedToday(int completed, int total) {
-    return '今日は$completed/$total完了';
-  }
-
-  @override
-  String dashboardKcalTracked(int consumed, int target) {
-    return '$consumed/$target kcal 記録済み';
-  }
-
-  @override
-  String dashboardNetThisMonth(String amount) {
-    return '今月の収支 $amount';
-  }
-
-  @override
-  String dashboardSnapshotQuests(int quests, int milestones) {
-    String _temp0 = intl.Intl.pluralLogic(
-      quests,
-      locale: localeName,
-      other: '進行中のクエスト$quests件',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      milestones,
-      locale: localeName,
-      other: '達成したマイルストーン$milestones個',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String dashboardNet(String amount) {
-    return '収支 $amount';
-  }
-
-  @override
-  String dashboardQuestsActive(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count件のクエストが進行中',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskAllHabitsCompleted => 'すべての習慣を完了';
-
-  @override
-  String dashboardTaskFinishHabit(String habit) {
-    return '$habitを完了';
-  }
-
-  @override
-  String dashboardTaskDoneToday(int completed, int total) {
-    return '今日は$completed/$total完了';
-  }
-
-  @override
-  String dashboardTaskHabitsRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日の残りの習慣：$count個',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskPlanTomorrow => '明日の習慣を計画する';
-
-  @override
-  String get dashboardTaskCompleteRemainingHabits => '残りの習慣をすべて完了する';
-
-  @override
-  String get dashboardTaskCalorieTargetReached => 'カロリー目標を達成';
-
-  @override
-  String dashboardTaskLogMoreKcal(int kcal) {
-    return 'あと約$kcal kcalを記録';
-  }
-
-  @override
-  String get dashboardTaskNoFoodYet => '今日の食事記録はまだありません';
-
-  @override
-  String dashboardTaskFoodEntriesToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日の食事記録：$count件',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskLogFirstActivity => '今日最初の運動を記録';
-
-  @override
-  String dashboardTaskActivityStreak(int count) {
-    return '運動を継続中：今日$count件記録';
-  }
-
-  @override
-  String get dashboardTaskMovementSubtitle => '運動を記録するほど健康XPが積み上がります';
-
-  @override
-  String get dashboardTaskLogFirstTransaction => '今日最初の取引を記録';
-
-  @override
-  String dashboardTaskTransactionsToday(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日：$count件の取引を記録',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskDailyCaptureSubtitle => '毎日の記録で予算を正確に保てます';
-
-  @override
-  String dashboardTaskTransactionSummary(String kind, String label) {
-    return '$kind：$label';
-  }
-
-  @override
-  String get dashboardTaskStayInSurplus => '今月は黒字をキープ';
-
-  @override
-  String dashboardTaskRecoverToBreakEven(String amount) {
-    return '$amountを取り戻して赤字を解消';
-  }
-
-  @override
-  String get dashboardTaskCreateQuest => '今日のクエストを作成';
-
-  @override
-  String dashboardTaskAdvanceQuest(String quest) {
-    return '$questを進める';
-  }
-
-  @override
-  String dashboardTaskActiveQuests(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '進行中のクエスト$count件',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardTaskCompleteOpenMilestone => '未完了のマイルストーンを1つ達成';
-
-  @override
-  String get dashboardTaskAllMilestonesComplete => 'すべてのマイルストーンを達成';
-
-  @override
-  String get dashboardTaskAddMilestones => 'クエストにマイルストーンを追加';
-
-  @override
-  String dashboardTaskMilestonesCompletedTotal(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '達成したマイルストーン：累計$count個',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dashboardTasksComplete(int completed, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: '$completed/$total タスク完了',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dashboardOpenLane => 'エリアを開く';
 
   @override
   String get financeKindIncome => '収入';
@@ -453,9 +150,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get financeCategorySavings => '貯蓄・投資';
 
   @override
-  String get financeTitle => 'マネー';
-
-  @override
   String get financeSettingsTitle => '予算と通貨';
 
   @override
@@ -470,16 +164,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get financeAlertSpendingAboveIncome => '今月は収入より支出が多くなっています。';
-
-  @override
-  String financeAlertLockedCategory(String category, int level) {
-    return '$categoryの支出はレベル$levelの項目です — このレベルの目標達成が遅れるかもしれません。';
-  }
-
-  @override
-  String financeLevelCardTitle(int level) {
-    return 'マネーパス · レベル$level';
-  }
 
   @override
   String financeCriteriaLoggingDays(int days) {
@@ -546,16 +230,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String financeCreditStatus(String status) {
-    return '借入・クレジット — $status';
-  }
-
-  @override
-  String financeDebitStatus(String status) {
-    return '支出 — $status';
-  }
-
-  @override
   String get financeBreakdownTitle => 'お金の使い道';
 
   @override
@@ -574,11 +248,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get financeIncomeVsSpending => '収入と支出';
-
-  @override
-  String financeSummaryTitle(String month) {
-    return '$month · 残ったお金';
-  }
 
   @override
   String get financePreviousMonth => '前の月';
@@ -603,14 +272,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get financeBackToThisMonth => '今月に戻る';
-
-  @override
-  String get financeDeleteTransactionTitle => '取引を削除しますか？';
-
-  @override
-  String financeDeleteTransactionBody(String label, String amount) {
-    return '$label · $amount。この取引で獲得したXPも取り消されます。';
-  }
 
   @override
   String get financeNoTransactions => '取引はまだ記録されていません。';
@@ -708,22 +369,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get financeAddSavings => '貯蓄を追加';
 
   @override
-  String financeCategoryLockedTooltip(int level) {
-    return 'レベル$levelの項目';
-  }
-
-  @override
-  String financeLockedCategoryTitle(String category, int level) {
-    return '$categoryはレベル$levelのカテゴリです';
-  }
-
-  @override
   String get financeCapReachedTitle => '月の上限に達しました';
-
-  @override
-  String financeLockedCategoryBody(int level) {
-    return 'レベル$levelでは生活必需品に集中します。記録してもかまいません — このレベルの目標ではマイナスとして扱われるだけです。';
-  }
 
   @override
   String financeCapReachedBody(String category, String cap, int level) {
@@ -738,9 +384,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get financeEnterValidAmount => '有効な金額を入力してください';
-
-  @override
-  String get financeOnboardingLabel => 'マネーの初期設定';
 
   @override
   String get financeOnboardingHeadline => '60秒で基準を設定しましょう';
@@ -783,9 +426,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get habitsNewHabitButton => '新しい習慣';
-
-  @override
-  String get habitsTodaysMomentum => '今日の進捗';
 
   @override
   String habitsDueTodayProgress(int done, int total) {
@@ -883,7 +523,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get habitsCompleteForToday => '今日の分を完了';
 
   @override
-  String get habitsCompletedToday => '今日は完了 ✓';
+  String get habitsCompletedToday => '今日は完了';
 
   @override
   String get habitsArchiveHabit => '習慣をアーカイブ';
@@ -986,6 +626,7 @@ class AppLocalizationsJa extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count日連続',
+      zero: 'まだ連続記録なし',
     );
     return '$_temp0';
   }
@@ -996,13 +637,9 @@ class AppLocalizationsJa extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count週連続',
+      zero: 'まだ連続記録なし',
     );
     return '$_temp0';
-  }
-
-  @override
-  String habitsStreakRestDay(String streak) {
-    return '$streak · 休息日';
   }
 
   @override
@@ -1223,9 +860,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get healthFoodManual => '手動入力';
 
   @override
-  String get healthMeal => '食事';
-
-  @override
   String get healthAddToLog => '記録に追加';
 
   @override
@@ -1429,7 +1063,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoryHabits => '習慣';
 
   @override
-  String get categoryCustom => 'カスタム';
+  String get categoryCustom => 'クエスト';
 
   @override
   String get categoryFinancesTagline => '安定から豊かさへ';
@@ -1478,9 +1112,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sharedPageNotFound => 'このページは存在しません。';
 
   @override
-  String get sharedBackToDashboard => 'ダッシュボードに戻る';
-
-  @override
   String get sharedLevelRingLabel => 'LV';
 
   @override
@@ -1491,11 +1122,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String sharedValueOfTarget(String value, String target) {
     return '$value / $target';
-  }
-
-  @override
-  String sharedLevelUpBanner(int level) {
-    return 'レベルアップ！レベル$levelに到達しました。';
   }
 
   @override
@@ -1591,12 +1217,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get profileDefaultName => '勇者';
-
-  @override
-  String get profileGuest => 'ゲスト';
-
-  @override
-  String get profileXpByCategory => 'エリア別XP';
 
   @override
   String get profileAccountSubtitleSignedIn => 'バックアップ、ログアウト、アカウント削除';
@@ -1700,49 +1320,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get privacyTitle => 'プライバシーポリシー';
 
   @override
-  String get questsScreenTitle => 'カスタム';
-
-  @override
-  String get questsEmptyHint => 'カスタムクエストはまだありません。作成してXPを獲得しましょう。';
+  String get questsScreenTitle => 'クエスト';
 
   @override
   String get questsArchivedHeader => 'アーカイブ済み';
 
   @override
   String get questsNewQuestButton => '新しいクエスト';
-
-  @override
-  String get questsSummaryTitle => '自分だけのクエストラインを作ろう';
-
-  @override
-  String get questsSummaryBody =>
-      '個人の目標を作成し、各レベルをマイルストーンに分け、それを達成してレベルアップさせましょう。5レベルでクエスト完了です。';
-
-  @override
-  String get questsActiveQuestsStat => '進行中のクエスト';
-
-  @override
-  String get questsCompletedMilestonesStat => '達成したマイルストーン';
-
-  @override
-  String questsCardStatusCompleted(int level) {
-    return '完了 · レベル$level';
-  }
-
-  @override
-  String questsCardStatusProgress(
-    int level,
-    int maxLevel,
-    int completed,
-    int total,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: 'マイルストーン $completed/$total',
-    );
-    return 'レベル$level/$maxLevel · $_temp0';
-  }
 
   @override
   String get questsDetailTitle => 'クエストの詳細';
@@ -1773,9 +1357,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get questsAddMilestoneLabel => 'マイルストーンを追加';
-
-  @override
-  String get questsNoMilestonesHint => 'このレベルのマイルストーンはまだありません。上から追加してください。';
 
   @override
   String get questsEarlierLevelsHeader => 'これまでのレベル';
@@ -1814,9 +1395,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get questsLevelUpButton => 'レベルアップ';
-
-  @override
-  String get questsRestoreQuestButton => 'クエストを復元';
 
   @override
   String get questsArchiveQuestButton => 'クエストをアーカイブ';
@@ -1861,11 +1439,1947 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get questsOptionalHint => '任意';
-
-  @override
   String get questsSaveChangesButton => '変更を保存';
 
   @override
   String get questsCreateQuestButton => 'クエストを作成';
+
+  @override
+  String get navToday => '今日';
+
+  @override
+  String get navHabits => '習慣';
+
+  @override
+  String get navHealth => '健康';
+
+  @override
+  String get navMoney => 'マネー';
+
+  @override
+  String get navQuests => 'クエスト';
+
+  @override
+  String get undoAction => '元に戻す';
+
+  @override
+  String appRankGemLabel(String letter) {
+    return '$letterランク';
+  }
+
+  @override
+  String get appBackToToday => '「今日」に戻る';
+
+  @override
+  String get habitsDisciplineLabel => '自律';
+
+  @override
+  String habitsTodayDone(int done, int total) {
+    return '$total個中$done個完了';
+  }
+
+  @override
+  String habitsCompleteHabitAction(String name) {
+    return '$nameを完了';
+  }
+
+  @override
+  String habitsDoneTodayStatus(String name) {
+    return '$name、今日は完了';
+  }
+
+  @override
+  String habitsDoneThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今週$count回達成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String habitsRestMeta(String schedule, String detail) {
+    return '$schedule · $detail';
+  }
+
+  @override
+  String habitsCompletedSnack(String name) {
+    return '今日の「$name」を完了しました';
+  }
+
+  @override
+  String habitsArchivedSnack(String name) {
+    return '「$name」をアーカイブしました';
+  }
+
+  @override
+  String get habitsMoreOptions => 'その他のオプション';
+
+  @override
+  String get habitsFewerTimesPerWeek => '週の回数を減らす';
+
+  @override
+  String get habitsMoreTimesPerWeek => '週の回数を増やす';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsSubtitle => 'テーマ、サウンド、相棒';
+
+  @override
+  String get settingsAppearance => '外観';
+
+  @override
+  String get settingsTheme => 'テーマ';
+
+  @override
+  String get settingsThemeSystem => '自動';
+
+  @override
+  String get settingsThemeNight => '夜';
+
+  @override
+  String get settingsThemeDay => '昼';
+
+  @override
+  String get settingsThemeHint => '「自動」は端末のライト／ダーク設定に合わせます。';
+
+  @override
+  String get settingsFeedback => 'サウンドと振動';
+
+  @override
+  String get settingsSound => '効果音';
+
+  @override
+  String get settingsSoundHint => '何かを終えたときに、やさしい音が鳴ります。';
+
+  @override
+  String get settingsSoundWebNote => 'ウェブ版では、サウンドはまだ利用できません';
+
+  @override
+  String get settingsHaptics => '振動';
+
+  @override
+  String get settingsHapticsHint => 'タップやごほうびのときに、やさしく振動します。';
+
+  @override
+  String get settingsCompanion => '相棒';
+
+  @override
+  String settingsCompanionShow(String name) {
+    return '$nameを表示';
+  }
+
+  @override
+  String settingsCompanionHint(String name) {
+    return '$nameが、ところどころの画面でやさしいひとことを添えます。';
+  }
+
+  @override
+  String get settingsPipName => '相棒の名前';
+
+  @override
+  String get settingsPipNameHelper => '入力を終えると保存されます。';
+
+  @override
+  String settingsPipNameSaved(String name) {
+    return '名前は$nameに決まりました。';
+  }
+
+  @override
+  String get settingsAccountSection => 'アカウントとプライバシー';
+
+  @override
+  String get profileStatus => 'ステータス';
+
+  @override
+  String get profileLevelLabel => 'レベル';
+
+  @override
+  String profileXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString/$totalString XP';
+  }
+
+  @override
+  String profileXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return 'レベル$levelまであと$xpString XP';
+  }
+
+  @override
+  String get profileXpByArea => '分野別XP';
+
+  @override
+  String get profileBadges => 'バッジ';
+
+  @override
+  String profileBadgesCount(int earned, int total) {
+    return '$earned/$total';
+  }
+
+  @override
+  String get profileBadgesSeeAll => 'すべて見る';
+
+  @override
+  String get profileBadgesEmpty => '最初のバッジまで、あと小さな一歩です。';
+
+  @override
+  String get profileShop => 'ショップ';
+
+  @override
+  String get profileShopSubtitle => 'ひかりつぶで相棒にごほうびを';
+
+  @override
+  String get achTitle => '実績';
+
+  @override
+  String achEarnedCount(int earned, int total) {
+    return '$total個中$earned個を獲得';
+  }
+
+  @override
+  String get achTitleHint => '称号がもらえるバッジもあります。獲得したバッジをタップすると、その称号を身につけられます。';
+
+  @override
+  String achCurrentTitle(String title) {
+    return 'あなたの称号：$title';
+  }
+
+  @override
+  String achEarnedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateStringに獲得';
+  }
+
+  @override
+  String get achLocked => '未獲得';
+
+  @override
+  String achUnlocksTitle(String title) {
+    return '称号：$title';
+  }
+
+  @override
+  String get achWearing => '使用中の称号';
+
+  @override
+  String get achUseTitle => '称号にする';
+
+  @override
+  String get achRemoveTitle => '称号を外す';
+
+  @override
+  String achTitleSet(String title) {
+    return '称号が「$title」になりました。';
+  }
+
+  @override
+  String get achTitleCleared => '称号を外しました。';
+
+  @override
+  String get achTierBronze => 'ブロンズ';
+
+  @override
+  String get achTierSilver => 'シルバー';
+
+  @override
+  String get achTierGold => 'ゴールド';
+
+  @override
+  String get achTierPlatinum => 'プラチナ';
+
+  @override
+  String get achFirstHabitName => 'はじめの一歩';
+
+  @override
+  String get achStreak7Name => 'コツコツ';
+
+  @override
+  String get achStreak30Name => '継続は力なり';
+
+  @override
+  String get achMeals50Name => 'しっかりごはん';
+
+  @override
+  String get achMoves25Name => '軽やかな足どり';
+
+  @override
+  String get achSpends100Name => '家計簿の達人';
+
+  @override
+  String get achMilestones10Name => 'マイルストーン職人';
+
+  @override
+  String get achQuestCompleteName => 'クエスト達成';
+
+  @override
+  String achRankName(String letter) {
+    return '$letterランク';
+  }
+
+  @override
+  String get achFirstBossName => 'ボス撃破';
+
+  @override
+  String get achBossHunterName => 'ボスハンター';
+
+  @override
+  String get achFirstPlayName => 'あそびの時間';
+
+  @override
+  String get achFirstPurchaseName => 'はじめての宝物';
+
+  @override
+  String get achFullyGrownName => 'りっぱに成長';
+
+  @override
+  String achHabitsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '習慣を$count回完了する。',
+      one: 'はじめて習慣を完了する。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achStreakDesc(int count) {
+    return 'いずれかの習慣で$count回連続を達成する。';
+  }
+
+  @override
+  String achMealsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '食事を$count回記録する。',
+      one: '食事を記録する。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMovesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'XPを獲得できる運動を$count回記録する。',
+      one: 'XPを獲得できる運動を記録する。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achTransactionsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '取引を$count件記録する。',
+      one: '取引を記録する。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achMilestonesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'クエストのマイルストーンを$count個達成する。',
+      one: 'クエストのマイルストーンを達成する。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achQuestsDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'クエストを$count個完了する。',
+      one: 'クエストを完了する。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achLevelDesc(int level) {
+    return 'レベル$levelに到達する。';
+  }
+
+  @override
+  String achBossesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '週替わりボスを$count体倒す。',
+      one: '週替わりボスを倒す。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPlaysDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '森でごほうびプレイを$count回終える。',
+      one: '森でごほうびプレイを終える。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPurchasesDesc(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ショップで$count回買い物をする。',
+      one: 'ショップで買い物をする。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achFullyGrownDesc(int level) {
+    return '相棒を最後まで育てる：レベル$levelに到達する。';
+  }
+
+  @override
+  String get achTitleSteady => '着実なる者';
+
+  @override
+  String get achTitleUnbroken => '途切れぬ者';
+
+  @override
+  String get achTitlePathfinder => '開拓者';
+
+  @override
+  String get achTitleBossbreaker => 'ボスブレイカー';
+
+  @override
+  String get achTitleBossHunter => 'ボスハンター';
+
+  @override
+  String get achTitleGroveKeeper => '森の守り人';
+
+  @override
+  String get authOr => 'または';
+
+  @override
+  String get authShowPassword => 'パスワードを表示';
+
+  @override
+  String get authHidePassword => 'パスワードを隠す';
+
+  @override
+  String get authGuestNote => 'プロフィールからいつでもログインできます。';
+
+  @override
+  String get accountStatus => 'アカウント';
+
+  @override
+  String get accountSync => '同期';
+
+  @override
+  String healthKcalLeft(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '残り$valueString kcal';
+  }
+
+  @override
+  String healthKcalOver(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kcal超過';
+  }
+
+  @override
+  String get healthMealsToday => '今日の食事';
+
+  @override
+  String get healthRecentSessions => '最近の運動';
+
+  @override
+  String healthDeleteTooltip(String name) {
+    return '$nameを削除';
+  }
+
+  @override
+  String healthEntryRemoved(String name) {
+    return '$nameを削除しました';
+  }
+
+  @override
+  String get healthRecentFoods => '最近の食品';
+
+  @override
+  String get healthFoodLibrary => '食品ライブラリ';
+
+  @override
+  String get healthPortion => '分量';
+
+  @override
+  String get healthPortionHalf => '×½';
+
+  @override
+  String get healthPortionOne => '×1';
+
+  @override
+  String get healthPortionTwo => '×2';
+
+  @override
+  String healthStepDown(String amount) {
+    return '$amount減らす';
+  }
+
+  @override
+  String healthStepUp(String amount) {
+    return '$amount増やす';
+  }
+
+  @override
+  String get questsHudLabel => '冒険の道のり';
+
+  @override
+  String get questsPipIntro =>
+      'クエストは、大きな目標を小さなステップに分けたものだよ。ひとつ選んで始めるか、自分で作ってみてね。';
+
+  @override
+  String get questsStartWithHeader => 'おすすめ';
+
+  @override
+  String questsTemplateMeta(int levels, int steps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$stepsステップ',
+    );
+    return '全$levelsレベル · $_temp0からスタート';
+  }
+
+  @override
+  String get questsTemplateRunTitle => '10kmを走りきる';
+
+  @override
+  String get questsTemplateRunStep1 => '止まらずに2km走る';
+
+  @override
+  String get questsTemplateRunStep2 => '1週間に3回走る';
+
+  @override
+  String get questsTemplateRunStep3 => '10kmを走る日を決める';
+
+  @override
+  String get questsTemplateReadTitle => '今年、本を12冊読む';
+
+  @override
+  String get questsTemplateReadStep1 => '最初の1冊を選ぶ';
+
+  @override
+  String get questsTemplateReadStep2 => '1週間、毎日20ページ読む';
+
+  @override
+  String get questsTemplateReadStep3 => '最初の1冊を読み終える';
+
+  @override
+  String get questsTemplateFundTitle => '生活費3か月分の緊急資金をつくる';
+
+  @override
+  String get questsTemplateFundStep1 => '生活必需費の1か月分を計算する';
+
+  @override
+  String get questsTemplateFundStep2 => '専用の貯蓄口座を開く';
+
+  @override
+  String get questsTemplateFundStep3 => '毎月の自動積立を設定する';
+
+  @override
+  String get questsCreateOwnButton => '自分のクエストを作る';
+
+  @override
+  String questsCardLevel(int level, int maxLevel) {
+    return 'Lv$level/$maxLevel';
+  }
+
+  @override
+  String questsCardMilestones(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'マイルストーン $done/$total',
+      zero: 'マイルストーンはまだなし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsStatusCompleted => '達成済み';
+
+  @override
+  String get questsCardReadyToLevelUp => 'レベルアップ可能';
+
+  @override
+  String get questsCardReadyToComplete => '完了可能';
+
+  @override
+  String questsMilestonesDoneSemantics(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'マイルストーン$total個中$done個達成',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get questsLevelLabel => 'レベル';
+
+  @override
+  String get questsQuestMenuTooltip => 'クエストのオプション';
+
+  @override
+  String get questsMilestoneMenuTooltip => 'マイルストーンのオプション';
+
+  @override
+  String get questsUnarchiveQuestButton => 'アーカイブから戻す';
+
+  @override
+  String get questsArchivedToast => 'クエストをアーカイブしました';
+
+  @override
+  String get questsDeletedToast => 'クエストを削除しました';
+
+  @override
+  String get questsMilestoneDeletedToast => 'マイルストーンを削除しました';
+
+  @override
+  String get questsArchivedNote => 'このクエストはアーカイブ済みです。続けるには、アーカイブから戻してください。';
+
+  @override
+  String get questsNoMilestonesYet => 'このレベルのマイルストーンはまだありません。';
+
+  @override
+  String questsMilestoneLimitHint(int max) {
+    return 'マイルストーンは1レベルにつき$max個までです。';
+  }
+
+  @override
+  String get questsRenameMilestoneAction => '名前を変更';
+
+  @override
+  String questsRemoveMilestoneTooltip(int number) {
+    return 'マイルストーン$numberを削除';
+  }
+
+  @override
+  String get questsMilestoneRequired => 'マイルストーンを1つ以上追加してください';
+
+  @override
+  String get financeMoneyPathLabel => 'マネーの道のり';
+
+  @override
+  String get financeTipsLabel => 'ヒント';
+
+  @override
+  String get financeLevelGuideTitle => 'カード・ローンと日々の支出';
+
+  @override
+  String financeCardsLoansStatus(String status) {
+    return 'カードとローン · $status';
+  }
+
+  @override
+  String financeEverydaySpendingStatus(String status) {
+    return '日々の支出 · $status';
+  }
+
+  @override
+  String get financeNotSpentLabel => '残ったお金';
+
+  @override
+  String get financeTransactionsTitle => '取引';
+
+  @override
+  String financeTransactionDeleted(String label) {
+    return '$labelを削除しました';
+  }
+
+  @override
+  String get financeDateLabel => '日付';
+
+  @override
+  String get financeDateEarlier => 'それ以前';
+
+  @override
+  String financeDatePickerHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days日前まで記録できます',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get financeTagsAndNote => 'タグとメモ';
+
+  @override
+  String get financeBaselineTitle => '基準を設定しましょう';
+
+  @override
+  String get financeBaselineBody => '月収と銀行残高を入力して、開始レベルを確かめましょう。1分ほどで終わります。';
+
+  @override
+  String get financeBaselineAction => '基準を設定';
+
+  @override
+  String get financeOnboardingPrivacy => '入力した金額は、この端末とあなた専用のバックアップにだけ保存されます。';
+
+  @override
+  String financeOnboardingTargets(String budget, String savings) {
+    return '最初の目標：毎月の支出は$budgetまで、貯蓄は$savings。いつでも変更できます。';
+  }
+
+  @override
+  String get bossNameSnoozeSlime => 'ねぼすけスライム';
+
+  @override
+  String get bossNameDoomscrollWisp => 'だらだらウィスプ';
+
+  @override
+  String get bossNameClutterGolem => 'ちらかりゴーレム';
+
+  @override
+  String get bossNameImpulseImp => 'ついついインプ';
+
+  @override
+  String get bossFlavourSnoozeSlime => 'スヌーズボタンが、ちょっと好きすぎる。';
+
+  @override
+  String get bossFlavourDoomscrollWisp => '「あと1回だけ」とスクロールするたびに、明るく光る。';
+
+  @override
+  String get bossFlavourClutterGolem => '片づけられなかったモノたちの、人なつっこいかたまり。';
+
+  @override
+  String get bossFlavourImpulseImp => 'いらなかった物のために、コインをつかんでいく。';
+
+  @override
+  String get bossSpriteSnoozeSlime => 'ねぼすけスライム。ナイトキャップをかぶった眠そうなスライム';
+
+  @override
+  String get bossSpriteDoomscrollWisp => 'だらだらウィスプ。スマホの光に照らされた小さなウィスプ';
+
+  @override
+  String get bossSpriteClutterGolem => 'ちらかりゴーレム。箱や本が積み重なった、人なつっこい山';
+
+  @override
+  String get bossSpriteImpulseImp => 'ついついインプ。コインを抱えた小さなインプ';
+
+  @override
+  String get bossScreenLabel => '週替わりボス';
+
+  @override
+  String bossDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り$count日',
+      one: '今日が最終日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bossHpLabel => 'HP';
+
+  @override
+  String bossHpValue(int hp, int max) {
+    return '$hp / $max';
+  }
+
+  @override
+  String bossHpSemantics(int hp, int max) {
+    return 'ボスのHP：$maxのうち$hp';
+  }
+
+  @override
+  String bossRule(int cap) {
+    return '今週記録した習慣・食事・運動・お金は、すべてボスへのダメージになります。クエスト達成とレベルアップは特に大ダメージ。ボスが受けるダメージは1日$capまでです。';
+  }
+
+  @override
+  String get bossLastHits => '最近の攻撃';
+
+  @override
+  String get bossNoHits => 'まだ攻撃はありません。習慣を完了するか食事を記録して、最初の一撃を与えましょう。';
+
+  @override
+  String bossDamage(int damage) {
+    return '−$damage';
+  }
+
+  @override
+  String bossHitSemantics(String label, int damage) {
+    return '$label、$damageダメージ';
+  }
+
+  @override
+  String get bossHitHabit => '習慣を完了';
+
+  @override
+  String get bossHitMeal => '食事を記録';
+
+  @override
+  String get bossHitActivity => '運動';
+
+  @override
+  String get bossHitMoney => 'お金を記録';
+
+  @override
+  String get bossHitMilestone => 'マイルストーン';
+
+  @override
+  String get bossHitLevelUp => 'レベルアップ';
+
+  @override
+  String get bossHitQuest => 'クエスト達成';
+
+  @override
+  String get bossHitOther => '進捗';
+
+  @override
+  String get bossRewardTitle => '日曜日までに倒そう';
+
+  @override
+  String bossRewardBody(int motes) {
+    return '報酬は$motesひかりつぶ。最初のボスと4体目のボスでは、称号ももらえます。';
+  }
+
+  @override
+  String bossDefeatedTitle(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateStringに撃破';
+  }
+
+  @override
+  String bossDefeatedBody(int motes) {
+    return 'Pipの森に+$motesひかりつぶ。月曜日に新しいボスがやってきます。';
+  }
+
+  @override
+  String get bossDefeatedBadge => '撃破';
+
+  @override
+  String get bossLastWeekLabel => '先週';
+
+  @override
+  String bossLastWeekBeaten(String name) {
+    return '$nameを倒しました。';
+  }
+
+  @override
+  String bossLastWeekEscaped(String name, int hp) {
+    return '$nameはHPを$hp残して逃げていきました。今週はまた新しいスタートです。';
+  }
+
+  @override
+  String get shopScreenLabel => 'ショップ';
+
+  @override
+  String get shopTitle => 'Pipへのごほうび';
+
+  @override
+  String shopMotesSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countひかりつぶ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopTabAccessories => 'アクセサリー';
+
+  @override
+  String get shopTabDecorations => '飾り';
+
+  @override
+  String get shopHint =>
+      'ひかりつぶは、Pipの森でのごほうびプレイ、実績、週替わりボスで手に入ります。XPが変わることはありません。';
+
+  @override
+  String get shopUnfundedTitle => 'ひかりつぶを待っている購入があります';
+
+  @override
+  String shopUnfundedBody(String items) {
+    return '$itemsは、ひかりつぶが足りないときに別の端末で購入されました。十分にたまると、自動で解放されます。';
+  }
+
+  @override
+  String get shopStateWearing => '装備中';
+
+  @override
+  String get shopStateOwned => '所持中';
+
+  @override
+  String get shopStateInGrove => '森に配置中';
+
+  @override
+  String get shopStateHidden => '非表示';
+
+  @override
+  String shopStateLocked(String letter) {
+    return '$letterランクで解放';
+  }
+
+  @override
+  String shopStateNeedMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countひかりつぶ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopStateWaiting => 'ひかりつぶ待ち';
+
+  @override
+  String get shopItemBandana => 'バンダナ';
+
+  @override
+  String get shopItemBell => '鈴';
+
+  @override
+  String get shopItemCape => 'マント';
+
+  @override
+  String get shopItemLeafWings => '葉っぱの羽';
+
+  @override
+  String get shopItemLantern => 'ランタン';
+
+  @override
+  String get shopItemBook => '本';
+
+  @override
+  String get shopItemLanternPost => '街灯';
+
+  @override
+  String get shopItemFlowerBed => '花壇';
+
+  @override
+  String get shopItemBench => 'ベンチ';
+
+  @override
+  String get shopItemStonePath => '飛び石';
+
+  @override
+  String get shopItemStarMobile => '星のモビール';
+
+  @override
+  String get shopItemKoi => '鯉';
+
+  @override
+  String get shopDescBandana => 'ちょっとした冒険のための、やわらかなスカーフ。';
+
+  @override
+  String get shopDescBell => 'Pipが跳ねるたびに、ちりんと鳴る小さな鈴。';
+
+  @override
+  String get shopDescCape => '勇気を出したい日のための、短いマント。';
+
+  @override
+  String get shopDescLeafWings => '羽のようにはためく、2枚の葉っぱ。';
+
+  @override
+  String get shopDescLantern => '夜のお散歩のための、小さなランタン。';
+
+  @override
+  String get shopDescBook => '静かなひとときのための、ポケットサイズの本。';
+
+  @override
+  String get shopDescLanternPost => '小道のそばに灯る、あたたかな明かり。';
+
+  @override
+  String get shopDescFlowerBed => 'おだやかな花が咲く、小さな花壇。';
+
+  @override
+  String get shopDescBench => '腰かけて、ひと休みできる場所。';
+
+  @override
+  String get shopDescStonePath => '草むらを渡っていく飛び石。';
+
+  @override
+  String get shopDescStarMobile => '風に揺れてくるくる回る、小さな星たち。';
+
+  @override
+  String get shopDescKoi => '池をのんびり泳ぐ、しあわせな鯉。';
+
+  @override
+  String get shopSlotNeck => '首につける';
+
+  @override
+  String get shopSlotBack => '背中につける';
+
+  @override
+  String get shopSlotHeld => 'Pipが手に持つ';
+
+  @override
+  String get shopDecorationNote => 'Pipの森に飾られます';
+
+  @override
+  String shopPreviewAccessory(String item) {
+    return '$itemをつけたPip';
+  }
+
+  @override
+  String shopBuyButton(int price) {
+    return '$priceひかりつぶで購入';
+  }
+
+  @override
+  String shopBuyConfirmTitle(String item) {
+    return '$itemを購入しますか？';
+  }
+
+  @override
+  String shopBuyConfirmBody(int price, int left) {
+    return '$priceひかりつぶかかります。残りは$leftひかりつぶになります。';
+  }
+
+  @override
+  String get shopBuyConfirm => '購入';
+
+  @override
+  String shopResultOk(String item) {
+    return '$itemを手に入れました！';
+  }
+
+  @override
+  String get shopResultNotEnough => 'ひかりつぶがまだ足りません。';
+
+  @override
+  String shopResultRankLocked(String letter) {
+    return '$letterランクで解放されます。';
+  }
+
+  @override
+  String get shopResultAlreadyOwned => 'すでに持っています。';
+
+  @override
+  String get shopResultUnknown => 'このアイテムは、もうショップにありません。';
+
+  @override
+  String shopNotEnoughHint(int balance) {
+    return 'いまのひかりつぶは$balance。森でのごほうびプレイや週替わりボスで、もっと集められます。';
+  }
+
+  @override
+  String shopLockedHint(String letter, int level) {
+    return '$letterランク（レベル$level）になると購入できます。';
+  }
+
+  @override
+  String shopWaitingHint(int price) {
+    return '別の端末で購入済みです。$priceひかりつぶたまると解放されます。';
+  }
+
+  @override
+  String get shopLockedButton => 'ロック中';
+
+  @override
+  String get shopWear => '装備する';
+
+  @override
+  String get shopTakeOff => '外す';
+
+  @override
+  String shopWearReplaces(String item) {
+    return 'これを装備すると、Pipは$itemを外します。';
+  }
+
+  @override
+  String get shopShowInGrove => '森に飾る';
+
+  @override
+  String get shopHideFromGrove => '森から片づける';
+
+  @override
+  String pipSemantics(String name, String mood, String form) {
+    return '$name、$mood、$formの姿';
+  }
+
+  @override
+  String get pipMoodNeutral => 'おだやか';
+
+  @override
+  String get pipMoodHappy => 'うれしそう';
+
+  @override
+  String get pipMoodCheer => '大よろこび';
+
+  @override
+  String get pipMoodThinking => '考え中';
+
+  @override
+  String get pipMoodSleepy => '眠そう';
+
+  @override
+  String get pipFormSprout => '新芽';
+
+  @override
+  String get pipFormTwoLeaves => 'ふたば';
+
+  @override
+  String get pipFormBud => 'つぼみ';
+
+  @override
+  String get pipFormBloom => '開花';
+
+  @override
+  String get pipFormLeafCrown => '葉のかんむり';
+
+  @override
+  String get pipFormCrown => '王冠';
+
+  @override
+  String pipNoticeHint(String name) {
+    return '$nameの森を開きます';
+  }
+
+  @override
+  String get pipLineAllDone => '今日はぜんぶ完了。おつかれさま！';
+
+  @override
+  String pipLineStreakAtRisk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今日あと$countつの習慣で、連続記録がつながるよ。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineLateNight => 'もう遅い時間だね。残りは明日でだいじょうぶ。';
+
+  @override
+  String get pipLineMissedYesterday => '昨日はできなかった？1回なら大丈夫。2回続けないようにしようね。';
+
+  @override
+  String get pipLineMealNotLogged => '今日はまだ食事の記録がないよ。追加してみる？';
+
+  @override
+  String pipLineCloseToLevel(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return 'レベル$levelまであと$xpString XP。もうすぐだよ。';
+  }
+
+  @override
+  String pipLineEvolutionSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countレベルで、次の姿になれるよ。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pipLineRestDay => '今日の習慣はお休み。休むことも大切だよ。';
+
+  @override
+  String get pipLineNewUser => 'まずは小さなことをひとつ。記録はまかせてね。';
+
+  @override
+  String pipLineQuestsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'デイリークエストはあと$countつ。小さな一歩も大事だよ。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayDateLabel(String weekday, String date) {
+    return '$date（$weekday）';
+  }
+
+  @override
+  String todayGreetingMorning(String name) {
+    return '$nameさん、おはようございます';
+  }
+
+  @override
+  String todayGreetingAfternoon(String name) {
+    return '$nameさん、こんにちは';
+  }
+
+  @override
+  String todayGreetingEvening(String name) {
+    return '$nameさん、こんばんは';
+  }
+
+  @override
+  String get todayGreetingMorningPlain => 'おはようございます';
+
+  @override
+  String get todayGreetingAfternoonPlain => 'こんにちは';
+
+  @override
+  String get todayGreetingEveningPlain => 'こんばんは';
+
+  @override
+  String get todayProfileTooltip => 'プロフィール';
+
+  @override
+  String get todayStatusLabel => 'ステータス';
+
+  @override
+  String get todayLevelLabel => 'レベル';
+
+  @override
+  String todayXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString/$totalString XP';
+  }
+
+  @override
+  String todayXpToNext(int xp, int level) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return 'レベル$levelまであと$xpString XP';
+  }
+
+  @override
+  String todayXpBarLabel(int level) {
+    return 'レベル$levelまでのXP';
+  }
+
+  @override
+  String todayStatHabitsValue(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String todayStatHabitsSemantics(int done, int total) {
+    return '習慣：今日は$total個中$done個完了';
+  }
+
+  @override
+  String todayStatHealthSemantics(int kcal) {
+    final intl.NumberFormat kcalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kcalString = kcalNumberFormat.format(kcal);
+
+    return '健康：今日は$kcalString kcalを記録';
+  }
+
+  @override
+  String todayStatMoneySemantics(String amount) {
+    return 'マネー：今月の収支 $amount';
+  }
+
+  @override
+  String todayStatQuestsSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'クエスト：$count個進行中',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayStatNone => '–';
+
+  @override
+  String todayStatNoneSemantics(String area) {
+    return '$area：まだ記録なし';
+  }
+
+  @override
+  String get todayDailyQuests => 'デイリークエスト';
+
+  @override
+  String todayQuestsProgress(int done, int total) {
+    return '$total個中$done個完了';
+  }
+
+  @override
+  String get todayQuestsEmpty => '今日のリストには何もありません。のんびり過ごしましょう。';
+
+  @override
+  String get todayQuestMeal => '食事を記録する';
+
+  @override
+  String todayQuestMove(int minutes) {
+    return '$minutes分体を動かす';
+  }
+
+  @override
+  String get todayQuestSpend => '今日の支出を記録する';
+
+  @override
+  String get todayQuestSetupHabit => '最初の習慣を始める';
+
+  @override
+  String get todayQuestSetupHabitSubtitle => '毎日できる、小さなことをひとつ';
+
+  @override
+  String get todayQuestSetupQuest => 'クエストを始める';
+
+  @override
+  String get todayQuestSetupQuestSubtitle => '大きな目標を、小さなステップに分けて';
+
+  @override
+  String get todayQuestSetupMoney => 'お金の記録を設定する';
+
+  @override
+  String get todayQuestSetupMoneySubtitle => '1分ほどで終わります';
+
+  @override
+  String todayRewardXp(int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '+$xpString XP';
+  }
+
+  @override
+  String todayCompleteAction(String title) {
+    return '完了：$title';
+  }
+
+  @override
+  String todayDoneStatus(String title) {
+    return '$title、完了';
+  }
+
+  @override
+  String todayUndoAction(String title) {
+    return '未完了に戻す：$title';
+  }
+
+  @override
+  String todayQuestDoneSnack(String title) {
+    return '「$title」を完了しました';
+  }
+
+  @override
+  String todayQuestDoneXpSnack(String title, int xp) {
+    final intl.NumberFormat xpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String xpString = xpNumberFormat.format(xp);
+
+    return '「$title」を完了 · +$xpString XP';
+  }
+
+  @override
+  String onboardingStep(int step, int total) {
+    return '$totalステップ中$stepステップ目';
+  }
+
+  @override
+  String get onboardingSkip => 'スキップ';
+
+  @override
+  String get onboardingBack => '戻る';
+
+  @override
+  String get onboardingContinue => '次へ';
+
+  @override
+  String onboardingMeetPip(String name) {
+    return 'こんにちは、$nameだよ。これからの歩みを見守って、ときどきそっと声をかけるね。';
+  }
+
+  @override
+  String onboardingPipForm(String rank, String form) {
+    return '$rankランク · $form';
+  }
+
+  @override
+  String get onboardingNameQuestion => 'なんて呼べばいい？';
+
+  @override
+  String get onboardingNameHint => 'あなたの名前';
+
+  @override
+  String get onboardingNameNote => 'あとでプロフィールから変更できます。';
+
+  @override
+  String onboardingFocusGreeting(String name) {
+    return 'よろしくね、$nameさん。';
+  }
+
+  @override
+  String get onboardingFocusQuestion => 'どんなことに取り組みたい？';
+
+  @override
+  String get onboardingFocusNote =>
+      'いくつでも選べます。デイリークエストは選んだ分野から出ます。選ばなければ、すべての分野から出ます。';
+
+  @override
+  String get onboardingHabitQuestion => '最初の習慣を選びましょう';
+
+  @override
+  String get onboardingHabitNote => '小さいことが大切です。いつでも変更できます。';
+
+  @override
+  String get onboardingHabitStart => 'この習慣で始める';
+
+  @override
+  String get onboardingFinish => 'さあ、はじめよう';
+
+  @override
+  String get onboardingHabitRead => '10ページ読む';
+
+  @override
+  String get onboardingHabitWater => '水を1杯飲む';
+
+  @override
+  String get onboardingHabitWalk => '10分歩く';
+
+  @override
+  String get onboardingHabitStretch => '5分ストレッチする';
+
+  @override
+  String get onboardingHabitMeditate => '5分瞑想する';
+
+  @override
+  String get onboardingHabitPlan => '明日の計画を立てる';
+
+  @override
+  String onboardingHabitMeta(String category, int minutes) {
+    return '$category · 1日$minutes分';
+  }
+
+  @override
+  String get onboardingHabitCreateError => '習慣を追加できませんでした。あとで「習慣」から追加できます。';
+
+  @override
+  String get groveHud => 'Pipの森';
+
+  @override
+  String get groveTitle => 'ひと休み';
+
+  @override
+  String get groveSceneLabel => 'Pipの森：池、光る木、週替わりの掲示板';
+
+  @override
+  String get groveHop => 'Pipホップ';
+
+  @override
+  String get groveHopHint => '池でぴょんぴょん跳ねるゲームを遊ぶ';
+
+  @override
+  String get groveBreathe => '深呼吸';
+
+  @override
+  String get groveBreatheHint => 'Pipといっしょにゆっくり呼吸する';
+
+  @override
+  String get groveBoss => '週替わりボス';
+
+  @override
+  String get groveBossHint => '今週のボスを見る';
+
+  @override
+  String get groveShop => 'ショップ';
+
+  @override
+  String get groveShopHint => 'ひかりつぶで飾りやアクセサリーを買う';
+
+  @override
+  String get grovePlaysTitle => '今日のごほうびプレイ';
+
+  @override
+  String grovePlaysCount(int left, int max) {
+    return '残り$left/$max';
+  }
+
+  @override
+  String grovePlaysSemantics(int left, int max, int used) {
+    return '今日の残りのごほうびプレイ：$max回中$left回。今日の使用回数：$used回。';
+  }
+
+  @override
+  String get grovePlaysBody =>
+      'デイリークエストを終えるたびに、プレイが1回もらえます。ゲームで手に入るのはPipの森のひかりつぶだけで、XPは増えません。';
+
+  @override
+  String groveMotesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countひかりつぶ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groveMotesUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ひかりつぶ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groveRewardSaving => 'プレイを記録しています…';
+
+  @override
+  String groveRewardEarned(int motes) {
+    return 'Pipの森に+$motesひかりつぶ';
+  }
+
+  @override
+  String get groveRewardPractice => '練習プレイでした。デイリークエストを終えると、ごほうびプレイがもらえます。';
+
+  @override
+  String groveRewardAllUsed(int max) {
+    return '練習プレイでした。今日のごほうびプレイは$max回すべて使いました。';
+  }
+
+  @override
+  String get groveBackToGrove => '森に戻る';
+
+  @override
+  String get grovePause => '一時停止';
+
+  @override
+  String get grovePaused => '一時停止中';
+
+  @override
+  String get groveResume => '再開';
+
+  @override
+  String get groveStartOver => '最初から';
+
+  @override
+  String get hopHint => 'タップでジャンプ · 長押しで高くジャンプ';
+
+  @override
+  String get hopGameLabel => 'Pipホップ。タップでジャンプ、長押しで高くジャンプ。';
+
+  @override
+  String hopTimeLeft(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '残り$seconds秒',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hopHearts(int left, int total) {
+    return 'ハートは残り$left個（全$total個）';
+  }
+
+  @override
+  String get hopTimeUp => 'タイムアップ！';
+
+  @override
+  String get hopOutOfHearts => 'ハート切れ';
+
+  @override
+  String get hopScore => 'スコア';
+
+  @override
+  String get hopMotes => 'ひかりつぶ';
+
+  @override
+  String get hopPads => 'ハスの葉';
+
+  @override
+  String get hopBest => 'ベスト';
+
+  @override
+  String get hopNewBest => 'ベスト更新！';
+
+  @override
+  String get hopPlayAgain => 'もう一度遊ぶ';
+
+  @override
+  String get breatheHud => 'Pipと深呼吸';
+
+  @override
+  String get breathePattern => 'ボックス · 4-4-4-4';
+
+  @override
+  String get breathePatternLabel => 'ボックス呼吸：吸う、止める、吐く、止めるを各4秒ずつ';
+
+  @override
+  String get breatheGetReady => '準備はいい？';
+
+  @override
+  String get breatheIn => '吸って';
+
+  @override
+  String get breatheHold => '止めて';
+
+  @override
+  String get breatheOut => '吐いて';
+
+  @override
+  String breatheCycle(int current, int total) {
+    return '$current回目 / 全$total回';
+  }
+
+  @override
+  String get breatheHint => '吸うあいだは、画面のどこかを長押し。\n指を離して、息を吐きます。';
+
+  @override
+  String breatheCountsToward(String habit) {
+    return '終えると「$habit」にカウント';
+  }
+
+  @override
+  String get breatheFinishedTitle => 'おつかれさまでした';
+
+  @override
+  String breatheFinishedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pipといっしょに、$count回ゆっくり呼吸しました。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String breatheMarkDone(String habit) {
+    return '「$habit」を完了にする';
+  }
+
+  @override
+  String breatheMarkedDone(String habit) {
+    return '今日の「$habit」を完了しました';
+  }
+
+  @override
+  String get breatheAgain => 'もう一度';
+
+  @override
+  String get celebrateLevelUp => 'レベルアップ';
+
+  @override
+  String get celebrateLevel => 'レベル';
+
+  @override
+  String celebrateLevelShort(int level) {
+    return 'Lv$level';
+  }
+
+  @override
+  String celebratePipGrewLabel(String name, int from, int to) {
+    return '$nameがレベル$fromからレベル$toに成長しました';
+  }
+
+  @override
+  String get celebrateMarkSpot => '水玉';
+
+  @override
+  String get celebrateMarkSash => 'たすき';
+
+  @override
+  String get celebrateMarkSpark => 'きらめき';
+
+  @override
+  String get celebrateMarkArms => 'うで';
+
+  @override
+  String get celebrateMarkTassel => 'ふさかざり';
+
+  @override
+  String get celebrateMarkEyeGlint => '瞳のひかり';
+
+  @override
+  String get celebrateMarkBlush => '赤いほっぺ';
+
+  @override
+  String get celebrateMarkRankPin => 'ランクピン';
+
+  @override
+  String get celebrateMarkAura => 'オーラ';
+
+  @override
+  String get celebrateMarkGoldRim => '金のふちどり';
+
+  @override
+  String celebrateMarkGained(String mark) {
+    return '+ $mark';
+  }
+
+  @override
+  String celebrateFoundSpot(String name) {
+    return '$nameに新しい水玉ができました';
+  }
+
+  @override
+  String celebrateFoundSash(String name) {
+    return '$nameがたすきを見つけました';
+  }
+
+  @override
+  String celebrateFoundSpark(String name) {
+    return '$nameがきらめきを見つけました';
+  }
+
+  @override
+  String celebrateFoundArms(String name) {
+    return '$nameに小さなうでが生えました';
+  }
+
+  @override
+  String celebrateFoundTassel(String name) {
+    return '$nameがふさかざりを見つけました';
+  }
+
+  @override
+  String celebrateFoundEyeGlint(String name) {
+    return '$nameの瞳にひかりが宿りました';
+  }
+
+  @override
+  String celebrateFoundBlush(String name) {
+    return '$nameのほっぺがほんのり色づきました';
+  }
+
+  @override
+  String celebrateFoundRankPin(String name) {
+    return '$nameがランクピンを手に入れました';
+  }
+
+  @override
+  String celebrateFoundAura(String name) {
+    return '$nameがやさしいオーラをまといました';
+  }
+
+  @override
+  String celebrateFoundGoldRim(String name) {
+    return '$nameが金のふちどりを手に入れました';
+  }
+
+  @override
+  String celebrateFoundMarks(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$nameに新しいしるしが$count個増えました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFullyGrown(String name) {
+    return '$nameはすっかり大きくなって、あなたを誇りに思っています';
+  }
+
+  @override
+  String get celebrateMarkPerLevel => 'レベルごとに、成長のしるしがひとつ増えます。';
+
+  @override
+  String celebrateUntilTwoLeaves(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countレベルで$letterランク。$nameにふたばが生えます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBud(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countレベルで$letterランク。$nameにつぼみがつきます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilBloom(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countレベルで$letterランク。$nameの花が咲きます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilLeafCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countレベルで$letterランク。$nameが葉のかんむりをかぶります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateUntilCrown(String name, int count, String letter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'あと$countレベルで$letterランク。$nameが王冠を手にします。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String celebrateFinalForm(String name) {
+    return '$nameは最後の姿にたどり着きました。これからも、レベルごとにしるしが増えていきます。';
+  }
+
+  @override
+  String celebrateXpProgress(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$currentString/$totalString XP';
+  }
+
+  @override
+  String celebrateToLevel(int level) {
+    return 'レベル$levelまで';
+  }
+
+  @override
+  String get celebrateNice => 'やったね';
+
+  @override
+  String get celebrateSystemNotice => 'システム通知';
+
+  @override
+  String get celebrateRankUp => 'ランクアップ';
+
+  @override
+  String celebrateRankReached(int level) {
+    return 'レベル$levelに到達しました。記録してきた習慣、食事、支出、マイルストーンのひとつひとつが、ここまで導いてくれました。';
+  }
+
+  @override
+  String celebrateGrewTwoLeaves(String name) {
+    return '$nameにふたばが生えました';
+  }
+
+  @override
+  String celebrateGrewBud(String name) {
+    return '$nameにつぼみがつきました';
+  }
+
+  @override
+  String celebrateGrewBloom(String name) {
+    return '$nameの花が咲きました';
+  }
+
+  @override
+  String celebrateGrewLeafCrown(String name) {
+    return '$nameが葉のかんむりをかぶりました';
+  }
+
+  @override
+  String celebrateGrewCrown(String name) {
+    return '$nameが王冠を手にしました';
+  }
+
+  @override
+  String get celebrateGrowthRule => 'ランクごとに新しい姿、レベルごとに新しいしるし。';
+
+  @override
+  String get celebrateTotalXp => '累計XP';
+
+  @override
+  String get celebrateNextRank => '次のランク';
+
+  @override
+  String get celebrateTopRank => '最高ランクに到達';
+
+  @override
+  String get celebrateContinue => '続ける';
+
+  @override
+  String get celebrateSkip => 'スキップ';
+
+  @override
+  String celebrateLevelUpAnnouncement(int level) {
+    return 'レベルアップ！レベル$levelになりました。';
+  }
+
+  @override
+  String celebrateRankUpAnnouncement(String rank) {
+    return 'ランクアップ！$rankになりました。';
+  }
+
+  @override
+  String get todayQuestMealHint => '食事でも間食でもOK';
+
+  @override
+  String get todayQuestMoveHint => '散歩もカウントされます';
+
+  @override
+  String get todayQuestSpendHint => '使ったお金も、入ったお金も';
+
+  @override
+  String get todayAttrSetUp => '設定する';
+
+  @override
+  String get todayAttrStartOne => '始める';
 }

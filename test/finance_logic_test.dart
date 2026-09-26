@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_core/leveling_core.dart';
+import 'package:leveling_solo/app/theme/app_tokens.dart';
 import 'package:leveling_solo/features/finances/data/money_transaction.dart';
 import 'package:leveling_solo/features/finances/domain/finance_framework.dart';
 
@@ -48,6 +49,16 @@ void main() {
     }
     for (final kind in TransactionKind.values) {
       expect(kind.title, isNotEmpty);
+    }
+  });
+
+  test('colours come from the theme tokens, one hue per spending slice', () {
+    for (final tokens in [AppTokens.night, AppTokens.day]) {
+      final expenses = FinanceCategory.forKind(TransactionKind.expense);
+      final colours = {for (final c in expenses) c.colorIn(tokens)};
+      expect(colours, hasLength(expenses.length));
+      expect(TransactionKind.expense.colorIn(tokens), isNot(tokens.danger));
+      expect(TransactionKind.income.colorIn(tokens), tokens.positive);
     }
   });
 }

@@ -23,7 +23,8 @@ What the app actually collects, for filling in the Data safety form. Keep this i
 | Financial info | Other financial info | Transactions, budgets, savings goals, onboarding income and balance | Optional (finance feature) | App functionality |
 | Health and fitness | Health info | Food entries: calories, protein, carbs, fat; daily targets | Optional (health feature) | App functionality |
 | Health and fitness | Fitness info | Activity logs: type and duration | Optional (health feature) | App functionality |
-| App activity | Other user-generated content | Habits, habit completions, quests, milestones, XP entries | Optional | App functionality |
+| App activity | Other user-generated content | Habits, habit completions, quests, milestones, XP entries; companion name, the name Pip uses, focus areas, chosen title | Optional | App functionality |
+| App activity | App interactions | Mini-game results (game, date, score), motes earned, achievements, cosmetic items unlocked (in-app motes only, no real money) | Optional | App functionality |
 | App info and performance | Crash logs | Firebase Crashlytics (Android release builds) | Required | App functionality (fixing bugs), Analytics |
 | App info and performance | Diagnostics | Crashlytics device model, OS version, memory state at crash | Required | App functionality, Analytics |
 | Device or other IDs | Device or other IDs | Crashlytics installation id; App Check (Play Integrity) attestation | Required | App functionality, Fraud prevention, security and compliance |
@@ -40,5 +41,6 @@ Location (the currency comes from the device locale), contacts, photos and files
 ## Notes
 
 - Local notifications are scheduled on the device and send nothing.
+- Motes and the shop are an in-app reward loop: nothing is sold for money, so there is no payment information and no in-app purchase declaration. Theme, sound and haptics settings, the best Pip Hop score and which boss hits were already shown stay on the device.
 - If crash reporting later gets an opt-out switch, change Crash logs and Diagnostics to optional.
 - Social features planned for a later build (public profile, leaderboards) will add "shared with other users" items: display name, level, XP. Health and finance data stay private. Update this file and the policy before shipping them.

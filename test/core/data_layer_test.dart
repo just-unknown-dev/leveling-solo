@@ -77,6 +77,89 @@ void main() {
       },
     );
 
+    test('restore undoes a soft delete and queues the revival', () async {
+      await table.insert(db.db, event('a'));
+      await (await table.pending(db.db)).single.markSynced();
+      await table.softDelete(db.db, 'a', '2026-09-26T00:00:00.000Z');
+      await (await table.pending(db.db)).single.markSynced();
+
+      expect(
+        await table.restore(db.db, 'a', '2026-09-27T00:00:00.000Z'),
+        isTrue,
+      );
+      final revived = (await table.byUid(db.db, 'a'))!;
+      expect(revived.deletedAt, isNull);
+      expect(revived.updatedAt, '2026-09-27T00:00:00.000Z');
+      expect(revived.synced, isFalse);
+      expect((await table.pending(db.db)).single.data['deleted_at'], isNull);
+
+      expect(
+        await table.restore(db.db, 'a', '2026-09-28T00:00:00.000Z'),
+        isFalse,
+        reason: 'a live row has nothing to restore',
+      );
+      expect(await table.restore(db.db, 'missing', 'x'), isFalse);
+    });
+
+    test('writes in the same millisecond still move updated_at forward', () {
+      const t = '2026-09-26T00:00:00.000Z';
+      expect(SyncTable.nextStamp('2026-09-26T00:00:01.000Z', t), isNot(t));
+      expect(SyncTable.nextStamp(t, t), '2026-09-26T00:00:00.001Z');
+      expect(
+        SyncTable.nextStamp('2026-09-25T00:00:00.000Z', t),
+        '2026-09-26T00:00:00.001Z',
+        reason: 'a clock that went backwards',
+      );
+    });
+
+    test('delete and restore at the same instant stay newer', () async {
+      const t = '2026-09-26T00:00:00.000Z';
+      await table.insert(db.db, event('a', updatedAt: t));
+      final upload = (await table.pending(db.db)).single;
+      await table.softDelete(db.db, 'a', t);
+      // The insert's upload finishing must not mark the tombstone synced.
+      await upload.markSynced();
+      final tombstone = (await table.byUid(db.db, 'a', includeDeleted: true))!;
+      expect(tombstone.synced, isFalse);
+      expect(compareStamps(tombstone.updatedAt, t), greaterThan(0));
+
+      await table.restore(db.db, 'a', t);
+      final revived = (await table.byUid(db.db, 'a'))!;
+      expect(compareStamps(revived.updatedAt, tombstone.updatedAt), 1);
+    });
+
+    test('restore can be limited to one deletion instant', () async {
+      await table.insert(db.db, event('a'));
+      await table.insert(db.db, event('b'));
+      await table.softDelete(db.db, 'a', '2026-09-26T00:00:00.000Z');
+      await table.softDelete(db.db, 'b', '2026-09-27T00:00:00.000Z');
+      expect(
+        (await table.deleted(db.db)).map((e) => e.uid),
+        unorderedEquals(['a', 'b']),
+      );
+
+      const at = '2026-09-27T00:00:00.000Z';
+      expect(
+        await table.restore(
+          db.db,
+          'a',
+          '2026-09-28T00:00:00.000Z',
+          deletedAt: at,
+        ),
+        isFalse,
+      );
+      expect(
+        await table.restore(
+          db.db,
+          'b',
+          '2026-09-28T00:00:00.000Z',
+          deletedAt: at,
+        ),
+        isTrue,
+      );
+      expect((await table.live(db.db)).map((e) => e.uid), ['b']);
+    });
+
     test('an edit made during upload stays pending (no lost update)', () async {
       await table.insert(db.db, event('a'));
       final pending = await table.pending(db.db);

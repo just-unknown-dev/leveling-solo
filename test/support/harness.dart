@@ -23,6 +23,10 @@ import 'package:leveling_solo/features/habits/data/habit_repository.dart';
 import 'package:leveling_solo/features/habits/state/habits_controller.dart';
 import 'package:leveling_solo/features/health/data/health_repository.dart';
 import 'package:leveling_solo/features/health/state/health_controller.dart';
+import 'package:leveling_solo/features/rewards/data/rewards_repository.dart';
+import 'package:leveling_solo/features/rewards/state/achievements_controller.dart';
+import 'package:leveling_solo/features/rewards/state/boss_controller.dart';
+import 'package:leveling_solo/features/rewards/state/rewards_controller.dart';
 
 int _dbCounter = 0;
 int _seed = 1;
@@ -142,11 +146,15 @@ class Harness {
   final Signal<String?> cloudUid = Signal<String?>(null);
   final Signal<bool> online = Signal<bool>(true);
 
+  /// Daily quests done today (drives rewarded mini-game plays).
+  final Signal<int> dailyQuestsDone = Signal<int>(0);
+
   late final LevelEventRepository levels;
   late final HabitRepository habitRepo;
   late final HealthRepository healthRepo;
   late final CustomRepository customRepo;
   late final FinanceRepository financeRepo;
+  late final RewardsRepository rewardsRepo;
   late final XpEngine xp;
   late final LocalDataScope scope;
   late final SyncService sync;
@@ -155,6 +163,9 @@ class Harness {
   late final HealthController health;
   late final CustomController custom;
   late final FinancesController finances;
+  late final RewardsController rewards;
+  late final AchievementsController achievements;
+  late final BossController boss;
 
   /// Owner of new rows: the cloud uid, or a local guest id.
   String ownerUid() => cloudUid.value ?? 'local-guest';
@@ -164,6 +175,9 @@ class Harness {
     await health.load();
     await custom.load();
     await finances.load();
+    await rewards.load();
+    await boss.load();
+    await achievements.load();
   }
 
   Future<void> _init() async {
@@ -172,12 +186,14 @@ class Harness {
     healthRepo = HealthRepository(db);
     customRepo = CustomRepository(db);
     financeRepo = FinanceRepository(db);
+    rewardsRepo = RewardsRepository(db);
     for (final ensure in [
       levels.ensureSchema,
       habitRepo.ensureSchema,
       healthRepo.ensureSchema,
       customRepo.ensureSchema,
       financeRepo.ensureSchema,
+      rewardsRepo.ensureSchema,
     ]) {
       await ensure();
     }
@@ -201,6 +217,7 @@ class Harness {
         financeRepo,
         customRepo,
         levels,
+        rewardsRepo,
         xp,
       ],
       remote: remote,
@@ -257,6 +274,38 @@ class Harness {
       clock: clock,
       uuid: uuid,
       ownerUid: ownerUid,
+    );
+    rewards = RewardsController(
+      repository: rewardsRepo,
+      xp: xp,
+      clock: clock,
+      kv: kv,
+      dailyQuestsDone: dailyQuestsDone,
+      ownerUid: ownerUid,
+      sync: sync,
+    );
+    boss = BossController(
+      xp: xp,
+      repository: rewardsRepo,
+      rewards: rewards,
+      clock: clock,
+      kv: kv,
+      ownerUid: ownerUid,
+      sync: sync,
+      dataEpoch: scope.epoch,
+    );
+    achievements = AchievementsController(
+      repository: rewardsRepo,
+      xp: xp,
+      rewards: rewards,
+      habits: habits,
+      clock: clock,
+      kv: kv,
+      ownerUid: ownerUid,
+      sync: sync,
+      dataEpoch: scope.epoch,
+      // Evaluate as soon as the event loop is free (tests settle, not wait).
+      debounce: Duration.zero,
     );
     kvValues.values['finance.currency.code'] = 'INR';
     await reloadAll();

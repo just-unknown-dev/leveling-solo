@@ -35,11 +35,38 @@ class HabitRepository implements SyncableRepository, XpSourceProvider {
   Future<List<Habit>> activeHabits() =>
       _habits.live(_appDb.db, where: 'archived = FALSE', orderBy: 'created_at');
 
+  /// Archived (not deleted) habits, most recently changed first.
+  Future<List<Habit>> archivedHabits() => _habits.live(
+    _appDb.db,
+    where: 'archived = TRUE',
+    orderBy: 'updated_at',
+    descending: true,
+  );
+
+  /// Live habit by uid, archived or not.
   Future<Habit?> byUid(String uid) => _habits.byUid(_appDb.db, uid);
 
   Future<Habit> insert(Habit habit) => _habits.insert(_appDb.db, habit);
 
   Future<void> update(Habit habit) => _habits.update(_appDb.db, habit);
+
+  /// Archives or un-archives a habit (e.g. undoing an archive). Returns the
+  /// stored habit, or null when it does not exist. Archiving never changes
+  /// XP (completions stay), so there are no dates to re-derive.
+  Future<Habit?> setArchived(
+    String uid, {
+    required bool archived,
+    required String nowIso,
+  }) async {
+    final current = await byUid(uid);
+    if (current == null) return null;
+    if (current.archived == archived) return current;
+    final updated = current
+        .copyWith(archived: archived)
+        .withMeta(updatedAt: SyncTable.nextStamp(nowIso, current.updatedAt));
+    await update(updated);
+    return updated;
+  }
 
   /// Completion dates per habit uid for [habitUids].
   Future<Map<String, List<LocalDate>>> completionDates(
@@ -75,6 +102,33 @@ class HabitRepository implements SyncableRepository, XpSourceProvider {
       date: date,
       levelAtCompletion: habit.level,
     ),
+  );
+
+  /// Undoes a completion: tombstones the completion of [habitUid] on [date]
+  /// (its uid is deterministic, [habitCompletionUid]). Returns the days whose
+  /// XP must be re-derived (empty when it was not completed that day).
+  Future<Set<LocalDate>> uncomplete({
+    required String habitUid,
+    required LocalDate date,
+    required String nowIso,
+  }) async {
+    final uid = habitCompletionUid(habitUid, date);
+    if (await _completions.byUid(_appDb.db, uid) == null) return {};
+    await _completions.softDelete(_appDb.db, uid, nowIso);
+    return {date};
+  }
+
+  /// Undoes [uncomplete], keeping the original completion (its level and
+  /// entry day). Returns the days whose XP must be re-derived (empty when
+  /// there was nothing to restore).
+  Future<Set<LocalDate>> restoreCompletion({
+    required String habitUid,
+    required LocalDate date,
+    required String nowIso,
+  }) => _completions.restoreXpDates(
+    _appDb.db,
+    habitCompletionUid(habitUid, date),
+    nowIso,
   );
 
   @override

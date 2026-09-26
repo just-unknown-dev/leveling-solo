@@ -83,6 +83,45 @@ void main() {
     expect(xp.leveledUp.value, isFalse);
   });
 
+  test('revision moves with every recompute that changes the ledger', () async {
+    final start = xp.revision.value;
+    provider.sources.add(food('a'));
+    await xp.reconcileDay(today);
+    expect(xp.revision.value, greaterThan(start));
+
+    final afterAward = xp.revision.value;
+    await xp.reconcileDay(today);
+    expect(xp.revision.value, afterAward, reason: 'nothing changed');
+    expect(xp.leveledUp.value, isFalse, reason: 'level-up pulse unchanged');
+  });
+
+  test('entries can be read by date range (inclusive)', () async {
+    final yesterday = today.addDays(-1);
+    final lastWeek = today.addDays(-7);
+    provider.sources.addAll([
+      food('a'),
+      FoodLogSource(entryUid: 'b', date: yesterday),
+      FoodLogSource(entryUid: 'c', date: lastWeek),
+    ]);
+    await xp.reconcileDays([today, yesterday, lastWeek]);
+
+    expect(xp.allEntries, hasLength(3));
+    expect(
+      xp.entriesBetween(yesterday, today).map((e) => e.date),
+      unorderedEquals([yesterday, today]),
+    );
+    expect(xp.entriesBetween(lastWeek, lastWeek).single.date, lastWeek);
+    expect(xp.entriesBetween(today.addDays(1), today.addDays(5)), isEmpty);
+  });
+
+  test('pending server-mode entries are included in reads', () async {
+    xp.setAuthority(XpAuthority.server);
+    provider.sources.add(food('a'));
+    await xp.reconcileDay(today);
+    expect(xp.allEntries.single.amount, 5);
+    expect(xp.entriesBetween(today, today), hasLength(1));
+  });
+
   group('server authority (next build)', () {
     test('the client derives XP as pending and writes nothing', () async {
       xp.setAuthority(XpAuthority.server);

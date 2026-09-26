@@ -55,8 +55,10 @@ class FinanceLevelPolicy {
   /// Suggested monthly savings at this level (INR-PPP).
   final int monthlySavingsTargetInr;
 
-  /// Categories available at this level (cumulative). Savings transfers are
-  /// always available. Using a locked category is allowed but flagged.
+  /// Categories introduced up to this level (cumulative).
+  ///
+  /// No longer gates anything: every category can be logged at every level
+  /// (see [isUnlocked]). Kept for compatibility with existing callers.
   final Set<FinanceCategory> unlockedIncome;
   final Set<FinanceCategory> unlockedExpense;
 
@@ -66,11 +68,9 @@ class FinanceLevelPolicy {
   /// Criteria to advance; `null` at the max level.
   final FinanceLevelUpCriteria? levelUp;
 
-  bool isUnlocked(FinanceCategory category) => switch (category.kind) {
-    TransactionKind.income => unlockedIncome.contains(category),
-    TransactionKind.expense => unlockedExpense.contains(category),
-    TransactionKind.transfer => true,
-  };
+  /// Always `true`: logging is never locked by level. Levels still set caps,
+  /// targets and level-up criteria.
+  bool isUnlocked(FinanceCategory category) => true;
 }
 
 /// India-first finance progression (version [version]).

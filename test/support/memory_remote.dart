@@ -23,6 +23,10 @@ class MemorySyncRemote implements SyncRemote {
   Map<String, dynamic>? document(String uid, String collection, String id) =>
       _docs['$uid/$collection']?[id]?.data;
 
+  /// Documents stored in `users/{uid}/{collection}` (tombstones included).
+  int countIn(String uid, String collection) =>
+      _docs['$uid/$collection']?.length ?? 0;
+
   @override
   Future<void> write(
     String uid,

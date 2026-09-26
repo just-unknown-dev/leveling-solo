@@ -1,5 +1,5 @@
 {
-  "note": "Copy only. Targets, caps, unlocks and level-up criteria live in FinancePolicy (packages/leveling_core).",
+  "note": "Copy only. Targets, caps and level-up criteria live in FinancePolicy (packages/leveling_core). Categories are never locked: levels add caps and insights.",
   "levels": [
     {
       "level": 1,

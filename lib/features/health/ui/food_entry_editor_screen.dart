@@ -1,21 +1,34 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
+import 'package:leveling_core/leveling_core.dart';
 
-import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../app/theme/app_tokens.dart';
+import '../../../core/game/haptics_service.dart';
+import '../../../core/game/sfx_service.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/app_choice_chip.dart';
 import '../../../shared/widgets/form_widgets.dart';
-import '../../../shared/widgets/glass_card.dart';
+import '../../../shared/widgets/game_tile.dart';
+import '../../../shared/widgets/hud_label.dart';
+import '../../../shared/widgets/pixel_art.dart';
+import '../data/food_entry.dart';
 import '../domain/food_library.dart';
 import '../domain/health_framework.dart';
 import '../state/health_controller.dart';
+import 'widgets/health_widgets.dart';
 
 enum _FoodInputMode { library, manual }
 
-/// Add a food entry either by picking from the curated [FoodLibrary] or by
-/// typing custom macros.
+/// Add a food entry by picking a recent food or one from the curated
+/// [FoodLibrary], or by typing custom macros.
+///
+/// The meal, the portion and the Add button sit in a bar that stays on
+/// screen while the list scrolls.
 class FoodEntryEditorScreen extends StatefulWidget {
   const FoodEntryEditorScreen({super.key});
 
@@ -37,9 +50,24 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
   final _search = TextEditingController();
 
   _FoodInputMode _mode = _FoodInputMode.library;
-  MealType _meal = MealType.breakfast;
+  MealType _meal = MealType.forTime(JustDi.get<Clock>().now());
+  FoodPortion _portion = FoodPortion.one;
   FoodRegion? _region;
-  String? _selectedName;
+
+  /// The picked row: `recent:<name>` or `library:<name>`.
+  String? _selectedKey;
+  List<FoodEntry> _recent = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadRecent());
+  }
+
+  Future<void> _loadRecent() async {
+    final recent = await _controller.recentFoods();
+    if (mounted) setState(() => _recent = recent);
+  }
 
   @override
   void dispose() {
@@ -52,20 +80,54 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
     super.dispose();
   }
 
-  void _selectItem(FoodItem item) {
+  bool get _isLibrary => _mode == _FoodInputMode.library;
+
+  void _pick({
+    required String key,
+    required String name,
+    required int calories,
+    required int protein,
+    required int carbs,
+    required int fat,
+  }) {
     setState(() {
-      _selectedName = item.name;
-      _name.text = item.name;
-      _calories.text = item.calories.toString();
-      _protein.text = item.protein.toString();
-      _carbs.text = item.carbs.toString();
-      _fat.text = item.fat.toString();
+      _selectedKey = key;
+      _name.text = name;
+      _calories.text = '$calories';
+      _protein.text = '$protein';
+      _carbs.text = '$carbs';
+      _fat.text = '$fat';
     });
     // Clear a previous "pick a food" error once a food is chosen.
     if (_libraryPickKey.currentState?.hasError ?? false) {
       _libraryPickKey.currentState!.validate();
     }
   }
+
+  void _pickItem(FoodItem item) => _pick(
+    key: 'library:${item.name}',
+    name: item.name,
+    calories: item.calories,
+    protein: item.protein,
+    carbs: item.carbs,
+    fat: item.fat,
+  );
+
+  void _pickRecent(FoodEntry entry) => _pick(
+    key: 'recent:${entry.name}',
+    name: entry.name,
+    calories: entry.calories,
+    protein: entry.protein,
+    carbs: entry.carbs,
+    fat: entry.fat,
+  );
+
+  /// The portion applied on save: library picks can be scaled, manual
+  /// entries are logged as typed.
+  FoodPortion get _effectivePortion => _isLibrary ? _portion : FoodPortion.one;
+
+  int _read(TextEditingController field) =>
+      _effectivePortion.apply(int.tryParse(field.text.trim()) ?? 0);
 
   Future<void> _save() async {
     if (_saving) return;
@@ -81,12 +143,14 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
     if (!_formKey.currentState!.validate()) return;
     await _controller.addFood(
       name: _name.text.trim(),
-      calories: int.tryParse(_calories.text.trim()) ?? 0,
-      protein: int.tryParse(_protein.text.trim()) ?? 0,
-      carbs: int.tryParse(_carbs.text.trim()) ?? 0,
-      fat: int.tryParse(_fat.text.trim()) ?? 0,
+      calories: _read(_calories),
+      protein: _read(_protein),
+      carbs: _read(_carbs),
+      fat: _read(_fat),
       mealType: _meal,
     );
+    JustDi.get<HapticsService>().light();
+    unawaited(JustDi.get<SfxService>().play(Sfx.questDone));
     if (mounted) context.pop();
   }
 
@@ -97,64 +161,63 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       appBar: AppBar(title: Text(l10n.healthAddFood)),
       body: Form(
         key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.sm,
-            AppSpacing.lg,
-            96,
-          ),
+        child: Column(
           children: [
-            SegmentedButton<_FoodInputMode>(
-              segments: [
-                ButtonSegment(
-                  value: _FoodInputMode.library,
-                  label: Text(l10n.healthFoodFromLibrary),
-                  icon: const Icon(Icons.menu_book_rounded),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.sm,
+                  AppSpacing.lg,
+                  AppSpacing.xl,
                 ),
-                ButtonSegment(
-                  value: _FoodInputMode.manual,
-                  label: Text(l10n.healthFoodManual),
-                  icon: const Icon(Icons.edit_rounded),
-                ),
-              ],
-              selected: {_mode},
-              onSelectionChanged: (s) => setState(() => _mode = s.first),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            if (_mode == _FoodInputMode.library) ..._libraryInputs(),
-            if (_mode == _FoodInputMode.manual) ..._manualInputs(),
-            const SizedBox(height: AppSpacing.lg),
-            FieldLabel(l10n.healthMeal),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final m in MealType.values)
-                  ChoiceChip(
-                    label: Text(m.title),
-                    avatar: Icon(m.icon, size: 16),
-                    selected: _meal == m,
-                    onSelected: (_) => setState(() => _meal = m),
+                children: [
+                  SegmentedButton<_FoodInputMode>(
+                    segments: [
+                      ButtonSegment(
+                        value: _FoodInputMode.library,
+                        label: Text(l10n.healthFoodFromLibrary),
+                        icon: const Icon(Icons.menu_book_rounded),
+                      ),
+                      ButtonSegment(
+                        value: _FoodInputMode.manual,
+                        label: Text(l10n.healthFoodManual),
+                        icon: const Icon(Icons.edit_rounded),
+                      ),
+                    ],
+                    selected: {_mode},
+                    onSelectionChanged: (s) => setState(() => _mode = s.first),
                   ),
-              ],
+                  const SizedBox(height: AppSpacing.lg),
+                  if (_isLibrary) ..._libraryInputs(context),
+                  if (!_isLibrary) ..._manualInputs(context),
+                ],
+              ),
             ),
-            const SizedBox(height: AppSpacing.xl),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: Text(l10n.healthAddToLog),
-            ),
+            _bottomBar(context),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> _libraryInputs() {
+  List<Widget> _libraryInputs(BuildContext context) {
     final l10n = context.l10n;
-    final results = FoodLibrary.search(
-      _search.text,
-    ).where((f) => _region == null || f.region == _region).toList();
+    final t = context.tokens;
+    final language = Localizations.localeOf(context).languageCode;
+    final query = _search.text.trim().toLowerCase();
+    final results = FoodLibrary.browse(
+      query: query,
+      region: _region,
+      languageCode: language,
+    );
+    final recent = _region != null
+        ? const <FoodEntry>[]
+        : _recent.where((e) => e.name.toLowerCase().contains(query)).toList();
+    final summaryStyle = Theme.of(
+      context,
+    ).textTheme.bodySmall!.copyWith(color: t.text2);
+
     return [
       TextField(
         controller: _search,
@@ -164,104 +227,76 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
           prefixIcon: const Icon(Icons.search_rounded),
         ),
       ),
-      const SizedBox(height: AppSpacing.sm),
-      Wrap(
-        spacing: AppSpacing.sm,
+      const SizedBox(height: AppSpacing.md),
+      _ChipRow(
         children: [
-          ChoiceChip(
-            label: Text(l10n.healthRegionAll),
+          AppChoiceChip(
+            label: l10n.healthRegionAll,
             selected: _region == null,
-            onSelected: (_) => setState(() => _region = null),
+            onSelected: () => setState(() => _region = null),
           ),
-          for (final r in FoodRegion.values)
-            ChoiceChip(
-              label: Text(r.title),
+          for (final r in FoodLibrary.regionOrder(language))
+            AppChoiceChip(
+              label: r.title,
               selected: _region == r,
-              onSelected: (_) => setState(() => _region = r),
+              onSelected: () => setState(() => _region = r),
             ),
         ],
       ),
+      if (recent.isNotEmpty) ...[
+        const SizedBox(height: AppSpacing.lg),
+        HudLabel(l10n.healthRecentFoods, color: t.areaHealth),
+        const SizedBox(height: AppSpacing.sm),
+        TileList(
+          children: [
+            for (final entry in recent)
+              _FoodRow(
+                key: ValueKey('recent:${entry.name}'),
+                title: entry.name,
+                subtitle: Text(
+                  l10n.healthFoodEntrySummary(entry.calories, entry.protein),
+                  style: summaryStyle,
+                ),
+                selected: _selectedKey == 'recent:${entry.name}',
+                onTap: () => _pickRecent(entry),
+              ),
+          ],
+        ),
+      ],
+      const SizedBox(height: AppSpacing.lg),
+      HudLabel(l10n.healthFoodLibrary, color: t.areaHealth),
       const SizedBox(height: AppSpacing.sm),
       if (results.isEmpty)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-          child: Text(
-            l10n.healthFoodNoMatches,
-            style: const TextStyle(color: AppColors.textMuted),
-          ),
-        ),
-      for (final item in results)
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-          child: GlassCard(
-            onTap: () => _selectItem(item),
-            borderColor: _selectedName == item.name
-                ? AppColors.health.withValues(alpha: 0.6)
-                : null,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.name,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        l10n.healthFoodItemSummary(
-                          item.calories,
-                          item.protein,
-                          item.serving,
-                        ),
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
+        MutedHint(l10n.healthFoodNoMatches)
+      else
+        TileList(
+          children: [
+            for (final item in results)
+              _FoodRow(
+                key: ValueKey('library:${item.name}'),
+                title: item.name,
+                subtitle: Text(
+                  l10n.healthFoodItemSummary(
+                    item.calories,
+                    item.protein,
+                    item.serving,
                   ),
+                  style: summaryStyle,
                 ),
-                if (_selectedName == item.name)
-                  const Icon(
-                    Icons.check_circle_rounded,
-                    color: AppColors.health,
-                  ),
-              ],
-            ),
-          ),
+                selected: _selectedKey == 'library:${item.name}',
+                onTap: () => _pickItem(item),
+              ),
+          ],
         ),
-      // Visible validation message when nothing has been picked yet.
-      FormField<String>(
-        key: _libraryPickKey,
-        validator: (_) =>
-            _name.text.trim().isEmpty ? l10n.healthFoodPickRequired : null,
-        builder: (field) => field.hasError
-            ? Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: Text(
-                  field.errorText!,
-                  style: const TextStyle(color: AppColors.danger, fontSize: 12),
-                ),
-              )
-            : const SizedBox.shrink(),
-      ),
     ];
   }
 
-  List<Widget> _manualInputs() {
+  List<Widget> _manualInputs(BuildContext context) {
     final l10n = context.l10n;
     return [
       TextFormField(
         controller: _name,
+        textCapitalization: TextCapitalization.sentences,
         decoration: InputDecoration(
           labelText: l10n.healthFoodName,
           hintText: l10n.healthFoodNameHint,
@@ -305,10 +340,229 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       ),
     ];
   }
+
+  /// Meal, portion and the Add button. While the keyboard is up only the
+  /// button stays, so the list keeps room to scroll.
+  Widget _bottomBar(BuildContext context) {
+    final l10n = context.l10n;
+    final t = context.tokens;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final text = Theme.of(context).textTheme;
+
+    return HealthBottomBar(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!keyboardOpen) ...[
+            _ChipRow(
+              children: [
+                for (final m in MealType.values)
+                  AppChoiceChip(
+                    label: m.title,
+                    icon: m.icon,
+                    selected: _meal == m,
+                    onSelected: () => setState(() => _meal = m),
+                  ),
+              ],
+            ),
+            if (_isLibrary) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Row(
+                children: [
+                  Text(
+                    l10n.healthPortion,
+                    style: text.labelLarge!.copyWith(color: t.text2),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: _ChipRow(
+                      children: [
+                        for (final p in FoodPortion.values)
+                          AppChoiceChip(
+                            label: p.label,
+                            selected: _portion == p,
+                            onSelected: () => setState(() => _portion = p),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+            const SizedBox(height: AppSpacing.md),
+          ],
+          if (_isLibrary)
+            FormField<String>(
+              key: _libraryPickKey,
+              validator: (_) => _name.text.trim().isEmpty
+                  ? l10n.healthFoodPickRequired
+                  : null,
+              builder: (field) => _PickStatus(
+                error: field.errorText,
+                name: _selectedKey == null ? null : _name.text.trim(),
+                summary: _selectedKey == null
+                    ? null
+                    : l10n.healthFoodEntrySummary(
+                        _read(_calories),
+                        _read(_protein),
+                      ),
+              ),
+            ),
+          FilledButton(
+            onPressed: _saving ? null : _save,
+            child: Text(l10n.healthAddToLog),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Above the Add button: the "pick a food" error, or what will be logged
+/// (the picked food scaled to the portion) after a pixel tick.
+class _PickStatus extends StatelessWidget {
+  const _PickStatus({this.error, this.name, this.summary});
+
+  final String? error;
+  final String? name;
+  final String? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final small = Theme.of(context).textTheme.bodySmall!;
+    final Widget? content;
+    if (error != null) {
+      content = Text(error!, style: small.copyWith(color: t.danger));
+    } else if (name != null && summary != null) {
+      content = Row(
+        children: [
+          PixelIcon(PixelGlyph.tick, color: t.areaHealth, size: 16),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: name,
+                    style: TextStyle(
+                      color: t.text,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const TextSpan(text: '   '),
+                  TextSpan(text: summary),
+                ],
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: small.copyWith(color: t.text2),
+            ),
+          ),
+        ],
+      );
+    } else {
+      content = null;
+    }
+    if (content == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: content,
+    );
+  }
+}
+
+/// A horizontally scrolling row of chips.
+class _ChipRow extends StatelessWidget {
+  const _ChipRow({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) const SizedBox(width: AppSpacing.sm),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A pickable food in the recent or library list: a tile, lifted with a
+/// health-coloured edge and tick once picked.
+class _FoodRow extends StatelessWidget {
+  const _FoodRow({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String title;
+  final Widget subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: GameTile(
+        state: selected ? GameTileState.active : GameTileState.plain,
+        accent: t.areaHealth,
+        onTap: onTap,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: AppSpacing.sm,
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: t.text,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    subtitle,
+                  ],
+                ),
+              ),
+              if (selected) ...[
+                const SizedBox(width: AppSpacing.sm),
+                Icon(Icons.check_circle_rounded, color: t.areaHealth),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _NumberField extends StatelessWidget {
   const _NumberField({required this.controller, required this.label});
+
   final TextEditingController controller;
   final String label;
 

@@ -72,6 +72,11 @@ class CustomRepository implements SyncableRepository, XpSourceProvider {
   Future<void> deleteMilestone(String uid, String nowIso) =>
       _milestones.softDelete(_appDb.db, uid, nowIso);
 
+  /// Undoes [deleteMilestone]. Returns the days whose XP must be re-derived
+  /// (empty when there was nothing to restore).
+  Future<Set<LocalDate>> restoreMilestone(String uid, String nowIso) =>
+      _milestones.restoreXpDates(_appDb.db, uid, nowIso);
+
   /// Tombstones [quest] and all its milestones.
   Future<void> deleteQuest(Quest quest, String nowIso) async {
     final milestones = await milestonesFor([quest.uid]);
@@ -79,6 +84,35 @@ class CustomRepository implements SyncableRepository, XpSourceProvider {
       await _milestones.softDelete(_appDb.db, milestone.uid, nowIso);
     }
     await _quests.softDelete(_appDb.db, quest.uid, nowIso);
+  }
+
+  /// When the quest [uid] was deleted; `null` while it is live (or unknown).
+  Future<String?> questDeletedAt(String uid) async =>
+      (await _quests.byUid(_appDb.db, uid, includeDeleted: true))?.deletedAt;
+
+  /// Undoes [deleteQuest]: revives the quest and the milestones deleted with
+  /// it (milestones deleted earlier on their own stay deleted). Its level
+  /// events are restored separately (`LevelEventRepository.restoreForSubject`).
+  ///
+  /// Not to be confused with un-archiving, which is the quest's `archived`
+  /// field (see [updateQuest]). Returns the days whose XP must be re-derived.
+  Future<Set<LocalDate>> restoreQuest(String uid, String nowIso) async {
+    final quest = await _quests.byUid(_appDb.db, uid, includeDeleted: true);
+    final deletedAt = quest?.deletedAt;
+    if (deletedAt == null) return {};
+    final dates = <LocalDate>{};
+    for (final milestone in await _milestones.deleted(
+      _appDb.db,
+      where:
+          'quest_uid = ${sqlString(uid)} AND '
+          'deleted_at = ${sqlString(deletedAt)}',
+    )) {
+      dates.addAll(
+        await _milestones.restoreXpDates(_appDb.db, milestone.uid, nowIso),
+      );
+    }
+    dates.addAll(await _quests.restoreXpDates(_appDb.db, uid, nowIso));
+    return dates;
   }
 
   @override

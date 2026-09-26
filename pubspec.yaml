@@ -75,6 +75,10 @@ dependencies:
   google_sign_in: ^7.2.0
   firebase_app_check: ^0.3.2+10
   firebase_crashlytics: ^4.3.10
+  path_provider: ^2.1.5
+
+  # Game layer: celebrations, Pip's Grove and mini games
+  just_game_engine: ^1.6.1
 
 dev_dependencies:
   flutter_test:
@@ -116,7 +120,8 @@ flutter:
     - assets/data/finances/l10n/zh/
     - assets/legal/
     - assets/fonts/OFL-DMSans.txt
-    - assets/fonts/OFL-Newsreader.txt
+    - assets/fonts/OFL-SpaceGrotesk.txt
+    - assets/audio/
     - assets/data/health/
     - assets/data/habits/
     - assets/data/custom/
@@ -137,8 +142,11 @@ flutter:
           weight: 800
         - asset: assets/fonts/DMSans-900.ttf
           weight: 900
-    - family: Newsreader
+    - family: SpaceGrotesk
       fonts:
-        - asset: assets/fonts/Newsreader-400.ttf
-        - asset: assets/fonts/Newsreader-600.ttf
+        - asset: assets/fonts/SpaceGrotesk-500.ttf
+          weight: 500
+        - asset: assets/fonts/SpaceGrotesk-600.ttf
           weight: 600
+        - asset: assets/fonts/SpaceGrotesk-700.ttf
+          weight: 700

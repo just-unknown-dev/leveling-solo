@@ -25,6 +25,43 @@ abstract final class StorageKeys {
   static const String financeStartedOn = 'finance.onboarding.started_on';
   static const String financeExpenseTagFilter = 'finance.analytics.expense_tag';
 
+  // Companion, profile and onboarding.
+  static const String pipCompanion = 'pip.companion';
+  static const String pipName = 'pip.name';
+  static const String onboardingDone = 'onboarding.done';
+
+  /// What the user asked Pip to call them.
+  static const String profileName = 'profile.name';
+
+  /// Comma-separated `LifeCategory` names the user wants to focus on.
+  static const String focusAreas = 'profile.focus_areas';
+
+  /// The achievement title shown under the user's name.
+  static const String profileTitle = 'profile.title';
+
+  // Shop: equipped Pip accessories (one per slot) and hidden decorations.
+  static const String pipEquipNeck = 'pip.equip.neck';
+  static const String pipEquipBack = 'pip.equip.back';
+  static const String pipEquipHeld = 'pip.equip.held';
+
+  /// Comma-separated ids of owned grove decorations the user hid.
+  static const String groveHidden = 'grove.hidden';
+
+  // Device-only preferences (not synced: they depend on the device).
+  static const String themeMode = 'ui.theme_mode';
+  static const String soundOn = 'fx.sound';
+  static const String hapticsOn = 'fx.haptics';
+
+  // Device-only game state.
+  /// Last player level celebrated on this device, per account.
+  static String celebrateLevelSeen(String ownerUid) =>
+      'celebrate.level_seen.$ownerUid';
+  static const String bossSeen = 'boss.seen';
+  static const String hopBest = 'game.hop.best';
+
+  /// Device-only game state cleared on sign-out.
+  static const List<String> deviceGameState = [bossSeen, hopBest];
+
   /// Settings that follow the user across devices (profile document).
   static const List<String> syncedSettings = [
     dailyCalorieTarget,
@@ -37,6 +74,16 @@ abstract final class StorageKeys {
     financeBankBalance,
     financeStartLevel,
     financeStartedOn,
+    pipCompanion,
+    pipName,
+    onboardingDone,
+    profileName,
+    focusAreas,
+    profileTitle,
+    pipEquipNeck,
+    pipEquipBack,
+    pipEquipHeld,
+    groveHidden,
   ];
 
   /// Keys cleared when the database is upgraded to schema v2: v1 progress

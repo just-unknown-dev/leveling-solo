@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../app/theme/app_colors.dart';
+import '../../app/router/routes.dart';
 import '../../app/theme/app_spacing.dart';
+import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
 
 /// Shown for unknown routes and for links to records that no longer exist.
@@ -15,6 +16,7 @@ class NotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final t = context.tokens;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.sharedNotFoundTitle)),
       body: Center(
@@ -23,21 +25,19 @@ class NotFoundScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.explore_off_rounded,
-                size: 56,
-                color: AppColors.textMuted,
-              ),
+              Icon(Icons.explore_off_rounded, size: 56, color: t.muted),
               const SizedBox(height: AppSpacing.md),
               Text(
                 message ?? l10n.sharedPageNotFound,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textSecondary),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge!.copyWith(color: t.text2),
               ),
               const SizedBox(height: AppSpacing.lg),
               FilledButton(
-                onPressed: () => context.go('/dashboard'),
-                child: Text(l10n.sharedBackToDashboard),
+                onPressed: () => context.go(Routes.today),
+                child: Text(l10n.appBackToToday),
               ),
             ],
           ),

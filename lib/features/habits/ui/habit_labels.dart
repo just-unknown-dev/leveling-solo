@@ -42,3 +42,19 @@ String levelUpRequirement(HabitSchedule schedule, int periodsRequired) =>
         periodsRequired,
       ),
     };
+
+/// The current streak in the habit's unit: "12-day streak", "3-week streak".
+String streakLabel(HabitStats stats) => stats.unit == PeriodUnit.week
+    ? L10n.current.habitsStreakWeeks(stats.currentStreak)
+    : L10n.current.habitsStreakDays(stats.currentStreak);
+
+/// Progress towards the next level: "5/7 days", "2/4 weeks".
+String levelProgressLabel(HabitStats stats) => stats.unit == PeriodUnit.week
+    ? L10n.current.habitsLevelProgressWeeks(
+        stats.levelProgress,
+        stats.periodsRequired,
+      )
+    : L10n.current.habitsLevelProgressDays(
+        stats.levelProgress,
+        stats.periodsRequired,
+      );

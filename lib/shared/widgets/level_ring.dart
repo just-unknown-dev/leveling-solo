@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:leveling_core/leveling_core.dart' show LevelProgress;
 
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
 
 /// A circular XP progress ring showing the current profile level.
@@ -13,6 +13,8 @@ class LevelRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.tokens;
+    final styles = context.textStyles;
     return SizedBox(
       width: size,
       height: size,
@@ -24,11 +26,9 @@ class LevelRing extends StatelessWidget {
             height: size,
             child: CircularProgressIndicator(
               value: progress.fraction,
-              strokeWidth: 9,
-              backgroundColor: AppColors.surfaceHigh,
-              valueColor: const AlwaysStoppedAnimation<Color>(
-                AppColors.secondary,
-              ),
+              strokeWidth: size / 16,
+              backgroundColor: t.raised,
+              valueColor: AlwaysStoppedAnimation<Color>(t.mana),
               strokeCap: StrokeCap.round,
             ),
           ),
@@ -37,31 +37,20 @@ class LevelRing extends StatelessWidget {
             children: [
               Text(
                 context.l10n.sharedLevelRingLabel,
-                style: TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: size * 0.1,
-                  letterSpacing: 2,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: styles.hud.copyWith(fontSize: size * 0.09),
               ),
               Text(
                 '${progress.level}',
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: size * 0.32,
-                  fontWeight: FontWeight.w800,
-                  height: 1,
-                ),
+                style: styles.statLarge.copyWith(fontSize: size * 0.3),
               ),
               Text(
                 context.l10n.sharedXpProgress(
                   progress.xpIntoLevel,
                   progress.xpForNextLevel,
                 ),
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: size * 0.09,
-                  fontWeight: FontWeight.w600,
+                style: styles.stat.copyWith(
+                  fontSize: size * 0.085,
+                  color: t.muted,
                 ),
               ),
             ],

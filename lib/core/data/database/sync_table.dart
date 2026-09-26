@@ -5,7 +5,7 @@ import '../sync/syncable.dart';
 import 'sync_record.dart';
 
 /// Shared data access for a [SyncRecord] table: live-row queries, upsert by
-/// [SyncRecord.uid], soft deletes and the sync outbox.
+/// [SyncRecord.uid], soft deletes (and their undo) and the sync outbox.
 class SyncTable<T extends SyncRecord> {
   SyncTable(
     this._table, {
@@ -70,6 +70,14 @@ class SyncTable<T extends SyncRecord> {
 
   Future<T> insert(JustDatabase db, T record) => _table.insert(db, record);
 
+  /// Soft-deleted rows (tombstones), optionally filtered by [where].
+  Future<List<T>> deleted(JustDatabase db, {String? where}) => _table.findAll(
+    db,
+    where: where == null
+        ? 'deleted_at IS NOT NULL'
+        : '($where) AND deleted_at IS NOT NULL',
+  );
+
   /// Inserts [record], or overwrites the row with the same uid (reviving it
   /// if it was soft-deleted). Returns the stored row.
   Future<T> upsert(JustDatabase db, T record) async {
@@ -78,7 +86,7 @@ class SyncTable<T extends SyncRecord> {
     final merged =
         record.withMeta(
               id: existing.id,
-              updatedAt: record.updatedAt,
+              updatedAt: nextStamp(record.updatedAt, existing.updatedAt),
               deletedAt: record.deletedAt,
               clearDeleted: record.deletedAt == null,
             )
@@ -96,9 +104,75 @@ class SyncTable<T extends SyncRecord> {
     if (existing == null) return;
     await _table.update(
       db,
-      existing.withMeta(updatedAt: nowIso, deletedAt: nowIso) as T,
+      existing.withMeta(
+            updatedAt: nextStamp(nowIso, existing.updatedAt),
+            deletedAt: nowIso,
+          )
+          as T,
     );
   }
+
+  /// Reverses a soft delete (undo): clears `deleted_at`, stamps a newer
+  /// `updated_at` and queues the row for upload, so the revival syncs and
+  /// wins over the tombstone on other devices.
+  ///
+  /// With [deletedAt], only a row tombstoned at exactly that instant is
+  /// restored (e.g. children deleted together with their parent). Returns
+  /// whether a row was restored.
+  Future<bool> restore(
+    JustDatabase db,
+    String uid,
+    String nowIso, {
+    String? deletedAt,
+  }) async => await _revive(db, uid, nowIso, deletedAt: deletedAt) != null;
+
+  /// [restore], returning the days on which the revived row earns XP (empty
+  /// when nothing was restored or the table earns no XP).
+  Future<Set<LocalDate>> restoreXpDates(
+    JustDatabase db,
+    String uid,
+    String nowIso, {
+    String? deletedAt,
+  }) async {
+    final revived = await _revive(db, uid, nowIso, deletedAt: deletedAt);
+    final dates = _xpDates;
+    if (revived == null || dates == null) return {};
+    return dates(revived).toSet();
+  }
+
+  Future<T?> _revive(
+    JustDatabase db,
+    String uid,
+    String nowIso, {
+    String? deletedAt,
+  }) async {
+    final existing = await byUid(db, uid, includeDeleted: true);
+    if (existing == null || !existing.isDeleted) return null;
+    if (deletedAt != null && existing.deletedAt != deletedAt) return null;
+    final revived =
+        existing.withMeta(
+              updatedAt: nextStamp(nowIso, existing.updatedAt),
+              clearDeleted: true,
+            )
+            as T;
+    await _table.update(db, revived);
+    return revived;
+  }
+
+  /// The `updated_at` for a local write to a row last stamped [previous]:
+  /// [nowIso], or 1 ms after [previous] when the clock has not moved past it
+  /// (same millisecond, or a clock that went backwards).
+  ///
+  /// Every local write must be strictly newer than the version it replaces:
+  /// otherwise it loses last-writer-wins on other devices, and the
+  /// `markSynced` of an in-flight upload of the older version (matched on
+  /// `updated_at`) would clear its outbox flag.
+  static String nextStamp(String nowIso, String previous) =>
+      compareStamps(nowIso, previous) > 0
+      ? nowIso
+      : utcIsoMillis(
+          DateTime.parse(previous).add(const Duration(milliseconds: 1)),
+        );
 
   /// Merges a document downloaded from the cloud.
   ///

@@ -23,7 +23,7 @@ FIN_FILES = ["finances.json", "finance_levels.json", "finance_categories.json", 
 # JSON fields whose values are identifiers, not copy.
 FIN_KEEP = {"level", "key", "type", "category", "version", "note"}
 # Messages that may legitimately stay identical to English.
-SAME_OK = {"appTitle", "commonXp", "commonLevelShort", "commonGrams", "commonKcal"}
+SAME_OK = {"appTitle", "commonXp", "commonGrams", "commonKcal"}
 
 def placeholders(message, declared):
     return {

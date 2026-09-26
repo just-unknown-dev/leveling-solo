@@ -89,4 +89,71 @@ void main() {
     await h.habits.archiveHabit(habit);
     expect(h.notifications.scheduled, isEmpty);
   });
+
+  test('undoing today restores the previous XP total', () async {
+    final habit = await addHabit();
+    h.advanceDays(1);
+    await h.habits.completeToday(habit);
+    final before = h.totalXp;
+    h.advanceDays(1);
+
+    await h.habits.completeTodayByUid(habit.uid);
+    expect(h.totalXp, before + 10);
+    expect(h.habits.statsFor(habit).doneToday, isTrue);
+
+    await h.habits.undoCompleteToday(habit);
+    expect(h.totalXp, before);
+    expect(h.habits.statsFor(habit).doneToday, isFalse);
+    expect(h.habits.completionsFor(habit.uid), hasLength(1));
+    expect(h.habits.statsFor(habit).currentStreak, 1, reason: 'kept');
+
+    // Nothing to undo: a no-op. Completing again pays again.
+    await h.habits.undoCompleteToday(habit);
+    expect(h.totalXp, before);
+    await h.habits.completeToday(habit);
+    expect(h.totalXp, before + 10);
+    expect(h.habits.statsFor(habit).currentStreak, 2);
+  });
+
+  test('undo by uid ignores unknown habits', () async {
+    await h.habits.undoCompleteTodayByUid('missing');
+    await h.habits.completeTodayByUid('missing');
+    expect(h.totalXp, 0);
+  });
+
+  test('unarchive brings the habit back with its reminders', () async {
+    final habit = await addHabit(reminderMinutes: 7 * 60);
+    await h.habits.completeToday(habit);
+    await h.habits.archiveHabit(habit);
+    expect(h.habits.habitByUid(habit.uid), isNull);
+    expect(h.notifications.scheduled, isEmpty);
+    expect(h.totalXp, 10, reason: 'archiving keeps XP');
+
+    await h.habits.unarchive(habit.uid);
+    final back = h.habits.habitByUid(habit.uid)!;
+    expect(back.archived, isFalse);
+    expect(h.habits.statsFor(back).doneToday, isTrue);
+    expect(h.notifications.scheduled.keys, {habit.id! * 10});
+    expect(h.totalXp, 10);
+  });
+
+  test('rest days: off-schedule weekdays and met weekly targets', () async {
+    // The harness clock starts on Friday 25 September 2026.
+    expect(h.habits.today.weekday, DateTime.friday);
+    final daily = await addHabit();
+    final weekdays = await addHabit(schedule: WeekdaysSchedule({1, 3}));
+    final weekly = await addHabit(schedule: const TimesPerWeekSchedule(1));
+
+    expect(h.habits.isRestingToday(daily), isFalse);
+    expect(h.habits.isRestingToday(weekdays), isTrue);
+    expect(h.habits.isRestingToday(weekly), isFalse);
+
+    await h.habits.completeToday(weekly);
+    expect(h.habits.isRestingToday(weekly), isFalse, reason: 'done today');
+
+    h.advanceDays(1);
+    h.habits.refreshForToday();
+    expect(h.habits.isRestingToday(weekly), isTrue, reason: 'target met');
+    expect(h.habits.activeToday.map((x) => x.uid), [daily.uid]);
+  });
 }

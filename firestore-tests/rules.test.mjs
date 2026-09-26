@@ -186,6 +186,158 @@ describe('xp ledger', () => {
   });
 });
 
+describe('rewards', () => {
+  const session = (id, extra = {}) =>
+    record('alice', id, {
+      game: 'hop',
+      date: '2026-09-25',
+      slot: 2,
+      score: 1200,
+      motes: 12,
+      duration_s: 95,
+      ...extra,
+    });
+  const unlock = (id, extra = {}) =>
+    record('alice', id, {
+      kind: 'achievement',
+      ref: 'first_steps',
+      boss_id: null,
+      date: '2026-09-25',
+      motes: 25,
+      ...extra,
+    });
+  const purchase = (id, extra = {}) =>
+    record('alice', id, {
+      item_id: 'lantern',
+      price: 120,
+      date: '2026-09-25',
+      ...extra,
+    });
+  const put = (path, data) => setDoc(doc(db('alice'), path), data);
+
+  it('accepts well-formed game sessions, unlocks and purchases', async () => {
+    await assertSucceeds(
+      put('users/alice/game_sessions/play:2026-09-25:2', session('play:2026-09-25:2')),
+    );
+    await assertSucceeds(
+      put(
+        'users/alice/game_sessions/play:2026-09-25:3',
+        session('play:2026-09-25:3', { game: 'breathe', slot: 3 }),
+      ),
+    );
+    await assertSucceeds(
+      put('users/alice/unlocks/ach:first_steps', unlock('ach:first_steps')),
+    );
+    await assertSucceeds(
+      put(
+        'users/alice/unlocks/boss:2026-W39',
+        unlock('boss:2026-W39', { kind: 'boss', ref: '2026-W39', boss_id: 'sloth' }),
+      ),
+    );
+    await assertSucceeds(
+      put('users/alice/purchases/item:lantern', purchase('item:lantern')),
+    );
+  });
+
+  it('accepts tombstone updates', async () => {
+    const path = 'users/alice/purchases/item:lantern';
+    await assertSucceeds(put(path, purchase('item:lantern')));
+    await assertSucceeds(
+      put(
+        path,
+        purchase('item:lantern', {
+          updated_at: '2026-09-26T09:00:00.000Z',
+          deleted_at: '2026-09-26T09:00:00.000Z',
+        }),
+      ),
+    );
+  });
+
+  it('rejects out-of-range slots, motes, scores and durations', async () => {
+    await assertFails(
+      put(
+        'users/alice/game_sessions/play:2026-09-25:4',
+        session('play:2026-09-25:4', { slot: 4 }),
+      ),
+    );
+    await assertFails(
+      put(
+        'users/alice/game_sessions/play:2026-09-25:0',
+        session('play:2026-09-25:0', { slot: 0 }),
+      ),
+    );
+    await assertFails(
+      put('users/alice/game_sessions/play:2026-09-25:2', session('play:2026-09-25:2', { motes: 31 })),
+    );
+    await assertFails(
+      put(
+        'users/alice/game_sessions/play:2026-09-25:2',
+        session('play:2026-09-25:2', { score: 100001 }),
+      ),
+    );
+    await assertFails(
+      put(
+        'users/alice/game_sessions/play:2026-09-25:2',
+        session('play:2026-09-25:2', { duration_s: 3601 }),
+      ),
+    );
+    await assertFails(
+      put('users/alice/unlocks/ach:first_steps', unlock('ach:first_steps', { motes: 101 })),
+    );
+  });
+
+  it('rejects ids that do not match the record', async () => {
+    await assertFails(
+      put('users/alice/game_sessions/play:2026-09-25:1', session('play:2026-09-25:1')),
+    );
+    await assertFails(
+      put('users/alice/game_sessions/random', session('random')),
+    );
+    await assertFails(
+      put('users/alice/unlocks/boss:first_steps', unlock('boss:first_steps')),
+    );
+    await assertFails(
+      put('users/alice/purchases/item:other', purchase('item:other')),
+    );
+  });
+
+  it('rejects unknown games and unlock kinds', async () => {
+    await assertFails(
+      put(
+        'users/alice/game_sessions/play:2026-09-25:2',
+        session('play:2026-09-25:2', { game: 'slots' }),
+      ),
+    );
+    await assertFails(
+      put(
+        'users/alice/unlocks/ach:first_steps',
+        unlock('ach:first_steps', { kind: 'gift' }),
+      ),
+    );
+  });
+
+  it('rejects free or overpriced purchases', async () => {
+    await assertFails(
+      put('users/alice/purchases/item:lantern', purchase('item:lantern', { price: 0 })),
+    );
+    await assertFails(
+      put('users/alice/purchases/item:lantern', purchase('item:lantern', { price: 2001 })),
+    );
+  });
+
+  it('cannot write XP', async () => {
+    const entry = record('alice', 'game:play:2026-09-25:2', {
+      source: 'game_sessions/play:2026-09-25:2',
+      category: 'custom',
+      amount: 10,
+      date: '2026-09-25',
+      policy_version: 1,
+      authority: 'client',
+    });
+    await assertFails(put('users/alice/xp_ledger/game:play:2026-09-25:2', entry));
+  });
+});
+
 describe('profile', () => {
   it('allows the main profile document only', async () => {
     const alice = db('alice');

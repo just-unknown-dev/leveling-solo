@@ -19,7 +19,9 @@ The app stores what you choose to log:
 - Finances: transactions (amount, currency, category, date, note), budgets, savings goals, and the income and balance you give during finance onboarding.
 - Quests: quest names, milestones and levels.
 - Progress: XP entries and levels calculated from the above.
-- Settings: currency and preferences.
+- Play and rewards: mini-game results (which game, date, score), the motes they earn, achievements, and the cosmetic items you unlock for Pip and Pip's grove. Motes are an in-app reward: they cannot be bought, have no money value and never change your XP.
+- Companion and profile: Pip's name, the name you ask Pip to call you, your focus areas and chosen title.
+- Settings: currency and preferences. Theme, sound and haptics settings stay on the device.
 
 Health and finance entries are self-reported. The app does not connect to bank accounts, health services or fitness sensors.
 

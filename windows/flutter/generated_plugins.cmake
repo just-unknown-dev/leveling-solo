@@ -9,6 +9,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   firebase_core
   flutter_secure_storage_windows
   flutter_timezone
+  just_audio_engine
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

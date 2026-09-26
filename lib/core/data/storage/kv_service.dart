@@ -1,5 +1,7 @@
 import 'package:just_storage/just_storage.dart';
 
+import 'kv_location_io.dart'
+    if (dart.library.js_interop) 'kv_location_web.dart';
 import 'storage_keys.dart';
 
 /// Raw string key-value storage behind [KvService].
@@ -53,10 +55,17 @@ class MemoryKvBackend implements KvBackend {
 class KvService {
   KvService(this._backend);
 
+  /// Opens the app's own store (see `openKvStorage`).
   static Future<KvService> create() async =>
-      KvService(_JustStorageBackend(await JustStorage.standard()));
+      KvService(_JustStorageBackend(await openKvStorage()));
 
   final KvBackend _backend;
+
+  /// The underlying store, for the debug storage console.
+  JustStandardStorage? get storage => switch (_backend) {
+    _JustStorageBackend(:final _storage) => _storage,
+    _ => null,
+  };
 
   static const String _dirtyKey = 'sync.settings.dirty';
   static String _stampKey(String key) => '$key#t';
