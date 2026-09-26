@@ -1,20 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:just_database/just_database.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:just_storage/ui.dart';
+import 'package:leveling_core/leveling_core.dart' show LevelProgress;
 
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../core/data/database/app_database.dart';
 import '../../core/env/app_env.dart';
-import '../../core/firebase/firebase_bootstrap.dart';
-import '../../core/leveling/level_thresholds.dart';
 import '../../core/leveling/life_category.dart';
 import '../../core/leveling/xp_engine.dart';
+import '../../l10n/l10n.dart';
 import '../../shared/widgets/glass_card.dart';
 import '../../shared/widgets/level_ring.dart';
+import '../../shared/widgets/rank_badge.dart';
 import '../auth/auth_controller.dart';
 
 /// Profile screen: shows level, per-category XP and account state.
@@ -27,14 +29,13 @@ class ProfileScreen extends StatelessWidget {
     final auth = JustDi.get<AuthController>();
     final appDb = JustDi.get<AppDatabase>();
 
-    // Admin tools are gated behind debug mode or specific non-prod environments
-    final showAdminTools =
-        kDebugMode ||
-        AppEnv.appEnv == AppEnv.profileDev ||
-        AppEnv.appEnv == AppEnv.profileUat;
+    // Admin tools never ship in release builds; elsewhere they need debug mode
+    // or a non-prod environment.
+    final showAdminTools = !kReleaseMode && (kDebugMode || !AppEnv.isProd);
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: Text(l10n.profileTitle)),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
@@ -53,18 +54,20 @@ class ProfileScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            user?.label ?? 'Hero',
+                            user?.label ?? l10n.profileDefaultName,
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(fontWeight: FontWeight.w800),
                           ),
                           Text(
                             user?.isAnonymous == false
                                 ? (user?.email ?? '')
-                                : 'Anonymous session',
+                                : l10n.profileGuest,
                             style: const TextStyle(
                               color: AppColors.textSecondary,
                             ),
                           ),
+                          const SizedBox(height: AppSpacing.sm),
+                          RankBadge(level: progress.level, showNext: true),
                         ],
                       ),
                     ),
@@ -75,7 +78,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
-            'XP by category',
+            l10n.profileXpByCategory,
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -95,7 +98,7 @@ class ProfileScreen extends StatelessWidget {
                           const SizedBox(width: AppSpacing.md),
                           Expanded(child: Text(category.title)),
                           Text(
-                            '${xp.xpForCategory(category)} XP',
+                            l10n.commonXp(xp.xpForCategory(category)),
                             style: TextStyle(
                               color: category.color,
                               fontWeight: FontWeight.w700,
@@ -109,15 +112,20 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          if (!FirebaseBootstrap.isReady)
-            const GlassCard(
-              child: Text(
-                'Cloud sync is unavailable right now — your progress is saved '
-                'locally and will back up automatically once a connection to '
-                'Firebase is available.',
-                style: TextStyle(color: AppColors.textSecondary),
-              ),
-            ),
+          _LinkTile(
+            icon: Icons.manage_accounts_rounded,
+            title: l10n.accountTitle,
+            subtitle: auth.hasAccount
+                ? l10n.profileAccountSubtitleSignedIn
+                : l10n.profileAccountSubtitleGuest,
+            onTap: () => context.push('/account'),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          _LinkTile(
+            icon: Icons.privacy_tip_outlined,
+            title: l10n.privacyTitle,
+            onTap: () => context.push('/privacy'),
+          ),
           const SizedBox(height: AppSpacing.lg),
           if (showAdminTools)
             Column(
@@ -173,6 +181,53 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ],
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LinkTile extends StatelessWidget {
+  const _LinkTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.subtitle,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.primary),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                if (subtitle != null)
+                  Text(
+                    subtitle!,
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
         ],
       ),
     );

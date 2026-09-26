@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:leveling_core/leveling_core.dart' show LevelProgress;
 
 import '../../app/theme/app_colors.dart';
-import '../../core/leveling/level_thresholds.dart';
+import '../../l10n/l10n.dart';
 
 /// A circular XP progress ring showing the current profile level.
 class LevelRing extends StatelessWidget {
@@ -35,7 +36,7 @@ class LevelRing extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'LVL',
+                context.l10n.sharedLevelRingLabel,
                 style: TextStyle(
                   color: AppColors.textMuted,
                   fontSize: size * 0.1,
@@ -53,7 +54,10 @@ class LevelRing extends StatelessWidget {
                 ),
               ),
               Text(
-                '${progress.xpIntoLevel}/${progress.xpForNextLevel} XP',
+                context.l10n.sharedXpProgress(
+                  progress.xpIntoLevel,
+                  progress.xpForNextLevel,
+                ),
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: size * 0.09,

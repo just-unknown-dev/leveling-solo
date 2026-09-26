@@ -1,0 +1,153 @@
+{
+  "categories": [
+    {
+      "key": "salary",
+      "type": "income",
+      "subcategories": [
+        "基本給",
+        "ボーナス",
+        "残業代",
+        "手当"
+      ]
+    },
+    {
+      "key": "gift",
+      "type": "income",
+      "subcategories": [
+        "家族からの送金",
+        "もらったギフト",
+        "キャッシュバック",
+        "返金"
+      ]
+    },
+    {
+      "key": "business",
+      "type": "income",
+      "subcategories": [
+        "クライアント請求",
+        "商品売上",
+        "コンサルティング",
+        "アフィリエイト"
+      ]
+    },
+    {
+      "key": "investment",
+      "type": "income",
+      "subcategories": [
+        "配当金",
+        "利息",
+        "売却益",
+        "家賃収入"
+      ]
+    },
+    {
+      "key": "food",
+      "type": "expense",
+      "subcategories": [
+        "食料品",
+        "外食",
+        "コーヒー",
+        "おやつ",
+        "フードデリバリー"
+      ]
+    },
+    {
+      "key": "housing",
+      "type": "expense",
+      "subcategories": [
+        "家賃",
+        "住宅ローン",
+        "メンテナンス",
+        "日用品",
+        "セキュリティ"
+      ]
+    },
+    {
+      "key": "transport",
+      "type": "expense",
+      "subcategories": [
+        "ガソリン",
+        "公共交通機関",
+        "配車サービス",
+        "駐車場",
+        "車両整備"
+      ]
+    },
+    {
+      "key": "bills",
+      "type": "expense",
+      "subcategories": [
+        "水道光熱費",
+        "インターネット",
+        "携帯電話",
+        "保険",
+        "サブスクリプション"
+      ]
+    },
+    {
+      "key": "other",
+      "type": "expense",
+      "subcategories": [
+        "雑費",
+        "手数料",
+        "単発の支出",
+        "修正",
+        "予定外の支出"
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "expense",
+      "subcategories": [
+        "緊急予備資金",
+        "目的別貯金",
+        "投資への振替",
+        "老後資金"
+      ]
+    },
+    {
+      "key": "healthCare",
+      "type": "expense",
+      "subcategories": [
+        "薬局",
+        "診察",
+        "検査",
+        "セラピー",
+        "ウェルネス"
+      ]
+    },
+    {
+      "key": "education",
+      "type": "expense",
+      "subcategories": [
+        "書籍",
+        "受講料",
+        "資格取得",
+        "ワークショップ",
+        "コーチング"
+      ]
+    },
+    {
+      "key": "entertainment",
+      "type": "expense",
+      "subcategories": [
+        "配信サービス",
+        "映画",
+        "イベント",
+        "ゲーム",
+        "旅行・レジャー"
+      ]
+    },
+    {
+      "key": "shopping",
+      "type": "expense",
+      "subcategories": [
+        "衣類",
+        "家電",
+        "インテリア",
+        "パーソナルケア",
+        "ガジェット"
+      ]
+    }
+  ]
+}

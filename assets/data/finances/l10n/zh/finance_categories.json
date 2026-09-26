@@ -1,0 +1,153 @@
+{
+  "categories": [
+    {
+      "key": "salary",
+      "type": "income",
+      "subcategories": [
+        "基本工资",
+        "奖金",
+        "加班费",
+        "津贴"
+      ]
+    },
+    {
+      "key": "gift",
+      "type": "income",
+      "subcategories": [
+        "家人转账",
+        "收到礼金",
+        "返现",
+        "退款"
+      ]
+    },
+    {
+      "key": "business",
+      "type": "income",
+      "subcategories": [
+        "客户账款",
+        "产品销售",
+        "咨询",
+        "推广佣金"
+      ]
+    },
+    {
+      "key": "investment",
+      "type": "income",
+      "subcategories": [
+        "股息",
+        "利息",
+        "资本利得",
+        "租金收入"
+      ]
+    },
+    {
+      "key": "food",
+      "type": "expense",
+      "subcategories": [
+        "买菜",
+        "外出就餐",
+        "咖啡",
+        "零食",
+        "外卖"
+      ]
+    },
+    {
+      "key": "housing",
+      "type": "expense",
+      "subcategories": [
+        "房租",
+        "房贷",
+        "维修保养",
+        "家居用品",
+        "安保"
+      ]
+    },
+    {
+      "key": "transport",
+      "type": "expense",
+      "subcategories": [
+        "加油",
+        "公共交通",
+        "网约车",
+        "停车",
+        "车辆保养"
+      ]
+    },
+    {
+      "key": "bills",
+      "type": "expense",
+      "subcategories": [
+        "水电燃气",
+        "网费",
+        "话费",
+        "保险",
+        "订阅服务"
+      ]
+    },
+    {
+      "key": "other",
+      "type": "expense",
+      "subcategories": [
+        "杂项",
+        "手续费",
+        "一次性支出",
+        "账目更正",
+        "计划外支出"
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "expense",
+      "subcategories": [
+        "应急金",
+        "目标储蓄",
+        "转入投资",
+        "养老"
+      ]
+    },
+    {
+      "key": "healthCare",
+      "type": "expense",
+      "subcategories": [
+        "药房",
+        "问诊",
+        "检查化验",
+        "治疗",
+        "保健"
+      ]
+    },
+    {
+      "key": "education",
+      "type": "expense",
+      "subcategories": [
+        "书籍",
+        "课程费用",
+        "资格认证",
+        "工作坊",
+        "辅导"
+      ]
+    },
+    {
+      "key": "entertainment",
+      "type": "expense",
+      "subcategories": [
+        "流媒体",
+        "电影",
+        "活动",
+        "游戏",
+        "旅行休闲"
+      ]
+    },
+    {
+      "key": "shopping",
+      "type": "expense",
+      "subcategories": [
+        "服饰",
+        "电子产品",
+        "家居装饰",
+        "个人护理",
+        "数码配件"
+      ]
+    }
+  ]
+}

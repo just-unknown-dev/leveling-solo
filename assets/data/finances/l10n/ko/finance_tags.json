@@ -1,0 +1,209 @@
+{
+  "tags": [
+    {
+      "tag": "월급날",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "급여 입금",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "보너스",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "비용 환급",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "선물",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "고객 입금",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "부업",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "배당",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "이자",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "장보기",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "밀프렙",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "외식",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "커피",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "월세",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "주담대",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "관리비",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "주유",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "대중교통",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "택시",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "전기 요금",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "인터넷",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "보험",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "구독",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "비상금",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "적립식 투자",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "노후 자금",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "약국",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "병원",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "검사",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "강의",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "자격증",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "도서",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "스트리밍",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "영화",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "행사",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "의류",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "전자제품",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "가젯",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "수수료",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "예상 외 지출",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "조정",
+      "type": "expense",
+      "category": "other"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "note": "Copy only. Targets, caps, unlocks and level-up criteria live in FinancePolicy (packages/leveling_core).",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Das Fundament",
+      "stage": "Überleben & Stabilität",
+      "focus": "Finanzielle Verluste stoppen, riskante Verbindlichkeiten abbauen und eine Grundliquidität aufbauen.",
+      "objective": "100 % der Ausgaben erfassen, keine neuen Hochzinsschulden aufnehmen und einen Notgroschen getrennt halten.",
+      "tips": [
+        "Erfasse 30 Tage lang jede Ausgabe als Ausgangsbasis.",
+        "Pausiere jede nicht notwendige Kreditnutzung.",
+        "Bau eine Notfallreserve für einen Monat Grundbedarf auf.",
+        "Tilge Schulden konsequent nach der Lawinen- oder Schneeballmethode."
+      ],
+      "credit_control": {
+        "status": "Restriktiv / Defensiv",
+        "actions": [
+          "Friere nicht notwendige Kreditnutzung ein.",
+          "Tilge zuerst die Schulden mit den höchsten Zinsen.",
+          "Verhandle Zinsen, wo möglich."
+        ]
+      },
+      "debit_control": {
+        "status": "Konsequentes Kürzen",
+        "actions": [
+          "Kündige ungenutzte Abos.",
+          "Setz feste Limits für freie Ausgaben.",
+          "Notiere Käufe manuell, bevor du sie tätigst."
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "title": "Das Gerüst",
+      "stage": "Automatisierung & Optimierung",
+      "focus": "Den Sparkreislauf automatisieren und Fixkosten optimieren.",
+      "objective": "„Zahl dich zuerst selbst“ automatisieren und einen belastbaren Liquiditätspuffer aufbauen.",
+      "tips": [
+        "Automatisiere Überweisungen am Zahltag.",
+        "Nimm den vollen Arbeitgeberzuschuss zur Altersvorsorge mit.",
+        "Verhandle Fixkosten jährlich neu.",
+        "Halte die Kreditauslastung unter 30 %."
+      ],
+      "credit_control": {
+        "status": "Überwachte Optimierung",
+        "actions": [
+          "Begleiche Abrechnungen automatisch in voller Höhe.",
+          "Prüfe die Auslastung monatlich.",
+          "Vermeide unnötige Händlerkredite."
+        ]
+      },
+      "debit_control": {
+        "status": "Systematische Automatisierung",
+        "actions": [
+          "Automatisiere feste Verpflichtungen.",
+          "Nutze ein separates Konto für freie Ausgaben.",
+          "Prüfe jährlich alle Anbieter auf Sparpotenzial."
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "title": "Der Motor",
+      "stage": "Investieren & Wachstum",
+      "focus": "Weg vom Horten von Bargeld, hin zu wachsendem Vermögen mit Zinseszins und wertorientierten Ausgaben.",
+      "objective": "Regelmäßig in breit gestreute, kostengünstige Anlagen investieren und Steuervorteile optimal nutzen.",
+      "tips": [
+        "Setz vorrangig auf breit gestreute Indexfonds.",
+        "Schöpf steuerbegünstigte Konten aus, bevor du steuerpflichtig anlegst.",
+        "Streich Ausgaben mit wenig Wert und finanziere solche mit hohem Nutzen.",
+        "Leg Überschüsse vom Girokonto monatlich an."
+      ],
+      "credit_control": {
+        "status": "Strategischer Hebel",
+        "actions": [
+          "Nutze Kredit nur für Timing und Prämien.",
+          "Halte Konsumschulden bei null.",
+          "Prüfe deine Bonitätsauskunft vierteljährlich."
+        ]
+      },
+      "debit_control": {
+        "status": "Wertorientierte Arbitrage",
+        "actions": [
+          "Gib mehr für Gesundheit, Bildung und Produktivität aus.",
+          "Begrenze Lifestyle-Inflation bewusst.",
+          "Automatisiere das Anlegen nach dem Begleichen der Rechnungen."
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "title": "Der Horizont",
+      "stage": "Fortgeschrittenes Vermögen & Freiheit",
+      "focus": "Passiven Cashflow ausbauen und dir Zeit zurückkaufen — durch Hebel und Systeme.",
+      "objective": "Kapital asymmetrisch einsetzen und die Abhängigkeit von aktiver Arbeit verringern.",
+      "tips": [
+        "Nutze aktives Einkommen, um skalierbare Vermögenswerte zu kaufen.",
+        "Lagere wiederkehrende Aufgaben mit geringem Wert aus.",
+        "Nutze Geschäftskreditlinien strategisch.",
+        "Trenne privates Vermögen vom unternehmerischen Risiko."
+      ],
+      "credit_control": {
+        "status": "Besicherter Hebel",
+        "actions": [
+          "Prüfe besicherte Kredite, deren Zins unter dem erwarteten Vermögenswachstum liegt.",
+          "Nutze Geschäftskredite für das Timing von Projekten.",
+          "Schütze die Grenzen deiner privaten Bilanz."
+        ]
+      },
+      "debit_control": {
+        "status": "Operative Skalierung",
+        "actions": [
+          "Verlagere Ausgaben auf operative Multiplikatoren.",
+          "Führe strenge Freigaben für große Investitionen ein.",
+          "Leite geeignete Ausgaben über optimierte Geschäftskonten."
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "title": "Die Architektur",
+      "stage": "Vermächtnis, Autonomie & Unternehmen",
+      "focus": "Eine dauerhafte Unternehmensstruktur und generationenübergreifende Kapitalsysteme aufbauen.",
+      "objective": "Über Unternehmensstrukturen, globale Diversifikation und Nachlassinstrumente agieren.",
+      "tips": [
+        "Nutze Holdingstrukturen und Governance auf Gesellschaftsebene.",
+        "Diversifiziere nach Regionen und Währungen.",
+        "Binde Stiftungs- und Nachlassplanung ein.",
+        "Investiere in strategische Philanthropie und langfristige Anlageformen."
+      ],
+      "credit_control": {
+        "status": "Institutioneller & unternehmerischer Hebel",
+        "actions": [
+          "Nutze Kreditlinien auf institutionellem Niveau, wo sinnvoll.",
+          "Stimme die Kreditstruktur über alle Gesellschaften hinweg ab.",
+          "Trenne private Kredite vollständig von der Unternehmenshaftung."
+        ]
+      },
+      "debit_control": {
+        "status": "Kapitalsteuerung",
+        "actions": [
+          "Steuere Allokationen über Governance und Investitionsplanung (CapEx).",
+          "Finanziere Rechts-, Steuer- und Stiftungsberatung.",
+          "Setz strukturiertes philanthropisches Kapital gezielt ein."
+        ]
+      }
+    }
+  ]
+}

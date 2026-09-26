@@ -2,43 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
-import '../data/habit.dart';
+import '../../../l10n/l10n.dart';
 import '../state/habits_controller.dart';
 import 'widgets/habit_card.dart';
 
 /// Lists all active habits with today's check-off and the daily progress bar.
-class HabitsScreen extends StatefulWidget {
+class HabitsScreen extends StatelessWidget {
   const HabitsScreen({super.key});
 
   @override
-  State<HabitsScreen> createState() => _HabitsScreenState();
-}
-
-class _HabitsScreenState extends State<HabitsScreen> {
-  late final HabitsController _controller = JustDi.get<HabitsController>();
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.load();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final controller = JustDi.get<HabitsController>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Habits')),
+      appBar: AppBar(title: Text(context.l10n.habitsScreenTitle)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/habits/new'),
         backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New habit'),
+        label: Text(context.l10n.habitsNewHabitButton),
       ),
-      body: SignalBuilder<List<Habit>>(
-        signal: _controller.habits,
-        builder: (context, habits, _) {
+      // Stats are recomputed whenever habits or completions change.
+      body: SignalBuilder<Map<String, HabitStats>>(
+        signal: controller.stats,
+        builder: (context, stats, _) {
+          final habits = controller.habits.value;
           if (habits.isEmpty) {
             return const _EmptyState();
           }
@@ -50,16 +41,16 @@ class _HabitsScreenState extends State<HabitsScreen> {
               96,
             ),
             children: [
-              _ProgressHeader(controller: _controller),
+              _ProgressHeader(controller: controller),
               const SizedBox(height: AppSpacing.lg),
               for (final habit in habits)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.md),
                   child: HabitCard(
                     habit: habit,
-                    onComplete: () => _controller.completeToday(habit),
-                    onTap: () => context.push('/habits/${habit.id}'),
-                    nudge: _controller.needsNeverMissTwiceNudge(habit),
+                    stats: controller.statsFor(habit),
+                    onComplete: () => controller.completeToday(habit),
+                    onTap: () => context.push('/habits/${habit.uid}'),
                   ),
                 ),
             ],
@@ -83,7 +74,7 @@ class _ProgressHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Today's momentum",
+          context.l10n.habitsTodaysMomentum,
           style: Theme.of(
             context,
           ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -102,7 +93,7 @@ class _ProgressHeader extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          '$done of $total habits completed',
+          context.l10n.habitsDueTodayProgress(done, total),
           style: const TextStyle(color: AppColors.textSecondary),
         ),
       ],
@@ -128,17 +119,17 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Start with one too-easy-to-fail habit',
+              context.l10n.habitsEmptyTitle,
               textAlign: TextAlign.center,
               style: Theme.of(
                 context,
               ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text(
-              'Scale it to under 2 minutes. Consistency beats intensity.',
+            Text(
+              context.l10n.habitsEmptyBody,
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary),
+              style: const TextStyle(color: AppColors.textSecondary),
             ),
           ],
         ),

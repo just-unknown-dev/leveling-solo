@@ -1,28 +1,37 @@
 import 'package:flutter/material.dart';
 
+import 'package:leveling_core/leveling_core.dart';
+
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../data/habit.dart';
+import '../habit_labels.dart';
 
-/// A single habit row: name, level, streak and a today check-off button.
+/// A single habit row: name, level, schedule, streak and today's check-off.
 class HabitCard extends StatelessWidget {
   const HabitCard({
     super.key,
     required this.habit,
+    required this.stats,
     required this.onComplete,
     required this.onTap,
-    this.nudge = false,
   });
 
   final Habit habit;
+  final HabitStats stats;
   final VoidCallback onComplete;
   final VoidCallback onTap;
-  final bool nudge;
 
   @override
   Widget build(BuildContext context) {
-    final done = habit.isCompletedToday;
+    final l10n = context.l10n;
+    final done = stats.doneToday;
+    final nudge = stats.shouldNudge || stats.shouldSuggestDropLevel;
+    final streak = stats.unit == PeriodUnit.week
+        ? l10n.habitsStreakWeeks(stats.currentStreak)
+        : l10n.habitsStreakDays(stats.currentStreak);
     return GlassCard(
       onTap: onTap,
       borderColor: done
@@ -59,7 +68,11 @@ class HabitCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Lv${habit.level} · ${habit.levelInfo.title}',
+                      l10n.habitsCardSubtitle(
+                        habit.level,
+                        habit.levelInfo.title,
+                        scheduleLabel(habit.schedule),
+                      ),
                       style: TextStyle(
                         color: habit.category.color,
                         fontSize: 12,
@@ -82,7 +95,9 @@ class HabitCard extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                '${habit.currentStreak} day streak',
+                stats.isScheduledToday
+                    ? streak
+                    : l10n.habitsStreakRestDay(streak),
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w600,
@@ -90,9 +105,9 @@ class HabitCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              if (habit.canLevelUp)
+              if (stats.canLevelUp)
                 _Badge(
-                  label: 'Ready to level up',
+                  label: l10n.habitsReadyToLevelUp,
                   color: AppColors.secondary,
                   icon: Icons.arrow_upward_rounded,
                 ),
@@ -106,18 +121,23 @@ class HabitCard extends StatelessWidget {
                 color: AppColors.danger.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.warning_amber_rounded,
                     color: AppColors.danger,
                     size: 18,
                   ),
-                  SizedBox(width: AppSpacing.sm),
+                  const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      "Never miss twice — drop a level if needed, just don't skip.",
-                      style: TextStyle(color: AppColors.danger, fontSize: 12),
+                      stats.shouldSuggestDropLevel
+                          ? l10n.habitsNudgeMissedTwice
+                          : l10n.habitsNudgeMissedOnce,
+                      style: const TextStyle(
+                        color: AppColors.danger,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ],

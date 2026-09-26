@@ -1,0 +1,153 @@
+{
+  "categories": [
+    {
+      "key": "salary",
+      "type": "income",
+      "subcategories": [
+        "기본급",
+        "상여금",
+        "초과근무",
+        "수당"
+      ]
+    },
+    {
+      "key": "gift",
+      "type": "income",
+      "subcategories": [
+        "가족 송금",
+        "받은 선물",
+        "캐시백",
+        "환불"
+      ]
+    },
+    {
+      "key": "business",
+      "type": "income",
+      "subcategories": [
+        "고객 청구",
+        "제품 판매",
+        "컨설팅",
+        "제휴 수익"
+      ]
+    },
+    {
+      "key": "investment",
+      "type": "income",
+      "subcategories": [
+        "배당금",
+        "이자",
+        "양도 차익",
+        "임대 수입"
+      ]
+    },
+    {
+      "key": "food",
+      "type": "expense",
+      "subcategories": [
+        "장보기",
+        "외식",
+        "커피",
+        "간식",
+        "배달 음식"
+      ]
+    },
+    {
+      "key": "housing",
+      "type": "expense",
+      "subcategories": [
+        "월세",
+        "주택담보대출",
+        "유지 보수",
+        "생활용품",
+        "보안"
+      ]
+    },
+    {
+      "key": "transport",
+      "type": "expense",
+      "subcategories": [
+        "주유",
+        "대중교통",
+        "승차 공유",
+        "주차",
+        "차량 정비"
+      ]
+    },
+    {
+      "key": "bills",
+      "type": "expense",
+      "subcategories": [
+        "전기·수도·가스",
+        "인터넷",
+        "휴대폰",
+        "보험",
+        "구독"
+      ]
+    },
+    {
+      "key": "other",
+      "type": "expense",
+      "subcategories": [
+        "잡비",
+        "수수료",
+        "일회성",
+        "조정",
+        "예상 외 지출"
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "expense",
+      "subcategories": [
+        "비상금",
+        "목표 저축",
+        "투자 이체",
+        "노후 자금"
+      ]
+    },
+    {
+      "key": "healthCare",
+      "type": "expense",
+      "subcategories": [
+        "약국",
+        "진료",
+        "검사",
+        "치료",
+        "웰니스"
+      ]
+    },
+    {
+      "key": "education",
+      "type": "expense",
+      "subcategories": [
+        "도서",
+        "수강료",
+        "자격증",
+        "워크숍",
+        "코칭"
+      ]
+    },
+    {
+      "key": "entertainment",
+      "type": "expense",
+      "subcategories": [
+        "스트리밍",
+        "영화",
+        "공연·행사",
+        "게임",
+        "여행·레저"
+      ]
+    },
+    {
+      "key": "shopping",
+      "type": "expense",
+      "subcategories": [
+        "의류",
+        "전자제품",
+        "인테리어 소품",
+        "개인 관리",
+        "가젯"
+      ]
+    }
+  ]
+}

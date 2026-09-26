@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('run', 'apk')]
+  [ValidateSet('run', 'apk', 'appbundle', 'web')]
   [string]$Action = 'run',
 
   [string]$AppEnv,
@@ -52,40 +52,43 @@ $AppEnv = Resolve-AppEnv -InputEnv $AppEnv
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
 
-try {
-  if ($PubGet) {
-    Write-Host 'Running: flutter pub get'
-    if (-not $PrintOnly) {
-      & flutter pub get
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    }
-  }
+# Prefer the fvm-pinned SDK when present.
+$flutter = Join-Path $repoRoot '.fvm/flutter_sdk/bin/flutter.bat'
+if (-not (Test-Path $flutter)) { $flutter = 'flutter' }
 
-  $defineArg = "--dart-define=APP_ENV=$AppEnv"
+function Invoke-Flutter {
+  param([string[]]$FlutterArgs)
+  Write-Host ("Running: flutter " + ($FlutterArgs -join ' '))
+  if (-not $PrintOnly) {
+    & $flutter @FlutterArgs
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  }
+}
+
+try {
+  if ($PubGet) { Invoke-Flutter @('pub', 'get') }
+
+  $envName = $AppEnv.ToLowerInvariant()
+  $defineArg = "--dart-define-from-file=env/$envName.json"
 
   if ($Action -eq 'run') {
-    $args = @('run', $defineArg)
-    if ($Mode -eq 'profile') { $args += '--profile' }
-    if ($Mode -eq 'release') { $args += '--release' }
-
-    Write-Host ("Running: flutter " + ($args -join ' '))
-    if (-not $PrintOnly) {
-      & flutter @args
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    }
+    $flutterArgs = @('run', $defineArg)
+    if ($Mode -eq 'profile') { $flutterArgs += '--profile' }
+    if ($Mode -eq 'release') { $flutterArgs += '--release' }
+    Invoke-Flutter $flutterArgs
   }
+  else {
+    $flutterArgs = @('build', $Action, $defineArg)
+    if ($Action -ne 'web') { $flutterArgs += "--$Mode" }
+    elseif ($Mode -ne 'release') { $flutterArgs += "--$Mode" }
 
-  if ($Action -eq 'apk') {
-    $args = @('build', 'apk', $defineArg)
-    if ($Mode -eq 'debug') { $args += '--debug' }
-    if ($Mode -eq 'profile') { $args += '--profile' }
-    if ($Mode -eq 'release') { $args += '--release' }
-
-    Write-Host ("Running: flutter " + ($args -join ' '))
-    if (-not $PrintOnly) {
-      & flutter @args
-      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    # Release Android builds are obfuscated; the symbols stay on disk so
+    # Crashlytics stack traces can be decoded (see docs/release-checklist.md).
+    if ($Mode -eq 'release' -and $Action -ne 'web') {
+      $flutterArgs += '--obfuscate'
+      $flutterArgs += "--split-debug-info=build/symbols/$envName"
     }
+    Invoke-Flutter $flutterArgs
   }
 }
 finally {

@@ -1,0 +1,6 @@
+{
+  "APP_ENV": "PROD",
+  "FIREBASE_ENABLED": true,
+  "GOOGLE_SERVER_CLIENT_ID": "",
+  "RECAPTCHA_SITE_KEY": ""
+}

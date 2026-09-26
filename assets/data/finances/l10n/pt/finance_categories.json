@@ -1,0 +1,153 @@
+{
+  "categories": [
+    {
+      "key": "salary",
+      "type": "income",
+      "subcategories": [
+        "Salário base",
+        "Bônus",
+        "Horas extras",
+        "Auxílio"
+      ]
+    },
+    {
+      "key": "gift",
+      "type": "income",
+      "subcategories": [
+        "Transferência familiar",
+        "Presente recebido",
+        "Cashback",
+        "Reembolso"
+      ]
+    },
+    {
+      "key": "business",
+      "type": "income",
+      "subcategories": [
+        "Fatura de cliente",
+        "Venda de produtos",
+        "Consultoria",
+        "Afiliados"
+      ]
+    },
+    {
+      "key": "investment",
+      "type": "income",
+      "subcategories": [
+        "Dividendos",
+        "Juros",
+        "Ganho de capital",
+        "Renda de aluguel"
+      ]
+    },
+    {
+      "key": "food",
+      "type": "expense",
+      "subcategories": [
+        "Mercado",
+        "Restaurantes",
+        "Café",
+        "Lanches",
+        "Delivery"
+      ]
+    },
+    {
+      "key": "housing",
+      "type": "expense",
+      "subcategories": [
+        "Aluguel",
+        "Financiamento",
+        "Manutenção",
+        "Itens para casa",
+        "Segurança"
+      ]
+    },
+    {
+      "key": "transport",
+      "type": "expense",
+      "subcategories": [
+        "Combustível",
+        "Transporte público",
+        "Transporte por app",
+        "Estacionamento",
+        "Manutenção do veículo"
+      ]
+    },
+    {
+      "key": "bills",
+      "type": "expense",
+      "subcategories": [
+        "Água, luz e gás",
+        "Internet",
+        "Celular",
+        "Seguro",
+        "Assinaturas"
+      ]
+    },
+    {
+      "key": "other",
+      "type": "expense",
+      "subcategories": [
+        "Diversos",
+        "Tarifas",
+        "Pontual",
+        "Correção",
+        "Imprevistos"
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "expense",
+      "subcategories": [
+        "Reserva de emergência",
+        "Caixinha para metas",
+        "Transferência para investimento",
+        "Aposentadoria"
+      ]
+    },
+    {
+      "key": "healthCare",
+      "type": "expense",
+      "subcategories": [
+        "Farmácia",
+        "Consulta",
+        "Exames",
+        "Terapia",
+        "Bem-estar"
+      ]
+    },
+    {
+      "key": "education",
+      "type": "expense",
+      "subcategories": [
+        "Livros",
+        "Curso",
+        "Certificação",
+        "Workshop",
+        "Mentoria"
+      ]
+    },
+    {
+      "key": "entertainment",
+      "type": "expense",
+      "subcategories": [
+        "Streaming",
+        "Cinema",
+        "Eventos",
+        "Jogos",
+        "Viagens de lazer"
+      ]
+    },
+    {
+      "key": "shopping",
+      "type": "expense",
+      "subcategories": [
+        "Roupas",
+        "Eletrônicos",
+        "Decoração",
+        "Cuidados pessoais",
+        "Acessórios"
+      ]
+    }
+  ]
+}

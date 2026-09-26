@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
 import '../data/quest.dart';
 import '../state/custom_controller.dart';
 
@@ -17,6 +18,7 @@ class QuestEditorScreen extends StatefulWidget {
 }
 
 class _QuestEditorScreenState extends State<QuestEditorScreen> {
+  bool _saving = false;
   final CustomController _controller = JustDi.get<CustomController>();
   final _formKey = GlobalKey<FormState>();
 
@@ -50,6 +52,16 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
   }
 
   Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _submit();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_isEditing) {
       await _controller.updateQuest(
@@ -60,8 +72,9 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
       );
     } else {
       await _controller.addQuest(
-        Quest(title: _title.text.trim(), description: _description.text.trim()),
-        _milestones.map((controller) => controller.text).toList(),
+        title: _title.text,
+        description: _description.text,
+        milestones: _milestones.map((controller) => controller.text).toList(),
       );
     }
     if (mounted) context.pop();
@@ -69,8 +82,13 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Edit quest' : 'New quest')),
+      appBar: AppBar(
+        title: Text(
+          _isEditing ? l10n.questsEditorEditTitle : l10n.questsEditorNewTitle,
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -83,33 +101,38 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
           children: [
             TextFormField(
               controller: _title,
-              decoration: const InputDecoration(
-                labelText: 'Quest title',
-                hintText: 'e.g. Learn guitar solos',
+              decoration: InputDecoration(
+                labelText: l10n.questsTitleLabel,
+                hintText: l10n.questsTitleHint,
               ),
               validator: (value) => value == null || value.trim().isEmpty
-                  ? 'Give the quest a title'
+                  ? l10n.questsTitleRequired
                   : null,
             ),
             const SizedBox(height: AppSpacing.md),
             TextFormField(
               controller: _description,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Description',
-                hintText: 'What does success look like?',
+              decoration: InputDecoration(
+                labelText: l10n.questsDescriptionLabel,
+                hintText: l10n.questsDescriptionHint,
               ),
             ),
             if (!_isEditing) ...[
               const SizedBox(height: AppSpacing.lg),
-              const Text('Starter milestones'),
+              Text(l10n.questsLevelMilestonesHeader(1)),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                l10n.questsEditorMilestonesHelp,
+                style: const TextStyle(fontSize: 12),
+              ),
               const SizedBox(height: AppSpacing.sm),
               for (var i = 0; i < _milestones.length; i++) ...[
                 TextFormField(
                   controller: _milestones[i],
                   decoration: InputDecoration(
-                    labelText: 'Milestone ${i + 1}',
-                    hintText: 'Optional',
+                    labelText: l10n.questsMilestoneNumberLabel(i + 1),
+                    hintText: l10n.questsOptionalHint,
                   ),
                 ),
                 if (i < _milestones.length - 1)
@@ -118,8 +141,12 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
             ],
             const SizedBox(height: AppSpacing.xl),
             FilledButton(
-              onPressed: _save,
-              child: Text(_isEditing ? 'Save changes' : 'Create quest'),
+              onPressed: _saving ? null : _save,
+              child: Text(
+                _isEditing
+                    ? l10n.questsSaveChangesButton
+                    : l10n.questsCreateQuestButton,
+              ),
             ),
           ],
         ),

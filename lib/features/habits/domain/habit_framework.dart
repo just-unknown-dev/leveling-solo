@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../../../l10n/l10n.dart';
 
 /// Habit domains, mirroring the reference framework examples.
 enum HabitCategory {
@@ -10,10 +12,10 @@ enum HabitCategory {
   organization;
 
   String get title => switch (this) {
-    HabitCategory.fitness => 'Fitness',
-    HabitCategory.learning => 'Focus & Learning',
-    HabitCategory.mindfulness => 'Mindfulness',
-    HabitCategory.organization => 'Organization',
+    HabitCategory.fitness => L10n.current.habitsCategoryFitness,
+    HabitCategory.learning => L10n.current.habitsCategoryLearning,
+    HabitCategory.mindfulness => L10n.current.habitsCategoryMindfulness,
+    HabitCategory.organization => L10n.current.habitsCategoryOrganization,
   };
 
   IconData get icon => switch (this) {
@@ -37,66 +39,48 @@ enum HabitCategory {
 }
 
 /// One stage of the Habit Level-Up Framework (levels 1-4).
+///
+/// The copy ([title], [goal], [activity]) is looked up in the active
+/// language each time it is read.
 class HabitLevelInfo {
-  const HabitLevelInfo({
-    required this.level,
-    required this.title,
-    required this.goal,
-    required this.activity,
-    required this.suggestedMinutes,
-    required this.levelUpRule,
-  });
+  const HabitLevelInfo({required this.level, required this.suggestedMinutes});
 
   final int level;
-  final String title;
-  final String goal;
-  final String activity;
   final int suggestedMinutes;
-  final String levelUpRule;
+
+  String get title => switch (level) {
+    1 => L10n.current.habitsLevel1Title,
+    2 => L10n.current.habitsLevel2Title,
+    3 => L10n.current.habitsLevel3Title,
+    _ => L10n.current.habitsLevel4Title,
+  };
+
+  String get goal => switch (level) {
+    1 => L10n.current.habitsLevel1Goal,
+    2 => L10n.current.habitsLevel2Goal,
+    3 => L10n.current.habitsLevel3Goal,
+    _ => L10n.current.habitsLevel4Goal,
+  };
+
+  String get activity => switch (level) {
+    1 => L10n.current.habitsLevel1Activity,
+    2 => L10n.current.habitsLevel2Activity,
+    3 => L10n.current.habitsLevel3Activity,
+    _ => L10n.current.habitsLevel4Activity,
+  };
 }
 
 /// The fixed 4-level framework used to coach the user through each habit.
 abstract final class HabitFramework {
   static const List<HabitLevelInfo> levels = [
-    HabitLevelInfo(
-      level: 1,
-      title: 'Micro-Habits',
-      goal: 'Build the identity without relying on willpower. Under 2 minutes.',
-      activity:
-          'Scale the habit to its absolute minimum — 1 push-up, 1 page, 3 breaths, clear 1 item.',
-      suggestedMinutes: 2,
-      levelUpRule: 'Done daily for 7-10 days straight, then level up.',
-    ),
-    HabitLevelInfo(
-      level: 2,
-      title: 'Anchor & Stack',
-      goal: 'Link a 5-10 minute habit to an existing automatic routine.',
-      activity:
-          'Use habit stacking: "After I [anchor], I will [new habit]." 5-10 minutes.',
-      suggestedMinutes: 10,
-      levelUpRule: 'When the stack feels automatic — friction if you skip it.',
-    ),
-    HabitLevelInfo(
-      level: 3,
-      title: 'Deep Focus Block',
-      goal: 'Expand into a meaningful 20-30 minute, distraction-free block.',
-      activity:
-          'Protect a 20-30 minute timed block with notifications off before the clock starts.',
-      suggestedMinutes: 25,
-      levelUpRule: 'Sustained 4-5 days a week for a month.',
-    ),
-    HabitLevelInfo(
-      level: 4,
-      title: 'The Boss Fight',
-      goal: 'Scale to full capacity with tracking and an if-then fallback.',
-      activity:
-          'Run a full 45-60 minute session. Add an "If-Then" plan so the habit survives chaos.',
-      suggestedMinutes: 50,
-      levelUpRule: 'Optimize, track your streak, protect the neural pathway.',
-    ),
+    HabitLevelInfo(level: 1, suggestedMinutes: 2),
+    HabitLevelInfo(level: 2, suggestedMinutes: 10),
+    HabitLevelInfo(level: 3, suggestedMinutes: 25),
+    HabitLevelInfo(level: 4, suggestedMinutes: 50),
   ];
 
-  static HabitLevelInfo forLevel(int level) => levels[(level.clamp(1, 4)) - 1];
+  static const int maxLevel = HabitRules.maxLevel;
 
-  static const int maxLevel = 4;
+  static HabitLevelInfo forLevel(int level) =>
+      levels[level.clamp(1, maxLevel) - 1];
 }

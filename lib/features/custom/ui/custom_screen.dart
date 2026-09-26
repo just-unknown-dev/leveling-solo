@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/glass_card.dart';
+import '../data/quest.dart';
 import '../state/custom_controller.dart';
 
 /// Custom home: user-defined quests with progress through milestones.
@@ -20,15 +24,10 @@ class _CustomScreenState extends State<CustomScreen> {
   final CustomController _controller = JustDi.get<CustomController>();
 
   @override
-  void initState() {
-    super.initState();
-    _controller.load();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Custom')),
+      appBar: AppBar(title: Text(l10n.questsScreenTitle)),
       body: SignalConsumer(
         signals: [
           _controller.activeQuests,
@@ -41,24 +40,19 @@ class _CustomScreenState extends State<CustomScreen> {
             _SummaryCard(controller: _controller),
             const SizedBox(height: AppSpacing.lg),
             if (_controller.activeQuests.value.isEmpty)
-              const _MutedHint(
-                'No custom quests yet. Create one to start earning XP.',
-              )
+              MutedHint(l10n.questsEmptyHint)
             else
               ..._controller.activeQuests.value.map(
                 (quest) => Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: _QuestCard(
-                    controller: _controller,
-                    questId: quest.id ?? 0,
-                  ),
+                  child: _QuestCard(controller: _controller, quest: quest),
                 ),
               ),
             if (_controller.archivedQuests.value.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xl),
-              const Text(
-                'Archived',
-                style: TextStyle(
+              Text(
+                l10n.questsArchivedHeader,
+                style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w700,
                 ),
@@ -67,10 +61,7 @@ class _CustomScreenState extends State<CustomScreen> {
               ..._controller.archivedQuests.value.map(
                 (quest) => Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: _QuestCard(
-                    controller: _controller,
-                    questId: quest.id ?? 0,
-                  ),
+                  child: _QuestCard(controller: _controller, quest: quest),
                 ),
               ),
             ],
@@ -81,7 +72,7 @@ class _CustomScreenState extends State<CustomScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/custom/new'),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New quest'),
+        label: Text(l10n.questsNewQuestButton),
       ),
     );
   }
@@ -93,6 +84,7 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GlassCard(
       gradient: LinearGradient(
         colors: [AppColors.custom.withValues(alpha: 0.22), Colors.transparent],
@@ -108,7 +100,7 @@ class _SummaryCard extends StatelessWidget {
               const Icon(Icons.auto_awesome_rounded, color: AppColors.custom),
               const SizedBox(width: AppSpacing.sm),
               Text(
-                'Design your own questline',
+                l10n.questsSummaryTitle,
                 style: Theme.of(
                   context,
                 ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
@@ -116,23 +108,23 @@ class _SummaryCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Create a personal objective, break it into small milestones, and level it up as you progress.',
-            style: TextStyle(color: AppColors.textSecondary),
+          Text(
+            l10n.questsSummaryBody,
+            style: const TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
               Expanded(
                 child: _SummaryStat(
-                  label: 'Active quests',
+                  label: l10n.questsActiveQuestsStat,
                   value: '${controller.activeQuestCount}',
                   color: AppColors.custom,
                 ),
               ),
               Expanded(
                 child: _SummaryStat(
-                  label: 'Completed milestones',
+                  label: l10n.questsCompletedMilestonesStat,
                   value: '${controller.completedMilestoneCount}',
                   color: AppColors.secondary,
                 ),
@@ -173,21 +165,30 @@ class _SummaryStat extends StatelessWidget {
 }
 
 class _QuestCard extends StatelessWidget {
-  const _QuestCard({required this.controller, required this.questId});
+  const _QuestCard({required this.controller, required this.quest});
 
   final CustomController controller;
-  final int questId;
+  final Quest quest;
 
   @override
   Widget build(BuildContext context) {
-    final quest = controller.questById(questId);
-    if (quest == null) return const SizedBox.shrink();
-    final milestones = controller.milestonesForQuest(questId);
-    final completed = controller.completedForQuest(questId);
-    final fraction = controller.completionFraction(questId);
+    final milestones = controller.currentMilestones(quest);
+    final completed = controller.completedAtCurrentLevel(quest);
+    final fraction = quest.isCompleted
+        ? 1.0
+        : controller.completionFraction(quest);
+    final l10n = context.l10n;
+    final status = quest.isCompleted
+        ? l10n.questsCardStatusCompleted(quest.level)
+        : l10n.questsCardStatusProgress(
+            quest.level,
+            QuestRules.maxLevel,
+            completed,
+            milestones.length,
+          );
 
     return GlassCard(
-      onTap: () => context.push('/custom/$questId'),
+      onTap: () => context.push('/custom/${quest.uid}'),
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,7 +221,7 @@ class _QuestCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Level ${quest.level} · $completed/${milestones.length} milestones',
+                      status,
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
@@ -229,10 +230,16 @@ class _QuestCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.textMuted,
-              ),
+              if (controller.canLevelUp(quest) || controller.canComplete(quest))
+                const Icon(
+                  Icons.arrow_circle_up_rounded,
+                  color: AppColors.custom,
+                )
+              else
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: AppColors.textMuted,
+                ),
             ],
           ),
           if (quest.description.trim().isNotEmpty) ...[
@@ -254,19 +261,6 @@ class _QuestCard extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _MutedHint extends StatelessWidget {
-  const _MutedHint(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-      child: Text(text, style: const TextStyle(color: AppColors.textMuted)),
     );
   }
 }

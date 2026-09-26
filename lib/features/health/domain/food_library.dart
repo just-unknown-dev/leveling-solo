@@ -1,3 +1,5 @@
+import '../../../l10n/l10n.dart';
+
 /// A region/cuisine grouping used to filter the built-in food list.
 enum FoodRegion {
   global,
@@ -6,10 +8,10 @@ enum FoodRegion {
   mediterranean;
 
   String get title => switch (this) {
-    FoodRegion.global => 'Global',
-    FoodRegion.southAsian => 'South Asian',
-    FoodRegion.eastAsian => 'East Asian',
-    FoodRegion.mediterranean => 'Mediterranean',
+    FoodRegion.global => L10n.current.healthRegionGlobal,
+    FoodRegion.southAsian => L10n.current.healthRegionSouthAsian,
+    FoodRegion.eastAsian => L10n.current.healthRegionEastAsian,
+    FoodRegion.mediterranean => L10n.current.healthRegionMediterranean,
   };
 }
 

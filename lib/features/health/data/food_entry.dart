@@ -1,23 +1,26 @@
-import 'package:just_database/just_database.dart';
+import 'package:leveling_core/leveling_core.dart';
 
-import '../../../core/util/date_keys.dart';
+import '../../../core/data/database/sync_record.dart';
 import '../domain/health_framework.dart';
 
-/// A logged food item contributing to a day's calorie and protein totals.
-class FoodEntry extends DbRecord {
-  FoodEntry({
+/// A logged food item contributing to a day's calorie and macro totals.
+class FoodEntry extends SyncRecord {
+  const FoodEntry({
     super.id,
+    required super.uid,
+    required super.ownerUid,
+    required super.createdAt,
+    required super.updatedAt,
+    super.deletedAt,
+    super.synced,
     required this.name,
     required this.calories,
     required this.protein,
     this.carbs = 0,
     this.fat = 0,
     this.mealType = MealType.snack,
-    String? date,
-    String? createdAt,
-    this.synced = false,
-  }) : date = date ?? todayKey(),
-       createdAt = createdAt ?? DateTime.now().toIso8601String();
+    required this.date,
+  });
 
   final String name;
   final int calories;
@@ -25,58 +28,60 @@ class FoodEntry extends DbRecord {
   final int carbs;
   final int fat;
   final MealType mealType;
-  final String date; // yyyy-MM-dd
-  final String createdAt;
-  final bool synced;
+  final LocalDate date;
+
+  FoodLogSource toXpSource() => FoodLogSource(entryUid: uid, date: date);
 
   @override
-  Map<String, dynamic> toMap() => {
+  Map<String, dynamic> get fields => {
     'name': name,
     'calories': calories,
     'protein': protein,
     'carbs': carbs,
     'fat': fat,
     'meal_type': mealType.name,
-    'date': date,
-    'created_at': createdAt,
-    'synced': synced,
+    'date': date.key,
   };
 
-  FoodEntry copyWith({
+  @override
+  FoodEntry withMeta({
     int? id,
-    String? name,
-    int? calories,
-    int? protein,
-    int? carbs,
-    int? fat,
-    MealType? mealType,
-    String? date,
-    String? createdAt,
-    bool? synced,
+    required String updatedAt,
+    String? deletedAt,
+    bool clearDeleted = false,
+    bool synced = false,
   }) => FoodEntry(
     id: id ?? this.id,
-    name: name ?? this.name,
-    calories: calories ?? this.calories,
-    protein: protein ?? this.protein,
-    carbs: carbs ?? this.carbs,
-    fat: fat ?? this.fat,
-    mealType: mealType ?? this.mealType,
-    date: date ?? this.date,
-    createdAt: createdAt ?? this.createdAt,
-    synced: synced ?? this.synced,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
+    synced: synced,
+    name: name,
+    calories: calories,
+    protein: protein,
+    carbs: carbs,
+    fat: fat,
+    mealType: mealType,
+    date: date,
   );
 
   static FoodEntry fromRow(Map<String, dynamic> row) => FoodEntry(
     id: row['id'] as int?,
+    uid: row['uid'] as String,
+    ownerUid: row['owner_uid'] as String? ?? '',
+    createdAt: row['created_at'] as String,
+    updatedAt: row['updated_at'] as String,
+    deletedAt: row['deleted_at'] as String?,
+    synced: dbBool(row['synced']),
     name: row['name'] as String? ?? '',
     calories: (row['calories'] as int?) ?? 0,
     protein: (row['protein'] as int?) ?? 0,
     carbs: (row['carbs'] as int?) ?? 0,
     fat: (row['fat'] as int?) ?? 0,
     mealType: MealType.fromName(row['meal_type'] as String? ?? 'snack'),
-    date: row['date'] as String?,
-    createdAt: row['created_at'] as String?,
-    synced: asDbBool(row['synced']),
+    date: LocalDate.tryParse(row['date'] as String?) ?? LocalDate(1970, 1, 1),
   );
 }
 
@@ -94,6 +99,3 @@ NutritionTotals sumNutrition(Iterable<FoodEntry> entries) {
   }
   return (calories: calories, protein: protein, carbs: carbs, fat: fat);
 }
-
-/// Coerces just_database's loosely-typed boolean values to a [bool].
-bool asDbBool(dynamic v) => v == true || v == 1 || v == '1' || v == 'true';

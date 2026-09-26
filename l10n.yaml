@@ -1,0 +1,9 @@
+# gen-l10n config. English is the template; run `flutter gen-l10n` after
+# editing any .arb file (flutter run/build also regenerate).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/gen
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+untranslated-messages-file: build/l10n_untranslated.json

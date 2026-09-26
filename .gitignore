@@ -62,3 +62,8 @@ firebase.json
 .env.uat
 .env.prod
 !.env.example
+
+# Firestore rules tests
+firestore-tests/node_modules/
+firebase-debug.log
+firestore-debug.log

@@ -4,6 +4,8 @@ import 'package:just_di/just_di.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/form_widgets.dart';
 import '../state/health_controller.dart';
 
 /// Set the daily calorie and protein targets used by the nutrition rings.
@@ -27,92 +29,37 @@ class _HealthSettingsScreenState extends State<HealthSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Daily targets')),
+      appBar: AppBar(title: Text(l10n.healthDailyTargets)),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
-          _TargetSlider(
-            label: 'Daily calories',
-            value: _calories,
+          TargetSlider(
+            label: l10n.healthDailyCalories,
+            value: _calories.toDouble(),
             min: 1200,
             max: 4000,
             step: 50,
-            unit: 'kcal',
+            format: (v) => l10n.commonKcal(v.round()),
             color: AppColors.health,
-            onChanged: (v) => setState(() => _calories = v),
+            onChanged: (v) => setState(() => _calories = v.round()),
           ),
           const SizedBox(height: AppSpacing.xl),
-          _TargetSlider(
-            label: 'Daily protein',
-            value: _protein,
+          TargetSlider(
+            label: l10n.healthDailyProtein,
+            value: _protein.toDouble(),
             min: 40,
             max: 250,
             step: 5,
-            unit: 'g',
+            format: (v) => l10n.commonGrams(v.round()),
             color: AppColors.secondary,
-            onChanged: (v) => setState(() => _protein = v),
+            onChanged: (v) => setState(() => _protein = v.round()),
           ),
           const SizedBox(height: AppSpacing.xxl),
-          FilledButton(onPressed: _save, child: const Text('Save targets')),
+          FilledButton(onPressed: _save, child: Text(l10n.healthSaveTargets)),
         ],
       ),
-    );
-  }
-}
-
-class _TargetSlider extends StatelessWidget {
-  const _TargetSlider({
-    required this.label,
-    required this.value,
-    required this.min,
-    required this.max,
-    required this.step,
-    required this.unit,
-    required this.color,
-    required this.onChanged,
-  });
-
-  final String label;
-  final int value;
-  final int min;
-  final int max;
-  final int step;
-  final String unit;
-  final Color color;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              label,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Text(
-              '$value $unit',
-              style: TextStyle(color: color, fontWeight: FontWeight.w800),
-            ),
-          ],
-        ),
-        Slider(
-          value: value.toDouble().clamp(min.toDouble(), max.toDouble()),
-          min: min.toDouble(),
-          max: max.toDouble(),
-          divisions: ((max - min) / step).round(),
-          label: '$value $unit',
-          activeColor: color,
-          onChanged: (v) => onChanged(v.round()),
-        ),
-      ],
     );
   }
 }

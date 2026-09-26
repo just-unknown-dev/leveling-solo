@@ -1,16 +1,27 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/glass_card.dart';
+import '../../../shared/widgets/notification_permission.dart';
 import '../data/habit.dart';
 import '../domain/habit_framework.dart';
 import '../state/habits_controller.dart';
+import 'habit_labels.dart';
 
-/// Create or edit a habit, including category, level, stacking anchor, reminder
-/// and an if-then fallback plan.
+enum _ScheduleKind { daily, timesPerWeek, weekdays }
+
+/// Create or edit a habit: name, category, schedule, stacking anchor, target
+/// minutes, reminder and an if-then fallback plan.
+///
+/// New habits always start at level 1 and levels only change through earned
+/// level-ups, so the editor cannot be used to skip ahead.
 class HabitEditorScreen extends StatefulWidget {
   const HabitEditorScreen({super.key, this.existing});
 
@@ -21,6 +32,7 @@ class HabitEditorScreen extends StatefulWidget {
 }
 
 class _HabitEditorScreenState extends State<HabitEditorScreen> {
+  bool _saving = false;
   final _formKey = GlobalKey<FormState>();
   late final HabitsController _controller = JustDi.get<HabitsController>();
 
@@ -29,11 +41,15 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
   late final TextEditingController _ifThen;
 
   late HabitCategory _category;
-  late int _level;
   late int _targetMinutes;
   TimeOfDay? _reminder;
 
+  late _ScheduleKind _scheduleKind;
+  late int _timesPerWeek;
+  late Set<int> _weekdays;
+
   bool get _isEditing => widget.existing != null;
+  int get _level => widget.existing?.level ?? 1;
 
   @override
   void initState() {
@@ -43,7 +59,6 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
     _anchor = TextEditingController(text: existing?.anchor ?? '');
     _ifThen = TextEditingController(text: existing?.ifThenFallback ?? '');
     _category = existing?.category ?? HabitCategory.fitness;
-    _level = existing?.level ?? 1;
     _targetMinutes =
         existing?.targetMinutes ?? HabitFramework.forLevel(1).suggestedMinutes;
     _reminder = existing != null && existing.hasReminder
@@ -52,6 +67,20 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
             minute: existing.reminderMinute,
           )
         : null;
+
+    final schedule = existing?.schedule ?? HabitSchedule.daily;
+    _timesPerWeek = 3;
+    _weekdays = {DateTime.monday, DateTime.wednesday, DateTime.friday};
+    switch (schedule) {
+      case DailySchedule():
+        _scheduleKind = _ScheduleKind.daily;
+      case TimesPerWeekSchedule(:final times):
+        _scheduleKind = _ScheduleKind.timesPerWeek;
+        _timesPerWeek = times;
+      case WeekdaysSchedule(:final days):
+        _scheduleKind = _ScheduleKind.weekdays;
+        _weekdays = {...days};
+    }
   }
 
   @override
@@ -62,42 +91,77 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
     super.dispose();
   }
 
+  HabitSchedule get _schedule => switch (_scheduleKind) {
+    _ScheduleKind.daily => HabitSchedule.daily,
+    _ScheduleKind.timesPerWeek => TimesPerWeekSchedule(_timesPerWeek),
+    _ScheduleKind.weekdays => WeekdaysSchedule(_weekdays),
+  };
+
   Future<void> _pickReminder() async {
     final picked = await showTimePicker(
       context: context,
       initialTime: _reminder ?? const TimeOfDay(hour: 8, minute: 0),
     );
-    if (picked != null) setState(() => _reminder = picked);
+    if (picked == null || !mounted) return;
+    setState(() => _reminder = picked);
+    // The reminder is kept either way; it starts firing once allowed.
+    await ensureNotificationPermission(context);
   }
 
   Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _submit();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    final reminderMinutes = _reminder == null
+        ? null
+        : _reminder!.hour * 60 + _reminder!.minute;
 
-    final base = widget.existing ?? Habit(name: '', category: _category);
-    final habit = base.copyWith(
-      name: _name.text.trim(),
-      category: _category,
-      level: _level,
-      anchor: _anchor.text.trim(),
-      targetMinutes: _targetMinutes,
-      ifThenFallback: _ifThen.text.trim(),
-      reminderHour: _reminder?.hour ?? -1,
-      reminderMinute: _reminder?.minute ?? -1,
-    );
-
-    if (_isEditing) {
-      await _controller.editHabit(habit);
+    final existing = widget.existing;
+    if (existing != null) {
+      await _controller.editHabit(
+        existing.copyWith(
+          name: _name.text.trim(),
+          category: _category,
+          schedule: _schedule,
+          anchor: _anchor.text.trim(),
+          targetMinutes: _targetMinutes,
+          ifThenFallback: _ifThen.text.trim(),
+          reminderMinutes: reminderMinutes,
+          clearReminder: reminderMinutes == null,
+        ),
+      );
     } else {
-      await _controller.addHabit(habit);
+      await _controller.addHabit(
+        name: _name.text.trim(),
+        category: _category,
+        schedule: _schedule,
+        anchor: _anchor.text.trim(),
+        targetMinutes: _targetMinutes,
+        ifThenFallback: _ifThen.text.trim(),
+        reminderMinutes: reminderMinutes,
+      );
     }
     if (mounted) context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final levelInfo = HabitFramework.forLevel(_level);
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Edit habit' : 'New habit')),
+      appBar: AppBar(
+        title: Text(
+          _isEditing ? l10n.habitsEditorTitleEdit : l10n.habitsEditorTitleNew,
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -110,15 +174,16 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
           children: [
             TextFormField(
               controller: _name,
-              decoration: const InputDecoration(
-                labelText: 'Habit name',
-                hintText: 'e.g. 1 push-up after waking',
+              decoration: InputDecoration(
+                labelText: l10n.habitsNameLabel,
+                hintText: l10n.habitsNameHint,
               ),
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Give it a name' : null,
+              validator: (v) => (v == null || v.trim().isEmpty)
+                  ? l10n.habitsNameRequired
+                  : null,
             ),
             const SizedBox(height: AppSpacing.lg),
-            const _Label('Category'),
+            FieldLabel(l10n.habitsCategoryLabel),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -137,35 +202,81 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
               ],
             ),
             const SizedBox(height: AppSpacing.lg),
-            const _Label('Starting level'),
+            FieldLabel(l10n.habitsScheduleLabel),
             const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                for (var l = 1; l <= HabitFramework.maxLevel; l++)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: AppSpacing.xs),
-                      child: ChoiceChip(
-                        label: Text('Lv$l'),
-                        selected: _level == l,
-                        onSelected: (_) => setState(() {
-                          _level = l;
-                          _targetMinutes = HabitFramework.forLevel(
-                            l,
-                          ).suggestedMinutes;
-                        }),
-                      ),
-                    ),
-                  ),
+            SegmentedButton<_ScheduleKind>(
+              segments: [
+                ButtonSegment(
+                  value: _ScheduleKind.daily,
+                  label: Text(l10n.habitsScheduleDaily),
+                ),
+                ButtonSegment(
+                  value: _ScheduleKind.timesPerWeek,
+                  label: Text(l10n.habitsSchedulePerWeek),
+                ),
+                ButtonSegment(
+                  value: _ScheduleKind.weekdays,
+                  label: Text(l10n.habitsScheduleWeekdays),
+                ),
               ],
+              selected: {_scheduleKind},
+              onSelectionChanged: (s) =>
+                  setState(() => _scheduleKind = s.first),
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.sm),
+            if (_scheduleKind == _ScheduleKind.timesPerWeek)
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: _timesPerWeek > 1
+                        ? () => setState(() => _timesPerWeek--)
+                        : null,
+                    icon: const Icon(Icons.remove_circle_outline_rounded),
+                  ),
+                  Text(
+                    l10n.habitsTimesPerWeek(_timesPerWeek),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  IconButton(
+                    onPressed: _timesPerWeek < 6
+                        ? () => setState(() => _timesPerWeek++)
+                        : null,
+                    icon: const Icon(Icons.add_circle_outline_rounded),
+                  ),
+                ],
+              ),
+            if (_scheduleKind == _ScheduleKind.weekdays)
+              Wrap(
+                spacing: AppSpacing.xs,
+                children: [
+                  for (final weekday in isoWeekdays)
+                    FilterChip(
+                      label: Text(weekdayShortName(weekday)),
+                      selected: _weekdays.contains(weekday),
+                      onSelected: (selected) => setState(() {
+                        if (selected) {
+                          _weekdays.add(weekday);
+                        } else if (_weekdays.length > 1) {
+                          _weekdays.remove(weekday);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            Text(
+              levelUpRequirement(
+                _schedule,
+                HabitRules.periodsRequired(_schedule, _level),
+              ),
+              style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+            ),
+            const SizedBox(height: AppSpacing.lg),
             GlassCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    levelInfo.title,
+                    l10n.habitsLevelWithTitle(_level, levelInfo.title),
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
@@ -187,86 +298,86 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
                       fontSize: 13,
                     ),
                   ),
+                  if (!_isEditing) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      l10n.habitsStartsAtLevelOne,
+                      style: const TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            const _Label('Target minutes'),
+            FieldLabel(l10n.habitsTargetMinutesLabel),
             Slider(
               value: _targetMinutes.toDouble().clamp(1, 60),
               min: 1,
               max: 60,
               divisions: 59,
-              label: '$_targetMinutes min',
+              label: l10n.commonMinutes(_targetMinutes),
               onChanged: (v) => setState(() => _targetMinutes = v.round()),
             ),
             const SizedBox(height: AppSpacing.sm),
             TextFormField(
               controller: _anchor,
-              decoration: const InputDecoration(
-                labelText: 'Anchor (habit stacking)',
-                hintText: 'After I pour my morning coffee…',
+              decoration: InputDecoration(
+                labelText: l10n.habitsAnchorLabel,
+                hintText: l10n.habitsAnchorHint,
               ),
             ),
-            if (_level >= 4) ...[
+            if (_level >= HabitFramework.maxLevel) ...[
               const SizedBox(height: AppSpacing.lg),
               TextFormField(
                 controller: _ifThen,
-                decoration: const InputDecoration(
-                  labelText: 'If-Then fallback plan',
-                  hintText: 'If I am traveling, then I will do 10 air squats.',
+                decoration: InputDecoration(
+                  labelText: l10n.habitsIfThenLabel,
+                  hintText: l10n.habitsIfThenHint,
                 ),
                 maxLines: 2,
               ),
             ],
-            const SizedBox(height: AppSpacing.lg),
-            GlassCard(
-              onTap: _pickReminder,
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.notifications_active_rounded,
-                    color: AppColors.primaryBright,
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Text(
-                      _reminder == null
-                          ? 'Add a daily reminder'
-                          : 'Reminder at ${_reminder!.format(context)}',
+            // Reminders are local notifications, which the web cannot show.
+            if (!kIsWeb) ...[
+              const SizedBox(height: AppSpacing.lg),
+              GlassCard(
+                onTap: _pickReminder,
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.notifications_active_rounded,
+                      color: AppColors.primaryBright,
                     ),
-                  ),
-                  if (_reminder != null)
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => setState(() => _reminder = null),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Text(
+                        _reminder == null
+                            ? l10n.habitsAddReminder
+                            : l10n.habitsReminderAt(_reminder!.format(context)),
+                      ),
                     ),
-                ],
+                    if (_reminder != null)
+                      IconButton(
+                        tooltip: l10n.habitsRemoveReminder,
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: () => setState(() => _reminder = null),
+                      ),
+                  ],
+                ),
               ),
-            ),
+            ],
             const SizedBox(height: AppSpacing.xl),
             FilledButton(
-              onPressed: _save,
-              child: Text(_isEditing ? 'Save changes' : 'Create habit'),
+              onPressed: _saving ? null : _save,
+              child: Text(
+                _isEditing ? l10n.habitsSaveChanges : l10n.habitsCreateHabit,
+              ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Label extends StatelessWidget {
-  const _Label(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(
-        color: AppColors.textSecondary,
-        fontWeight: FontWeight.w600,
       ),
     );
   }

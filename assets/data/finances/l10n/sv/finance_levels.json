@@ -1,0 +1,150 @@
+{
+  "note": "Copy only. Targets, caps, unlocks and level-up criteria live in FinancePolicy (packages/leveling_core).",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Grunden",
+      "stage": "Överlevnad & stabilitet",
+      "focus": "Stoppa den ekonomiska blödningen, bli av med högriskskulder och skapa en grundläggande likviditet.",
+      "objective": "Logga 100 % av utgifterna, undvik nya dyra lån och håll en separat buffert för oförutsedda utgifter.",
+      "tips": [
+        "Logga varje utgift i 30 dagar för att få ett utgångsläge.",
+        "Pausa all kreditanvändning som inte är nödvändig.",
+        "Bygg en buffert som täcker en månads nödvändiga utgifter.",
+        "Använd lavin- eller snöbollsmetoden för dina skulder, konsekvent."
+      ],
+      "credit_control": {
+        "status": "Restriktiv / defensiv",
+        "actions": [
+          "Frys kreditanvändning som inte är nödvändig.",
+          "Betala av skulderna med högst ränta först.",
+          "Förhandla om räntorna där det går."
+        ]
+      },
+      "debit_control": {
+        "status": "Kraftig minskning",
+        "actions": [
+          "Säg upp prenumerationer som du inte använder.",
+          "Sätt hårda tak för valfria utgifter.",
+          "Logga manuellt innan du köper något."
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "title": "Ramverket",
+      "stage": "Automatisering & optimering",
+      "focus": "Automatisera sparandet och optimera de fasta räkningarna.",
+      "objective": "Automatisera principen ”betala dig själv först” och bygg en stabil likviditetsbuffert.",
+      "tips": [
+        "Automatisera överföringar på lönedagen.",
+        "Ta vara på hela arbetsgivarens pensionsmatchning.",
+        "Omförhandla fasta räkningar en gång om året.",
+        "Håll kreditutnyttjandet under 30 %."
+      ],
+      "credit_control": {
+        "status": "Övervakad optimering",
+        "actions": [
+          "Betala hela kortfakturan automatiskt varje månad.",
+          "Följ kreditutnyttjandet varje månad.",
+          "Undvik onödiga butikskrediter."
+        ]
+      },
+      "debit_control": {
+        "status": "Systematiserad automatisering",
+        "actions": [
+          "Automatisera fasta åtaganden.",
+          "Använd ett separat konto för valfria utgifter.",
+          "Gå igenom alla leverantörer en gång om året för att hitta besparingar."
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "title": "Motorn",
+      "stage": "Investering & tillväxt",
+      "focus": "Gå från att samla på kontanter till tillgångar som växer med ränta på ränta och till värdebaserade utgifter.",
+      "objective": "Investera regelbundet i breda, billiga fonder och optimera skattefördelaktiga konton.",
+      "tips": [
+        "Prioritera breda indexfonder.",
+        "Fyll skattefördelaktiga konton innan du använder vanligt beskattade konton.",
+        "Skär ner på utgifter med lågt värde och lägg pengarna där avkastningen är hög.",
+        "Flytta överskottet på lönekontot till investeringar varje månad."
+      ],
+      "credit_control": {
+        "status": "Strategisk hävstång",
+        "actions": [
+          "Använd kredit bara för timing och förmåner.",
+          "Håll konsumtionsskulderna på noll.",
+          "Gå igenom din kreditupplysning varje kvartal."
+        ]
+      },
+      "debit_control": {
+        "status": "Värdebaserat arbitrage",
+        "actions": [
+          "Lägg mer pengar på hälsa, utbildning och produktivitet.",
+          "Begränsa livsstilsinflationen medvetet.",
+          "Automatisera investeringsöverföringar när räkningarna är betalda."
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "title": "Horisonten",
+      "stage": "Avancerad förmögenhet & frihet",
+      "focus": "Öka det passiva kassaflödet och köp tillbaka tid genom hävstång och system.",
+      "objective": "Placera kapital asymmetriskt och minska beroendet av aktivt arbete.",
+      "tips": [
+        "Använd aktiv inkomst till att köpa skalbara tillgångar.",
+        "Lägg ut återkommande uppgifter med lågt värde.",
+        "Använd företagskrediter strategiskt.",
+        "Håll privata tillgångar åtskilda från affärsrisker."
+      ],
+      "credit_control": {
+        "status": "Hävstång med tillgångar som säkerhet",
+        "actions": [
+          "Utforska lån med tillgångar som säkerhet, till en ränta under den förväntade tillgångstillväxten.",
+          "Använd företagskrediter för att tajma projekt.",
+          "Skydda gränserna för din privata balansräkning."
+        ]
+      },
+      "debit_control": {
+        "status": "Operativ skalning",
+        "actions": [
+          "Flytta utgifter till sådant som multiplicerar verksamheten.",
+          "Inför en noggrann godkännandeprocess för stora investeringar.",
+          "Styr lämpliga utgifter via optimerade företagskanaler."
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "title": "Arkitekturen",
+      "stage": "Arv, självständighet & företagande",
+      "focus": "Bygg en hållbar bolagsstruktur och kapitalsystem som håller i flera generationer.",
+      "objective": "Verka genom företagsstrukturer, global diversifiering och instrument för arv.",
+      "tips": [
+        "Använd holdingstrukturer och styrning på bolagsnivå.",
+        "Diversifiera geografiskt och mellan valutor.",
+        "Integrera stiftelser och arvsplanering.",
+        "Avsätt kapital till strategisk filantropi och långsiktiga instrument."
+      ],
+      "credit_control": {
+        "status": "Institutionell & riskkapitalbaserad hävstång",
+        "actions": [
+          "Använd krediter av institutionell kvalitet där det passar.",
+          "Samordna kreditstrukturen mellan bolagen.",
+          "Isolera din privata kredit helt från bolagens ansvar."
+        ]
+      },
+      "debit_control": {
+        "status": "Kapitalorkestrering",
+        "actions": [
+          "Styr allokeringar genom bolagsstyrning och investeringsplanering.",
+          "Finansiera juridisk rådgivning, skatterådgivning och stiftelserådgivning.",
+          "Placera strukturerat filantropiskt kapital med eftertanke."
+        ]
+      }
+    }
+  ]
+}

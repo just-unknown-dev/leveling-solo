@@ -1,104 +1,120 @@
+import 'package:leveling_core/leveling_core.dart';
+
 import '../../../core/data/database/app_database.dart';
+import '../../../core/data/database/sync_record.dart';
+import '../../../core/data/database/sync_table.dart';
 import '../../../core/data/sync/sync_service.dart';
+import '../../../core/leveling/xp_engine.dart';
 import 'custom_table.dart';
 import 'quest.dart';
 import 'quest_milestone.dart';
 
-/// Data-access layer for custom quests and their milestones.
-class CustomRepository implements SyncableRepository {
+/// Data access for custom quests and their milestones.
+class CustomRepository implements SyncableRepository, XpSourceProvider {
   CustomRepository(this._appDb);
 
   final AppDatabase _appDb;
-  final QuestTable _quests = QuestTable();
-  final QuestMilestoneTable _milestones = QuestMilestoneTable();
+  final SyncTable<Quest> _quests = SyncTable(
+    QuestTable(),
+    collection: 'quests',
+    xpDates: (q) => [?q.completedOn],
+  );
+  final SyncTable<QuestMilestone> _milestones = SyncTable(
+    QuestMilestoneTable(),
+    collection: 'quest_milestones',
+    xpDates: (m) => [?m.completedOn],
+    indexes: [
+      ['quest_uid'],
+      ['completed_on'],
+    ],
+  );
 
   Future<void> ensureSchema() async {
-    await _quests.createTable(_appDb.db);
-    await _milestones.createTable(_appDb.db);
+    await _quests.create(_appDb.db);
+    await _milestones.create(_appDb.db);
   }
 
-  Future<Quest> addQuest(Quest quest) => _quests.insert(_appDb.db, quest);
+  Future<List<Quest>> quests({required bool archived}) => _quests.live(
+    _appDb.db,
+    where: 'archived = ${archived ? 'TRUE' : 'FALSE'}',
+    orderBy: 'created_at',
+    descending: true,
+  );
 
-  Future<QuestMilestone> addMilestone(QuestMilestone milestone) =>
+  /// All live milestones of [questUids], grouped by quest uid.
+  Future<Map<String, List<QuestMilestone>>> milestonesFor(
+    Iterable<String> questUids,
+  ) async {
+    final uids = questUids.toList();
+    final result = {for (final uid in uids) uid: <QuestMilestone>[]};
+    if (uids.isEmpty) return result;
+    final rows = await _milestones.live(
+      _appDb.db,
+      where: 'quest_uid IN (${uids.map(sqlString).join(', ')})',
+      orderBy: 'created_at',
+    );
+    for (final row in rows) {
+      result[row.questUid]?.add(row);
+    }
+    return result;
+  }
+
+  Future<Quest> insertQuest(Quest quest) => _quests.insert(_appDb.db, quest);
+
+  Future<void> updateQuest(Quest quest) => _quests.update(_appDb.db, quest);
+
+  Future<QuestMilestone> insertMilestone(QuestMilestone milestone) =>
       _milestones.insert(_appDb.db, milestone);
 
-  Future<List<Quest>> activeQuests() => _quests.findAll(
-    _appDb.db,
-    where: 'archived = FALSE',
-    orderBy: 'created_at',
-    descending: true,
-  );
+  Future<void> updateMilestone(QuestMilestone milestone) =>
+      _milestones.update(_appDb.db, milestone);
 
-  Future<List<Quest>> archivedQuests() => _quests.findAll(
-    _appDb.db,
-    where: 'archived = TRUE',
-    orderBy: 'created_at',
-    descending: true,
-  );
+  Future<void> deleteMilestone(String uid, String nowIso) =>
+      _milestones.softDelete(_appDb.db, uid, nowIso);
 
-  Future<Quest?> questById(int id) => _quests.findById(_appDb.db, id);
-
-  Future<List<QuestMilestone>> milestonesForQuest(int questId) => _milestones
-      .findAll(_appDb.db, where: 'quest_id = $questId', orderBy: 'created_at');
-
-  Future<void> deleteMilestone(int id) => _milestones.deleteById(_appDb.db, id);
-
-  Future<void> deleteQuest(int id) async {
-    await _milestones.deleteWhere(_appDb.db, 'quest_id = $id');
-    await _quests.deleteById(_appDb.db, id);
+  /// Tombstones [quest] and all its milestones.
+  Future<void> deleteQuest(Quest quest, String nowIso) async {
+    final milestones = await milestonesFor([quest.uid]);
+    for (final milestone in milestones[quest.uid]!) {
+      await _milestones.softDelete(_appDb.db, milestone.uid, nowIso);
+    }
+    await _quests.softDelete(_appDb.db, quest.uid, nowIso);
   }
-
-  Future<void> updateQuest(Quest quest) {
-    if (quest.id == null) return Future.value();
-    return _quests.updateWhere(_appDb.db, quest.toMap(), 'id = ${quest.id}');
-  }
-
-  Future<void> updateMilestone(QuestMilestone milestone) {
-    if (milestone.id == null) return Future.value();
-    return _milestones.updateWhere(
-      _appDb.db,
-      milestone.toMap(),
-      'id = ${milestone.id}',
-    );
-  }
-
-  Future<List<Quest>> unsyncedQuests() =>
-      _quests.findAll(_appDb.db, where: 'synced = FALSE');
-
-  Future<List<QuestMilestone>> unsyncedMilestones() =>
-      _milestones.findAll(_appDb.db, where: 'synced = FALSE');
-
-  Future<void> markQuestSynced(int id) =>
-      _quests.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
-
-  Future<void> markMilestoneSynced(int id) =>
-      _milestones.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
 
   @override
-  Future<List<SyncPush>> collectPending() async {
-    final pushes = <SyncPush>[];
-    for (final quest in await unsyncedQuests()) {
-      if (quest.id == null) continue;
-      pushes.add(
-        SyncPush(
-          collection: 'quests',
-          docId: quest.id!.toString(),
-          data: quest.toMap(),
-          markSynced: () => markQuestSynced(quest.id!),
-        ),
-      );
-    }
-    for (final milestone in await unsyncedMilestones()) {
-      if (milestone.id == null) continue;
-      pushes.add(
-        SyncPush(
-          collection: 'quest_milestones',
-          docId: milestone.id!.toString(),
-          data: milestone.toMap(),
-          markSynced: () => markMilestoneSynced(milestone.id!),
-        ),
-      );
-    }
-    return pushes;
+  Future<List<XpSource>> xpSourcesOn(LocalDate date) async {
+    final key = sqlString(date.key);
+    return [
+      for (final milestone in await _milestones.live(
+        _appDb.db,
+        where: 'completed_on = $key',
+      ))
+        MilestoneSource(milestoneUid: milestone.uid, date: date),
+      for (final quest in await _quests.live(
+        _appDb.db,
+        where: 'completed_on = $key',
+      ))
+        QuestCompletionSource(questUid: quest.uid, date: date),
+    ];
   }
+
+  late final Map<String, SyncTable<SyncRecord>> _syncTables = {
+    'quests': _quests,
+    'quest_milestones': _milestones,
+  };
+
+  @override
+  List<String> get pullCollections => _syncTables.keys.toList();
+
+  @override
+  Future<Set<LocalDate>?> applyRemote(
+    String collection,
+    Map<String, dynamic> data,
+  ) => _syncTables[collection]?.applyRemote(_appDb.db, data) ?? Future.value();
+
+  @override
+  Future<List<SyncPush>> collectPending() async => [
+    ...await _quests.pending(_appDb.db),
+    ...await _milestones.pending(_appDb.db),
+  ];
 }

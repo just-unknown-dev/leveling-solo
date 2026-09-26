@@ -1,0 +1,16 @@
+name: leveling_core
+description: >-
+  Pure-Dart game rules for Leveling Solo: dates and periods, ids, habit /
+  quest / health / finance progression, and the XP ledger. Shared by the app
+  and (in a later build) the server-side validators.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.11.0
+
+resolution: workspace
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

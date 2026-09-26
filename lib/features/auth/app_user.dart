@@ -1,3 +1,5 @@
+import '../../l10n/l10n.dart';
+
 /// App-level user representation, independent of Firebase so the UI can treat
 /// guest (local-only) and cloud-authenticated users uniformly.
 class AppUser {
@@ -14,10 +16,14 @@ class AppUser {
   final String? displayName;
   final bool isAnonymous;
 
-  /// True when this user only exists on-device (Firebase not configured).
+  /// True when this user only exists on-device (Firebase not configured, or
+  /// unreachable when the session started). Local users are never synced.
   final bool isLocal;
 
   String? get label => displayName?.isNotEmpty == true
       ? displayName
-      : (email ?? (isLocal ? 'Local hero' : 'Guest hero'));
+      : (email ??
+            (isLocal
+                ? L10n.current.authLocalHero
+                : L10n.current.authGuestHero));
 }

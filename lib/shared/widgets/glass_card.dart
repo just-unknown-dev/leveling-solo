@@ -1,11 +1,12 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
-/// A frosted-glass surface used throughout the app for a modern, layered look.
+/// A translucent card surface used throughout the app.
+///
+/// There is deliberately no backdrop blur: screens have a flat background, so
+/// a blur is invisible but costs a save layer per card (dozens per screen).
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -26,33 +27,30 @@ class GlassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-            child: Ink(
-              padding: padding,
-              decoration: BoxDecoration(
-                gradient: gradient,
-                color: gradient == null ? AppColors.glassFill : null,
-                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                border: Border.all(
-                  color: borderColor ?? AppColors.glassStroke,
-                  width: 1,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.shadow.withValues(alpha: 0.08),
-                    blurRadius: 28,
-                    offset: const Offset(0, 12),
-                  ),
-                ],
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          child: Ink(
+            padding: padding,
+            decoration: BoxDecoration(
+              gradient: gradient,
+              color: gradient == null ? AppColors.glassFill : null,
+              borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+              border: Border.all(
+                color: borderColor ?? AppColors.glassStroke,
+                width: 1,
               ),
-              child: child,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.shadow.withValues(alpha: 0.08),
+                  blurRadius: 28,
+                  offset: const Offset(0, 12),
+                ),
+              ],
             ),
+            child: child,
           ),
         ),
       ),

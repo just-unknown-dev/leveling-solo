@@ -1,5 +1,6 @@
 import 'package:just_database/just_database.dart';
 
+import '../../../core/data/database/sync_record.dart';
 import 'quest.dart';
 import 'quest_milestone.dart';
 
@@ -10,12 +11,12 @@ class QuestTable extends DbTable<Quest> {
 
   @override
   List<DbColumn> get columns => [
+    ...syncColumns(),
     DbColumn.text('title', notNull: true),
     DbColumn.text('description', defaultValue: ''),
     DbColumn.integer('level', defaultValue: 1),
     DbColumn.boolean('archived', defaultValue: false),
-    DbColumn.text('created_at'),
-    DbColumn.boolean('synced', defaultValue: false),
+    DbColumn.text('completed_on'),
   ];
 
   @override
@@ -29,11 +30,11 @@ class QuestMilestoneTable extends DbTable<QuestMilestone> {
 
   @override
   List<DbColumn> get columns => [
-    DbColumn.integer('quest_id', notNull: true),
+    ...syncColumns(),
+    DbColumn.text('quest_uid', notNull: true),
+    DbColumn.integer('level', defaultValue: 1),
     DbColumn.text('title', notNull: true),
-    DbColumn.boolean('completed', defaultValue: false),
-    DbColumn.text('created_at'),
-    DbColumn.boolean('synced', defaultValue: false),
+    DbColumn.text('completed_on'),
   ];
 
   @override

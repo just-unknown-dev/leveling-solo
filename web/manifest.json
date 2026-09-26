@@ -1,11 +1,11 @@
 {
-    "name": "leveling_solo",
-    "short_name": "leveling_solo",
+    "name": "Leveling Solo",
+    "short_name": "LevelingSolo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F3EC",
+    "theme_color": "#2F5D50",
+    "description": "Level up your life: habits, health, finances and personal quests as a game.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
@@ -31,5 +31,11 @@
             "type": "image/png",
             "purpose": "maskable"
         }
+    ],
+    "id": "/",
+    "categories": [
+        "lifestyle",
+        "productivity",
+        "health"
     ]
 }

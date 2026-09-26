@@ -1,102 +1,100 @@
+import 'package:leveling_core/leveling_core.dart';
+
 import '../../../core/data/database/app_database.dart';
+import '../../../core/data/database/sync_record.dart';
+import '../../../core/data/database/sync_table.dart';
 import '../../../core/data/sync/sync_service.dart';
+import '../../../core/leveling/xp_engine.dart';
 import 'activity_log.dart';
 import 'food_entry.dart';
 import 'health_table.dart';
 
-/// Data-access layer for nutrition (food entries) and physical-activity logs.
-///
-/// just_database is the single source of truth; this class hides the SQL/ORM
-/// details and exposes the unsynced rows for Firestore mirroring.
-class HealthRepository implements SyncableRepository {
+/// Data access for nutrition (food entries) and physical-activity logs.
+class HealthRepository implements SyncableRepository, XpSourceProvider {
   HealthRepository(this._appDb);
 
   final AppDatabase _appDb;
-  final FoodEntryTable _food = FoodEntryTable();
-  final ActivityLogTable _activities = ActivityLogTable();
+  final SyncTable<FoodEntry> _food = SyncTable(
+    FoodEntryTable(),
+    collection: 'food_entries',
+    xpDates: (f) => [f.date],
+    indexes: [
+      ['date'],
+    ],
+  );
+  final SyncTable<ActivityLog> _activities = SyncTable(
+    ActivityLogTable(),
+    collection: 'activity_logs',
+    xpDates: (a) => [a.date],
+    indexes: [
+      ['date'],
+    ],
+  );
 
-  /// Creates tables if they do not exist. Called once during bootstrap.
   Future<void> ensureSchema() async {
-    await _food.createTable(_appDb.db);
-    await _activities.createTable(_appDb.db);
+    await _food.create(_appDb.db);
+    await _activities.create(_appDb.db);
   }
 
   // --- Food ---
 
   Future<FoodEntry> addFood(FoodEntry entry) => _food.insert(_appDb.db, entry);
 
-  Future<void> deleteFood(int id) => _food.deleteById(_appDb.db, id);
+  Future<void> deleteFood(String uid, String nowIso) =>
+      _food.softDelete(_appDb.db, uid, nowIso);
 
-  Future<List<FoodEntry>> foodForDate(String date) =>
-      _food.findAll(_appDb.db, where: "date = '$date'", orderBy: 'created_at');
+  Future<List<FoodEntry>> foodForDate(LocalDate date) => _food.live(
+    _appDb.db,
+    where: 'date = ${sqlString(date.key)}',
+    orderBy: 'created_at',
+  );
 
   // --- Activity ---
 
-  Future<ActivityLog> logActivity(ActivityLog log) =>
+  Future<ActivityLog> addActivity(ActivityLog log) =>
       _activities.insert(_appDb.db, log);
 
-  Future<void> deleteActivity(int id) => _activities.deleteById(_appDb.db, id);
+  Future<void> deleteActivity(String uid, String nowIso) =>
+      _activities.softDelete(_appDb.db, uid, nowIso);
 
-  Future<List<ActivityLog>> activitiesForDate(String date) =>
-      _activities.findAll(
+  Future<List<ActivityLog>> activitiesForDate(LocalDate date) =>
+      _activities.live(
         _appDb.db,
-        where: "date = '$date'",
+        where: 'date = ${sqlString(date.key)}',
         orderBy: 'created_at',
         descending: true,
       );
 
   Future<List<ActivityLog>> recentActivities({int limit = 50}) => _activities
-      .findAll(_appDb.db, orderBy: 'date', descending: true, limit: limit);
+      .live(_appDb.db, orderBy: 'created_at', descending: true, limit: limit);
 
-  /// Distinct dates on which at least one qualifying session was logged within
-  /// the inclusive [start]..[end] range.
-  Future<List<ActivityLog>> activitiesInRange(String start, String end) =>
-      _activities.findAll(
-        _appDb.db,
-        where: "date >= '$start' AND date <= '$end'",
-        orderBy: 'date',
-        descending: true,
-      );
-
-  // --- Sync helpers ---
-
-  Future<List<FoodEntry>> unsyncedFood() =>
-      _food.findAll(_appDb.db, where: 'synced = FALSE');
-
-  Future<List<ActivityLog>> unsyncedActivities() =>
-      _activities.findAll(_appDb.db, where: 'synced = FALSE');
-
-  Future<void> markFoodSynced(int id) =>
-      _food.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
-
-  Future<void> markActivitySynced(int id) =>
-      _activities.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
+  /// Sessions dated on or after [start].
+  Future<List<ActivityLog>> activitiesSince(LocalDate start) =>
+      _activities.live(_appDb.db, where: 'date >= ${sqlString(start.key)}');
 
   @override
-  Future<List<SyncPush>> collectPending() async {
-    final pushes = <SyncPush>[];
-    for (final entry in await unsyncedFood()) {
-      if (entry.id == null) continue;
-      pushes.add(
-        SyncPush(
-          collection: 'food_entries',
-          docId: entry.id!.toString(),
-          data: entry.toMap(),
-          markSynced: () => markFoodSynced(entry.id!),
-        ),
-      );
-    }
-    for (final log in await unsyncedActivities()) {
-      if (log.id == null) continue;
-      pushes.add(
-        SyncPush(
-          collection: 'activity_logs',
-          docId: log.id!.toString(),
-          data: log.toMap(),
-          markSynced: () => markActivitySynced(log.id!),
-        ),
-      );
-    }
-    return pushes;
-  }
+  Future<List<XpSource>> xpSourcesOn(LocalDate date) async => [
+    for (final entry in await foodForDate(date)) entry.toXpSource(),
+    for (final log in await activitiesForDate(date)) log.toXpSource(),
+  ];
+
+  late final Map<String, SyncTable<SyncRecord>> _syncTables = {
+    'food_entries': _food,
+    'activity_logs': _activities,
+  };
+
+  @override
+  List<String> get pullCollections => _syncTables.keys.toList();
+
+  @override
+  Future<Set<LocalDate>?> applyRemote(
+    String collection,
+    Map<String, dynamic> data,
+  ) => _syncTables[collection]?.applyRemote(_appDb.db, data) ?? Future.value();
+
+  @override
+  Future<List<SyncPush>> collectPending() async => [
+    ...await _food.pending(_appDb.db),
+    ...await _activities.pending(_appDb.db),
+  ];
 }

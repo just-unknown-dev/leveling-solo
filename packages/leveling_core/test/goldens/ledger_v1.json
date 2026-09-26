@@ -1,0 +1,209 @@
+[
+  {
+    "id": "habit_complete:h-02:2026-09-24",
+    "source": "habit_completions/h-02_2026-09-24",
+    "category": "habits",
+    "amount": 40,
+    "date": "2026-09-24",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "level:finance::3",
+    "source": "level_events/finance::3",
+    "category": "finances",
+    "amount": 150,
+    "date": "2026-09-24",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "activity:a-01",
+    "source": "activity_logs/a-01",
+    "category": "health",
+    "amount": 20,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "food:f-00",
+    "source": "food_entries/f-00",
+    "category": "health",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "food:f-01",
+    "source": "food_entries/f-01",
+    "category": "health",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "food:f-02",
+    "source": "food_entries/f-02",
+    "category": "health",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "food:f-03",
+    "source": "food_entries/f-03",
+    "category": "health",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "food:f-04",
+    "source": "food_entries/f-04",
+    "category": "health",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "food:f-05",
+    "source": "food_entries/f-05",
+    "category": "health",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "habit_complete:h-01:2026-09-25",
+    "source": "habit_completions/h-01_2026-09-25",
+    "category": "habits",
+    "amount": 20,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "level:quest:q-01:2",
+    "source": "level_events/quest:q-01:2",
+    "category": "custom",
+    "amount": 100,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "milestone:m-01",
+    "source": "quest_milestones/m-01",
+    "category": "custom",
+    "amount": 10,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "quest_complete:q-09",
+    "source": "quests/q-09",
+    "category": "custom",
+    "amount": 250,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-00",
+    "source": "transactions/t-00",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-01",
+    "source": "transactions/t-01",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-02",
+    "source": "transactions/t-02",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-03",
+    "source": "transactions/t-03",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-04",
+    "source": "transactions/t-04",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-05",
+    "source": "transactions/t-05",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-06",
+    "source": "transactions/t-06",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-07",
+    "source": "transactions/t-07",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-08",
+    "source": "transactions/t-08",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  },
+  {
+    "id": "txn:t-09",
+    "source": "transactions/t-09",
+    "category": "finances",
+    "amount": 5,
+    "date": "2026-09-25",
+    "policyVersion": 1,
+    "authority": "client"
+  }
+]

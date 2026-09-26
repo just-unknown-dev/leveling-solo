@@ -31,6 +31,9 @@ abstract final class AppColors {
   static const Color textSecondary = Color(0xFF5A514B);
   static const Color textMuted = Color(0xFF8B8077);
 
+  /// Text and icons on filled accent / category colors.
+  static const Color onColor = Color(0xFFFFFFFF);
+
   // Feedback
   static const Color success = Color(0xFF4E8B62);
   static const Color warning = Color(0xFFC48D45);

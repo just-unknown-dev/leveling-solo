@@ -1,24 +1,26 @@
-import 'package:just_database/just_database.dart';
+import 'package:leveling_core/leveling_core.dart';
 
-import '../../../core/util/date_keys.dart';
+import '../../../core/data/database/sync_record.dart';
 import '../domain/health_framework.dart';
-import 'food_entry.dart' show asDbBool;
 
 /// A logged physical-activity session.
-class ActivityLog extends DbRecord {
-  ActivityLog({
+class ActivityLog extends SyncRecord {
+  const ActivityLog({
     super.id,
+    required super.uid,
+    required super.ownerUid,
+    required super.createdAt,
+    required super.updatedAt,
+    super.deletedAt,
+    super.synced,
     required this.type,
     this.title = '',
     required this.durationMinutes,
     this.intensity = Intensity.moderate,
     this.levelAtLog = 1,
     this.notes = '',
-    String? date,
-    String? createdAt,
-    this.synced = false,
-  }) : date = date ?? todayKey(),
-       createdAt = createdAt ?? DateTime.now().toIso8601String();
+    required this.date,
+  });
 
   final ActivityType type;
   final String title;
@@ -26,63 +28,69 @@ class ActivityLog extends DbRecord {
   final Intensity intensity;
   final int levelAtLog;
   final String notes;
-  final String date; // yyyy-MM-dd
-  final String createdAt;
-  final bool synced;
+  final LocalDate date;
 
-  /// Whether this session counts toward activity level progress.
-  bool get isQualifying =>
-      HealthActivityFramework.isQualifyingSession(durationMinutes);
+  /// Whether this session counts toward level progress and earns XP.
+  bool get isQualifying => ActivityRules.isQualifying(durationMinutes);
 
   String get label => title.trim().isEmpty ? type.title : title.trim();
 
+  ActivityLogSource toXpSource() => ActivityLogSource(
+    activityUid: uid,
+    minutes: durationMinutes,
+    activityLevel: levelAtLog,
+    date: date,
+  );
+
   @override
-  Map<String, dynamic> toMap() => {
+  Map<String, dynamic> get fields => {
     'type': type.name,
     'title': title,
     'duration_minutes': durationMinutes,
     'intensity': intensity.name,
     'level_at_log': levelAtLog,
     'notes': notes,
-    'date': date,
-    'created_at': createdAt,
-    'synced': synced,
+    'date': date.key,
   };
 
-  ActivityLog copyWith({
+  @override
+  ActivityLog withMeta({
     int? id,
-    ActivityType? type,
-    String? title,
-    int? durationMinutes,
-    Intensity? intensity,
-    int? levelAtLog,
-    String? notes,
-    String? date,
-    String? createdAt,
-    bool? synced,
+    required String updatedAt,
+    String? deletedAt,
+    bool clearDeleted = false,
+    bool synced = false,
   }) => ActivityLog(
     id: id ?? this.id,
-    type: type ?? this.type,
-    title: title ?? this.title,
-    durationMinutes: durationMinutes ?? this.durationMinutes,
-    intensity: intensity ?? this.intensity,
-    levelAtLog: levelAtLog ?? this.levelAtLog,
-    notes: notes ?? this.notes,
-    date: date ?? this.date,
-    createdAt: createdAt ?? this.createdAt,
-    synced: synced ?? this.synced,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
+    synced: synced,
+    type: type,
+    title: title,
+    durationMinutes: durationMinutes,
+    intensity: intensity,
+    levelAtLog: levelAtLog,
+    notes: notes,
+    date: date,
   );
 
   static ActivityLog fromRow(Map<String, dynamic> row) => ActivityLog(
     id: row['id'] as int?,
+    uid: row['uid'] as String,
+    ownerUid: row['owner_uid'] as String? ?? '',
+    createdAt: row['created_at'] as String,
+    updatedAt: row['updated_at'] as String,
+    deletedAt: row['deleted_at'] as String?,
+    synced: dbBool(row['synced']),
     type: ActivityType.fromName(row['type'] as String? ?? 'other'),
     title: row['title'] as String? ?? '',
     durationMinutes: (row['duration_minutes'] as int?) ?? 0,
     intensity: Intensity.fromName(row['intensity'] as String? ?? 'moderate'),
     levelAtLog: (row['level_at_log'] as int?) ?? 1,
     notes: row['notes'] as String? ?? '',
-    date: row['date'] as String?,
-    createdAt: row['created_at'] as String?,
-    synced: asDbBool(row['synced']),
+    date: LocalDate.tryParse(row['date'] as String?) ?? LocalDate(1970, 1, 1),
   );
 }

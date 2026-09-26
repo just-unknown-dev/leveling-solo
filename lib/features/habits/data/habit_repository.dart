@@ -1,97 +1,108 @@
+import 'package:leveling_core/leveling_core.dart';
+
 import '../../../core/data/database/app_database.dart';
+import '../../../core/data/database/sync_record.dart';
+import '../../../core/data/database/sync_table.dart';
 import '../../../core/data/sync/sync_service.dart';
+import '../../../core/leveling/xp_engine.dart';
 import 'habit.dart';
 import 'habit_table.dart';
 
-/// Data-access layer for habits and their completion logs.
-///
-/// just_database is the single source of truth on every platform; this class
-/// hides the SQL/ORM details from the rest of the app.
-class HabitRepository implements SyncableRepository {
+/// Data access for habits and their completions.
+class HabitRepository implements SyncableRepository, XpSourceProvider {
   HabitRepository(this._appDb);
 
   final AppDatabase _appDb;
-  final HabitTable _habits = HabitTable();
-  final HabitLogTable _logs = HabitLogTable();
-
-  /// Creates tables if they do not exist. Called once during bootstrap.
-  Future<void> ensureSchema() async {
-    await _habits.createTable(_appDb.db);
-    await _logs.createTable(_appDb.db);
-  }
-
-  Future<List<Habit>> getHabits() => _habits.findAll(
-    _appDb.db,
-    where: 'archived = FALSE',
-    orderBy: 'created_at',
+  final SyncTable<Habit> _habits = SyncTable(
+    HabitTable(),
+    collection: 'habits',
+  );
+  final SyncTable<HabitCompletion> _completions = SyncTable(
+    HabitCompletionTable(),
+    collection: 'habit_completions',
+    xpDates: (c) => [c.date],
+    indexes: [
+      ['habit_uid'],
+      ['date'],
+    ],
   );
 
-  Future<Habit?> getById(int id) => _habits.findById(_appDb.db, id);
+  Future<void> ensureSchema() async {
+    await _habits.create(_appDb.db);
+    await _completions.create(_appDb.db);
+  }
 
-  Future<Habit> create(Habit habit) => _habits.insert(_appDb.db, habit);
+  Future<List<Habit>> activeHabits() =>
+      _habits.live(_appDb.db, where: 'archived = FALSE', orderBy: 'created_at');
+
+  Future<Habit?> byUid(String uid) => _habits.byUid(_appDb.db, uid);
+
+  Future<Habit> insert(Habit habit) => _habits.insert(_appDb.db, habit);
 
   Future<void> update(Habit habit) => _habits.update(_appDb.db, habit);
 
-  Future<void> archive(int id) =>
-      _habits.updateWhere(_appDb.db, {'archived': true}, 'id = $id');
+  /// Completion dates per habit uid for [habitUids].
+  Future<Map<String, List<LocalDate>>> completionDates(
+    Iterable<String> habitUids,
+  ) async {
+    final uids = habitUids.toList();
+    final result = {for (final uid in uids) uid: <LocalDate>[]};
+    if (uids.isEmpty) return result;
+    final rows = await _completions.live(
+      _appDb.db,
+      where: 'habit_uid IN (${uids.map(sqlString).join(', ')})',
+    );
+    for (final row in rows) {
+      result[row.habitUid]?.add(row.date);
+    }
+    return result;
+  }
 
-  Future<void> delete(int id) => _habits.deleteById(_appDb.db, id);
-
-  // --- Logs ---
-
-  Future<HabitLog> addLog(HabitLog log) => _logs.insert(_appDb.db, log);
-
-  Future<List<HabitLog>> logsForHabit(int habitId) => _logs.findAll(
+  /// Records (or revives) the completion of [habit] on [date].
+  Future<void> complete({
+    required Habit habit,
+    required LocalDate date,
+    required String ownerUid,
+    required String nowIso,
+  }) => _completions.upsert(
     _appDb.db,
-    where: 'habit_id = $habitId',
-    orderBy: 'date',
-    descending: true,
+    HabitCompletion(
+      uid: habitCompletionUid(habit.uid, date),
+      ownerUid: ownerUid,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      habitUid: habit.uid,
+      date: date,
+      levelAtCompletion: habit.level,
+    ),
   );
-
-  Future<HabitLog?> logForDate(int habitId, String date) => _logs.findFirst(
-    _appDb.db,
-    where: "habit_id = $habitId AND date = '$date'",
-  );
-
-  // --- Sync helpers ---
-
-  Future<List<Habit>> unsyncedHabits() =>
-      _habits.findAll(_appDb.db, where: 'synced = FALSE');
-
-  Future<List<HabitLog>> unsyncedLogs() =>
-      _logs.findAll(_appDb.db, where: 'synced = FALSE');
-
-  Future<void> markHabitSynced(int id) =>
-      _habits.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
-
-  Future<void> markLogSynced(int id) =>
-      _logs.updateWhere(_appDb.db, {'synced': true}, 'id = $id');
 
   @override
-  Future<List<SyncPush>> collectPending() async {
-    final pushes = <SyncPush>[];
-    for (final habit in await unsyncedHabits()) {
-      if (habit.id == null) continue;
-      pushes.add(
-        SyncPush(
-          collection: 'habits',
-          docId: habit.id!.toString(),
-          data: habit.toMap(),
-          markSynced: () => markHabitSynced(habit.id!),
-        ),
-      );
-    }
-    for (final log in await unsyncedLogs()) {
-      if (log.id == null) continue;
-      pushes.add(
-        SyncPush(
-          collection: 'habit_logs',
-          docId: log.id!.toString(),
-          data: log.toMap(),
-          markSynced: () => markLogSynced(log.id!),
-        ),
-      );
-    }
-    return pushes;
-  }
+  Future<List<XpSource>> xpSourcesOn(LocalDate date) async => [
+    for (final completion in await _completions.live(
+      _appDb.db,
+      where: 'date = ${sqlString(date.key)}',
+    ))
+      completion.toXpSource(),
+  ];
+
+  late final Map<String, SyncTable<SyncRecord>> _syncTables = {
+    'habits': _habits,
+    'habit_completions': _completions,
+  };
+
+  @override
+  List<String> get pullCollections => _syncTables.keys.toList();
+
+  @override
+  Future<Set<LocalDate>?> applyRemote(
+    String collection,
+    Map<String, dynamic> data,
+  ) => _syncTables[collection]?.applyRemote(_appDb.db, data) ?? Future.value();
+
+  @override
+  Future<List<SyncPush>> collectPending() async => [
+    ...await _habits.pending(_appDb.db),
+    ...await _completions.pending(_appDb.db),
+  ];
 }

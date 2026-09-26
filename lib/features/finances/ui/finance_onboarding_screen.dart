@@ -3,26 +3,15 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/glass_card.dart';
-import '../domain/finance_categories.dart';
+import '../data/finance_currency_service.dart';
 import '../domain/finance_framework.dart';
 import '../state/finances_controller.dart';
-
-const List<String> _commonSymbols = [
-  r'$',
-  '€',
-  '£',
-  '₹',
-  '¥',
-  '₩',
-  '₽',
-  r'R$',
-  'CHF',
-  'kr',
-];
 
 /// One-time finance onboarding: collects monthly income + current bank balance,
 /// computes the recommended starting level, and saves it.
@@ -51,44 +40,61 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
     super.dispose();
   }
 
+  String get _currency => _controller.currencyCode.value;
+
+  /// Parses an amount field in the current currency (0 when empty/invalid).
+  double _amountOf(TextEditingController field) =>
+      Money.tryParse(field.text, _currency)?.major ?? 0;
+
   void _recalcPreview() {
-    final income = double.tryParse(_income.text.trim()) ?? 0;
-    final balance = double.tryParse(_balance.text.trim()) ?? 0;
-    if (income > 0 || balance > 0) {
-      setState(() {
-        _previewLevel = calculateFinanceStartLevel(
-          monthlyIncome: income,
-          bankBalance: balance,
-          currencyModifier: _controller.currentCurrencyModifier,
-        );
-      });
-    } else {
-      setState(() => _previewLevel = null);
-    }
+    final income = _amountOf(_income);
+    final balance = _amountOf(_balance);
+    setState(() {
+      _previewLevel = income > 0 || balance > 0
+          ? _controller.recommendedStartLevel(income: income, balance: balance)
+          : null;
+    });
+  }
+
+  String? _validateAmount(String? value) {
+    if ((value ?? '').trim().isEmpty) return null;
+    return Money.tryParse(value!, _currency) == null
+        ? context.l10n.financeEnterValidAmount
+        : null;
   }
 
   Future<void> _complete() async {
     if (!_formKey.currentState!.validate()) return;
-    final income = double.tryParse(_income.text.trim()) ?? 0;
-    final balance = double.tryParse(_balance.text.trim()) ?? 0;
+    final income = _amountOf(_income);
+    final balance = _amountOf(_balance);
     setState(() => _saving = true);
     await _controller.completeOnboarding(income: income, balance: balance);
-    if (mounted) context.go('/finances');
+    if (mounted) _leave();
   }
 
-  Future<void> _useCurrentLocationCurrency() async {
+  /// Returns to the screen that opened onboarding (normally Finances). Falls
+  /// back to `go` when onboarding was opened directly, e.g. via a deep link.
+  void _leave() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/finances');
+    }
+  }
+
+  Future<void> _useDeviceRegionCurrency() async {
     if (_detectingCurrency) return;
     setState(() => _detectingCurrency = true);
-    final symbol = await _controller.autoSelectCurrencyFromLocation();
+    final code = await _controller.autoSelectCurrencyFromLocale();
     if (!mounted) return;
     setState(() => _detectingCurrency = false);
     _recalcPreview();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          symbol == null
-              ? 'Could not detect local currency from location. Choose one below.'
-              : 'Currency set to $symbol based on your current location.',
+          code == null
+              ? context.l10n.financeCurrencyDetectFailed
+              : context.l10n.financeCurrencySetFromRegion(code),
         ),
       ),
     );
@@ -98,6 +104,7 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
   Widget build(BuildContext context) {
     final levels = _controller.allFinanceLevels;
     final frameworkName = _controller.frameworkName;
+    final l10n = context.l10n;
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -143,10 +150,10 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Finance Onboarding',
-                          style: TextStyle(
+                          l10n.financeOnboardingLabel,
+                          style: const TextStyle(
                             color: AppColors.textSecondary,
                             letterSpacing: 0.5,
                             fontWeight: FontWeight.w700,
@@ -157,7 +164,7 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Set your baseline in 60 seconds',
+                    l10n.financeOnboardingHeadline,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
@@ -171,11 +178,9 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  const Text(
-                    'Your starting level is computed with weighted scoring: '
-                    '60% monthly income + 40% bank balance. This only sets '
-                    'your initial lane, not your ceiling.',
-                    style: TextStyle(
+                  Text(
+                    l10n.financeOnboardingIntro,
+                    style: const TextStyle(
                       color: AppColors.textSecondary,
                       height: 1.5,
                     ),
@@ -191,12 +196,12 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   _controller.acknowledgeOnboardingCurrencyRecalcHint();
                 });
-                return const Padding(
-                  padding: EdgeInsets.only(bottom: AppSpacing.md),
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
                   child: GlassCard(
                     child: Text(
-                      'Currency changed. Enter income and balance again to refresh your recommended starting level.',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      context.l10n.financeOnboardingCurrencyChanged,
+                      style: const TextStyle(color: AppColors.textSecondary),
                     ),
                   ),
                 );
@@ -205,7 +210,7 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
             _LevelMapStrip(levels: levels, highlighted: _previewLevel),
             const SizedBox(height: AppSpacing.lg),
             SignalBuilder<String>(
-              signal: _controller.currencySymbol,
+              signal: _controller.currencyCode,
               builder: (context, selectedCurrency, _) {
                 return GlassCard(
                   padding: const EdgeInsets.all(AppSpacing.md),
@@ -220,10 +225,10 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                             size: 18,
                           ),
                           const SizedBox(width: AppSpacing.xs),
-                          const Expanded(
+                          Expanded(
                             child: Text(
-                              'Choose your currency',
-                              style: TextStyle(
+                              context.l10n.financeChooseCurrency,
+                              style: const TextStyle(
                                 color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -232,7 +237,7 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                           TextButton.icon(
                             onPressed: _detectingCurrency
                                 ? null
-                                : _useCurrentLocationCurrency,
+                                : _useDeviceRegionCurrency,
                             icon: _detectingCurrency
                                 ? const SizedBox(
                                     width: 14,
@@ -241,11 +246,8 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Icon(
-                                    Icons.my_location_rounded,
-                                    size: 16,
-                                  ),
-                            label: const Text('Use current location'),
+                                : const Icon(Icons.public_rounded, size: 16),
+                            label: Text(context.l10n.financeUseDeviceRegion),
                           ),
                         ],
                       ),
@@ -254,12 +256,13 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                         spacing: AppSpacing.sm,
                         runSpacing: AppSpacing.sm,
                         children: [
-                          for (final s in _commonSymbols)
+                          for (final code
+                              in FinanceCurrencyService.featuredCodes)
                             ChoiceChip(
-                              label: Text(s),
-                              selected: selectedCurrency == s,
+                              label: Text(code),
+                              selected: selectedCurrency == code,
                               onSelected: (_) async {
-                                await _controller.setCurrencySymbol(s);
+                                await _controller.setCurrency(code);
                                 _recalcPreview();
                               },
                             ),
@@ -274,8 +277,9 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
             Form(
               key: _formKey,
               child: SignalBuilder<String>(
-                signal: _controller.currencySymbol,
-                builder: (context, currency, _) {
+                signal: _controller.currencyCode,
+                builder: (context, _, _) {
+                  final currency = '${_controller.currencySymbol} ';
                   return Column(
                     children: [
                       TextFormField(
@@ -284,19 +288,17 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                           decimal: true,
                         ),
                         inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'[0-9.,\s]'),
+                          ),
                         ],
                         decoration: InputDecoration(
-                          labelText: 'Monthly income',
+                          labelText: context.l10n.financeMonthlyIncome,
                           prefixText: currency,
-                          hintText: 'e.g. 3500',
+                          hintText: context.l10n.financeMonthlyIncomeHint,
                         ),
                         onChanged: (_) => _recalcPreview(),
-                        validator: (v) {
-                          final n = double.tryParse((v ?? '').trim());
-                          if (n == null || n < 0) return 'Enter a valid amount';
-                          return null;
-                        },
+                        validator: _validateAmount,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       TextFormField(
@@ -305,19 +307,17 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                           decimal: true,
                         ),
                         inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'[0-9.,\s]'),
+                          ),
                         ],
                         decoration: InputDecoration(
-                          labelText: 'Current bank balance',
+                          labelText: context.l10n.financeBankBalance,
                           prefixText: currency,
-                          hintText: 'e.g. 1200',
+                          hintText: context.l10n.financeBankBalanceHint,
                         ),
                         onChanged: (_) => _recalcPreview(),
-                        validator: (v) {
-                          final n = double.tryParse((v ?? '').trim());
-                          if (n == null || n < 0) return 'Enter a valid amount';
-                          return null;
-                        },
+                        validator: _validateAmount,
                       ),
                     ],
                   );
@@ -340,7 +340,7 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                         color: Colors.white,
                       ),
                     )
-                  : const Text('Start my financial journey'),
+                  : Text(l10n.financeOnboardingStart),
             ),
             const SizedBox(height: AppSpacing.md),
             TextButton(
@@ -348,9 +348,9 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
                 // Skip onboarding — default to level 1.
                 await _controller.completeOnboarding(income: 0, balance: 0);
                 if (!context.mounted) return;
-                context.go('/finances');
+                _leave();
               },
-              child: const Text('Skip for now (start at level 1)'),
+              child: Text(l10n.financeOnboardingSkip),
             ),
           ],
         ),
@@ -365,7 +365,7 @@ class _LevelPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final info = FinanceFramework.forLevel(level);
+    final info = JustDi.get<FinancesController>().allFinanceLevels[level - 1];
     return GlassCard(
       borderColor: AppColors.finances.withValues(alpha: 0.4),
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -384,7 +384,7 @@ class _LevelPreviewCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                 ),
                 child: Text(
-                  'Level $level',
+                  context.l10n.commonLevel(level),
                   style: const TextStyle(
                     color: AppColors.finances,
                     fontWeight: FontWeight.w800,
@@ -423,7 +423,7 @@ class _LevelPreviewCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Level-up rule: ${info.levelUpRule}',
+            context.l10n.financeOnboardingNextLevelsNote,
             style: const TextStyle(
               color: AppColors.textMuted,
               fontSize: 12,
@@ -472,7 +472,7 @@ class _LevelMapStrip extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Level ${info.level}',
+                  context.l10n.commonLevel(info.level),
                   style: TextStyle(
                     color: active
                         ? AppColors.finances

@@ -1,55 +1,93 @@
-import 'package:just_database/just_database.dart';
+import 'package:leveling_core/leveling_core.dart';
 
-import 'quest.dart' show asDbBool;
+import '../../../core/data/database/sync_record.dart';
 
-/// One actionable milestone inside a custom quest.
-class QuestMilestone extends DbRecord {
-  QuestMilestone({
+/// One milestone of a quest level. Milestones of past levels are kept as the
+/// quest's history and can no longer be changed.
+class QuestMilestone extends SyncRecord {
+  const QuestMilestone({
     super.id,
-    required this.questId,
+    required super.uid,
+    required super.ownerUid,
+    required super.createdAt,
+    required super.updatedAt,
+    super.deletedAt,
+    super.synced,
+    required this.questUid,
+    required this.level,
     required this.title,
-    this.completed = false,
-    String? createdAt,
-    this.synced = false,
-  }) : createdAt = createdAt ?? DateTime.now().toIso8601String();
+    this.completedOn,
+  });
 
-  final int questId;
+  final String questUid;
+
+  /// Quest level this milestone belongs to.
+  final int level;
   final String title;
-  final bool completed;
-  final String createdAt;
-  final bool synced;
+
+  /// Day it was checked off; `null` while open.
+  final LocalDate? completedOn;
+
+  bool get completed => completedOn != null;
 
   @override
-  Map<String, dynamic> toMap() => {
-    'quest_id': questId,
+  Map<String, dynamic> get fields => {
+    'quest_uid': questUid,
+    'level': level,
     'title': title,
-    'completed': completed,
-    'created_at': createdAt,
-    'synced': synced,
+    'completed_on': completedOn?.key,
   };
 
   QuestMilestone copyWith({
-    int? id,
-    int? questId,
     String? title,
-    bool? completed,
-    String? createdAt,
-    bool? synced,
+    LocalDate? completedOn,
+    bool clearCompleted = false,
+  }) => QuestMilestone(
+    id: id,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: deletedAt,
+    synced: synced,
+    questUid: questUid,
+    level: level,
+    title: title ?? this.title,
+    completedOn: clearCompleted ? null : (completedOn ?? this.completedOn),
+  );
+
+  @override
+  QuestMilestone withMeta({
+    int? id,
+    required String updatedAt,
+    String? deletedAt,
+    bool clearDeleted = false,
+    bool synced = false,
   }) => QuestMilestone(
     id: id ?? this.id,
-    questId: questId ?? this.questId,
-    title: title ?? this.title,
-    completed: completed ?? this.completed,
-    createdAt: createdAt ?? this.createdAt,
-    synced: synced ?? this.synced,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
+    synced: synced,
+    questUid: questUid,
+    level: level,
+    title: title,
+    completedOn: completedOn,
   );
 
   static QuestMilestone fromRow(Map<String, dynamic> row) => QuestMilestone(
     id: row['id'] as int?,
-    questId: (row['quest_id'] as int?) ?? 0,
+    uid: row['uid'] as String,
+    ownerUid: row['owner_uid'] as String? ?? '',
+    createdAt: row['created_at'] as String,
+    updatedAt: row['updated_at'] as String,
+    deletedAt: row['deleted_at'] as String?,
+    synced: dbBool(row['synced']),
+    questUid: row['quest_uid'] as String? ?? '',
+    level: (row['level'] as int?) ?? 1,
     title: row['title'] as String? ?? '',
-    completed: asDbBool(row['completed']),
-    createdAt: row['created_at'] as String?,
-    synced: asDbBool(row['synced']),
+    completedOn: LocalDate.tryParse(row['completed_on'] as String?),
   );
 }

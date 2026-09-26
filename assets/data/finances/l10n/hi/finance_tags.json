@@ -1,0 +1,209 @@
+{
+	"tags": [
+		{
+			"tag": "सैलरी डे",
+			"type": "income",
+			"category": "salary"
+		},
+		{
+			"tag": "सैलरी क्रेडिट",
+			"type": "income",
+			"category": "salary"
+		},
+		{
+			"tag": "बोनस",
+			"type": "income",
+			"category": "salary"
+		},
+		{
+			"tag": "रीइंबर्समेंट",
+			"type": "income",
+			"category": "gift"
+		},
+		{
+			"tag": "तोहफ़ा",
+			"type": "income",
+			"category": "gift"
+		},
+		{
+			"tag": "क्लाइंट पेमेंट",
+			"type": "income",
+			"category": "business"
+		},
+		{
+			"tag": "साइड इनकम",
+			"type": "income",
+			"category": "business"
+		},
+		{
+			"tag": "डिविडेंड",
+			"type": "income",
+			"category": "investment"
+		},
+		{
+			"tag": "ब्याज",
+			"type": "income",
+			"category": "investment"
+		},
+		{
+			"tag": "किराना",
+			"type": "expense",
+			"category": "food"
+		},
+		{
+			"tag": "मील प्रेप",
+			"type": "expense",
+			"category": "food"
+		},
+		{
+			"tag": "बाहर खाना",
+			"type": "expense",
+			"category": "food"
+		},
+		{
+			"tag": "चाय-कॉफ़ी",
+			"type": "expense",
+			"category": "food"
+		},
+		{
+			"tag": "किराया",
+			"type": "expense",
+			"category": "housing"
+		},
+		{
+			"tag": "होम लोन",
+			"type": "expense",
+			"category": "housing"
+		},
+		{
+			"tag": "मेंटेनेंस",
+			"type": "expense",
+			"category": "housing"
+		},
+		{
+			"tag": "ईंधन",
+			"type": "expense",
+			"category": "transport"
+		},
+		{
+			"tag": "बस-मेट्रो",
+			"type": "expense",
+			"category": "transport"
+		},
+		{
+			"tag": "कैब",
+			"type": "expense",
+			"category": "transport"
+		},
+		{
+			"tag": "बिजली",
+			"type": "expense",
+			"category": "bills"
+		},
+		{
+			"tag": "इंटरनेट",
+			"type": "expense",
+			"category": "bills"
+		},
+		{
+			"tag": "बीमा",
+			"type": "expense",
+			"category": "bills"
+		},
+		{
+			"tag": "सब्सक्रिप्शन",
+			"type": "expense",
+			"category": "bills"
+		},
+		{
+			"tag": "इमरजेंसी फ़ंड",
+			"type": "expense",
+			"category": "savings"
+		},
+		{
+			"tag": "SIP",
+			"type": "expense",
+			"category": "savings"
+		},
+		{
+			"tag": "रिटायरमेंट",
+			"type": "expense",
+			"category": "savings"
+		},
+		{
+			"tag": "दवाई",
+			"type": "expense",
+			"category": "healthCare"
+		},
+		{
+			"tag": "डॉक्टर",
+			"type": "expense",
+			"category": "healthCare"
+		},
+		{
+			"tag": "लैब टेस्ट",
+			"type": "expense",
+			"category": "healthCare"
+		},
+		{
+			"tag": "कोर्स",
+			"type": "expense",
+			"category": "education"
+		},
+		{
+			"tag": "सर्टिफ़िकेशन",
+			"type": "expense",
+			"category": "education"
+		},
+		{
+			"tag": "किताबें",
+			"type": "expense",
+			"category": "education"
+		},
+		{
+			"tag": "स्ट्रीमिंग",
+			"type": "expense",
+			"category": "entertainment"
+		},
+		{
+			"tag": "फ़िल्म",
+			"type": "expense",
+			"category": "entertainment"
+		},
+		{
+			"tag": "इवेंट",
+			"type": "expense",
+			"category": "entertainment"
+		},
+		{
+			"tag": "कपड़े",
+			"type": "expense",
+			"category": "shopping"
+		},
+		{
+			"tag": "इलेक्ट्रॉनिक्स",
+			"type": "expense",
+			"category": "shopping"
+		},
+		{
+			"tag": "गैजेट्स",
+			"type": "expense",
+			"category": "shopping"
+		},
+		{
+			"tag": "फ़ीस",
+			"type": "expense",
+			"category": "other"
+		},
+		{
+			"tag": "अचानक",
+			"type": "expense",
+			"category": "other"
+		},
+		{
+			"tag": "सुधार",
+			"type": "expense",
+			"category": "other"
+		}
+	]
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_colors.dart';
+import '../../l10n/l10n.dart';
 
 /// The four top-level life areas the app helps you level up, plus custom.
 enum LifeCategory {
@@ -10,17 +11,17 @@ enum LifeCategory {
   custom;
 
   String get title => switch (this) {
-    LifeCategory.finances => 'Finances',
-    LifeCategory.health => 'Health',
-    LifeCategory.habits => 'Habits',
-    LifeCategory.custom => 'Custom',
+    LifeCategory.finances => L10n.current.categoryFinances,
+    LifeCategory.health => L10n.current.categoryHealth,
+    LifeCategory.habits => L10n.current.categoryHabits,
+    LifeCategory.custom => L10n.current.categoryCustom,
   };
 
   String get tagline => switch (this) {
-    LifeCategory.finances => 'Stability to wealth',
-    LifeCategory.health => 'Food & physical activity',
-    LifeCategory.habits => 'Build identity, beat resistance',
-    LifeCategory.custom => 'Your own quests',
+    LifeCategory.finances => L10n.current.categoryFinancesTagline,
+    LifeCategory.health => L10n.current.categoryHealthTagline,
+    LifeCategory.habits => L10n.current.categoryHabitsTagline,
+    LifeCategory.custom => L10n.current.categoryCustomTagline,
   };
 
   IconData get icon => switch (this) {

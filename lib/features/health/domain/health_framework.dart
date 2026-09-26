@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
+import '../../../l10n/l10n.dart';
 
 /// When a food entry was eaten.
 enum MealType {
@@ -10,10 +12,10 @@ enum MealType {
   snack;
 
   String get title => switch (this) {
-    MealType.breakfast => 'Breakfast',
-    MealType.lunch => 'Lunch',
-    MealType.dinner => 'Dinner',
-    MealType.snack => 'Snack',
+    MealType.breakfast => L10n.current.healthMealBreakfast,
+    MealType.lunch => L10n.current.healthMealLunch,
+    MealType.dinner => L10n.current.healthMealDinner,
+    MealType.snack => L10n.current.healthMealSnack,
   };
 
   IconData get icon => switch (this) {
@@ -41,14 +43,14 @@ enum ActivityType {
   other;
 
   String get title => switch (this) {
-    ActivityType.walking => 'Walking',
-    ActivityType.running => 'Running',
-    ActivityType.cycling => 'Cycling',
-    ActivityType.swimming => 'Swimming',
-    ActivityType.strength => 'Strength',
-    ActivityType.mobility => 'Mobility',
-    ActivityType.sports => 'Sports',
-    ActivityType.other => 'Other',
+    ActivityType.walking => L10n.current.healthActivityTypeWalking,
+    ActivityType.running => L10n.current.healthActivityTypeRunning,
+    ActivityType.cycling => L10n.current.healthActivityTypeCycling,
+    ActivityType.swimming => L10n.current.healthActivityTypeSwimming,
+    ActivityType.strength => L10n.current.healthActivityTypeStrength,
+    ActivityType.mobility => L10n.current.healthActivityTypeMobility,
+    ActivityType.sports => L10n.current.healthActivityTypeSports,
+    ActivityType.other => L10n.current.healthActivityTypeOther,
   };
 
   IconData get icon => switch (this) {
@@ -83,9 +85,9 @@ enum Intensity {
   vigorous;
 
   String get title => switch (this) {
-    Intensity.light => 'Light',
-    Intensity.moderate => 'Moderate',
-    Intensity.vigorous => 'Vigorous',
+    Intensity.light => L10n.current.healthIntensityLight,
+    Intensity.moderate => L10n.current.healthIntensityModerate,
+    Intensity.vigorous => L10n.current.healthIntensityVigorous,
   };
 
   Color get color => switch (this) {
@@ -104,83 +106,70 @@ enum Intensity {
 class ActivityLevelInfo {
   const ActivityLevelInfo({
     required this.level,
-    required this.title,
-    required this.focus,
     required this.weeklyTarget,
     required this.suggestedMinutes,
-    required this.levelUpRule,
   });
 
   final int level;
-  final String title;
-  final String focus;
 
   /// Target qualifying sessions per week at this level.
   final int weeklyTarget;
   final int suggestedMinutes;
-  final String levelUpRule;
+
+  String get title {
+    final l10n = L10n.current;
+    return switch (level) {
+      1 => l10n.healthActivityLevel1Title,
+      2 => l10n.healthActivityLevel2Title,
+      3 => l10n.healthActivityLevel3Title,
+      _ => l10n.healthActivityLevel4Title,
+    };
+  }
+
+  String get focus {
+    final l10n = L10n.current;
+    return switch (level) {
+      1 => l10n.healthActivityLevel1Focus,
+      2 => l10n.healthActivityLevel2Focus,
+      3 => l10n.healthActivityLevel3Focus,
+      _ => l10n.healthActivityLevel4Focus,
+    };
+  }
+
+  String get levelUpRule {
+    final l10n = L10n.current;
+    return switch (level) {
+      1 => l10n.healthActivityLevel1Rule,
+      2 => l10n.healthActivityLevel2Rule,
+      3 => l10n.healthActivityLevel3Rule,
+      _ => l10n.healthActivityLevel4Rule,
+    };
+  }
 }
 
 /// The fixed 4-level physical-activity framework that coaches the user from a
 /// sedentary baseline to a sustainable optimization zone.
 abstract final class HealthActivityFramework {
   static const List<ActivityLevelInfo> levels = [
-    ActivityLevelInfo(
-      level: 1,
-      title: 'Foundation & Habit Building',
-      focus:
-          'Break sedentary patterns: 10-15 min daily walks, activity snacks, movement by design.',
-      weeklyTarget: 4,
-      suggestedMinutes: 15,
-      levelUpRule: 'Move on 7 qualifying days, then level up.',
-    ),
-    ActivityLevelInfo(
-      level: 2,
-      title: 'Building Aerobic Base',
-      focus:
-          'Brisk walking 20-30 min, 4-5 days/week; add low-impact swimming or cycling.',
-      weeklyTarget: 5,
-      suggestedMinutes: 25,
-      levelUpRule: 'Sustain the aerobic base for 14 qualifying days.',
-    ),
-    ActivityLevelInfo(
-      level: 3,
-      title: 'Functional Strength',
-      focus:
-          'Bodyweight circuits 2-3 days/week: squats, incline push-ups, glute bridges, planks.',
-      weeklyTarget: 5,
-      suggestedMinutes: 30,
-      levelUpRule: 'Hold the cardio + strength mix for 20 qualifying days.',
-    ),
-    ActivityLevelInfo(
-      level: 4,
-      title: 'Health Optimization Zone',
-      focus: '150 min moderate cardio/week + 2 full-body strength sessions.',
-      weeklyTarget: 6,
-      suggestedMinutes: 35,
-      levelUpRule: 'Optimization is ongoing — protect the routine.',
-    ),
+    ActivityLevelInfo(level: 1, weeklyTarget: 4, suggestedMinutes: 15),
+    ActivityLevelInfo(level: 2, weeklyTarget: 5, suggestedMinutes: 25),
+    ActivityLevelInfo(level: 3, weeklyTarget: 5, suggestedMinutes: 30),
+    ActivityLevelInfo(level: 4, weeklyTarget: 6, suggestedMinutes: 35),
   ];
 
-  static const int maxLevel = 4;
+  // The numbers live in leveling_core so the server can apply the same rules.
+  static const int maxLevel = ActivityRules.maxLevel;
+  static const int minQualifyingMinutes = ActivityRules.minQualifyingMinutes;
 
   static ActivityLevelInfo forLevel(int level) =>
-      levels[(level.clamp(1, maxLevel)) - 1];
+      levels[level.clamp(1, maxLevel) - 1];
 
-  /// Qualifying active days needed to advance from [level].
-  static int daysRequiredForLevel(int level) => switch (level) {
-    1 => 7,
-    2 => 14,
-    3 => 20,
-    _ => 30,
-  };
-
-  /// Whether an activity session counts toward level progress.
-  static const int minQualifyingMinutes = 10;
+  static int daysRequiredForLevel(int level) =>
+      ActivityRules.daysRequired(level);
 
   static bool isQualifyingSession(int durationMinutes) =>
-      durationMinutes >= minQualifyingMinutes;
+      ActivityRules.isQualifying(durationMinutes);
 
   static bool canLevelUp(int level, int progressDays) =>
-      level < maxLevel && progressDays >= daysRequiredForLevel(level);
+      ActivityRules.canLevelUp(level: level, qualifyingDays: progressDays);
 }

@@ -1,0 +1,153 @@
+{
+  "categories": [
+    {
+      "key": "salary",
+      "type": "income",
+      "subcategories": [
+        "Grundlön",
+        "Bonus",
+        "Övertid",
+        "Tillägg"
+      ]
+    },
+    {
+      "key": "gift",
+      "type": "income",
+      "subcategories": [
+        "Överföring från familj",
+        "Mottagen gåva",
+        "Cashback",
+        "Återbetalning"
+      ]
+    },
+    {
+      "key": "business",
+      "type": "income",
+      "subcategories": [
+        "Kundfaktura",
+        "Produktförsäljning",
+        "Konsultuppdrag",
+        "Affiliateintäkter"
+      ]
+    },
+    {
+      "key": "investment",
+      "type": "income",
+      "subcategories": [
+        "Utdelningar",
+        "Ränta",
+        "Kapitalvinster",
+        "Hyresintäkter"
+      ]
+    },
+    {
+      "key": "food",
+      "type": "expense",
+      "subcategories": [
+        "Matvaror",
+        "Äta ute",
+        "Kaffe",
+        "Snacks",
+        "Matleverans"
+      ]
+    },
+    {
+      "key": "housing",
+      "type": "expense",
+      "subcategories": [
+        "Hyra",
+        "Bolån",
+        "Underhåll",
+        "Hushållsartiklar",
+        "Säkerhet"
+      ]
+    },
+    {
+      "key": "transport",
+      "type": "expense",
+      "subcategories": [
+        "Bränsle",
+        "Kollektivtrafik",
+        "Taxi & samåkning",
+        "Parkering",
+        "Fordonsservice"
+      ]
+    },
+    {
+      "key": "bills",
+      "type": "expense",
+      "subcategories": [
+        "El & vatten",
+        "Internet",
+        "Mobil",
+        "Försäkring",
+        "Prenumerationer"
+      ]
+    },
+    {
+      "key": "other",
+      "type": "expense",
+      "subcategories": [
+        "Diverse",
+        "Avgifter",
+        "Engångsköp",
+        "Korrigering",
+        "Oplanerat"
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "expense",
+      "subcategories": [
+        "Buffert",
+        "Målsparande",
+        "Överföring till investeringar",
+        "Pension"
+      ]
+    },
+    {
+      "key": "healthCare",
+      "type": "expense",
+      "subcategories": [
+        "Apotek",
+        "Läkarbesök",
+        "Provtagning",
+        "Terapi",
+        "Välmående"
+      ]
+    },
+    {
+      "key": "education",
+      "type": "expense",
+      "subcategories": [
+        "Böcker",
+        "Kursavgift",
+        "Certifiering",
+        "Workshop",
+        "Coachning"
+      ]
+    },
+    {
+      "key": "entertainment",
+      "type": "expense",
+      "subcategories": [
+        "Streamingtjänster",
+        "Film & bio",
+        "Evenemang",
+        "Spel",
+        "Nöjesresor"
+      ]
+    },
+    {
+      "key": "shopping",
+      "type": "expense",
+      "subcategories": [
+        "Kläder",
+        "Elektronik",
+        "Heminredning",
+        "Personlig vård",
+        "Prylar"
+      ]
+    }
+  ]
+}

@@ -1,94 +1,53 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/features/finances/data/money_transaction.dart';
 import 'package:leveling_solo/features/finances/domain/finance_framework.dart';
 
-MoneyTransaction _income(double amount, TransactionCategory category) =>
-    MoneyTransaction(
-      amount: amount,
-      type: TransactionType.income,
-      category: category,
-    );
-
-MoneyTransaction _expense(double amount, TransactionCategory category) =>
-    MoneyTransaction(
-      amount: amount,
-      type: TransactionType.expense,
-      category: category,
-    );
+MoneyTransaction transaction({
+  required FinanceCategory category,
+  required Money amount,
+  List<String> tags = const [],
+}) => MoneyTransaction(
+  uid: 't-1',
+  ownerUid: 'u',
+  createdAt: '2026-09-25T00:00:00Z',
+  updatedAt: '2026-09-25T00:00:00Z',
+  amount: amount,
+  category: category,
+  tags: tags,
+  date: LocalDate(2026, 9, 25),
+);
 
 void main() {
-  group('summarize', () {
-    test('returns zero totals for an empty list', () {
-      final s = summarize(const []);
-      expect(s.income, 0);
-      expect(s.expense, 0);
-      expect(s.net, 0);
-    });
-
-    test('computes income, expense and net', () {
-      final s = summarize([
-        _income(3000, TransactionCategory.salary),
-        _expense(1200, TransactionCategory.housing),
-        _expense(300, TransactionCategory.food),
-      ]);
-      expect(s.income, 3000);
-      expect(s.expense, 1500);
-      expect(s.net, 1500);
-    });
+  test('transactions keep exact amounts and their own currency', () {
+    final original = transaction(
+      category: FinanceCategory.food,
+      amount: Money.tryParse('1,234.56', 'INR')!,
+      tags: ['lunch', 'team'],
+    );
+    final back = MoneyTransaction.fromRow({...original.toMap(), 'id': 4});
+    expect(back.amount, const Money(123456, 'INR'));
+    expect(back.kind, TransactionKind.expense);
+    expect(back.tags, ['lunch', 'team']);
+    expect(back.toMap(), original.toMap());
+    expect(original.toMap()['kind'], 'expense');
   });
 
-  group('expenseByCategory', () {
-    test('ignores income and groups expenses', () {
-      final map = expenseByCategory([
-        _income(3000, TransactionCategory.salary),
-        _expense(200, TransactionCategory.food),
-        _expense(50, TransactionCategory.food),
-        _expense(900, TransactionCategory.housing),
-      ]);
-      expect(map[TransactionCategory.food], 250);
-      expect(map[TransactionCategory.housing], 900);
-      expect(map.containsKey(TransactionCategory.salary), isFalse);
-    });
+  test('savings are transfers, not spending', () {
+    final savings = transaction(
+      category: FinanceCategory.savings,
+      amount: const Money(500000, 'INR'),
+    );
+    expect(savings.kind, TransactionKind.transfer);
+    expect(savings.kind.sign, '→');
   });
 
-  group('MoneyTransaction.signedAmount', () {
-    test('is negative for expenses and positive for income', () {
-      expect(_expense(40, TransactionCategory.food).signedAmount, -40);
-      expect(_income(40, TransactionCategory.salary).signedAmount, 40);
-    });
-  });
-
-  group('TransactionCategory.forType', () {
-    test('income returns only income categories', () {
-      final cats = TransactionCategory.forType(TransactionType.income);
-      expect(cats.every((c) => c.isIncome), isTrue);
-      expect(cats, contains(TransactionCategory.salary));
-    });
-
-    test('expense returns only expense categories', () {
-      final cats = TransactionCategory.forType(TransactionType.expense);
-      expect(cats.every((c) => !c.isIncome), isTrue);
-      expect(cats, contains(TransactionCategory.food));
-    });
-  });
-
-  group('FinanceFramework', () {
-    test('exposes a 5-level path', () {
-      expect(FinanceFramework.maxLevel, 5);
-      expect(FinanceFramework.levels.length, 5);
-      expect(FinanceFramework.forLevel(1).level, 1);
-      expect(FinanceFramework.forLevel(5).level, 5);
-    });
-
-    test('clamps out-of-range levels', () {
-      expect(FinanceFramework.forLevel(0).level, 1);
-      expect(FinanceFramework.forLevel(99).level, 5);
-    });
-
-    test('can level up until the max', () {
-      expect(FinanceFramework.canLevelUp(1), isTrue);
-      expect(FinanceFramework.canLevelUp(4), isTrue);
-      expect(FinanceFramework.canLevelUp(5), isFalse);
-    });
+  test('every category has display copy', () {
+    for (final category in FinanceCategory.values) {
+      expect(category.title, isNotEmpty);
+    }
+    for (final kind in TransactionKind.values) {
+      expect(kind.title, isNotEmpty);
+    }
   });
 }

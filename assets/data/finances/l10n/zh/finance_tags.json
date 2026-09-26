@@ -1,0 +1,209 @@
+{
+  "tags": [
+    {
+      "tag": "发薪日",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "工资到账",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "奖金",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "报销",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "礼金",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "客户付款",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "副业",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "股息",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "利息",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "买菜",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "备餐",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "外出就餐",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "咖啡",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "房租",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "房贷",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "维修",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "加油",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "公交地铁",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "打车",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "电费",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "网费",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "保险",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "订阅",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "应急金",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "定投",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "养老",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "买药",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "看病",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "化验",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "课程",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "考证",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "书籍",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "视频会员",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "电影",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "活动",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "服饰",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "电子产品",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "数码配件",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "手续费",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "意外支出",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "更正",
+      "type": "expense",
+      "category": "other"
+    }
+  ]
+}

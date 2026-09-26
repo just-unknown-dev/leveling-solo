@@ -1,0 +1,150 @@
+{
+  "note": "Copy only. Targets, caps, unlocks and level-up criteria live in FinancePolicy (packages/leveling_core).",
+  "levels": [
+    {
+      "level": 1,
+      "title": "Les fondations",
+      "stage": "Survie & stabilité",
+      "focus": "Stopper l’hémorragie financière, éliminer les dettes à haut risque et constituer une trésorerie de base.",
+      "objective": "Suivre 100 % des sorties d’argent, éviter toute nouvelle dette à taux élevé et mettre de côté une réserve d’urgence.",
+      "tips": [
+        "Note chaque dépense pendant 30 jours pour établir une base.",
+        "Mets en pause le crédit non essentiel.",
+        "Constitue une réserve d’urgence d’un mois de dépenses essentielles.",
+        "Applique avec constance la méthode avalanche ou boule de neige pour tes dettes."
+      ],
+      "credit_control": {
+        "status": "Restrictif / défensif",
+        "actions": [
+          "Gèle l’usage non essentiel du crédit.",
+          "Cible d’abord les dettes aux taux les plus élevés.",
+          "Négocie les taux quand c’est possible."
+        ]
+      },
+      "debit_control": {
+        "status": "Réduction agressive",
+        "actions": [
+          "Résilie les abonnements inutilisés.",
+          "Fixe des plafonds stricts pour les dépenses non essentielles.",
+          "Note tes achats à la main avant de payer."
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "title": "La structure",
+      "stage": "Automatisation & optimisation",
+      "focus": "Automatiser l’épargne et optimiser les factures fixes.",
+      "objective": "Automatiser le « paie-toi d’abord » et bâtir un matelas de sécurité solide.",
+      "tips": [
+        "Automatise tes virements le jour de paie.",
+        "Profite à fond de l’abondement retraite de ton employeur.",
+        "Renégocie tes factures fixes chaque année.",
+        "Garde ton taux d’utilisation du crédit sous 30 %."
+      ],
+      "credit_control": {
+        "status": "Optimisation surveillée",
+        "actions": [
+          "Règle automatiquement tes relevés en totalité.",
+          "Surveille ton taux d’utilisation chaque mois.",
+          "Évite les cartes de magasin inutiles."
+        ]
+      },
+      "debit_control": {
+        "status": "Automatisation systématique",
+        "actions": [
+          "Automatise tes charges fixes.",
+          "Utilise un compte séparé pour les dépenses non essentielles.",
+          "Passe tes fournisseurs en revue chaque année pour économiser."
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "title": "Le moteur",
+      "stage": "Investissement & croissance",
+      "focus": "Passer de la thésaurisation à des actifs qui fructifient, et dépenser selon tes valeurs.",
+      "objective": "Investir régulièrement dans des supports diversifiés à faibles frais et optimiser les enveloppes fiscales.",
+      "tips": [
+        "Privilégie les fonds indiciels diversifiés.",
+        "Remplis les comptes fiscalement avantageux avant les comptes imposables.",
+        "Coupe les dépenses peu utiles et finance celles qui rapportent le plus.",
+        "Chaque mois, investis l’excédent de ton compte courant."
+      ],
+      "credit_control": {
+        "status": "Effet de levier stratégique",
+        "actions": [
+          "Utilise le crédit uniquement pour décaler un paiement ou gagner des récompenses.",
+          "Garde ta dette à la consommation à zéro.",
+          "Consulte tes rapports de crédit chaque trimestre."
+        ]
+      },
+      "debit_control": {
+        "status": "Arbitrage selon tes valeurs",
+        "actions": [
+          "Augmente tes dépenses en santé, éducation et productivité.",
+          "Limite volontairement l’inflation de ton train de vie.",
+          "Automatise l’investissement du surplus après les factures."
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "title": "L’horizon",
+      "stage": "Patrimoine avancé & liberté",
+      "focus": "Développer les revenus passifs et racheter ton temps grâce au levier et aux systèmes.",
+      "objective": "Déployer ton capital de façon asymétrique tout en dépendant moins du travail actif.",
+      "tips": [
+        "Utilise tes revenus actifs pour acheter des actifs évolutifs.",
+        "Délègue les tâches récurrentes à faible valeur.",
+        "Utilise les lignes de crédit professionnelles de façon stratégique.",
+        "Sépare ton patrimoine personnel des risques de tes projets."
+      ],
+      "credit_control": {
+        "status": "Levier adossé à des actifs",
+        "actions": [
+          "Étudie les prêts garantis par des actifs, à un taux inférieur à leur croissance attendue.",
+          "Utilise les lignes pro pour caler le calendrier de tes projets.",
+          "Protège les limites de ton bilan personnel."
+        ]
+      },
+      "debit_control": {
+        "status": "Passage à l’échelle",
+        "actions": [
+          "Oriente tes dépenses vers ce qui démultiplie ton activité.",
+          "Mets en place une validation stricte pour les gros investissements.",
+          "Fais passer les dépenses éligibles par des circuits professionnels optimisés."
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "title": "L’architecture",
+      "stage": "Héritage, autonomie & entreprise",
+      "focus": "Bâtir une architecture d’entités durable et des systèmes de capital multigénérationnels.",
+      "objective": "Opérer via des structures d’entreprise, une diversification mondiale et des outils de transmission.",
+      "tips": [
+        "Utilise des holdings et une gouvernance au niveau des entités.",
+        "Diversifie par zone géographique et par devise.",
+        "Intègre des mécanismes de fiducie et de succession.",
+        "Consacre une part à la philanthropie stratégique et aux placements de long terme."
+      ],
+      "credit_control": {
+        "status": "Levier institutionnel & capital-risque",
+        "actions": [
+          "Utilise des lignes de crédit de niveau institutionnel quand c’est pertinent.",
+          "Coordonne l’architecture de crédit entre tes entités.",
+          "Isole totalement ton crédit personnel des engagements de l’entreprise."
+        ]
+      },
+      "debit_control": {
+        "status": "Orchestration du capital",
+        "actions": [
+          "Fais passer tes allocations par la gouvernance et la planification des investissements (CapEx).",
+          "Finance des conseils juridiques, fiscaux et fiduciaires.",
+          "Déploie ton capital philanthropique de façon structurée et réfléchie."
+        ]
+      }
+    }
+  ]
+}

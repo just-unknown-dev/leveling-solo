@@ -5,6 +5,8 @@ import 'package:just_signals/just_signals.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../data/food_entry.dart';
 import '../domain/health_framework.dart';
@@ -23,19 +25,13 @@ class _HealthScreenState extends State<HealthScreen> {
   final HealthController _controller = JustDi.get<HealthController>();
 
   @override
-  void initState() {
-    super.initState();
-    _controller.load();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Health'),
+        title: Text(context.l10n.healthTitle),
         actions: [
           IconButton(
-            tooltip: 'Daily targets',
+            tooltip: context.l10n.healthDailyTargets,
             onPressed: () => context.push('/health/settings'),
             icon: const Icon(Icons.tune_rounded),
           ),
@@ -75,6 +71,7 @@ class _NutritionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GlassCard(
       gradient: LinearGradient(
         colors: [AppColors.health.withValues(alpha: 0.22), Colors.transparent],
@@ -90,7 +87,7 @@ class _NutritionCard extends StatelessWidget {
               const Icon(Icons.restaurant_rounded, color: AppColors.health),
               const SizedBox(width: AppSpacing.sm),
               Text(
-                "Today's nutrition",
+                l10n.healthTodaysNutrition,
                 style: Theme.of(
                   context,
                 ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
@@ -98,84 +95,48 @@ class _NutritionCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          _MacroBar(
-            label: 'Calories',
-            value: controller.caloriesToday,
-            target: controller.calorieTarget.value,
+          LabeledProgressBar(
+            label: l10n.healthCalories,
+            value: '${controller.caloriesToday}',
+            target: l10n.commonKcal(controller.calorieTarget.value),
             fraction: controller.calorieFraction,
-            unit: 'kcal',
             color: AppColors.health,
           ),
           const SizedBox(height: AppSpacing.md),
-          _MacroBar(
-            label: 'Protein',
-            value: controller.proteinToday,
-            target: controller.proteinTarget.value,
+          LabeledProgressBar(
+            label: l10n.healthProtein,
+            value: '${controller.proteinToday}',
+            target: l10n.commonGrams(controller.proteinTarget.value),
             fraction: controller.proteinFraction,
-            unit: 'g',
             color: AppColors.secondary,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: _MacroStat(
+                  label: l10n.healthCarbs,
+                  grams: controller.carbsToday,
+                  color: AppColors.warning,
+                ),
+              ),
+              Expanded(
+                child: _MacroStat(
+                  label: l10n.healthFat,
+                  grams: controller.fatToday,
+                  color: AppColors.tertiary,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: AppSpacing.lg),
           FilledButton.icon(
             onPressed: () => context.push('/health/food/new'),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Add food'),
+            label: Text(l10n.healthAddFood),
           ),
         ],
       ),
-    );
-  }
-}
-
-class _MacroBar extends StatelessWidget {
-  const _MacroBar({
-    required this.label,
-    required this.value,
-    required this.target,
-    required this.fraction,
-    required this.unit,
-    required this.color,
-  });
-
-  final String label;
-  final int value;
-  final int target;
-  final double fraction;
-  final String unit;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              label,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            Text(
-              '$value / $target $unit',
-              style: TextStyle(color: color, fontWeight: FontWeight.w700),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-            value: fraction,
-            minHeight: 9,
-            backgroundColor: AppColors.surfaceHigh,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -188,7 +149,7 @@ class _TodayMeals extends StatelessWidget {
   Widget build(BuildContext context) {
     final entries = controller.todayFood.value;
     if (entries.isEmpty) {
-      return const _MutedHint('No food logged yet today.');
+      return MutedHint(context.l10n.healthNoFoodToday);
     }
     return Column(
       children: [
@@ -249,7 +210,10 @@ class _TodayMeals extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${entry.calories} kcal · ${entry.protein}g protein',
+                        context.l10n.healthFoodEntrySummary(
+                          entry.calories,
+                          entry.protein,
+                        ),
                         style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12,
@@ -279,6 +243,7 @@ class _ActivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final info = controller.activityLevelInfo;
     final required = controller.daysRequiredForLevel;
     final progress = controller.activityProgressDays.value;
@@ -298,14 +263,14 @@ class _ActivityCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  'Activity · Level ${controller.activityLevel.value}',
+                  l10n.healthActivityCardTitle(controller.activityLevel.value),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
               Text(
-                '${controller.activitiesThisWeek} this week',
+                l10n.healthActivitiesThisWeek(controller.activitiesThisWeek),
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,
@@ -341,7 +306,7 @@ class _ActivityCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            '$progress / $required qualifying days · ${info.levelUpRule}',
+            l10n.healthActivityProgress(progress, required, info.levelUpRule),
             style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -353,7 +318,9 @@ class _ActivityCard extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'Activity level up! Now Level ${controller.activityLevel.value}.',
+                        l10n.healthActivityLevelUpSnack(
+                          controller.activityLevel.value,
+                        ),
                       ),
                     ),
                   );
@@ -361,7 +328,9 @@ class _ActivityCard extends StatelessWidget {
               },
               icon: const Icon(Icons.arrow_upward_rounded),
               label: Text(
-                'Level up to Level ${controller.activityLevel.value + 1}',
+                l10n.healthActivityLevelUpButton(
+                  controller.activityLevel.value + 1,
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -369,7 +338,7 @@ class _ActivityCard extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => context.push('/health/activity/new'),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Log activity'),
+            label: Text(l10n.healthLogActivity),
           ),
         ],
       ),
@@ -385,7 +354,7 @@ class _RecentActivities extends StatelessWidget {
   Widget build(BuildContext context) {
     final sessions = controller.recentActivities.value;
     if (sessions.isEmpty) {
-      return const _MutedHint('No activity sessions logged yet.');
+      return MutedHint(context.l10n.healthNoActivity);
     }
     return Column(
       children: [
@@ -414,7 +383,11 @@ class _RecentActivities extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${s.durationMinutes} min · ${s.intensity.title} · ${s.date}',
+                          context.l10n.healthActivitySessionSummary(
+                            s.durationMinutes,
+                            s.intensity.title,
+                            s.date.toDateTime(),
+                          ),
                           style: const TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 12,
@@ -439,15 +412,34 @@ class _RecentActivities extends StatelessWidget {
   }
 }
 
-class _MutedHint extends StatelessWidget {
-  const _MutedHint(this.text);
-  final String text;
+class _MacroStat extends StatelessWidget {
+  const _MacroStat({
+    required this.label,
+    required this.grams,
+    required this.color,
+  });
+
+  final String label;
+  final int grams;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-      child: Text(text, style: const TextStyle(color: AppColors.textMuted)),
+    return Row(
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Text(label, style: const TextStyle(color: AppColors.textSecondary)),
+        const SizedBox(width: AppSpacing.xs),
+        Text(
+          context.l10n.commonGrams(grams),
+          style: TextStyle(color: color, fontWeight: FontWeight.w700),
+        ),
+      ],
     );
   }
 }

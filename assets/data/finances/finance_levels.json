@@ -1,255 +1,150 @@
 {
-	"base_currency": "INR",
-	"calculation_note": "All target values are in INR. Final effective values should be derived by applying currency.json modifiers.",
-	"spending_budget_source": "category_caps_only",
-	"levels": [
-		{
-			"level": 1,
-			"title": "The Foundation",
-			"stage": "Survival & Stability",
-			"focus": "Stop financial bleeding, eliminate high-risk liabilities, and establish basic liquidity.",
-			"objective": "Track 100% outflows, avoid new high-interest debt, and isolate emergency cash.",
-			"level_up_rule": "Advance after 30 days of full tracking and starter emergency fund.",
-			"inr_targets": {
-				"monthly_income": 25000,
-				"monthly_savings_target": 5000
-			},
-			"unlock_categories": {
-				"income": ["salary"],
-				"expense": ["food", "housing", "transport", "bills", "other"]
-			},
-			"expense_caps": {
-				"food": 300,
-				"housing": 1200,
-				"transport": 150,
-				"bills": 250,
-				"other": 100
-			},
-			"tips": [
-				"Track every outflow for a 30-day baseline.",
-				"Pause non-essential credit usage.",
-				"Build a one-month essentials emergency reserve.",
-				"Use debt avalanche or snowball consistently."
-			],
-			"credit_control": {
-				"status": "Restrictive / Defensive",
-				"actions": [
-					"Freeze non-essential credit usage.",
-					"Target highest-interest balances first.",
-					"Negotiate rates where possible."
-				]
-			},
-			"debit_control": {
-				"status": "Aggressive Reduction",
-				"actions": [
-					"Cancel unused recurring subscriptions.",
-					"Set hard caps for discretionary spend.",
-					"Use manual logging before purchases."
-				]
-			}
-		},
-		{
-			"level": 2,
-			"title": "The Framework",
-			"stage": "Automation & Optimization",
-			"focus": "Automate the savings loop and optimize structural bills.",
-			"objective": "Automate pay-yourself-first and build resilient liquidity buffer.",
-			"level_up_rule": "Advance once savings automation is stable and emergency fund reaches 3 months.",
-			"inr_targets": {
-				"monthly_income": 50000,
-				"monthly_savings_target": 12000
-			},
-			"unlock_categories": {
-				"income": ["salary", "gift"],
-				"expense": [
-					"food",
-					"housing",
-					"transport",
-					"bills",
-					"other",
-					"savings",
-					"healthCare"
-				]
-			},
-			"expense_caps": {
-				"food": 450,
-				"housing": 1500,
-				"transport": 250,
-				"bills": 350,
-				"savings": 600,
-				"healthCare": 200,
-				"other": 200
-			},
-			"tips": [
-				"Automate transfers on payday.",
-				"Capture full employer retirement match.",
-				"Renegotiate fixed bills annually.",
-				"Keep utilization below 30%."
-			],
-			"credit_control": {
-				"status": "Monitored Optimization",
-				"actions": [
-					"Auto-pay statements in full.",
-					"Monitor utilization monthly.",
-					"Avoid unnecessary retail lines."
-				]
-			},
-			"debit_control": {
-				"status": "Systematized Automation",
-				"actions": [
-					"Automate fixed obligations.",
-					"Use a separate account for discretionary spend.",
-					"Run yearly vendor sweep for savings."
-				]
-			}
-		},
-		{
-			"level": 3,
-			"title": "The Engine",
-			"stage": "Investing & Growth",
-			"focus": "Shift from hoarding cash to compounding assets and value-based spending.",
-			"objective": "Invest consistently in broad low-cost vehicles and optimize tax wrappers.",
-			"level_up_rule": "Advance after sustained automated investing and tax-advantaged account usage.",
-			"inr_targets": {
-				"monthly_income": 100000,
-				"monthly_savings_target": 30000
-			},
-			"unlock_categories": {
-				"income": ["salary", "gift", "business"],
-				"expense": [
-					"food",
-					"housing",
-					"transport",
-					"bills",
-					"other",
-					"savings",
-					"healthCare",
-					"education",
-					"entertainment"
-				]
-			},
-			"expense_caps": {
-				"food": 600,
-				"housing": 2000,
-				"transport": 350,
-				"bills": 500,
-				"entertainment": 400,
-				"other": 300
-			},
-			"tips": [
-				"Prioritize broad market index funds.",
-				"Max tax-advantaged accounts before taxable.",
-				"Cut low-value spend and fund high-ROI spend.",
-				"Sweep checking surplus monthly to investments."
-			],
-			"credit_control": {
-				"status": "Strategic Leverage",
-				"actions": [
-					"Use credit for timing and rewards only.",
-					"Keep consumer debt at zero.",
-					"Review credit reports quarterly."
-				]
-			},
-			"debit_control": {
-				"status": "Value-Based Arbitrage",
-				"actions": [
-					"Increase spend on health, education, productivity.",
-					"Cap lifestyle inflation deliberately.",
-					"Automate post-bill investment sweeps."
-				]
-			}
-		},
-		{
-			"level": 4,
-			"title": "The Horizon",
-			"stage": "Advanced Wealth & Freedom",
-			"focus": "Expand passive cash flow and buy back time through leverage and systems.",
-			"objective": "Deploy capital asymmetrically while reducing reliance on active labor.",
-			"level_up_rule": "Advance when passive cash flow can independently cover one month essentials.",
-			"inr_targets": {
-				"monthly_income": 250000,
-				"monthly_savings_target": 95000
-			},
-			"unlock_categories": {
-				"income": ["salary", "gift", "business", "investment"],
-				"expense": [
-					"food",
-					"housing",
-					"transport",
-					"bills",
-					"other",
-					"savings",
-					"healthCare",
-					"education",
-					"entertainment",
-					"shopping"
-				]
-			},
-			"expense_caps": {
-				"shopping": 800
-			},
-			"tips": [
-				"Use active income to buy scalable assets.",
-				"Outsource low-value recurring tasks.",
-				"Use business credit lines strategically.",
-				"Separate personal assets from venture risk."
-			],
-			"credit_control": {
-				"status": "Asset-Collateralized Leverage",
-				"actions": [
-					"Explore asset-backed lending below expected asset growth.",
-					"Use business lines for project timing.",
-					"Protect personal balance sheet boundaries."
-				]
-			},
-			"debit_control": {
-				"status": "Operational Scaling",
-				"actions": [
-					"Shift spend to operational multipliers.",
-					"Introduce high-friction approval for large deployments.",
-					"Route eligible spend through optimized business rails."
-				]
-			}
-		},
-		{
-			"level": 5,
-			"title": "The Architecture",
-			"stage": "Legacy, Autonomy & Enterprise",
-			"focus": "Build durable entity architecture and multi-generational capital systems.",
-			"objective": "Operate through enterprise structures, global diversification, and legacy vehicles.",
-			"level_up_rule": "Continuous mode: preserve and compound capital independent of daily active effort.",
-			"inr_targets": {
-				"monthly_income": 600000,
-				"monthly_savings_target": 270000
-			},
-			"unlock_categories": {
-				"income": ["*"],
-				"expense": ["*"],
-				"wildcard_note": "* means all current and future categories"
-			},
-			"expense_caps": {},
-			"tips": [
-				"Use holding structures and entity-level governance.",
-				"Diversify geographically and by currency.",
-				"Integrate trust and estate mechanisms.",
-				"Allocate to strategic philanthropy and long-horizon vehicles."
-			],
-			"credit_control": {
-				"status": "Institutional & Venture Leverage",
-				"actions": [
-					"Use institutional-grade credit lines where appropriate.",
-					"Coordinate credit architecture across entities.",
-					"Fully isolate personal credit from enterprise liability."
-				]
-			},
-			"debit_control": {
-				"status": "Capital Orchestration",
-				"actions": [
-					"Run allocations through governance and CapEx planning.",
-					"Fund legal, tax, and trust advisory systems.",
-					"Deploy structured philanthropic capital deliberately."
-				]
-			}
-		}
-	]
+  "note": "Copy only. Targets, caps, unlocks and level-up criteria live in FinancePolicy (packages/leveling_core).",
+  "levels": [
+    {
+      "level": 1,
+      "title": "The Foundation",
+      "stage": "Survival & Stability",
+      "focus": "Stop financial bleeding, eliminate high-risk liabilities, and establish basic liquidity.",
+      "objective": "Track 100% outflows, avoid new high-interest debt, and isolate emergency cash.",
+      "tips": [
+        "Track every outflow for a 30-day baseline.",
+        "Pause non-essential credit usage.",
+        "Build a one-month essentials emergency reserve.",
+        "Use debt avalanche or snowball consistently."
+      ],
+      "credit_control": {
+        "status": "Restrictive / Defensive",
+        "actions": [
+          "Freeze non-essential credit usage.",
+          "Target highest-interest balances first.",
+          "Negotiate rates where possible."
+        ]
+      },
+      "debit_control": {
+        "status": "Aggressive Reduction",
+        "actions": [
+          "Cancel unused recurring subscriptions.",
+          "Set hard caps for discretionary spend.",
+          "Use manual logging before purchases."
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "title": "The Framework",
+      "stage": "Automation & Optimization",
+      "focus": "Automate the savings loop and optimize structural bills.",
+      "objective": "Automate pay-yourself-first and build resilient liquidity buffer.",
+      "tips": [
+        "Automate transfers on payday.",
+        "Capture full employer retirement match.",
+        "Renegotiate fixed bills annually.",
+        "Keep utilization below 30%."
+      ],
+      "credit_control": {
+        "status": "Monitored Optimization",
+        "actions": [
+          "Auto-pay statements in full.",
+          "Monitor utilization monthly.",
+          "Avoid unnecessary retail lines."
+        ]
+      },
+      "debit_control": {
+        "status": "Systematized Automation",
+        "actions": [
+          "Automate fixed obligations.",
+          "Use a separate account for discretionary spend.",
+          "Run yearly vendor sweep for savings."
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "title": "The Engine",
+      "stage": "Investing & Growth",
+      "focus": "Shift from hoarding cash to compounding assets and value-based spending.",
+      "objective": "Invest consistently in broad low-cost vehicles and optimize tax wrappers.",
+      "tips": [
+        "Prioritize broad market index funds.",
+        "Max tax-advantaged accounts before taxable.",
+        "Cut low-value spend and fund high-ROI spend.",
+        "Sweep checking surplus monthly to investments."
+      ],
+      "credit_control": {
+        "status": "Strategic Leverage",
+        "actions": [
+          "Use credit for timing and rewards only.",
+          "Keep consumer debt at zero.",
+          "Review credit reports quarterly."
+        ]
+      },
+      "debit_control": {
+        "status": "Value-Based Arbitrage",
+        "actions": [
+          "Increase spend on health, education, productivity.",
+          "Cap lifestyle inflation deliberately.",
+          "Automate post-bill investment sweeps."
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "title": "The Horizon",
+      "stage": "Advanced Wealth & Freedom",
+      "focus": "Expand passive cash flow and buy back time through leverage and systems.",
+      "objective": "Deploy capital asymmetrically while reducing reliance on active labor.",
+      "tips": [
+        "Use active income to buy scalable assets.",
+        "Outsource low-value recurring tasks.",
+        "Use business credit lines strategically.",
+        "Separate personal assets from venture risk."
+      ],
+      "credit_control": {
+        "status": "Asset-Collateralized Leverage",
+        "actions": [
+          "Explore asset-backed lending below expected asset growth.",
+          "Use business lines for project timing.",
+          "Protect personal balance sheet boundaries."
+        ]
+      },
+      "debit_control": {
+        "status": "Operational Scaling",
+        "actions": [
+          "Shift spend to operational multipliers.",
+          "Introduce high-friction approval for large deployments.",
+          "Route eligible spend through optimized business rails."
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "title": "The Architecture",
+      "stage": "Legacy, Autonomy & Enterprise",
+      "focus": "Build durable entity architecture and multi-generational capital systems.",
+      "objective": "Operate through enterprise structures, global diversification, and legacy vehicles.",
+      "tips": [
+        "Use holding structures and entity-level governance.",
+        "Diversify geographically and by currency.",
+        "Integrate trust and estate mechanisms.",
+        "Allocate to strategic philanthropy and long-horizon vehicles."
+      ],
+      "credit_control": {
+        "status": "Institutional & Venture Leverage",
+        "actions": [
+          "Use institutional-grade credit lines where appropriate.",
+          "Coordinate credit architecture across entities.",
+          "Fully isolate personal credit from enterprise liability."
+        ]
+      },
+      "debit_control": {
+        "status": "Capital Orchestration",
+        "actions": [
+          "Run allocations through governance and CapEx planning.",
+          "Fund legal, tax, and trust advisory systems.",
+          "Deploy structured philanthropic capital deliberately."
+        ]
+      }
+    }
+  ]
 }

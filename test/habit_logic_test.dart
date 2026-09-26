@@ -1,56 +1,83 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/features/habits/data/habit.dart';
 import 'package:leveling_solo/features/habits/domain/habit_framework.dart';
+import 'package:leveling_solo/features/habits/ui/habit_labels.dart';
+
+Habit habit({HabitSchedule schedule = HabitSchedule.daily, int? reminder}) =>
+    Habit(
+      uid: 'h-1',
+      ownerUid: 'u',
+      createdAt: '2026-09-01T00:00:00Z',
+      updatedAt: '2026-09-01T00:00:00Z',
+      name: 'Read',
+      category: HabitCategory.learning,
+      schedule: schedule,
+      createdOn: LocalDate(2026, 9, 1),
+      levelStartedOn: LocalDate(2026, 9, 10),
+      level: 2,
+      reminderMinutes: reminder,
+    );
 
 void main() {
-  Habit base() => Habit(name: 'Test', category: HabitCategory.fitness);
-
-  group('Habit level-up rules', () {
-    test('new habit cannot level up', () {
-      expect(base().canLevelUp, isFalse);
-    });
-
-    test('level 1 unlocks after 7 qualifying days', () {
-      final h = base().copyWith(level: 1, levelProgressDays: 7);
-      expect(h.canLevelUp, isTrue);
-    });
-
-    test('max level cannot advance further', () {
-      final h = base().copyWith(level: 4, levelProgressDays: 100);
-      expect(h.canLevelUp, isFalse);
-    });
-
-    test('level info maps to the framework', () {
-      final h = base().copyWith(level: 3);
-      expect(h.levelInfo.title, HabitFramework.forLevel(3).title);
-    });
-  });
-
-  group('Habit serialization', () {
-    test('toMap omits id and round-trips via fromRow', () {
-      final h = base().copyWith(
-        id: 5,
-        level: 2,
-        currentStreak: 3,
-        reminderHour: 8,
-        reminderMinute: 30,
+  group('Habit record', () {
+    test('round-trips through a database row', () {
+      final original = habit(
+        schedule: WeekdaysSchedule({1, 3}),
+        reminder: 7 * 60 + 45,
       );
-      final map = h.toMap();
-      expect(map.containsKey('id'), isFalse);
+      final back = Habit.fromRow({...original.toMap(), 'id': 3});
+      expect(back.id, 3);
+      expect(back.schedule, WeekdaysSchedule({1, 3}));
+      expect(back.levelStartedOn, LocalDate(2026, 9, 10));
+      expect(back.reminderHour, 7);
+      expect(back.reminderMinute, 45);
+      expect(back.toMap(), original.toMap());
+    });
 
-      final restored = Habit.fromRow({'id': 5, ...map});
-      expect(restored.id, 5);
-      expect(restored.level, 2);
-      expect(restored.currentStreak, 3);
-      expect(restored.hasReminder, isTrue);
+    test('no reminder is stored as null, not a negative sentinel', () {
+      final original = habit();
+      expect(original.hasReminder, isFalse);
+      expect(original.toMap()['reminder_minutes'], isNull);
+      expect(
+        original
+            .copyWith(reminderMinutes: 60)
+            .copyWith(clearReminder: true)
+            .hasReminder,
+        isFalse,
+      );
+    });
+
+    test('completion ids are deterministic per habit and day', () {
+      final completion = HabitCompletion(
+        uid: habitCompletionUid('h-1', LocalDate(2026, 9, 25)),
+        ownerUid: 'u',
+        createdAt: '2026-09-25T20:00:00Z',
+        updatedAt: '2026-09-25T20:00:00Z',
+        habitUid: 'h-1',
+        date: LocalDate(2026, 9, 25),
+        levelAtCompletion: 2,
+      );
+      expect(completion.uid, 'h-1_2026-09-25');
+      expect(completion.toXpSource().ledgerId, 'habit_complete:h-1:2026-09-25');
     });
   });
 
-  group('Completion state', () {
-    test('isCompletedToday reflects last completion date', () {
-      final today = todayKey();
-      final h = base().copyWith(lastCompletedDate: today);
-      expect(h.isCompletedToday, isTrue);
+  group('labels', () {
+    test('describe schedules and requirements', () {
+      expect(scheduleLabel(HabitSchedule.daily), 'Every day');
+      expect(scheduleLabel(const TimesPerWeekSchedule(3)), '3× a week');
+      expect(scheduleLabel(WeekdaysSchedule({1, 5})), 'Mon · Fri');
+      expect(periodCount(1, PeriodUnit.week), '1 week');
+      expect(
+        levelUpRequirement(const TimesPerWeekSchedule(3), 4),
+        startsWith('Hit 3× a week for 4 weeks in a row.'),
+      );
     });
+  });
+
+  test('framework max level matches the core rules', () {
+    expect(HabitFramework.maxLevel, HabitRules.maxLevel);
+    expect(HabitFramework.forLevel(99).level, HabitRules.maxLevel);
   });
 }

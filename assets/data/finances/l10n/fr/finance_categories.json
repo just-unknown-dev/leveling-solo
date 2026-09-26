@@ -1,0 +1,153 @@
+{
+  "categories": [
+    {
+      "key": "salary",
+      "type": "income",
+      "subcategories": [
+        "Salaire de base",
+        "Prime",
+        "Heures sup",
+        "Indemnité"
+      ]
+    },
+    {
+      "key": "gift",
+      "type": "income",
+      "subcategories": [
+        "Virement familial",
+        "Cadeau reçu",
+        "Cashback",
+        "Remboursement"
+      ]
+    },
+    {
+      "key": "business",
+      "type": "income",
+      "subcategories": [
+        "Facture client",
+        "Ventes de produits",
+        "Conseil",
+        "Affiliation"
+      ]
+    },
+    {
+      "key": "investment",
+      "type": "income",
+      "subcategories": [
+        "Dividendes",
+        "Intérêts",
+        "Plus-values",
+        "Revenus locatifs"
+      ]
+    },
+    {
+      "key": "food",
+      "type": "expense",
+      "subcategories": [
+        "Courses",
+        "Restaurant",
+        "Café",
+        "Grignotage",
+        "Livraison de repas"
+      ]
+    },
+    {
+      "key": "housing",
+      "type": "expense",
+      "subcategories": [
+        "Loyer",
+        "Crédit immobilier",
+        "Entretien",
+        "Fournitures maison",
+        "Sécurité"
+      ]
+    },
+    {
+      "key": "transport",
+      "type": "expense",
+      "subcategories": [
+        "Carburant",
+        "Transports en commun",
+        "VTC",
+        "Stationnement",
+        "Entretien du véhicule"
+      ]
+    },
+    {
+      "key": "bills",
+      "type": "expense",
+      "subcategories": [
+        "Énergie & eau",
+        "Internet",
+        "Mobile",
+        "Assurance",
+        "Abonnements"
+      ]
+    },
+    {
+      "key": "other",
+      "type": "expense",
+      "subcategories": [
+        "Divers",
+        "Frais",
+        "Ponctuel",
+        "Correction",
+        "Imprévu"
+      ]
+    },
+    {
+      "key": "savings",
+      "type": "expense",
+      "subcategories": [
+        "Fonds d’urgence",
+        "Cagnotte objectif",
+        "Virement vers placements",
+        "Retraite"
+      ]
+    },
+    {
+      "key": "healthCare",
+      "type": "expense",
+      "subcategories": [
+        "Pharmacie",
+        "Consultation",
+        "Analyses médicales",
+        "Thérapie",
+        "Bien-être"
+      ]
+    },
+    {
+      "key": "education",
+      "type": "expense",
+      "subcategories": [
+        "Livres",
+        "Frais de formation",
+        "Certification",
+        "Atelier",
+        "Coaching"
+      ]
+    },
+    {
+      "key": "entertainment",
+      "type": "expense",
+      "subcategories": [
+        "Streaming",
+        "Cinéma",
+        "Événements",
+        "Jeux vidéo",
+        "Voyages & loisirs"
+      ]
+    },
+    {
+      "key": "shopping",
+      "type": "expense",
+      "subcategories": [
+        "Vêtements",
+        "Électronique",
+        "Déco",
+        "Soins perso",
+        "Gadgets"
+      ]
+    }
+  ]
+}

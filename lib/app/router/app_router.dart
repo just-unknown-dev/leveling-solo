@@ -3,24 +3,28 @@ import 'package:just_di/just_di.dart';
 
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/auth_screen.dart';
-import '../../features/custom/data/quest.dart';
+import '../../features/custom/state/custom_controller.dart';
 import '../../features/custom/ui/custom_screen.dart';
 import '../../features/custom/ui/quest_detail_screen.dart';
 import '../../features/custom/ui/quest_editor_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/finances/ui/finance_onboarding_screen.dart';
 import '../../features/finances/ui/finance_settings_screen.dart';
 import '../../features/finances/ui/finances_screen.dart';
 import '../../features/finances/ui/transaction_editor_screen.dart';
-import '../../features/finances/ui/finance_onboarding_screen.dart';
-import '../../features/habits/data/habit.dart';
-import '../../features/habits/ui/habit_editor_screen.dart';
+import '../../features/habits/state/habits_controller.dart';
 import '../../features/habits/ui/habit_detail_screen.dart';
+import '../../features/habits/ui/habit_editor_screen.dart';
 import '../../features/habits/ui/habits_screen.dart';
 import '../../features/health/ui/activity_log_editor_screen.dart';
 import '../../features/health/ui/food_entry_editor_screen.dart';
 import '../../features/health/ui/health_screen.dart';
 import '../../features/health/ui/health_settings_screen.dart';
+import '../../features/profile/account_screen.dart';
+import '../../features/profile/privacy_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../l10n/l10n.dart';
+import '../../shared/widgets/not_found_screen.dart';
 
 /// Builds the app router. Authentication is automatic (anonymous/local guest),
 /// so [auth] mainly guards against the brief null window during sign-in.
@@ -30,6 +34,7 @@ GoRouter buildRouter() {
   return GoRouter(
     initialLocation: '/dashboard',
     refreshListenable: auth.currentUser,
+    errorBuilder: (_, _) => const NotFoundScreen(),
     redirect: (context, state) {
       final signedIn = auth.currentUser.value != null;
       final goingToAuth = state.matchedLocation == '/auth';
@@ -41,20 +46,38 @@ GoRouter buildRouter() {
       GoRoute(path: '/dashboard', builder: (_, _) => const DashboardScreen()),
       GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
       GoRoute(
+        path: '/account',
+        builder: (_, _) => const AccountScreen(),
+        routes: [
+          // Public deletion page linked from the Play Store listing.
+          GoRoute(
+            path: 'delete',
+            builder: (_, _) => const AccountScreen(focusDeletion: true),
+          ),
+        ],
+      ),
+      GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
+      GoRoute(
         path: '/habits',
         builder: (_, _) => const HabitsScreen(),
         routes: [
           GoRoute(path: 'new', builder: (_, _) => const HabitEditorScreen()),
           GoRoute(
-            path: 'edit',
-            builder: (_, state) =>
-                HabitEditorScreen(existing: state.extra as Habit?),
-          ),
-          GoRoute(
-            path: ':id',
-            builder: (_, state) => HabitDetailScreen(
-              habitId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-            ),
+            path: ':uid',
+            builder: (_, state) => HabitDetailScreen(habitUid: _uid(state)),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                builder: (context, state) {
+                  final habit = JustDi.get<HabitsController>().habitByUid(
+                    _uid(state),
+                  );
+                  return habit == null
+                      ? NotFoundScreen(message: context.l10n.appHabitNotFound)
+                      : HabitEditorScreen(existing: habit);
+                },
+              ),
+            ],
           ),
         ],
       ),
@@ -100,18 +123,27 @@ GoRouter buildRouter() {
         routes: [
           GoRoute(path: 'new', builder: (_, _) => const QuestEditorScreen()),
           GoRoute(
-            path: 'edit',
-            builder: (_, state) =>
-                QuestEditorScreen(existing: state.extra as Quest?),
-          ),
-          GoRoute(
-            path: ':id',
-            builder: (_, state) => QuestDetailScreen(
-              questId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
-            ),
+            path: ':uid',
+            builder: (_, state) => QuestDetailScreen(questUid: _uid(state)),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                builder: (context, state) {
+                  final quest = JustDi.get<CustomController>().questByUid(
+                    _uid(state),
+                  );
+                  return quest == null
+                      ? NotFoundScreen(message: context.l10n.appQuestNotFound)
+                      : QuestEditorScreen(existing: quest);
+                },
+              ),
+            ],
           ),
         ],
       ),
     ],
   );
 }
+
+/// The `:uid` path parameter (a record's cross-device id).
+String _uid(GoRouterState state) => state.pathParameters['uid'] ?? '';

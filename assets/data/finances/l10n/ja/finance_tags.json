@@ -1,0 +1,209 @@
+{
+  "tags": [
+    {
+      "tag": "給料日",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "給与振込",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "ボーナス",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "立替精算",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "ギフト",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "クライアント入金",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "副業",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "配当",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "利息",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "食料品",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "作り置き",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "外食",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "コーヒー",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "家賃",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "住宅ローン",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "メンテナンス",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "ガソリン",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "電車・バス",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "配車サービス",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "電気代",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "インターネット",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "保険",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "サブスク",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "緊急予備資金",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "積立投資",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "老後資金",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "薬局",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "通院",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "臨床検査",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "講座",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "資格取得",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "書籍",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "配信サービス",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "映画",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "イベント",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "衣類",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "家電",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "ガジェット",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "手数料",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "予期せぬ出費",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "修正",
+      "type": "expense",
+      "category": "other"
+    }
+  ]
+}

@@ -1,194 +1,231 @@
-import 'package:just_database/just_database.dart';
+import 'package:leveling_core/leveling_core.dart';
 
+import '../../../core/data/database/sync_record.dart';
 import '../domain/habit_framework.dart';
 
-String _today() => _dateKey(DateTime.now());
-
-String _dateKey(DateTime d) =>
-    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
-/// A single habit the user is building, with its current level and streak.
-class Habit extends DbRecord {
-  Habit({
+/// A habit the user is building. Streaks and level progress are not stored:
+/// they are derived from [HabitCompletion]s with [HabitRules.computeStats].
+class Habit extends SyncRecord {
+  const Habit({
     super.id,
+    required super.uid,
+    required super.ownerUid,
+    required super.createdAt,
+    required super.updatedAt,
+    super.deletedAt,
+    super.synced,
     required this.name,
     required this.category,
+    required this.schedule,
+    required this.createdOn,
+    required this.levelStartedOn,
     this.level = 1,
     this.anchor = '',
     this.targetMinutes = 2,
     this.ifThenFallback = '',
-    this.reminderHour = -1,
-    this.reminderMinute = -1,
-    this.currentStreak = 0,
-    this.longestStreak = 0,
-    this.levelProgressDays = 0,
-    this.lastCompletedDate = '',
-    String? createdAt,
-    String? updatedAt,
+    this.reminderMinutes,
     this.archived = false,
-    this.synced = false,
-  }) : createdAt = createdAt ?? DateTime.now().toIso8601String(),
-       updatedAt = updatedAt ?? DateTime.now().toIso8601String();
+  });
 
   final String name;
   final HabitCategory category;
+  final HabitSchedule schedule;
   final int level;
+
+  /// Local calendar day the habit was created (start of its history).
+  final LocalDate createdOn;
+
+  /// Local calendar day the current level started (progress counts from it).
+  final LocalDate levelStartedOn;
+
   final String anchor;
   final int targetMinutes;
   final String ifThenFallback;
-  final int reminderHour;
-  final int reminderMinute;
-  final int currentStreak;
-  final int longestStreak;
 
-  /// Count of qualifying days accumulated at the current level (drives level-up).
-  final int levelProgressDays;
-  final String lastCompletedDate;
-  final String createdAt;
-  final String updatedAt;
+  /// Reminder time as minutes after midnight; `null` for no reminder.
+  final int? reminderMinutes;
   final bool archived;
-  final bool synced;
 
-  bool get hasReminder => reminderHour >= 0 && reminderMinute >= 0;
-
-  bool get isCompletedToday => lastCompletedDate == _today();
+  bool get hasReminder => reminderMinutes != null;
+  int get reminderHour => (reminderMinutes ?? 0) ~/ 60;
+  int get reminderMinute => (reminderMinutes ?? 0) % 60;
 
   HabitLevelInfo get levelInfo => HabitFramework.forLevel(level);
 
-  bool get canLevelUp =>
-      level < HabitFramework.maxLevel &&
-      levelProgressDays >= _daysRequiredForLevel(level);
-
-  static int _daysRequiredForLevel(int level) => switch (level) {
-    1 => 7, // 7-10 days of the micro habit
-    2 => 14, // stack feels automatic
-    3 => 20, // 4-5 days/week for a month
-    _ => 30,
-  };
-
-  int get daysRequiredForCurrentLevel => _daysRequiredForLevel(level);
-
   @override
-  Map<String, dynamic> toMap() => {
+  Map<String, dynamic> get fields => {
     'name': name,
     'category': category.name,
+    'schedule': schedule.encode(),
     'level': level,
+    'created_on': createdOn.key,
+    'level_started_on': levelStartedOn.key,
     'anchor': anchor,
     'target_minutes': targetMinutes,
     'if_then': ifThenFallback,
-    'reminder_hour': reminderHour,
-    'reminder_minute': reminderMinute,
-    'current_streak': currentStreak,
-    'longest_streak': longestStreak,
-    'level_progress_days': levelProgressDays,
-    'last_completed_date': lastCompletedDate,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
+    'reminder_minutes': reminderMinutes,
     'archived': archived,
-    'synced': synced,
   };
 
   Habit copyWith({
-    int? id,
     String? name,
     HabitCategory? category,
+    HabitSchedule? schedule,
     int? level,
+    LocalDate? levelStartedOn,
     String? anchor,
     int? targetMinutes,
     String? ifThenFallback,
-    int? reminderHour,
-    int? reminderMinute,
-    int? currentStreak,
-    int? longestStreak,
-    int? levelProgressDays,
-    String? lastCompletedDate,
-    String? createdAt,
-    String? updatedAt,
+    int? reminderMinutes,
+    bool clearReminder = false,
     bool? archived,
-    bool? synced,
   }) => Habit(
-    id: id ?? this.id,
+    id: id,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: deletedAt,
+    synced: synced,
     name: name ?? this.name,
     category: category ?? this.category,
+    schedule: schedule ?? this.schedule,
     level: level ?? this.level,
+    createdOn: createdOn,
+    levelStartedOn: levelStartedOn ?? this.levelStartedOn,
     anchor: anchor ?? this.anchor,
     targetMinutes: targetMinutes ?? this.targetMinutes,
     ifThenFallback: ifThenFallback ?? this.ifThenFallback,
-    reminderHour: reminderHour ?? this.reminderHour,
-    reminderMinute: reminderMinute ?? this.reminderMinute,
-    currentStreak: currentStreak ?? this.currentStreak,
-    longestStreak: longestStreak ?? this.longestStreak,
-    levelProgressDays: levelProgressDays ?? this.levelProgressDays,
-    lastCompletedDate: lastCompletedDate ?? this.lastCompletedDate,
-    createdAt: createdAt ?? this.createdAt,
-    updatedAt: updatedAt ?? this.updatedAt,
+    reminderMinutes: clearReminder
+        ? null
+        : (reminderMinutes ?? this.reminderMinutes),
     archived: archived ?? this.archived,
-    synced: synced ?? this.synced,
   );
-
-  static Habit fromRow(Map<String, dynamic> row) => Habit(
-    id: row['id'] as int?,
-    name: row['name'] as String? ?? '',
-    category: HabitCategory.fromName(row['category'] as String? ?? 'fitness'),
-    level: (row['level'] as int?) ?? 1,
-    anchor: row['anchor'] as String? ?? '',
-    targetMinutes: (row['target_minutes'] as int?) ?? 2,
-    ifThenFallback: row['if_then'] as String? ?? '',
-    reminderHour: (row['reminder_hour'] as int?) ?? -1,
-    reminderMinute: (row['reminder_minute'] as int?) ?? -1,
-    currentStreak: (row['current_streak'] as int?) ?? 0,
-    longestStreak: (row['longest_streak'] as int?) ?? 0,
-    levelProgressDays: (row['level_progress_days'] as int?) ?? 0,
-    lastCompletedDate: row['last_completed_date'] as String? ?? '',
-    createdAt: row['created_at'] as String?,
-    updatedAt: row['updated_at'] as String?,
-    archived: _asBool(row['archived']),
-    synced: _asBool(row['synced']),
-  );
-
-  static bool _asBool(dynamic v) =>
-      v == true || v == 1 || v == '1' || v == 'true';
-}
-
-/// A daily completion record for a habit (used for streak history/calendar).
-class HabitLog extends DbRecord {
-  HabitLog({
-    super.id,
-    required this.habitId,
-    required this.date,
-    this.completed = true,
-    this.levelAtCompletion = 1,
-    String? createdAt,
-    this.synced = false,
-  }) : createdAt = createdAt ?? DateTime.now().toIso8601String();
-
-  final int habitId;
-  final String date; // yyyy-MM-dd
-  final bool completed;
-  final int levelAtCompletion;
-  final String createdAt;
-  final bool synced;
 
   @override
-  Map<String, dynamic> toMap() => {
-    'habit_id': habitId,
-    'date': date,
-    'completed': completed,
-    'level_at_completion': levelAtCompletion,
-    'created_at': createdAt,
-    'synced': synced,
-  };
-
-  static HabitLog fromRow(Map<String, dynamic> row) => HabitLog(
-    id: row['id'] as int?,
-    habitId: (row['habit_id'] as int?) ?? 0,
-    date: row['date'] as String? ?? '',
-    completed: Habit._asBool(row['completed']),
-    levelAtCompletion: (row['level_at_completion'] as int?) ?? 1,
-    createdAt: row['created_at'] as String?,
-    synced: Habit._asBool(row['synced']),
+  Habit withMeta({
+    int? id,
+    required String updatedAt,
+    String? deletedAt,
+    bool clearDeleted = false,
+    bool synced = false,
+  }) => Habit(
+    id: id ?? this.id,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
+    synced: synced,
+    name: name,
+    category: category,
+    schedule: schedule,
+    level: level,
+    createdOn: createdOn,
+    levelStartedOn: levelStartedOn,
+    anchor: anchor,
+    targetMinutes: targetMinutes,
+    ifThenFallback: ifThenFallback,
+    reminderMinutes: reminderMinutes,
+    archived: archived,
   );
+
+  static Habit fromRow(Map<String, dynamic> row) {
+    final createdOn =
+        LocalDate.tryParse(row['created_on'] as String?) ??
+        LocalDate(1970, 1, 1);
+    return Habit(
+      id: row['id'] as int?,
+      uid: row['uid'] as String,
+      ownerUid: row['owner_uid'] as String? ?? '',
+      createdAt: row['created_at'] as String,
+      updatedAt: row['updated_at'] as String,
+      deletedAt: row['deleted_at'] as String?,
+      synced: dbBool(row['synced']),
+      name: row['name'] as String? ?? '',
+      category: HabitCategory.fromName(row['category'] as String? ?? ''),
+      schedule: HabitSchedule.decode(row['schedule'] as String?),
+      level: (row['level'] as int?) ?? 1,
+      createdOn: createdOn,
+      levelStartedOn:
+          LocalDate.tryParse(row['level_started_on'] as String?) ?? createdOn,
+      anchor: row['anchor'] as String? ?? '',
+      targetMinutes: (row['target_minutes'] as int?) ?? 2,
+      ifThenFallback: row['if_then'] as String? ?? '',
+      reminderMinutes: row['reminder_minutes'] as int?,
+      archived: dbBool(row['archived']),
+    );
+  }
 }
 
-String todayKey() => _today();
-String dateKey(DateTime d) => _dateKey(d);
+/// One day on which a habit was done. The uid is `habitUid_date`, so the
+/// same completion made on two devices is a single record.
+class HabitCompletion extends SyncRecord {
+  const HabitCompletion({
+    super.id,
+    required super.uid,
+    required super.ownerUid,
+    required super.createdAt,
+    required super.updatedAt,
+    super.deletedAt,
+    super.synced,
+    required this.habitUid,
+    required this.date,
+    required this.levelAtCompletion,
+  });
+
+  final String habitUid;
+  final LocalDate date;
+  final int levelAtCompletion;
+
+  /// Local day the completion was entered (used to limit backfilling XP).
+  LocalDate get recordedOn =>
+      LocalDate.fromDateTime(DateTime.parse(createdAt).toLocal());
+
+  HabitCompletionSource toXpSource() => HabitCompletionSource(
+    habitUid: habitUid,
+    habitLevel: levelAtCompletion,
+    date: date,
+    recordedOn: recordedOn,
+  );
+
+  @override
+  Map<String, dynamic> get fields => {
+    'habit_uid': habitUid,
+    'date': date.key,
+    'level_at_completion': levelAtCompletion,
+  };
+
+  @override
+  HabitCompletion withMeta({
+    int? id,
+    required String updatedAt,
+    String? deletedAt,
+    bool clearDeleted = false,
+    bool synced = false,
+  }) => HabitCompletion(
+    id: id ?? this.id,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
+    synced: synced,
+    habitUid: habitUid,
+    date: date,
+    levelAtCompletion: levelAtCompletion,
+  );
+
+  static HabitCompletion fromRow(Map<String, dynamic> row) => HabitCompletion(
+    id: row['id'] as int?,
+    uid: row['uid'] as String,
+    ownerUid: row['owner_uid'] as String? ?? '',
+    createdAt: row['created_at'] as String,
+    updatedAt: row['updated_at'] as String,
+    deletedAt: row['deleted_at'] as String?,
+    synced: dbBool(row['synced']),
+    habitUid: row['habit_uid'] as String? ?? '',
+    date: LocalDate.tryParse(row['date'] as String?) ?? LocalDate(1970, 1, 1),
+    levelAtCompletion: (row['level_at_completion'] as int?) ?? 1,
+  );
+}

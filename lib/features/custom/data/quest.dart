@@ -1,63 +1,100 @@
-import 'package:just_database/just_database.dart';
+import 'package:leveling_core/leveling_core.dart';
 
-/// A user-defined quest that can level up through custom milestones.
-class Quest extends DbRecord {
-  Quest({
+import '../../../core/data/database/sync_record.dart';
+
+/// A user-defined quest that levels up through per-level milestone sets
+/// (see [QuestRules]).
+class Quest extends SyncRecord {
+  const Quest({
     super.id,
+    required super.uid,
+    required super.ownerUid,
+    required super.createdAt,
+    required super.updatedAt,
+    super.deletedAt,
+    super.synced,
     required this.title,
     this.description = '',
     this.level = 1,
     this.archived = false,
-    String? createdAt,
-    this.synced = false,
-  }) : createdAt = createdAt ?? DateTime.now().toIso8601String();
+    this.completedOn,
+  });
 
   final String title;
   final String description;
   final int level;
   final bool archived;
-  final String createdAt;
-  final bool synced;
+
+  /// Day the quest was finished at the max level; `null` while in progress.
+  final LocalDate? completedOn;
+
+  bool get isCompleted => completedOn != null;
 
   @override
-  Map<String, dynamic> toMap() => {
+  Map<String, dynamic> get fields => {
     'title': title,
     'description': description,
     'level': level,
     'archived': archived,
-    'created_at': createdAt,
-    'synced': synced,
+    'completed_on': completedOn?.key,
   };
 
   Quest copyWith({
-    int? id,
     String? title,
     String? description,
     int? level,
     bool? archived,
-    String? createdAt,
-    bool? synced,
+    LocalDate? completedOn,
+    bool clearCompleted = false,
   }) => Quest(
-    id: id ?? this.id,
+    id: id,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: deletedAt,
+    synced: synced,
     title: title ?? this.title,
     description: description ?? this.description,
     level: level ?? this.level,
     archived: archived ?? this.archived,
-    createdAt: createdAt ?? this.createdAt,
-    synced: synced ?? this.synced,
+    completedOn: clearCompleted ? null : (completedOn ?? this.completedOn),
+  );
+
+  @override
+  Quest withMeta({
+    int? id,
+    required String updatedAt,
+    String? deletedAt,
+    bool clearDeleted = false,
+    bool synced = false,
+  }) => Quest(
+    id: id ?? this.id,
+    uid: uid,
+    ownerUid: ownerUid,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
+    synced: synced,
+    title: title,
+    description: description,
+    level: level,
+    archived: archived,
+    completedOn: completedOn,
   );
 
   static Quest fromRow(Map<String, dynamic> row) => Quest(
     id: row['id'] as int?,
+    uid: row['uid'] as String,
+    ownerUid: row['owner_uid'] as String? ?? '',
+    createdAt: row['created_at'] as String,
+    updatedAt: row['updated_at'] as String,
+    deletedAt: row['deleted_at'] as String?,
+    synced: dbBool(row['synced']),
     title: row['title'] as String? ?? '',
     description: row['description'] as String? ?? '',
     level: (row['level'] as int?) ?? 1,
-    archived: asDbBool(row['archived']),
-    createdAt: row['created_at'] as String?,
-    synced: asDbBool(row['synced']),
+    archived: dbBool(row['archived']),
+    completedOn: LocalDate.tryParse(row['completed_on'] as String?),
   );
 }
-
-/// Coerces just_database's loosely-typed boolean values to a [bool].
-bool asDbBool(dynamic value) =>
-    value == true || value == 1 || value == '1' || value == 'true';

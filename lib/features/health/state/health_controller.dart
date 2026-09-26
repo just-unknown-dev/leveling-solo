@@ -1,36 +1,57 @@
-import 'package:just_signals/just_signals.dart';
+import 'dart:async';
 
+import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
+
+import '../../../core/data/progress/level_event_repository.dart';
 import '../../../core/data/storage/kv_service.dart';
 import '../../../core/data/storage/storage_keys.dart';
 import '../../../core/data/sync/sync_service.dart';
-import '../../../core/leveling/life_category.dart';
 import '../../../core/leveling/xp_engine.dart';
-import '../../../core/util/date_keys.dart';
 import '../data/activity_log.dart';
 import '../data/food_entry.dart';
 import '../data/health_repository.dart';
 import '../domain/health_framework.dart';
 
-/// Reactive controller for the Health feature: nutrition logging against daily
-/// targets, and the 4-level physical-activity progression that awards XP.
+/// Reactive controller for Health: nutrition logging against daily targets and
+/// the 4-level activity path.
+///
+/// The activity level comes from level events and progress from logged
+/// sessions ([ActivityRules]); XP always goes through the ledger, so deleting
+/// an entry revokes what it earned.
 class HealthController {
   HealthController({
     required HealthRepository repository,
+    required LevelEventRepository levels,
     required XpEngine xpEngine,
     required KvService kv,
     required SyncService sync,
+    required Clock clock,
+    required UuidV7 uuid,
+    required String Function() ownerUid,
   }) : _repo = repository,
+       _levels = levels,
        _xp = xpEngine,
        _kv = kv,
-       _sync = sync;
+       _sync = sync,
+       _clock = clock,
+       _uuid = uuid,
+       _ownerUid = ownerUid;
 
   final HealthRepository _repo;
+  final LevelEventRepository _levels;
   final XpEngine _xp;
   final KvService _kv;
   final SyncService _sync;
+  final Clock _clock;
+  final UuidV7 _uuid;
+  final String Function() _ownerUid;
 
   static const int _defaultCalorieTarget = 2000;
   static const int _defaultProteinTarget = 120;
+
+  /// Level 1 counts every day since tracking began.
+  static final LocalDate _beginning = LocalDate(1970, 1, 1);
 
   final Signal<List<FoodEntry>> todayFood = Signal<List<FoodEntry>>([]);
   final Signal<List<ActivityLog>> todayActivities = Signal<List<ActivityLog>>(
@@ -42,14 +63,23 @@ class HealthController {
   final Signal<int> calorieTarget = Signal<int>(_defaultCalorieTarget);
   final Signal<int> proteinTarget = Signal<int>(_defaultProteinTarget);
   final Signal<int> activityLevel = Signal<int>(1);
+
+  /// Qualifying active days since the current activity level started.
   final Signal<int> activityProgressDays = Signal<int>(0);
   final Signal<bool> loading = Signal<bool>(false);
+
+  LocalDate _levelStartedOn = _beginning;
+  bool _levelingUp = false;
+
+  LocalDate get _today => _clock.today();
 
   // --- Derived nutrition state ---
 
   NutritionTotals get _totals => sumNutrition(todayFood.value);
   int get caloriesToday => _totals.calories;
   int get proteinToday => _totals.protein;
+  int get carbsToday => _totals.carbs;
+  int get fatToday => _totals.fat;
 
   double get calorieFraction => calorieTarget.value <= 0
       ? 0
@@ -65,52 +95,85 @@ class HealthController {
       HealthActivityFramework.forLevel(activityLevel.value);
 
   int get daysRequiredForLevel =>
-      HealthActivityFramework.daysRequiredForLevel(activityLevel.value);
+      ActivityRules.daysRequired(activityLevel.value);
 
-  bool get canLevelUpActivity => HealthActivityFramework.canLevelUp(
-    activityLevel.value,
-    activityProgressDays.value,
+  bool get canLevelUpActivity => ActivityRules.canLevelUp(
+    level: activityLevel.value,
+    qualifyingDays: activityProgressDays.value,
   );
 
+  /// Qualifying sessions in the current ISO week.
   int get activitiesThisWeek {
-    final weekAgo = DateTime.now().subtract(const Duration(days: 6));
-    final cutoff = DateTime(weekAgo.year, weekAgo.month, weekAgo.day);
-    return recentActivities.value.where((a) {
-      final d = DateTime.tryParse(a.date);
-      return d != null && !d.isBefore(cutoff);
-    }).length;
+    final weekStart = _today.weekStart;
+    return recentActivities.value
+        .where((a) => a.isQualifying && !a.date.isBefore(weekStart))
+        .length;
   }
 
   Future<void> load() async {
     loading.value = true;
-    calorieTarget.value =
-        await _kv.readInt(StorageKeys.dailyCalorieTarget) ??
-        _defaultCalorieTarget;
-    proteinTarget.value =
-        await _kv.readInt(StorageKeys.dailyProteinTarget) ??
-        _defaultProteinTarget;
-    activityLevel.value = await _kv.readInt(StorageKeys.activityLevel) ?? 1;
-    activityProgressDays.value =
-        await _kv.readInt(StorageKeys.activityProgressDays) ?? 0;
+    try {
+      calorieTarget.value =
+          await _kv.readInt(StorageKeys.dailyCalorieTarget) ??
+          _defaultCalorieTarget;
+      proteinTarget.value =
+          await _kv.readInt(StorageKeys.dailyProteinTarget) ??
+          _defaultProteinTarget;
 
-    final today = todayKey();
+      final events = await _levels.forSubject(LevelDomain.activity);
+      final latest = events.isEmpty ? null : events.last;
+      activityLevel.value = latest?.level ?? 1;
+      _levelStartedOn = latest?.date ?? _beginning;
+
+      await _refreshDay();
+    } finally {
+      loading.value = false;
+    }
+  }
+
+  Future<void> _refreshDay() async {
+    final today = _today;
     todayFood.value = await _repo.foodForDate(today);
     todayActivities.value = await _repo.activitiesForDate(today);
     recentActivities.value = await _repo.recentActivities();
-    loading.value = false;
+    final sessions = await _repo.activitiesSince(_levelStartedOn);
+    activityProgressDays.value = ActivityRules.qualifyingDaysSince(
+      sessions.map((s) => (date: s.date, minutes: s.durationMinutes)),
+      levelStartedOn: _levelStartedOn,
+      today: today,
+    );
   }
 
-  Future<void> addFood(FoodEntry entry) async {
-    await _repo.addFood(entry);
-    todayFood.value = await _repo.foodForDate(todayKey());
-    await _xp.award(5, category: LifeCategory.health);
-    _unawaitedSync();
+  Future<void> addFood({
+    required String name,
+    required int calories,
+    required int protein,
+    int carbs = 0,
+    int fat = 0,
+    MealType mealType = MealType.snack,
+  }) async {
+    final now = _clock.nowUtcIso();
+    await _repo.addFood(
+      FoodEntry(
+        uid: _uuid.next(),
+        ownerUid: _ownerUid(),
+        createdAt: now,
+        updatedAt: now,
+        name: name,
+        calories: calories,
+        protein: protein,
+        carbs: carbs,
+        fat: fat,
+        mealType: mealType,
+        date: _today,
+      ),
+    );
+    await _afterChange(_today);
   }
 
   Future<void> deleteFood(FoodEntry entry) async {
-    if (entry.id == null) return;
-    await _repo.deleteFood(entry.id!);
-    todayFood.value = await _repo.foodForDate(todayKey());
+    await _repo.deleteFood(entry.uid, _clock.nowUtcIso());
+    await _afterChange(entry.date);
   }
 
   Future<void> setTargets({required int calories, required int protein}) async {
@@ -120,52 +183,62 @@ class HealthController {
     await _kv.writeInt(StorageKeys.dailyProteinTarget, protein);
   }
 
-  /// Logs an activity session. The first qualifying session on a new calendar
-  /// day advances the activity level progress and earns more XP.
-  Future<void> logActivity(ActivityLog log) async {
-    final stamped = log.copyWith(levelAtLog: activityLevel.value);
-    await _repo.logActivity(stamped);
-
-    final today = todayKey();
-    final lastActive = await _kv.readString(StorageKeys.lastActiveDate);
-    final isNewQualifyingDay = stamped.isQualifying && lastActive != today;
-    if (isNewQualifyingDay) {
-      activityProgressDays.value = activityProgressDays.value + 1;
-      await _kv.writeInt(
-        StorageKeys.activityProgressDays,
-        activityProgressDays.value,
-      );
-      await _kv.writeString(StorageKeys.lastActiveDate, today);
-    }
-
-    await _xp.award(10 * activityLevel.value, category: LifeCategory.health);
-
-    todayActivities.value = await _repo.activitiesForDate(today);
-    recentActivities.value = await _repo.recentActivities();
-    _unawaitedSync();
+  /// Logs a session at the current activity level. Sessions shorter than
+  /// [ActivityRules.minQualifyingMinutes] are kept but earn nothing.
+  Future<void> logActivity({
+    required ActivityType type,
+    String title = '',
+    required int durationMinutes,
+    Intensity intensity = Intensity.moderate,
+    String notes = '',
+  }) async {
+    final now = _clock.nowUtcIso();
+    await _repo.addActivity(
+      ActivityLog(
+        uid: _uuid.next(),
+        ownerUid: _ownerUid(),
+        createdAt: now,
+        updatedAt: now,
+        type: type,
+        title: title,
+        durationMinutes: durationMinutes,
+        intensity: intensity,
+        levelAtLog: activityLevel.value,
+        notes: notes,
+        date: _today,
+      ),
+    );
+    await _afterChange(_today);
   }
 
   Future<void> deleteActivity(ActivityLog log) async {
-    if (log.id == null) return;
-    await _repo.deleteActivity(log.id!);
-    final today = todayKey();
-    todayActivities.value = await _repo.activitiesForDate(today);
-    recentActivities.value = await _repo.recentActivities();
+    await _repo.deleteActivity(log.uid, _clock.nowUtcIso());
+    await _afterChange(log.date);
   }
 
-  /// Advances the activity level once enough qualifying days are accumulated.
+  /// Advances the activity level once enough qualifying days are logged.
   Future<void> levelUpActivity() async {
-    if (!canLevelUpActivity) return;
-    final next = activityLevel.value + 1;
-    activityLevel.value = next;
-    activityProgressDays.value = 0;
-    await _kv.writeInt(StorageKeys.activityLevel, next);
-    await _kv.writeInt(StorageKeys.activityProgressDays, 0);
-    await _xp.award(50 * next, category: LifeCategory.health);
+    if (_levelingUp || !canLevelUpActivity) return;
+    _levelingUp = true;
+    try {
+      final next = activityLevel.value + 1;
+      await _levels.record(
+        domain: LevelDomain.activity,
+        level: next,
+        date: _today,
+        nowIso: _clock.nowUtcIso(),
+      );
+      await load();
+      await _xp.reconcileDay(_today);
+      unawaited(_sync.pushAll());
+    } finally {
+      _levelingUp = false;
+    }
   }
 
-  void _unawaitedSync() {
-    // Fire-and-forget; sync is best-effort and offline-safe.
-    _sync.pushAll();
+  Future<void> _afterChange(LocalDate date) async {
+    await _refreshDay();
+    await _xp.reconcileDay(date);
+    unawaited(_sync.pushAll());
   }
 }

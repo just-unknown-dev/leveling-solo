@@ -7,7 +7,9 @@ class JsonAssetLoader {
   const JsonAssetLoader();
 
   Future<Object?> load(String assetPath) async {
-    final text = await rootBundle.loadString(assetPath);
+    var text = await rootBundle.loadString(assetPath);
+    // Some editors save JSON with a UTF-8 byte-order mark.
+    if (text.startsWith('﻿')) text = text.substring(1);
     return jsonDecode(text);
   }
 }

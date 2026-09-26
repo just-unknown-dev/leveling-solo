@@ -5,8 +5,9 @@ import 'package:just_di/just_di.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/glass_card.dart';
-import '../data/food_entry.dart';
 import '../domain/food_library.dart';
 import '../domain/health_framework.dart';
 import '../state/health_controller.dart';
@@ -23,8 +24,10 @@ class FoodEntryEditorScreen extends StatefulWidget {
 }
 
 class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
+  bool _saving = false;
   final HealthController _controller = JustDi.get<HealthController>();
   final _formKey = GlobalKey<FormState>();
+  final _libraryPickKey = GlobalKey<FormFieldState<String>>();
 
   final _name = TextEditingController();
   final _calories = TextEditingController();
@@ -58,11 +61,25 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       _carbs.text = item.carbs.toString();
       _fat.text = item.fat.toString();
     });
+    // Clear a previous "pick a food" error once a food is chosen.
+    if (_libraryPickKey.currentState?.hasError ?? false) {
+      _libraryPickKey.currentState!.validate();
+    }
   }
 
   Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _submit();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    final entry = FoodEntry(
+    await _controller.addFood(
       name: _name.text.trim(),
       calories: int.tryParse(_calories.text.trim()) ?? 0,
       protein: int.tryParse(_protein.text.trim()) ?? 0,
@@ -70,14 +87,14 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       fat: int.tryParse(_fat.text.trim()) ?? 0,
       mealType: _meal,
     );
-    await _controller.addFood(entry);
     if (mounted) context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Add food')),
+      appBar: AppBar(title: Text(l10n.healthAddFood)),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -89,16 +106,16 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
           ),
           children: [
             SegmentedButton<_FoodInputMode>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: _FoodInputMode.library,
-                  label: Text('From library'),
-                  icon: Icon(Icons.menu_book_rounded),
+                  label: Text(l10n.healthFoodFromLibrary),
+                  icon: const Icon(Icons.menu_book_rounded),
                 ),
                 ButtonSegment(
                   value: _FoodInputMode.manual,
-                  label: Text('Manual'),
-                  icon: Icon(Icons.edit_rounded),
+                  label: Text(l10n.healthFoodManual),
+                  icon: const Icon(Icons.edit_rounded),
                 ),
               ],
               selected: {_mode},
@@ -108,7 +125,7 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
             if (_mode == _FoodInputMode.library) ..._libraryInputs(),
             if (_mode == _FoodInputMode.manual) ..._manualInputs(),
             const SizedBox(height: AppSpacing.lg),
-            const _Label('Meal'),
+            FieldLabel(l10n.healthMeal),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.sm,
@@ -123,7 +140,10 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
               ],
             ),
             const SizedBox(height: AppSpacing.xl),
-            FilledButton(onPressed: _save, child: const Text('Add to log')),
+            FilledButton(
+              onPressed: _saving ? null : _save,
+              child: Text(l10n.healthAddToLog),
+            ),
           ],
         ),
       ),
@@ -131,6 +151,7 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
   }
 
   List<Widget> _libraryInputs() {
+    final l10n = context.l10n;
     final results = FoodLibrary.search(
       _search.text,
     ).where((f) => _region == null || f.region == _region).toList();
@@ -138,9 +159,9 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       TextField(
         controller: _search,
         onChanged: (_) => setState(() {}),
-        decoration: const InputDecoration(
-          labelText: 'Search foods',
-          prefixIcon: Icon(Icons.search_rounded),
+        decoration: InputDecoration(
+          labelText: l10n.healthSearchFoods,
+          prefixIcon: const Icon(Icons.search_rounded),
         ),
       ),
       const SizedBox(height: AppSpacing.sm),
@@ -148,7 +169,7 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
         spacing: AppSpacing.sm,
         children: [
           ChoiceChip(
-            label: const Text('All'),
+            label: Text(l10n.healthRegionAll),
             selected: _region == null,
             onSelected: (_) => setState(() => _region = null),
           ),
@@ -162,11 +183,11 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       ),
       const SizedBox(height: AppSpacing.sm),
       if (results.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
           child: Text(
-            'No matches. Switch to Manual to add a custom item.',
-            style: TextStyle(color: AppColors.textMuted),
+            l10n.healthFoodNoMatches,
+            style: const TextStyle(color: AppColors.textMuted),
           ),
         ),
       for (final item in results)
@@ -196,7 +217,11 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${item.calories} kcal · ${item.protein}g protein · ${item.serving}',
+                        l10n.healthFoodItemSummary(
+                          item.calories,
+                          item.protein,
+                          item.serving,
+                        ),
                         style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12,
@@ -214,38 +239,52 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
             ),
           ),
         ),
-      // Hidden field to surface validation when nothing is selected.
-      Offstage(
-        child: TextFormField(
-          controller: _name,
-          validator: (_) => _name.text.trim().isEmpty
-              ? 'Pick a food or use Manual entry'
-              : null,
-        ),
+      // Visible validation message when nothing has been picked yet.
+      FormField<String>(
+        key: _libraryPickKey,
+        validator: (_) =>
+            _name.text.trim().isEmpty ? l10n.healthFoodPickRequired : null,
+        builder: (field) => field.hasError
+            ? Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: Text(
+                  field.errorText!,
+                  style: const TextStyle(color: AppColors.danger, fontSize: 12),
+                ),
+              )
+            : const SizedBox.shrink(),
       ),
     ];
   }
 
   List<Widget> _manualInputs() {
+    final l10n = context.l10n;
     return [
       TextFormField(
         controller: _name,
-        decoration: const InputDecoration(
-          labelText: 'Food name',
-          hintText: 'e.g. Grilled chicken bowl',
+        decoration: InputDecoration(
+          labelText: l10n.healthFoodName,
+          hintText: l10n.healthFoodNameHint,
         ),
-        validator: (v) =>
-            (v == null || v.trim().isEmpty) ? 'Give it a name' : null,
+        validator: (v) => (v == null || v.trim().isEmpty)
+            ? l10n.healthFoodNameRequired
+            : null,
       ),
       const SizedBox(height: AppSpacing.md),
       Row(
         children: [
           Expanded(
-            child: _NumberField(controller: _calories, label: 'Calories'),
+            child: _NumberField(
+              controller: _calories,
+              label: l10n.healthCalories,
+            ),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: _NumberField(controller: _protein, label: 'Protein (g)'),
+            child: _NumberField(
+              controller: _protein,
+              label: l10n.healthProteinGrams,
+            ),
           ),
         ],
       ),
@@ -253,11 +292,14 @@ class _FoodEntryEditorScreenState extends State<FoodEntryEditorScreen> {
       Row(
         children: [
           Expanded(
-            child: _NumberField(controller: _carbs, label: 'Carbs (g)'),
+            child: _NumberField(
+              controller: _carbs,
+              label: l10n.healthCarbsGrams,
+            ),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: _NumberField(controller: _fat, label: 'Fat (g)'),
+            child: _NumberField(controller: _fat, label: l10n.healthFatGrams),
           ),
         ],
       ),
@@ -277,22 +319,6 @@ class _NumberField extends StatelessWidget {
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       decoration: InputDecoration(labelText: label),
-    );
-  }
-}
-
-class _Label extends StatelessWidget {
-  const _Label(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(
-        color: AppColors.textSecondary,
-        fontWeight: FontWeight.w600,
-      ),
     );
   }
 }

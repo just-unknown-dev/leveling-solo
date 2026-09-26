@@ -1,0 +1,153 @@
+{
+	"categories": [
+		{
+			"key": "salary",
+			"type": "income",
+			"subcategories": [
+				"Grundgehalt",
+				"Bonus",
+				"Überstunden",
+				"Zulage"
+			]
+		},
+		{
+			"key": "gift",
+			"type": "income",
+			"subcategories": [
+				"Familienüberweisung",
+				"Erhaltenes Geschenk",
+				"Cashback",
+				"Erstattung"
+			]
+		},
+		{
+			"key": "business",
+			"type": "income",
+			"subcategories": [
+				"Kundenrechnung",
+				"Produktverkäufe",
+				"Beratung",
+				"Affiliate"
+			]
+		},
+		{
+			"key": "investment",
+			"type": "income",
+			"subcategories": [
+				"Dividenden",
+				"Zinsen",
+				"Kursgewinne",
+				"Mieteinnahmen"
+			]
+		},
+		{
+			"key": "food",
+			"type": "expense",
+			"subcategories": [
+				"Lebensmittel",
+				"Auswärts essen",
+				"Kaffee",
+				"Snacks",
+				"Essenslieferung"
+			]
+		},
+		{
+			"key": "housing",
+			"type": "expense",
+			"subcategories": [
+				"Miete",
+				"Hypothek",
+				"Instandhaltung",
+				"Haushaltsbedarf",
+				"Sicherheit"
+			]
+		},
+		{
+			"key": "transport",
+			"type": "expense",
+			"subcategories": [
+				"Tanken",
+				"ÖPNV",
+				"Fahrdienst",
+				"Parken",
+				"Kfz-Wartung"
+			]
+		},
+		{
+			"key": "bills",
+			"type": "expense",
+			"subcategories": [
+				"Nebenkosten",
+				"Internet",
+				"Mobilfunk",
+				"Versicherung",
+				"Abos"
+			]
+		},
+		{
+			"key": "other",
+			"type": "expense",
+			"subcategories": [
+				"Verschiedenes",
+				"Gebühren",
+				"Einmalig",
+				"Korrektur",
+				"Ungeplant"
+			]
+		},
+		{
+			"key": "savings",
+			"type": "expense",
+			"subcategories": [
+				"Notgroschen",
+				"Spartopf",
+				"Einzahlung ins Depot",
+				"Altersvorsorge"
+			]
+		},
+		{
+			"key": "healthCare",
+			"type": "expense",
+			"subcategories": [
+				"Apotheke",
+				"Arztbesuch",
+				"Diagnostik",
+				"Therapie",
+				"Wellness"
+			]
+		},
+		{
+			"key": "education",
+			"type": "expense",
+			"subcategories": [
+				"Bücher",
+				"Kursgebühr",
+				"Zertifizierung",
+				"Workshop",
+				"Coaching"
+			]
+		},
+		{
+			"key": "entertainment",
+			"type": "expense",
+			"subcategories": [
+				"Streaming",
+				"Kino",
+				"Veranstaltungen",
+				"Spiele",
+				"Urlaub"
+			]
+		},
+		{
+			"key": "shopping",
+			"type": "expense",
+			"subcategories": [
+				"Kleidung",
+				"Elektronik",
+				"Wohndeko",
+				"Körperpflege",
+				"Gadgets"
+			]
+		}
+	]
+}

@@ -1,0 +1,209 @@
+{
+  "tags": [
+    {
+      "tag": "Dia do pagamento",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "Salário creditado",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "Bônus",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "Reembolso",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "Presente",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "Pagamento de cliente",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "Renda extra",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "Dividendos",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "Juros",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "Mercado",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Marmitas",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Restaurante",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Café",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Aluguel",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "Financiamento",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "Manutenção",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "Combustível",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "Transporte público",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "Transporte por app",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "Conta de luz",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Internet",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Seguro",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Assinatura",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Reserva de emergência",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "Aporte mensal",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "Aposentadoria",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "Farmácia",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "Médico",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "Exame",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "Curso",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "Certificação",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "Livros",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "Streaming",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "Cinema",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "Evento",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "Roupas",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "Eletrônicos",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "Acessórios",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "Tarifa",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "Imprevisto",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "Correção",
+      "type": "expense",
+      "category": "other"
+    }
+  ]
+}

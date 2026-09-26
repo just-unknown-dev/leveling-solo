@@ -1,0 +1,150 @@
+{
+  "note": "Copy only. Targets, caps, unlocks and level-up criteria live in FinancePolicy (packages/leveling_core).",
+  "levels": [
+    {
+      "level": 1,
+      "title": "A Base",
+      "stage": "Sobrevivência e Estabilidade",
+      "focus": "Estancar a sangria financeira, eliminar passivos de alto risco e criar liquidez básica.",
+      "objective": "Acompanhar 100% das saídas, evitar novas dívidas com juros altos e separar o dinheiro de emergência.",
+      "tips": [
+        "Registre todas as saídas por 30 dias para ter uma linha de base.",
+        "Suspenda o uso de crédito não essencial.",
+        "Monte uma reserva de emergência com um mês de gastos essenciais.",
+        "Use o método avalanche ou bola de neve para quitar dívidas, com constância."
+      ],
+      "credit_control": {
+        "status": "Restritivo / Defensivo",
+        "actions": [
+          "Congele o uso de crédito não essencial.",
+          "Priorize os saldos com os juros mais altos.",
+          "Negocie as taxas sempre que possível."
+        ]
+      },
+      "debit_control": {
+        "status": "Redução Agressiva",
+        "actions": [
+          "Cancele assinaturas recorrentes que você não usa.",
+          "Defina limites rígidos para gastos não essenciais.",
+          "Registre manualmente antes de cada compra."
+        ]
+      }
+    },
+    {
+      "level": 2,
+      "title": "A Estrutura",
+      "stage": "Automação e Otimização",
+      "focus": "Automatizar o ciclo de poupança e otimizar as contas fixas.",
+      "objective": "Automatizar o “pague-se primeiro” e construir uma reserva de liquidez resiliente.",
+      "tips": [
+        "Automatize as transferências no dia do pagamento.",
+        "Aproveite toda a contrapartida do empregador na previdência.",
+        "Renegocie as contas fixas todo ano.",
+        "Mantenha o uso do limite de crédito abaixo de 30%."
+      ],
+      "credit_control": {
+        "status": "Otimização Monitorada",
+        "actions": [
+          "Pague as faturas integralmente no débito automático.",
+          "Acompanhe o uso do limite todo mês.",
+          "Evite cartões de loja desnecessários."
+        ]
+      },
+      "debit_control": {
+        "status": "Automação Sistematizada",
+        "actions": [
+          "Automatize as obrigações fixas.",
+          "Use uma conta separada para gastos não essenciais.",
+          "Revise seus fornecedores uma vez por ano para economizar."
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "title": "O Motor",
+      "stage": "Investimento e Crescimento",
+      "focus": "Trocar o dinheiro parado por ativos que crescem com juros compostos e por gastos guiados por valor.",
+      "objective": "Investir com constância em opções amplas e de baixo custo e otimizar os veículos com benefício fiscal.",
+      "tips": [
+        "Priorize fundos de índice amplos do mercado.",
+        "Aproveite ao máximo as contas com benefício fiscal antes das tributáveis.",
+        "Corte gastos de pouco valor e direcione dinheiro a gastos de alto retorno.",
+        "Transfira a sobra da conta corrente para investimentos todo mês."
+      ],
+      "credit_control": {
+        "status": "Alavancagem Estratégica",
+        "actions": [
+          "Use crédito apenas para ganhar prazo e recompensas.",
+          "Mantenha as dívidas de consumo em zero.",
+          "Consulte seus relatórios de crédito a cada trimestre."
+        ]
+      },
+      "debit_control": {
+        "status": "Arbitragem Guiada por Valor",
+        "actions": [
+          "Aumente os gastos com saúde, educação e produtividade.",
+          "Limite a inflação do estilo de vida de forma deliberada.",
+          "Automatize os aportes em investimentos depois de pagar as contas."
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "title": "O Horizonte",
+      "stage": "Riqueza Avançada e Liberdade",
+      "focus": "Ampliar a renda passiva e recomprar seu tempo com alavancagem e sistemas.",
+      "objective": "Alocar capital de forma assimétrica enquanto reduz a dependência do trabalho ativo.",
+      "tips": [
+        "Use a renda ativa para comprar ativos escaláveis.",
+        "Terceirize tarefas recorrentes de baixo valor.",
+        "Use linhas de crédito empresariais de forma estratégica.",
+        "Separe o patrimônio pessoal do risco dos negócios."
+      ],
+      "credit_control": {
+        "status": "Alavancagem com Garantia de Ativos",
+        "actions": [
+          "Avalie empréstimos com garantia de ativos a juros abaixo do crescimento esperado desses ativos.",
+          "Use linhas empresariais para ajustar o prazo de projetos.",
+          "Proteja os limites do seu patrimônio pessoal."
+        ]
+      },
+      "debit_control": {
+        "status": "Escala Operacional",
+        "actions": [
+          "Direcione gastos para multiplicadores operacionais.",
+          "Crie um processo de aprovação rigoroso para grandes alocações.",
+          "Passe os gastos elegíveis por canais empresariais otimizados."
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "title": "A Arquitetura",
+      "stage": "Legado, Autonomia e Empresa",
+      "focus": "Construir uma estrutura de entidades duradoura e sistemas de capital para várias gerações.",
+      "objective": "Operar por meio de estruturas empresariais, diversificação global e veículos de legado.",
+      "tips": [
+        "Use holdings e governança no nível das entidades.",
+        "Diversifique por país e por moeda.",
+        "Integre mecanismos fiduciários e de planejamento sucessório.",
+        "Destine recursos a filantropia estratégica e a veículos de longo prazo."
+      ],
+      "credit_control": {
+        "status": "Alavancagem Institucional e Empresarial",
+        "actions": [
+          "Use linhas de crédito de nível institucional quando fizer sentido.",
+          "Coordene a estrutura de crédito entre as entidades.",
+          "Isole totalmente o crédito pessoal das obrigações da empresa."
+        ]
+      },
+      "debit_control": {
+        "status": "Orquestração de Capital",
+        "actions": [
+          "Faça as alocações passarem por governança e planejamento de CapEx.",
+          "Financie assessoria jurídica, tributária e fiduciária.",
+          "Aplique capital filantrópico estruturado de forma deliberada."
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/features/health/data/food_entry.dart';
 import 'package:leveling_solo/features/health/domain/food_library.dart';
 import 'package:leveling_solo/features/health/domain/health_framework.dart';
+
+FoodEntry food(String name, int calories, int protein, int carbs, int fat) =>
+    FoodEntry(
+      uid: name,
+      ownerUid: 'u',
+      createdAt: '2026-09-25T00:00:00Z',
+      updatedAt: '2026-09-25T00:00:00Z',
+      name: name,
+      calories: calories,
+      protein: protein,
+      carbs: carbs,
+      fat: fat,
+      date: LocalDate(2026, 9, 25),
+    );
 
 void main() {
   group('sumNutrition', () {
@@ -15,15 +30,26 @@ void main() {
 
     test('sums calories and macros across entries', () {
       final totals = sumNutrition([
-        FoodEntry(name: 'Eggs', calories: 156, protein: 12, carbs: 2, fat: 10),
-        FoodEntry(name: 'Oats', calories: 150, protein: 5, carbs: 27, fat: 3),
-        FoodEntry(name: 'Whey', calories: 120, protein: 24, carbs: 3, fat: 2),
+        food('Eggs', 156, 12, 2, 10),
+        food('Oats', 150, 5, 27, 3),
+        food('Whey', 120, 24, 3, 2),
       ]);
       expect(totals.calories, 426);
       expect(totals.protein, 41);
       expect(totals.carbs, 32);
       expect(totals.fat, 15);
     });
+  });
+
+  test('food entries round-trip through a database row', () {
+    final entry = food('Dal', 230, 12, 30, 6);
+    final row = {...entry.toMap(), 'id': 7};
+    final back = FoodEntry.fromRow(row);
+    expect(back.id, 7);
+    expect(back.uid, 'Dal');
+    expect(back.date, LocalDate(2026, 9, 25));
+    expect(back.toMap(), entry.toMap());
+    expect(entry.toSyncMap().containsKey('synced'), isFalse);
   });
 
   group('HealthActivityFramework', () {
@@ -43,7 +69,8 @@ void main() {
       expect(HealthActivityFramework.daysRequiredForLevel(1), 7);
       expect(HealthActivityFramework.daysRequiredForLevel(2), 14);
       expect(HealthActivityFramework.daysRequiredForLevel(3), 20);
-      expect(HealthActivityFramework.daysRequiredForLevel(4), 30);
+      // The max level has nothing left to earn.
+      expect(HealthActivityFramework.daysRequiredForLevel(4), 0);
     });
 
     test('canLevelUp only when threshold met and below max level', () {

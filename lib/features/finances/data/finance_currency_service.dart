@@ -1,82 +1,56 @@
-import 'dart:convert';
+import '../../../core/data/config/config_parser.dart';
+import '../../../core/data/config/config_registry.dart';
 
-import 'package:flutter/services.dart';
-
-/// Loads currency modifiers from assets/data/finances/currency.json and
-/// resolves a progression modifier for a display currency symbol.
+/// Market exchange rates from `assets/data/finances/currency.json`, used only
+/// to total transactions logged in different currencies for display.
+///
+/// Level rules never use these rates: they compare purchasing power via
+/// `PppTable` instead.
 class FinanceCurrencyService {
+  FinanceCurrencyService(this._registry);
+
+  final ConfigRegistry _registry;
+
   static const String _path = 'assets/data/finances/currency.json';
 
-  Map<String, double> _modifierByCode = const {};
-  bool _loaded = false;
+  /// Shown first in currency pickers (India first, then common currencies).
+  static const List<String> featuredCodes = [
+    'INR', 'USD', 'EUR', 'GBP', 'AED', 'SGD', 'JPY', 'CNY', 'KRW', //
+    'SEK', 'BRL', 'AUD', 'CAD',
+  ];
 
-  bool get isLoaded => _loaded;
+  Map<String, double> _inrPerUnit = const {'INR': 1.0};
+
+  List<String> get codes => (_inrPerUnit.keys.toList()..sort());
+
+  bool supports(String code) => _inrPerUnit.containsKey(code.toUpperCase());
 
   Future<void> load() async {
-    try {
-      final jsonString = await rootBundle.loadString(_path);
-      final root = jsonDecode(jsonString);
-      if (root is! Map<String, dynamic>) {
-        _modifierByCode = const {};
-        _loaded = true;
-        return;
-      }
-      final currencies = root['currencies'];
-      if (currencies is! List) {
-        _modifierByCode = const {};
-        _loaded = true;
-        return;
-      }
+    _inrPerUnit = await _registry.preload(
+      _path,
+      const FunctionConfigParser(_parseRates),
+    );
+  }
 
-      final map = <String, double>{};
-      for (final item in currencies) {
-        if (item is! Map) continue;
-        final codeRaw = item['code'];
-        final modRaw = item['finance_level_modifier'];
-        if (codeRaw is! String || modRaw is! num) continue;
-        final code = codeRaw.trim().toUpperCase();
-        if (code.isEmpty) continue;
-        map[code] = modRaw.toDouble();
-      }
-      _modifierByCode = map;
-      _loaded = true;
-    } catch (_) {
-      _modifierByCode = const {};
-      _loaded = true;
+  static Map<String, double> _parseRates(Object? raw) {
+    final root = raw as Map<String, dynamic>;
+    final rates = <String, double>{'INR': 1.0};
+    for (final item
+        in (root['currencies'] as List).cast<Map<String, dynamic>>()) {
+      final code = (item['code'] as String?)?.trim().toUpperCase();
+      final rate = item['inr_per_unit'];
+      if (code == null || code.isEmpty || rate is! num || rate <= 0) continue;
+      rates[code] = rate.toDouble();
     }
+    return rates;
   }
 
-  /// Returns a modifier for [symbol], defaulting to 1.0 when unresolved.
-  double modifierForSymbol(String symbol) {
-    final trimmed = symbol.trim();
-    if (trimmed.isEmpty) return 1.0;
-    final code = _symbolToPrimaryCode[trimmed];
-    if (code == null) return 1.0;
-    return _modifierByCode[code] ?? 1.0;
+  /// Converts [amount] (major units) from one currency to another at market
+  /// rates. Unknown currencies are treated as INR.
+  double convert(double amount, {required String from, required String to}) {
+    if (from == to) return amount;
+    final fromRate = _inrPerUnit[from.toUpperCase()] ?? 1.0;
+    final toRate = _inrPerUnit[to.toUpperCase()] ?? 1.0;
+    return amount * fromRate / toRate;
   }
-
-  static const Map<String, String> _symbolToPrimaryCode = {
-    r'$': 'USD',
-    '€': 'EUR',
-    '£': 'GBP',
-    '₹': 'INR',
-    '¥': 'JPY',
-    '₩': 'KRW',
-    '₽': 'RUB',
-    r'R$': 'BRL',
-    'CHF': 'CHF',
-    'kr': 'SEK',
-    'zł': 'PLN',
-    '₺': 'TRY',
-    '฿': 'THB',
-    '₫': 'VND',
-    '₴': 'UAH',
-    'Kč': 'CZK',
-    'Ft': 'HUF',
-    'lei': 'RON',
-    'лв': 'BGN',
-    'Rp': 'IDR',
-    'د.إ': 'AED',
-    '﷼': 'SAR',
-  };
 }

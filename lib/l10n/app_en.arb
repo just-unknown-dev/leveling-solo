@@ -1,0 +1,2548 @@
+{
+  "@@locale": "en",
+  "appTitle": "Leveling Solo",
+  "@appTitle": {
+    "description": "App name. Keep as is in every language."
+  },
+  "commonCancel": "Cancel",
+  "commonDelete": "Delete",
+  "commonSave": "Save",
+  "commonEdit": "Edit",
+  "commonAdd": "Add",
+  "commonDone": "Done",
+  "commonClose": "Close",
+  "commonRetry": "Try again",
+  "commonConfirm": "Confirm",
+  "commonNotNow": "Not now",
+  "commonAllow": "Allow",
+  "commonToday": "Today",
+  "commonYesterday": "Yesterday",
+  "commonLevel": "Level {level}",
+  "@commonLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "commonLevelShort": "Lv{level}",
+  "@commonLevelShort": {
+    "description": "Compact level label, e.g. Lv3",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "commonXp": "{xp} XP",
+  "@commonXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "commonKcal": "{value} kcal",
+  "@commonKcal": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "commonGrams": "{value} g",
+  "@commonGrams": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "commonMinutes": "{count} min",
+  "@commonMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDays": "{count, plural, =1{{count} day} other{{count} days}}",
+  "@commonDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonWeeks": "{count, plural, =1{{count} week} other{{count} weeks}}",
+  "@commonWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonSomethingWrong": "Something went wrong. Please try again.",
+  "dashboardFocusLanesTitle": "Focus lanes",
+  "@dashboardFocusLanesTitle": {
+    "description": "Home dashboard section heading above the four task columns (Habits, Health, Finances, Custom). A lane is one life area the user levels up."
+  },
+  "dashboardFocusLanesSubtitle": "Choose the area that needs attention today and keep the rest moving in parallel.",
+  "@dashboardFocusLanesSubtitle": {
+    "description": "Explanation below the 'Focus lanes' heading on the home dashboard."
+  },
+  "dashboardWelcomeBack": "Welcome back, {name}",
+  "@dashboardWelcomeBack": {
+    "description": "Greeting at the top of the home dashboard. {name} is the user's display name, or the default name 'Hero'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardDefaultName": "Hero",
+  "@dashboardDefaultName": {
+    "description": "Name used to address the user on the home dashboard when they have no display name (the app is a self-improvement game; the user is the hero)."
+  },
+  "dashboardHeaderTagline": "A lighter workspace for building momentum across every lane.",
+  "@dashboardHeaderTagline": {
+    "description": "Tagline under the greeting on the home dashboard. A lane is one life area (habits, health, finances, custom quests)."
+  },
+  "dashboardNarrativeNearLevelUp": "{name} is {xpLeft} XP from level {nextLevel}. One clean push across any lane gets you there right now.",
+  "@dashboardNarrativeNearLevelUp": {
+    "description": "Motivational line on the home dashboard hero card when the user is close to the next level. XP = experience points. A lane is one life area (habits, health, finances, custom quests).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "xpLeft": {
+        "type": "int"
+      },
+      "nextLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeAllGreen": "All lanes are green, {name}. Level {level} fully operational — {xpLeft} XP until the next milestone. Use the surplus to go deeper.",
+  "@dashboardNarrativeAllGreen": {
+    "description": "Motivational line on the home dashboard hero card when all four life areas (lanes) are on track. 'Green' means on track. XP = experience points.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "xpLeft": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeHabitsDoneHealthOpen": "Habit stack complete, {name}. {kcalLeft} kcal left to log closes the health lane — {xpLeft} XP still waiting at level {level}.",
+  "@dashboardNarrativeHabitsDoneHealthOpen": {
+    "description": "Motivational line on the home dashboard hero card when all habits are done but the calorie target is not yet reached. 'Habit stack' is the user's set of daily habits. XP = experience points.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kcalLeft": {
+        "type": "int"
+      },
+      "xpLeft": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeHabitsDoneFinanceNegative": "Habits locked in, {name}. Flip the finance lane positive and you pocket the XP — {xpLeft} to level {nextLevel}.",
+  "@dashboardNarrativeHabitsDoneFinanceNegative": {
+    "description": "Motivational line on the home dashboard hero card when all habits are done but this month's finances are negative. XP = experience points; {xpLeft} is an XP amount.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "xpLeft": {
+        "type": "int"
+      },
+      "nextLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeHabitsDoneNoQuests": "Habits clear, {name}. Open a custom quest to push the fourth lane and accelerate the {xpLeft} XP climb.",
+  "@dashboardNarrativeHabitsDoneNoQuests": {
+    "description": "Motivational line on the home dashboard hero card when all habits are done but the user has no custom quest (personal goal). 'Open' means create/start. XP = experience points.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "xpLeft": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeHabitsNearlyDone": "{remaining, plural, =1{{remaining} habit left} other{{remaining} habits left}}, {name}. Level {level} is {xpLeft} XP from the next — close the stack and let momentum carry the other lanes.",
+  "@dashboardNarrativeHabitsNearlyDone": {
+    "description": "Motivational line on the home dashboard hero card when some habits are still open and the user is well into the current level. 'The stack' is the user's set of daily habits. XP = experience points.",
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "xpLeft": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeHabitsOpen": "{name} has {remaining, plural, =1{{remaining} habit} other{{remaining} habits}} still open today. At level {level}, every consistent rep moves the XP counter — {xpLeft} to go.",
+  "@dashboardNarrativeHabitsOpen": {
+    "description": "Motivational line on the home dashboard hero card when some habits are still open today. A 'rep' is one completion of a habit. XP = experience points; {xpLeft} is an XP amount.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      },
+      "xpLeft": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeFinanceGap": "Recover the month, {name} — the finance gap is the clearest win right now. {xpLeft} XP to level {nextLevel} and the lane metrics compound fast once the trend turns positive.",
+  "@dashboardNarrativeFinanceGap": {
+    "description": "Motivational line on the home dashboard hero card when this month's finances are negative. XP = experience points.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "xpLeft": {
+        "type": "int"
+      },
+      "nextLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeMilestones": "{count, plural, =1{{count} milestone done} other{{count} milestones done}}, {name}. Keep the quest chain moving alongside your habits — {xpLeft} XP left at level {level}.",
+  "@dashboardNarrativeMilestones": {
+    "description": "Motivational line on the home dashboard hero card when the user has finished quest milestones (steps toward a personal goal). XP = experience points.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "xpLeft": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNarrativeDefault": "{name} is level {level}. {xpLeft} XP to the next — today is about clean execution across every lane. Stack them one at a time.",
+  "@dashboardNarrativeDefault": {
+    "description": "Default motivational line on the home dashboard hero card. 'The next' means the next level. XP = experience points. A lane is one life area.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "xpLeft": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardSnapshotTitle": "Snapshot",
+  "@dashboardSnapshotTitle": {
+    "description": "Title of the home dashboard card that summarizes today's progress in each life area."
+  },
+  "dashboardSnapshotSubtitle": "A quick read on the systems currently moving.",
+  "@dashboardSnapshotSubtitle": {
+    "description": "Subtitle of the Snapshot card on the home dashboard. 'Systems' are the life areas (habits, health, finances, custom quests)."
+  },
+  "dashboardHabitsCompletedToday": "{completed}/{total} completed today",
+  "@dashboardHabitsCompletedToday": {
+    "description": "Habits progress on the home dashboard: habits completed today out of habits due today, e.g. '2/5 completed today'.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardKcalTracked": "{consumed}/{target} kcal tracked",
+  "@dashboardKcalTracked": {
+    "description": "Health progress on the home dashboard: calories logged today out of the daily calorie target, e.g. '1200/2000 kcal tracked'.",
+    "placeholders": {
+      "consumed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNetThisMonth": "{amount} net this month",
+  "@dashboardNetThisMonth": {
+    "description": "Finances progress in the Snapshot card: this month's income minus spending. {amount} is a formatted, signed money amount, e.g. '+$120' or '-€45'.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardSnapshotQuests": "{quests, plural, =1{{quests} active quest} other{{quests} active quests}} · {milestones, plural, =1{{milestones} milestone finished} other{{milestones} milestones finished}}",
+  "@dashboardSnapshotQuests": {
+    "description": "Custom-quest progress in the Snapshot card: number of quests (personal goals) in progress, then number of milestones (steps toward a quest) finished. Use the correct plural forms for your language.",
+    "placeholders": {
+      "quests": {
+        "type": "int"
+      },
+      "milestones": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNet": "{amount} net",
+  "@dashboardNet": {
+    "description": "Short finances metric on the home dashboard: this month's income minus spending. {amount} is a formatted, signed money amount, e.g. '+$120' or '-€45'.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardQuestsActive": "{count, plural, =1{{count} quest active} other{{count} quests active}}",
+  "@dashboardQuestsActive": {
+    "description": "Short metric on the Custom category card of the home dashboard: number of quests (personal goals) in progress. Use the correct plural forms for your language.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskAllHabitsCompleted": "All habits completed",
+  "@dashboardTaskAllHabitsCompleted": {
+    "description": "Home dashboard task in the Habits column, shown as done when every habit due today is completed."
+  },
+  "dashboardTaskFinishHabit": "Finish: {habit}",
+  "@dashboardTaskFinishHabit": {
+    "description": "Home dashboard task in the Habits column: the next habit still to complete today. {habit} is the habit's name.",
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardTaskDoneToday": "{completed}/{total} done today",
+  "@dashboardTaskDoneToday": {
+    "description": "Subtitle of a Habits task on the home dashboard: habits completed today out of habits due today.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskHabitsRemaining": "{count, plural, =1{{count} habit remaining today} other{{count} habits remaining today}}",
+  "@dashboardTaskHabitsRemaining": {
+    "description": "Subtitle of a Habits task on the home dashboard: how many habits are still open today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskPlanTomorrow": "Plan tomorrow habit stack",
+  "@dashboardTaskPlanTomorrow": {
+    "description": "Home dashboard task in the Habits column once today's habits are all done. 'Habit stack' is the user's set of daily habits."
+  },
+  "dashboardTaskCompleteRemainingHabits": "Complete all remaining habits",
+  "@dashboardTaskCompleteRemainingHabits": {
+    "description": "Home dashboard task in the Habits column while some habits are still open today."
+  },
+  "dashboardTaskCalorieTargetReached": "Calorie target reached",
+  "@dashboardTaskCalorieTargetReached": {
+    "description": "Home dashboard task in the Health column, shown as done when today's logged calories reach the daily target."
+  },
+  "dashboardTaskLogMoreKcal": "Log about {kcal} kcal more",
+  "@dashboardTaskLogMoreKcal": {
+    "description": "Home dashboard task in the Health column: roughly how many more calories to log to reach today's target.",
+    "placeholders": {
+      "kcal": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskNoFoodYet": "No food entries yet today",
+  "@dashboardTaskNoFoodYet": {
+    "description": "Subtitle of a Health task on the home dashboard when no food has been logged today."
+  },
+  "dashboardTaskFoodEntriesToday": "{count, plural, =1{{count} food entry today} other{{count} food entries today}}",
+  "@dashboardTaskFoodEntriesToday": {
+    "description": "Subtitle of a Health task on the home dashboard: number of food items logged today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskLogFirstActivity": "Log your first activity today",
+  "@dashboardTaskLogFirstActivity": {
+    "description": "Home dashboard task in the Health column when no physical activity (exercise) has been logged today."
+  },
+  "dashboardTaskActivityStreak": "Activity streak: {count} logged today",
+  "@dashboardTaskActivityStreak": {
+    "description": "Home dashboard task in the Health column: number of physical activities (exercise sessions) logged today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskMovementSubtitle": "Movement log keeps health XP compounding",
+  "@dashboardTaskMovementSubtitle": {
+    "description": "Subtitle of the activity task in the Health column of the home dashboard. XP = experience points."
+  },
+  "dashboardTaskLogFirstTransaction": "Log today's first transaction",
+  "@dashboardTaskLogFirstTransaction": {
+    "description": "Home dashboard task in the Finances column when no income or expense has been recorded today."
+  },
+  "dashboardTaskTransactionsToday": "{count, plural, =1{Today: {count} transaction tracked} other{Today: {count} transactions tracked}}",
+  "@dashboardTaskTransactionsToday": {
+    "description": "Home dashboard task in the Finances column: number of income/expense entries recorded today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskDailyCaptureSubtitle": "Daily capture keeps your budget accurate",
+  "@dashboardTaskDailyCaptureSubtitle": {
+    "description": "Subtitle of a Finances task on the home dashboard, encouraging the user to record transactions every day."
+  },
+  "dashboardTaskTransactionSummary": "{kind}: {label}",
+  "@dashboardTaskTransactionSummary": {
+    "description": "Subtitle of a Finances task on the home dashboard showing today's first transaction. {kind} is its type (e.g. 'Expense', 'Income'); {label} is the user's note for it.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardTaskStayInSurplus": "Stay in surplus this month",
+  "@dashboardTaskStayInSurplus": {
+    "description": "Home dashboard task in the Finances column while income exceeds spending this month."
+  },
+  "dashboardTaskRecoverToBreakEven": "Recover {amount} to break even",
+  "@dashboardTaskRecoverToBreakEven": {
+    "description": "Home dashboard task in the Finances column when spending exceeds income this month. {amount} is the formatted money shortfall, e.g. '$45'.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardTaskCreateQuest": "Create a quest for today",
+  "@dashboardTaskCreateQuest": {
+    "description": "Home dashboard task in the Custom column when the user has no active quest (personal goal)."
+  },
+  "dashboardTaskAdvanceQuest": "Advance: {quest}",
+  "@dashboardTaskAdvanceQuest": {
+    "description": "Home dashboard task in the Custom column: make progress on this quest (personal goal). {quest} is the quest's title.",
+    "placeholders": {
+      "quest": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardTaskActiveQuests": "{count, plural, =1{{count} active quest} other{{count} active quests}}",
+  "@dashboardTaskActiveQuests": {
+    "description": "Subtitle of a Custom task on the home dashboard: number of quests (personal goals) in progress. Use the correct plural forms for your language.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTaskCompleteOpenMilestone": "Complete one open milestone",
+  "@dashboardTaskCompleteOpenMilestone": {
+    "description": "Home dashboard task in the Custom column. A milestone is one step toward a quest (personal goal)."
+  },
+  "dashboardTaskAllMilestonesComplete": "All milestones complete",
+  "@dashboardTaskAllMilestonesComplete": {
+    "description": "Home dashboard task in the Custom column, shown as done when every milestone (step toward a quest) is finished."
+  },
+  "dashboardTaskAddMilestones": "Add milestones to your quest",
+  "@dashboardTaskAddMilestones": {
+    "description": "Home dashboard task in the Custom column when the user's quest (personal goal) has no milestones (steps) yet."
+  },
+  "dashboardTaskMilestonesCompletedTotal": "{count, plural, =1{{count} milestone completed total} other{{count} milestones completed total}}",
+  "@dashboardTaskMilestonesCompletedTotal": {
+    "description": "Subtitle of a Custom task on the home dashboard: total number of milestones (steps toward quests) finished. Use the correct plural forms for your language.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardTasksComplete": "{total, plural, =1{{completed}/{total} task complete} other{{completed}/{total} tasks complete}}",
+  "@dashboardTasksComplete": {
+    "description": "Subtitle of a task column on the home dashboard: tasks done out of the column's tasks, e.g. '1/2 tasks complete'. Use the correct plural forms for your language.",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardOpenLane": "Open lane",
+  "@dashboardOpenLane": {
+    "description": "Button at the bottom of a task column on the home dashboard that opens that life area's screen (e.g. Habits). A lane is one life area."
+  },
+  "financeKindIncome": "Income",
+  "@financeKindIncome": {
+    "description": "Transaction type: money received (salary, business, gifts). Used on buttons and the type selector."
+  },
+  "financeKindExpense": "Expense",
+  "@financeKindExpense": {
+    "description": "Transaction type: money spent. Used on buttons and the type selector."
+  },
+  "financeKindTransfer": "Savings",
+  "@financeKindTransfer": {
+    "description": "Transaction type: money moved into savings, deposits or investments (a transfer, not spending). Used on buttons and the type selector."
+  },
+  "financeCategorySalary": "Salary",
+  "@financeCategorySalary": {
+    "description": "Income category name."
+  },
+  "financeCategoryBusiness": "Business",
+  "@financeCategoryBusiness": {
+    "description": "Income category name: business income."
+  },
+  "financeCategoryInvestment": "Investment",
+  "@financeCategoryInvestment": {
+    "description": "Income category name: income from investments (dividends, interest)."
+  },
+  "financeCategoryGift": "Gift",
+  "@financeCategoryGift": {
+    "description": "Income category name: money received as a gift."
+  },
+  "financeCategoryFood": "Food",
+  "@financeCategoryFood": {
+    "description": "Expense category name."
+  },
+  "financeCategoryHousing": "Housing",
+  "@financeCategoryHousing": {
+    "description": "Expense category name: rent, mortgage, home costs."
+  },
+  "financeCategoryTransport": "Transport",
+  "@financeCategoryTransport": {
+    "description": "Expense category name."
+  },
+  "financeCategoryBills": "Bills",
+  "@financeCategoryBills": {
+    "description": "Expense category name: utilities, phone and other bills."
+  },
+  "financeCategoryShopping": "Shopping",
+  "@financeCategoryShopping": {
+    "description": "Expense category name."
+  },
+  "financeCategoryHealth": "Health",
+  "@financeCategoryHealth": {
+    "description": "Expense category name: health care, medicine, doctors."
+  },
+  "financeCategoryFun": "Fun",
+  "@financeCategoryFun": {
+    "description": "Expense category name: entertainment and leisure. Keep short."
+  },
+  "financeCategoryEducation": "Education",
+  "@financeCategoryEducation": {
+    "description": "Expense category name."
+  },
+  "financeCategoryOther": "Other",
+  "@financeCategoryOther": {
+    "description": "Expense category name for anything else."
+  },
+  "financeCategorySavings": "Savings & investing",
+  "@financeCategorySavings": {
+    "description": "Category of a savings transfer: money moved into savings or investments."
+  },
+  "financeTitle": "Finances",
+  "@financeTitle": {
+    "description": "Title of the Finances screen."
+  },
+  "financeSettingsTitle": "Budget & currency",
+  "@financeSettingsTitle": {
+    "description": "Title of the finance settings screen, also the tooltip of the button that opens it."
+  },
+  "financeAlertOverCap": "{category} is over its cap ({spent} / {cap}).",
+  "@financeAlertOverCap": {
+    "description": "Alert when spending in a category is above its monthly limit. spent and cap are formatted money amounts.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Shopping"
+      },
+      "spent": {
+        "type": "String",
+        "example": "₹5,200"
+      },
+      "cap": {
+        "type": "String",
+        "example": "₹5,000"
+      }
+    }
+  },
+  "financeAlertNearCap": "{category} is close to its cap ({spent} / {cap}).",
+  "@financeAlertNearCap": {
+    "description": "Alert when spending in a category is close to its monthly limit. spent and cap are formatted money amounts.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Shopping"
+      },
+      "spent": {
+        "type": "String",
+        "example": "₹4,500"
+      },
+      "cap": {
+        "type": "String",
+        "example": "₹5,000"
+      }
+    }
+  },
+  "financeAlertSpendingAboveIncome": "You have spent more than you earned this month.",
+  "financeAlertLockedCategory": "{category} spending belongs to Level {level} — it may slow this level's goals.",
+  "@financeAlertLockedCategory": {
+    "description": "Alert when the user spent in a category that belongs to a higher money-path level.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Fun"
+      },
+      "level": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "financeLevelCardTitle": "Money path · Level {level}",
+  "@financeLevelCardTitle": {
+    "description": "Heading of the card showing the user's level on the 5-level money path.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "financeCriteriaLoggingDays": "{days, plural, other{Log money on {days}+ days a month}}",
+  "@financeCriteriaLoggingDays": {
+    "description": "Checklist item for reaching the next level: log transactions on at least this many days each month.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "financeCriteriaSavingsRate": "Keep {percent}%+ of income unspent",
+  "@financeCriteriaSavingsRate": {
+    "description": "Checklist item for reaching the next level: at least this percentage of income is not spent.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "financeCriteriaMinSavings": "Save at least {amount} a month",
+  "@financeCriteriaMinSavings": {
+    "description": "Checklist item for reaching the next level. amount is a formatted money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹5,000"
+      }
+    }
+  },
+  "financeCriteriaCaps": "Stay within every category cap",
+  "@financeCriteriaCaps": {
+    "description": "Checklist item for reaching the next level: stay under each category's monthly spending limit."
+  },
+  "financeCriteriaTransfer": "Move money into savings or investments",
+  "@financeCriteriaTransfer": {
+    "description": "Checklist item for reaching the next level."
+  },
+  "financeCriteriaPassiveIncome": "Investment income covers a month of essentials",
+  "@financeCriteriaPassiveIncome": {
+    "description": "Checklist item for reaching the next level: income from investments pays for one month of essential spending."
+  },
+  "financeNextLevelHeading": "{months, plural, =1{To reach Level {level}: {months} month in a row with} other{To reach Level {level}: {months} months in a row with}}",
+  "@financeNextLevelHeading": {
+    "description": "Heading above the checklist of what the next level needs; the checklist items follow it.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "3"
+      },
+      "months": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "financeFirstMonthPending": "Your first full month counts — checked when {month} begins.",
+  "@financeFirstMonthPending": {
+    "description": "Shown before any complete month has been checked. month is a month name, e.g. October.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "October"
+      }
+    }
+  },
+  "financeQualifyingMonths": "{total, plural, =1{{count}/{total} qualifying month in a row (last checked: {date}).} other{{count}/{total} qualifying months in a row (last checked: {date}).}}",
+  "@financeQualifyingMonths": {
+    "description": "Progress toward the next level: count of the required total months in a row met the criteria. date is a month and year, e.g. September 2026.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "2"
+      },
+      "date": {
+        "type": "String",
+        "example": "September 2026"
+      }
+    }
+  },
+  "financeLevelUpSnack": "Money level up! Now Level {level}.",
+  "@financeLevelUpSnack": {
+    "description": "Snackbar after claiming the next money-path level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "financeClaimLevel": "Claim Level {level}",
+  "@financeClaimLevel": {
+    "description": "Button to claim the next money-path level once earned.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "financeCreditStatus": "Credit — {status}",
+  "@financeCreditStatus": {
+    "description": "Section label about credit cards/loans at this level. status is a short status text from the level data.",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Avoid"
+      }
+    }
+  },
+  "financeDebitStatus": "Debit — {status}",
+  "@financeDebitStatus": {
+    "description": "Section label about debit/bank account use at this level. status is a short status text from the level data.",
+    "placeholders": {
+      "status": {
+        "type": "String",
+        "example": "Track every payment"
+      }
+    }
+  },
+  "financeBreakdownTitle": "Where it goes",
+  "@financeBreakdownTitle": {
+    "description": "Heading of the card showing spending per category (pie chart)."
+  },
+  "financeAllTags": "All tags",
+  "@financeAllTags": {
+    "description": "Filter chip that shows spending for all tags."
+  },
+  "financeNoSpendingThisMonth": "No spending logged this month yet.",
+  "financeBreakdownLegend": "{category} · {amount} ({percent}%)",
+  "@financeBreakdownLegend": {
+    "description": "Chart legend entry: category name, formatted money amount, and share of the month's spending.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Food"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹3,400"
+      },
+      "percent": {
+        "type": "int",
+        "example": "27"
+      }
+    }
+  },
+  "financeTopSpendingTags": "Top spending tags",
+  "@financeTopSpendingTags": {
+    "description": "Heading of the card ranking the user's tags by money spent."
+  },
+  "financeIncomeVsSpending": "Income vs spending",
+  "@financeIncomeVsSpending": {
+    "description": "Label above a bar comparing the month's income and spending."
+  },
+  "financeSummaryTitle": "{month} · not spent",
+  "@financeSummaryTitle": {
+    "description": "Heading of the month summary card; the big number below it is the money not spent that month. month is a month and year, e.g. September 2026.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "September 2026"
+      }
+    }
+  },
+  "financePreviousMonth": "Previous month",
+  "@financePreviousMonth": {
+    "description": "Tooltip of the button that shows the previous month."
+  },
+  "financeNextMonth": "Next month",
+  "@financeNextMonth": {
+    "description": "Tooltip of the button that shows the next month."
+  },
+  "financeStatIncome": "Income",
+  "@financeStatIncome": {
+    "description": "Label above the month's total income amount."
+  },
+  "financeStatSpent": "Spent",
+  "@financeStatSpent": {
+    "description": "Label above the month's total spending amount."
+  },
+  "financeStatSaved": "Saved / invested",
+  "@financeStatSaved": {
+    "description": "Label above the total money moved into savings or investments this month."
+  },
+  "financeSpendingBudget": "Spending budget",
+  "@financeSpendingBudget": {
+    "description": "Label of the progress bar: money spent this month against the monthly budget."
+  },
+  "financeSavingsGoal": "Savings goal",
+  "@financeSavingsGoal": {
+    "description": "Label of the progress bar: money not spent this month against the monthly savings goal."
+  },
+  "financeBackToThisMonth": "Back to this month",
+  "@financeBackToThisMonth": {
+    "description": "Button shown while browsing an earlier month; returns to the current month."
+  },
+  "financeDeleteTransactionTitle": "Delete transaction?",
+  "financeDeleteTransactionBody": "{label} · {amount}. The XP it earned is removed too.",
+  "@financeDeleteTransactionBody": {
+    "description": "Delete confirmation. label is the transaction's note or category; amount is a formatted money amount.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Lunch with team"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹450.00"
+      }
+    }
+  },
+  "financeNoTransactions": "No transactions logged yet.",
+  "financeNoTransactionsForTag": "No transactions found for tag \"{tag}\".",
+  "@financeNoTransactionsForTag": {
+    "description": "Empty state when a tag filter matches nothing. tag is a tag the user typed.",
+    "placeholders": {
+      "tag": {
+        "type": "String",
+        "example": "team lunch"
+      }
+    }
+  },
+  "financeCurrencyDetectFailed": "Could not detect a currency for this device region. Choose one below.",
+  "@financeCurrencyDetectFailed": {
+    "description": "Snackbar when the device region has no supported currency."
+  },
+  "financeCurrencySetFromRegion": "Currency set to {code} based on your device region.",
+  "@financeCurrencySetFromRegion": {
+    "description": "Snackbar after picking the currency from the device region. code is a currency code such as EUR.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "EUR"
+      }
+    }
+  },
+  "financeMonthlySpendingBudget": "Monthly spending budget",
+  "@financeMonthlySpendingBudget": {
+    "description": "Slider label in finance settings."
+  },
+  "financeMonthlySavingsGoal": "Monthly savings goal",
+  "@financeMonthlySavingsGoal": {
+    "description": "Slider label in finance settings."
+  },
+  "financeSavingsAboveBudgetWarning": "Your savings goal is higher than your spending budget — double-check both.",
+  "financeCurrencyLabel": "Currency · {code} ({symbol})",
+  "@financeCurrencyLabel": {
+    "description": "Section label showing the selected currency code and its symbol.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "INR"
+      },
+      "symbol": {
+        "type": "String",
+        "example": "₹"
+      }
+    }
+  },
+  "financeCurrencyChangeNote": "Changing it relabels targets only — past transactions keep the currency they were logged in.",
+  "financeUseDeviceRegion": "Use device region",
+  "@financeUseDeviceRegion": {
+    "description": "Button that picks the currency from the device's region setting."
+  },
+  "financeAddTransactionTitle": "Add transaction",
+  "@financeAddTransactionTitle": {
+    "description": "Title of the screen for logging income, an expense or savings."
+  },
+  "financeTransferExplainer": "Money moved into savings, deposits or investments. It is not spending — it counts toward what you keep.",
+  "@financeTransferExplainer": {
+    "description": "Explains the Savings transaction type in the transaction editor."
+  },
+  "financeAmountLabel": "Amount",
+  "@financeAmountLabel": {
+    "description": "Label of the money amount field."
+  },
+  "financeAmountWholeError": "Enter a whole amount",
+  "@financeAmountWholeError": {
+    "description": "Validation error for currencies without decimals (e.g. JPY)."
+  },
+  "financeAmountDecimalsError": "{digits, plural, =1{Enter an amount with up to {digits} decimal} other{Enter an amount with up to {digits} decimals}}",
+  "@financeAmountDecimalsError": {
+    "description": "Validation error when the amount is not a valid number for the currency. digits is the number of decimal places allowed (usually 2).",
+    "placeholders": {
+      "digits": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "financeAmountPositiveError": "Enter an amount above zero",
+  "@financeAmountPositiveError": {
+    "description": "Validation error for a zero or negative amount."
+  },
+  "financeCategoryLabel": "Category",
+  "@financeCategoryLabel": {
+    "description": "Label above the category chips in the transaction editor."
+  },
+  "financeSubcategoryLabel": "Subcategory",
+  "@financeSubcategoryLabel": {
+    "description": "Label of the subcategory dropdown in the transaction editor."
+  },
+  "financePopularTags": "Popular tags",
+  "@financePopularTags": {
+    "description": "Label above suggested tags in the transaction editor."
+  },
+  "financeCustomTagLabel": "Custom tag",
+  "@financeCustomTagLabel": {
+    "description": "Label of the field for typing your own tag."
+  },
+  "financeCustomTagHint": "e.g. team lunch",
+  "@financeCustomTagHint": {
+    "description": "Example text in the custom tag field."
+  },
+  "financeNoteLabel": "Note (optional)",
+  "@financeNoteLabel": {
+    "description": "Label of the optional note field of a transaction."
+  },
+  "financeNoteHint": "e.g. Lunch with team",
+  "@financeNoteHint": {
+    "description": "Example text in the transaction note field."
+  },
+  "financeAddIncome": "Add income",
+  "@financeAddIncome": {
+    "description": "Save button in the transaction editor when the type is Income."
+  },
+  "financeAddExpense": "Add expense",
+  "@financeAddExpense": {
+    "description": "Save button in the transaction editor when the type is Expense."
+  },
+  "financeAddSavings": "Add savings",
+  "@financeAddSavings": {
+    "description": "Save button in the transaction editor when the type is Savings (a transfer into savings or investments)."
+  },
+  "financeCategoryLockedTooltip": "Part of Level {level}",
+  "@financeCategoryLockedTooltip": {
+    "description": "Tooltip on a locked category chip: the category belongs to this money-path level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "financeLockedCategoryTitle": "{category} is a Level {level} category",
+  "@financeLockedCategoryTitle": {
+    "description": "Dialog title when logging spending in a category that belongs to a higher level.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Fun"
+      },
+      "level": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "financeCapReachedTitle": "Monthly cap reached",
+  "@financeCapReachedTitle": {
+    "description": "Dialog title when an expense goes over the category's monthly limit."
+  },
+  "financeLockedCategoryBody": "At Level {level} the path focuses on essentials. Logging this is fine — it just counts against this level's goals.",
+  "@financeLockedCategoryBody": {
+    "description": "Dialog text when logging spending in a category that belongs to a higher level. level is the user's current level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "financeCapReachedBody": "{category} has a monthly cap of {cap} at Level {level}, and this entry goes over it. Staying within caps is part of earning the next level.",
+  "@financeCapReachedBody": {
+    "description": "Dialog text when an expense goes over the category's monthly limit. cap is a formatted money amount.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Shopping"
+      },
+      "cap": {
+        "type": "String",
+        "example": "₹5,000"
+      },
+      "level": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "financeCapReview": "Review",
+  "@financeCapReview": {
+    "description": "Dialog button: go back and change the transaction instead of saving it."
+  },
+  "financeCapLogAnyway": "Log anyway",
+  "@financeCapLogAnyway": {
+    "description": "Dialog button: save the transaction despite the warning."
+  },
+  "financeEnterValidAmount": "Enter a valid amount",
+  "@financeEnterValidAmount": {
+    "description": "Validation error for an amount field in finance onboarding."
+  },
+  "financeOnboardingLabel": "Finance Onboarding",
+  "@financeOnboardingLabel": {
+    "description": "Small label at the top of the finance setup screen."
+  },
+  "financeOnboardingHeadline": "Set your baseline in 60 seconds",
+  "@financeOnboardingHeadline": {
+    "description": "Headline of the finance setup screen."
+  },
+  "financeOnboardingIntro": "Your starting level weighs your monthly income (60%) and bank balance (40%), adjusted for what money buys where you live. It only sets your starting lane — every level after that is earned from your logged months.",
+  "@financeOnboardingIntro": {
+    "description": "Explains how the starting money-path level is calculated."
+  },
+  "financeOnboardingCurrencyChanged": "Currency changed. Enter income and balance again to refresh your recommended starting level.",
+  "financeChooseCurrency": "Choose your currency",
+  "financeMonthlyIncome": "Monthly income",
+  "@financeMonthlyIncome": {
+    "description": "Label of the monthly income field in finance setup."
+  },
+  "financeMonthlyIncomeHint": "e.g. 50,000",
+  "@financeMonthlyIncomeHint": {
+    "description": "Example amount in the monthly income field. Use your locale's digit grouping."
+  },
+  "financeBankBalance": "Current bank balance",
+  "@financeBankBalance": {
+    "description": "Label of the bank balance field in finance setup."
+  },
+  "financeBankBalanceHint": "e.g. 1,20,000",
+  "@financeBankBalanceHint": {
+    "description": "Example amount in the bank balance field (Indian digit grouping for 120,000). Use your locale's digit grouping."
+  },
+  "financeOnboardingStart": "Start my financial journey",
+  "@financeOnboardingStart": {
+    "description": "Button that saves the finance setup answers."
+  },
+  "financeOnboardingSkip": "Skip for now (start at level 1)",
+  "@financeOnboardingSkip": {
+    "description": "Button that skips finance setup and starts at the first level."
+  },
+  "financeOnboardingNextLevelsNote": "Next levels are earned from your logged months: tracking, savings rate and staying within caps.",
+  "habitsScreenTitle": "Habits",
+  "@habitsScreenTitle": {
+    "description": "App bar title of the Habits tab, which lists the habits the user is building."
+  },
+  "habitsNewHabitButton": "New habit",
+  "@habitsNewHabitButton": {
+    "description": "Floating action button on the Habits tab that opens the editor to create a habit."
+  },
+  "habitsTodaysMomentum": "Today's momentum",
+  "@habitsTodaysMomentum": {
+    "description": "Heading above the progress bar showing how many of today's habits are done."
+  },
+  "habitsDueTodayProgress": "{total, plural, =1{{done} of {total} habit due today completed} other{{done} of {total} habits due today completed}}",
+  "@habitsDueTodayProgress": {
+    "description": "Below the daily progress bar: how many of the habits scheduled for today are done, e.g. '2 of 5 habits due today completed'.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsEmptyTitle": "Start with one too-easy-to-fail habit",
+  "@habitsEmptyTitle": {
+    "description": "Heading shown on the Habits tab when the user has no habits yet."
+  },
+  "habitsEmptyBody": "Scale it to under 2 minutes. Consistency beats intensity.",
+  "@habitsEmptyBody": {
+    "description": "Advice shown under the empty Habits tab heading: make the first habit tiny."
+  },
+  "habitsDetailTitle": "Habit",
+  "@habitsDetailTitle": {
+    "description": "App bar title of the screen showing one habit's details."
+  },
+  "habitsNotFound": "Habit not found",
+  "@habitsNotFound": {
+    "description": "Shown when the habit being opened no longer exists."
+  },
+  "habitsLevelWithTitle": "Level {level} · {title}",
+  "@habitsLevelWithTitle": {
+    "description": "A habit's level number followed by the name of that level stage, e.g. 'Level 2 · Anchor & Stack'.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String",
+        "example": "Anchor & Stack"
+      }
+    }
+  },
+  "habitsCurrentStreakLabel": "{unit, select, week{Current streak (weeks)} other{Current streak (days)}}",
+  "@habitsCurrentStreakLabel": {
+    "description": "Label under the current streak number on a habit's detail screen. unit is 'week' for weekly habits, otherwise 'day'.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "habitsLongestStreakLabel": "{unit, select, week{Longest streak (weeks)} other{Longest streak (days)}}",
+  "@habitsLongestStreakLabel": {
+    "description": "Label under the longest streak number on a habit's detail screen. unit is 'week' for weekly habits, otherwise 'day'.",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "habitsLevelProgressTitle": "Level progress",
+  "@habitsLevelProgressTitle": {
+    "description": "Heading of the card showing progress toward the habit's next level."
+  },
+  "habitsMaxLevelNote": "Max level — protect the streak.",
+  "@habitsMaxLevelNote": {
+    "description": "Shown instead of level progress when the habit is at the highest level."
+  },
+  "habitsLevelProgressDays": "{progress}/{count, plural, =1{{count} day} other{{count} days}}",
+  "@habitsLevelProgressDays": {
+    "description": "Progress toward the next level for a daily habit: qualifying days so far out of the days needed, e.g. '3/7 days'.",
+    "placeholders": {
+      "progress": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsLevelProgressWeeks": "{progress}/{count, plural, =1{{count} week} other{{count} weeks}}",
+  "@habitsLevelProgressWeeks": {
+    "description": "Progress toward the next level for a weekly habit: qualifying weeks so far out of the weeks needed, e.g. '1/4 weeks'.",
+    "placeholders": {
+      "progress": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsLeveledUpSnack": "Leveled up! New challenge unlocked.",
+  "@habitsLeveledUpSnack": {
+    "description": "Snackbar after the user moves a habit up to the next level."
+  },
+  "habitsLevelUpButton": "Level up to Lv{level}",
+  "@habitsLevelUpButton": {
+    "description": "Button that moves the habit to the next level. Lv is the short form of Level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsDropLevelSuggested": "Missed twice — drop to Lv{level}",
+  "@habitsDropLevelSuggested": {
+    "description": "Button shown after two missed periods in a row, suggesting to move the habit down one level. Lv is the short form of Level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsDropLevelButton": "Drop to Lv{level}",
+  "@habitsDropLevelButton": {
+    "description": "Button that moves the habit down one level. Lv is the short form of Level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsIfThenTitle": "If-Then fallback",
+  "@habitsIfThenTitle": {
+    "description": "Heading above the user's backup plan for busy days (e.g. 'If I am traveling, then I will do 10 air squats')."
+  },
+  "habitsCompleteForToday": "Complete for today",
+  "@habitsCompleteForToday": {
+    "description": "Button that marks the habit as done today."
+  },
+  "habitsCompletedToday": "Completed today ✓",
+  "@habitsCompletedToday": {
+    "description": "Shown instead of the complete button once the habit is done today."
+  },
+  "habitsArchiveHabit": "Archive habit",
+  "@habitsArchiveHabit": {
+    "description": "Button that hides the habit from the active list."
+  },
+  "habitsDropLevelDialogTitle": "Drop to Level {level}?",
+  "@habitsDropLevelDialogTitle": {
+    "description": "Title of the dialog confirming that the habit moves down to this level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsDropLevelDialogBody": "A smaller habit you keep beats a big one you skip. Level progress restarts; XP you earned stays.",
+  "@habitsDropLevelDialogBody": {
+    "description": "Body of the dialog confirming a habit level drop. XP is experience points."
+  },
+  "habitsDropLevelConfirm": "Drop a level",
+  "@habitsDropLevelConfirm": {
+    "description": "Confirm button of the level drop dialog."
+  },
+  "habitsLevelPathTitle": "The level path",
+  "@habitsLevelPathTitle": {
+    "description": "Heading of the card listing all four habit level stages and what each one asks for."
+  },
+  "habitsEditorTitleNew": "New habit",
+  "@habitsEditorTitleNew": {
+    "description": "App bar title of the editor when creating a habit."
+  },
+  "habitsEditorTitleEdit": "Edit habit",
+  "@habitsEditorTitleEdit": {
+    "description": "App bar title of the editor when changing an existing habit."
+  },
+  "habitsNameLabel": "Habit name",
+  "@habitsNameLabel": {
+    "description": "Label of the habit name text field."
+  },
+  "habitsNameHint": "e.g. 1 push-up after waking",
+  "@habitsNameHint": {
+    "description": "Example text inside the empty habit name field."
+  },
+  "habitsNameRequired": "Give it a name",
+  "@habitsNameRequired": {
+    "description": "Validation error when the habit name field is empty."
+  },
+  "habitsCategoryLabel": "Category",
+  "@habitsCategoryLabel": {
+    "description": "Label above the habit category choices (Fitness, Focus & Learning, ...)."
+  },
+  "habitsScheduleLabel": "Schedule",
+  "@habitsScheduleLabel": {
+    "description": "Label above the choice of how often the habit is done."
+  },
+  "habitsScheduleDaily": "Daily",
+  "@habitsScheduleDaily": {
+    "description": "Schedule option: the habit is done every day. Short segmented button label."
+  },
+  "habitsSchedulePerWeek": "Per week",
+  "@habitsSchedulePerWeek": {
+    "description": "Schedule option: the habit is done a number of times per week, on any days. Short segmented button label."
+  },
+  "habitsScheduleWeekdays": "Weekdays",
+  "@habitsScheduleWeekdays": {
+    "description": "Schedule option: the habit is done on chosen days of the week. Short segmented button label."
+  },
+  "habitsTimesPerWeek": "{times, plural, other{{times}× a week}}",
+  "@habitsTimesPerWeek": {
+    "description": "How often a weekly habit is done, e.g. '3× a week'.",
+    "placeholders": {
+      "times": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsStartsAtLevelOne": "Every habit starts at level 1 — level up by keeping it.",
+  "@habitsStartsAtLevelOne": {
+    "description": "Note in the habit editor when creating a habit."
+  },
+  "habitsTargetMinutesLabel": "Target minutes",
+  "@habitsTargetMinutesLabel": {
+    "description": "Label above the slider for how many minutes the habit takes each time."
+  },
+  "habitsAnchorLabel": "Anchor (habit stacking)",
+  "@habitsAnchorLabel": {
+    "description": "Label of the field for an existing routine the new habit follows (habit stacking: 'After I ..., I will ...')."
+  },
+  "habitsAnchorHint": "After I pour my morning coffee…",
+  "@habitsAnchorHint": {
+    "description": "Example text inside the empty anchor field."
+  },
+  "habitsIfThenLabel": "If-Then fallback plan",
+  "@habitsIfThenLabel": {
+    "description": "Label of the field for a backup plan used on busy days."
+  },
+  "habitsIfThenHint": "If I am traveling, then I will do 10 air squats.",
+  "@habitsIfThenHint": {
+    "description": "Example text inside the empty if-then fallback field."
+  },
+  "habitsAddReminder": "Add a reminder",
+  "@habitsAddReminder": {
+    "description": "Tappable row that opens a time picker for a daily habit reminder."
+  },
+  "habitsReminderAt": "Reminder at {time}",
+  "@habitsReminderAt": {
+    "description": "Shows the chosen reminder time, e.g. 'Reminder at 8:00 AM'.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "8:00 AM"
+      }
+    }
+  },
+  "habitsSaveChanges": "Save changes",
+  "@habitsSaveChanges": {
+    "description": "Button that saves edits to an existing habit."
+  },
+  "habitsCreateHabit": "Create habit",
+  "@habitsCreateHabit": {
+    "description": "Button that creates the new habit."
+  },
+  "habitsCardSubtitle": "Lv{level} · {title} · {schedule}",
+  "@habitsCardSubtitle": {
+    "description": "Subtitle on a habit card: short level, level stage name and schedule, e.g. 'Lv2 · Anchor & Stack · Every day'. Lv is the short form of Level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String",
+        "example": "Anchor & Stack"
+      },
+      "schedule": {
+        "type": "String",
+        "example": "Every day"
+      }
+    }
+  },
+  "habitsStreakDays": "{count, plural, =1{{count} day streak} other{{count} days streak}}",
+  "@habitsStreakDays": {
+    "description": "Current streak of a daily habit on its card: consecutive days done.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsStreakWeeks": "{count, plural, =1{{count} week streak} other{{count} weeks streak}}",
+  "@habitsStreakWeeks": {
+    "description": "Current streak of a weekly habit on its card: consecutive weeks where the weekly target was met.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsStreakRestDay": "{streak} · rest day",
+  "@habitsStreakRestDay": {
+    "description": "Streak label on a habit card when the habit is not scheduled today. streak is the translated streak text, e.g. '5 days streak'.",
+    "placeholders": {
+      "streak": {
+        "type": "String",
+        "example": "5 days streak"
+      }
+    }
+  },
+  "habitsReadyToLevelUp": "Ready to level up",
+  "@habitsReadyToLevelUp": {
+    "description": "Small badge on a habit card when the habit can move to the next level."
+  },
+  "habitsNudgeMissedTwice": "Missed twice — drop a level instead of quitting.",
+  "@habitsNudgeMissedTwice": {
+    "description": "Warning on a habit card after two missed periods in a row."
+  },
+  "habitsNudgeMissedOnce": "Missed once — never miss twice.",
+  "@habitsNudgeMissedOnce": {
+    "description": "Warning on a habit card after one missed period."
+  },
+  "habitsHistoryTitle": "History",
+  "@habitsHistoryTitle": {
+    "description": "Heading of the calendar grid showing on which days the habit was done."
+  },
+  "habitsHistorySummary": "{done, plural, =1{{done} completion in the last {weeks} weeks} other{{done} completions in the last {weeks} weeks}}",
+  "@habitsHistorySummary": {
+    "description": "Under the history heading: how many days the habit was done in the period shown, e.g. '12 completions in the last 15 weeks'.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsLegendDone": "Done",
+  "@habitsLegendDone": {
+    "description": "Legend of the habit history grid: color for days the habit was done."
+  },
+  "habitsLegendNotDone": "Not done",
+  "@habitsLegendNotDone": {
+    "description": "Legend of the habit history grid: color for scheduled days the habit was not done."
+  },
+  "habitsLegendRestDay": "Rest day",
+  "@habitsLegendRestDay": {
+    "description": "Legend of the habit history grid: outline for days the habit is not scheduled."
+  },
+  "habitsScheduleEveryDay": "Every day",
+  "@habitsScheduleEveryDay": {
+    "description": "Schedule of a daily habit, shown on its card and detail screen."
+  },
+  "habitsLevelUpRequirementWeekly": "{periods, plural, other{Hit {times}× a week for {periods} weeks in a row. One miss is forgiven; two in a row reset progress.}}",
+  "@habitsLevelUpRequirementWeekly": {
+    "description": "How a habit done a number of times per week reaches the next level.",
+    "placeholders": {
+      "times": {
+        "type": "int"
+      },
+      "periods": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsLevelUpRequirementWeekdays": "{periods, plural, other{Complete {periods} scheduled days in a row. One miss is forgiven; two in a row reset progress.}}",
+  "@habitsLevelUpRequirementWeekdays": {
+    "description": "How a habit done on chosen days of the week reaches the next level.",
+    "placeholders": {
+      "periods": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsLevelUpRequirementDaily": "{periods, plural, other{Complete it {periods} days in a row. One miss is forgiven; two in a row reset progress.}}",
+  "@habitsLevelUpRequirementDaily": {
+    "description": "How a daily habit reaches the next level.",
+    "placeholders": {
+      "periods": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsCategoryFitness": "Fitness",
+  "@habitsCategoryFitness": {
+    "description": "Habit category: exercise and physical activity."
+  },
+  "habitsCategoryLearning": "Focus & Learning",
+  "@habitsCategoryLearning": {
+    "description": "Habit category: study, reading and focused work."
+  },
+  "habitsCategoryMindfulness": "Mindfulness",
+  "@habitsCategoryMindfulness": {
+    "description": "Habit category: meditation, breathing and calm."
+  },
+  "habitsCategoryOrganization": "Organization",
+  "@habitsCategoryOrganization": {
+    "description": "Habit category: tidying up and keeping things in order."
+  },
+  "habitsLevel1Title": "Micro-Habits",
+  "@habitsLevel1Title": {
+    "description": "Name of habit level stage 1: tiny habits that take under 2 minutes."
+  },
+  "habitsLevel1Goal": "Build the identity without relying on willpower. Under 2 minutes.",
+  "@habitsLevel1Goal": {
+    "description": "Goal of habit level stage 1 (Micro-Habits)."
+  },
+  "habitsLevel1Activity": "Scale the habit to its absolute minimum — 1 push-up, 1 page, 3 breaths, clear 1 item.",
+  "@habitsLevel1Activity": {
+    "description": "What the user does at habit level stage 1 (Micro-Habits)."
+  },
+  "habitsLevel2Title": "Anchor & Stack",
+  "@habitsLevel2Title": {
+    "description": "Name of habit level stage 2: attach the habit to an existing routine (habit stacking)."
+  },
+  "habitsLevel2Goal": "Link a 5-10 minute habit to an existing automatic routine.",
+  "@habitsLevel2Goal": {
+    "description": "Goal of habit level stage 2 (Anchor & Stack)."
+  },
+  "habitsLevel2Activity": "Use habit stacking: \"After I [anchor], I will [new habit].\" 5-10 minutes.",
+  "@habitsLevel2Activity": {
+    "description": "What the user does at habit level stage 2 (Anchor & Stack). The bracketed parts are placeholders the user fills in mentally; translate them."
+  },
+  "habitsLevel3Title": "Deep Focus Block",
+  "@habitsLevel3Title": {
+    "description": "Name of habit level stage 3: a longer, distraction-free block of time."
+  },
+  "habitsLevel3Goal": "Expand into a meaningful 20-30 minute, distraction-free block.",
+  "@habitsLevel3Goal": {
+    "description": "Goal of habit level stage 3 (Deep Focus Block)."
+  },
+  "habitsLevel3Activity": "Protect a 20-30 minute timed block with notifications off before the clock starts.",
+  "@habitsLevel3Activity": {
+    "description": "What the user does at habit level stage 3 (Deep Focus Block)."
+  },
+  "habitsLevel4Title": "The Boss Fight",
+  "@habitsLevel4Title": {
+    "description": "Name of habit level stage 4, the final one: the full-size habit. Game metaphor for the final challenge."
+  },
+  "habitsLevel4Goal": "Scale to full capacity with tracking and an if-then fallback.",
+  "@habitsLevel4Goal": {
+    "description": "Goal of habit level stage 4 (The Boss Fight)."
+  },
+  "habitsLevel4Activity": "Run a full 45-60 minute session. Add an \"If-Then\" plan so the habit survives chaos.",
+  "@habitsLevel4Activity": {
+    "description": "What the user does at habit level stage 4 (The Boss Fight)."
+  },
+  "habitsReminderTitle": "Keep your streak alive 🔥",
+  "@habitsReminderTitle": {
+    "description": "Title of the scheduled notification reminding the user to do a habit."
+  },
+  "habitsReminderBody": "{habitName} — {levelTitle}",
+  "@habitsReminderBody": {
+    "description": "Body of the habit reminder notification: the habit's name and its level stage name.",
+    "placeholders": {
+      "habitName": {
+        "type": "String",
+        "example": "Read"
+      },
+      "levelTitle": {
+        "type": "String",
+        "example": "Anchor & Stack"
+      }
+    }
+  },
+  "habitsRemoveReminder": "Remove reminder",
+  "@habitsRemoveReminder": {
+    "description": "Tooltip of the button that clears a habit reminder."
+  },
+  "healthTitle": "Health",
+  "@healthTitle": {
+    "description": "Title of the Health screen (nutrition and physical activity)."
+  },
+  "healthDailyTargets": "Daily targets",
+  "@healthDailyTargets": {
+    "description": "Tooltip of the button that opens the daily calorie/protein target settings, and the title of that settings screen."
+  },
+  "healthTodaysNutrition": "Today's nutrition",
+  "@healthTodaysNutrition": {
+    "description": "Heading of the card summarizing today's calories and macros."
+  },
+  "healthCalories": "Calories",
+  "@healthCalories": {
+    "description": "Label for food energy (kcal), used on a progress bar and as a number field label."
+  },
+  "healthProtein": "Protein",
+  "@healthProtein": {
+    "description": "Macronutrient label on the daily protein progress bar."
+  },
+  "healthCarbs": "Carbs",
+  "@healthCarbs": {
+    "description": "Short for carbohydrates; macronutrient label."
+  },
+  "healthFat": "Fat",
+  "@healthFat": {
+    "description": "Dietary fat; macronutrient label."
+  },
+  "healthAddFood": "Add food",
+  "@healthAddFood": {
+    "description": "Button that opens the food entry editor, and that editor's title."
+  },
+  "healthNoFoodToday": "No food logged yet today.",
+  "@healthNoFoodToday": {
+    "description": "Empty state under the nutrition card."
+  },
+  "healthFoodEntrySummary": "{calories} kcal · {protein}g protein",
+  "@healthFoodEntrySummary": {
+    "description": "Subtitle of a logged food entry: energy and protein grams.",
+    "placeholders": {
+      "calories": {
+        "type": "int"
+      },
+      "protein": {
+        "type": "int"
+      }
+    }
+  },
+  "healthActivityCardTitle": "Activity · Level {level}",
+  "@healthActivityCardTitle": {
+    "description": "Heading of the physical-activity card with the user's current activity level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "healthActivitiesThisWeek": "{count, plural, other{{count} this week}}",
+  "@healthActivitiesThisWeek": {
+    "description": "Number of qualifying activity sessions logged in the current week, shown at the top right of the activity card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthActivityProgress": "{target, plural, =1{{progress} / {target} qualifying day · {rule}} other{{progress} / {target} qualifying days · {rule}}}",
+  "@healthActivityProgress": {
+    "description": "Progress toward the next activity level: qualifying days done out of days required, followed by the level-up rule sentence.",
+    "placeholders": {
+      "progress": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "rule": {
+        "type": "String",
+        "example": "Move on 7 qualifying days, then level up."
+      }
+    }
+  },
+  "healthActivityLevelUpSnack": "Activity level up! Now Level {level}.",
+  "@healthActivityLevelUpSnack": {
+    "description": "Snackbar after the user advances their activity level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "healthActivityLevelUpButton": "Level up to Level {level}",
+  "@healthActivityLevelUpButton": {
+    "description": "Button that advances the activity level; {level} is the next level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "healthLogActivity": "Log activity",
+  "@healthLogActivity": {
+    "description": "Button that opens the activity session editor, and that editor's title. 'Log' is a verb."
+  },
+  "healthNoActivity": "No activity sessions logged yet.",
+  "@healthNoActivity": {
+    "description": "Empty state for the recent activity sessions list."
+  },
+  "healthActivitySessionSummary": "{minutes} min · {intensity} · {date}",
+  "@healthActivitySessionSummary": {
+    "description": "Subtitle of a logged activity session: duration in minutes, intensity name, and date.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "intensity": {
+        "type": "String",
+        "example": "Moderate"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "healthFoodFromLibrary": "From library",
+  "@healthFoodFromLibrary": {
+    "description": "Segmented-button option: pick a food from the built-in food list."
+  },
+  "healthFoodManual": "Manual",
+  "@healthFoodManual": {
+    "description": "Segmented-button option: type a food and its macros by hand. Also referred to in healthFoodNoMatches and healthFoodPickRequired."
+  },
+  "healthMeal": "Meal",
+  "@healthMeal": {
+    "description": "Field label above the meal choice chips (breakfast, lunch, ...)."
+  },
+  "healthAddToLog": "Add to log",
+  "@healthAddToLog": {
+    "description": "Save button of the food entry editor."
+  },
+  "healthSearchFoods": "Search foods",
+  "@healthSearchFoods": {
+    "description": "Label of the search field in the food library."
+  },
+  "healthRegionAll": "All",
+  "@healthRegionAll": {
+    "description": "Filter chip showing foods from every cuisine/region."
+  },
+  "healthFoodNoMatches": "No matches. Switch to Manual to add a custom item.",
+  "@healthFoodNoMatches": {
+    "description": "Shown when the food library search finds nothing. 'Manual' is the healthFoodManual option."
+  },
+  "healthFoodPickRequired": "Pick a food or use Manual entry",
+  "@healthFoodPickRequired": {
+    "description": "Validation error when saving without choosing a food from the library. 'Manual' is the healthFoodManual option."
+  },
+  "healthFoodItemSummary": "{calories} kcal · {protein}g protein · {serving}",
+  "@healthFoodItemSummary": {
+    "description": "Subtitle of a food in the library: energy, protein grams, and the serving size (serving text is not translated).",
+    "placeholders": {
+      "calories": {
+        "type": "int"
+      },
+      "protein": {
+        "type": "int"
+      },
+      "serving": {
+        "type": "String",
+        "example": "1 cup cooked"
+      }
+    }
+  },
+  "healthFoodName": "Food name",
+  "@healthFoodName": {
+    "description": "Label of the name field for a manually entered food."
+  },
+  "healthFoodNameHint": "e.g. Grilled chicken bowl",
+  "@healthFoodNameHint": {
+    "description": "Example placeholder in the food name field."
+  },
+  "healthFoodNameRequired": "Give it a name",
+  "@healthFoodNameRequired": {
+    "description": "Validation error when the manual food name is empty."
+  },
+  "healthProteinGrams": "Protein (g)",
+  "@healthProteinGrams": {
+    "description": "Number field label; g = grams."
+  },
+  "healthCarbsGrams": "Carbs (g)",
+  "@healthCarbsGrams": {
+    "description": "Number field label; carbohydrates in grams."
+  },
+  "healthFatGrams": "Fat (g)",
+  "@healthFatGrams": {
+    "description": "Number field label; dietary fat in grams."
+  },
+  "healthActivity": "Activity",
+  "@healthActivity": {
+    "description": "Field label above the activity type chips (walking, running, ...)."
+  },
+  "healthActivityLabelOptional": "Label (optional)",
+  "@healthActivityLabelOptional": {
+    "description": "Label of an optional free-text name for an activity session."
+  },
+  "healthActivityLabelHint": "e.g. Morning park loop",
+  "@healthActivityLabelHint": {
+    "description": "Example placeholder for the activity session name."
+  },
+  "healthDuration": "Duration",
+  "@healthDuration": {
+    "description": "Field label above the session duration slider."
+  },
+  "healthSessionQualifies": "Counts toward your activity level progress.",
+  "@healthSessionQualifies": {
+    "description": "Shown when the chosen duration is long enough to count toward the activity level."
+  },
+  "healthSessionTip": "Tip: {minutes}+ minutes counts toward level progress.",
+  "@healthSessionTip": {
+    "description": "Shown when the chosen duration is too short to count; {minutes} is the minimum qualifying duration.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "healthIntensity": "Intensity",
+  "@healthIntensity": {
+    "description": "Field label above the intensity chips (light, moderate, vigorous)."
+  },
+  "healthNotesOptional": "Notes (optional)",
+  "@healthNotesOptional": {
+    "description": "Label of an optional notes field for an activity session."
+  },
+  "healthLogSession": "Log session",
+  "@healthLogSession": {
+    "description": "Save button of the activity session editor. 'Log' is a verb."
+  },
+  "healthDailyCalories": "Daily calories",
+  "@healthDailyCalories": {
+    "description": "Slider label for the daily calorie target."
+  },
+  "healthDailyProtein": "Daily protein",
+  "@healthDailyProtein": {
+    "description": "Slider label for the daily protein target."
+  },
+  "healthSaveTargets": "Save targets",
+  "@healthSaveTargets": {
+    "description": "Save button on the daily targets screen."
+  },
+  "healthMealBreakfast": "Breakfast",
+  "@healthMealBreakfast": {
+    "description": "Meal type."
+  },
+  "healthMealLunch": "Lunch",
+  "@healthMealLunch": {
+    "description": "Meal type."
+  },
+  "healthMealDinner": "Dinner",
+  "@healthMealDinner": {
+    "description": "Meal type."
+  },
+  "healthMealSnack": "Snack",
+  "@healthMealSnack": {
+    "description": "Meal type."
+  },
+  "healthActivityTypeWalking": "Walking",
+  "@healthActivityTypeWalking": {
+    "description": "Physical activity type."
+  },
+  "healthActivityTypeRunning": "Running",
+  "@healthActivityTypeRunning": {
+    "description": "Physical activity type."
+  },
+  "healthActivityTypeCycling": "Cycling",
+  "@healthActivityTypeCycling": {
+    "description": "Physical activity type."
+  },
+  "healthActivityTypeSwimming": "Swimming",
+  "@healthActivityTypeSwimming": {
+    "description": "Physical activity type."
+  },
+  "healthActivityTypeStrength": "Strength",
+  "@healthActivityTypeStrength": {
+    "description": "Physical activity type: strength training."
+  },
+  "healthActivityTypeMobility": "Mobility",
+  "@healthActivityTypeMobility": {
+    "description": "Physical activity type: stretching/mobility work."
+  },
+  "healthActivityTypeSports": "Sports",
+  "@healthActivityTypeSports": {
+    "description": "Physical activity type: playing a sport."
+  },
+  "healthActivityTypeOther": "Other",
+  "@healthActivityTypeOther": {
+    "description": "Physical activity type: anything else."
+  },
+  "healthIntensityLight": "Light",
+  "@healthIntensityLight": {
+    "description": "Exercise intensity (low effort)."
+  },
+  "healthIntensityModerate": "Moderate",
+  "@healthIntensityModerate": {
+    "description": "Exercise intensity (medium effort)."
+  },
+  "healthIntensityVigorous": "Vigorous",
+  "@healthIntensityVigorous": {
+    "description": "Exercise intensity (high effort)."
+  },
+  "healthRegionGlobal": "Global",
+  "@healthRegionGlobal": {
+    "description": "Food library filter: international staple foods."
+  },
+  "healthRegionSouthAsian": "South Asian",
+  "@healthRegionSouthAsian": {
+    "description": "Food library filter: South Asian cuisine."
+  },
+  "healthRegionEastAsian": "East Asian",
+  "@healthRegionEastAsian": {
+    "description": "Food library filter: East Asian cuisine."
+  },
+  "healthRegionMediterranean": "Mediterranean",
+  "@healthRegionMediterranean": {
+    "description": "Food library filter: Mediterranean cuisine."
+  },
+  "healthActivityLevel1Title": "Foundation & Habit Building",
+  "@healthActivityLevel1Title": {
+    "description": "Name of activity level 1 of 4."
+  },
+  "healthActivityLevel1Focus": "Break sedentary patterns: 10-15 min daily walks, activity snacks, movement by design.",
+  "@healthActivityLevel1Focus": {
+    "description": "Guidance for activity level 1. 'Activity snacks' are short bursts of movement spread through the day."
+  },
+  "healthActivityLevel1Rule": "Move on 7 qualifying days, then level up.",
+  "@healthActivityLevel1Rule": {
+    "description": "How to leave activity level 1."
+  },
+  "healthActivityLevel2Title": "Building Aerobic Base",
+  "@healthActivityLevel2Title": {
+    "description": "Name of activity level 2 of 4."
+  },
+  "healthActivityLevel2Focus": "Brisk walking 20-30 min, 4-5 days/week; add low-impact swimming or cycling.",
+  "@healthActivityLevel2Focus": {
+    "description": "Guidance for activity level 2."
+  },
+  "healthActivityLevel2Rule": "Sustain the aerobic base for 14 qualifying days.",
+  "@healthActivityLevel2Rule": {
+    "description": "How to leave activity level 2."
+  },
+  "healthActivityLevel3Title": "Functional Strength",
+  "@healthActivityLevel3Title": {
+    "description": "Name of activity level 3 of 4."
+  },
+  "healthActivityLevel3Focus": "Bodyweight circuits 2-3 days/week: squats, incline push-ups, glute bridges, planks.",
+  "@healthActivityLevel3Focus": {
+    "description": "Guidance for activity level 3 (exercise names)."
+  },
+  "healthActivityLevel3Rule": "Hold the cardio + strength mix for 20 qualifying days.",
+  "@healthActivityLevel3Rule": {
+    "description": "How to leave activity level 3."
+  },
+  "healthActivityLevel4Title": "Health Optimization Zone",
+  "@healthActivityLevel4Title": {
+    "description": "Name of activity level 4 of 4 (the final level)."
+  },
+  "healthActivityLevel4Focus": "150 min moderate cardio/week + 2 full-body strength sessions.",
+  "@healthActivityLevel4Focus": {
+    "description": "Guidance for activity level 4."
+  },
+  "healthActivityLevel4Rule": "Optimization is ongoing — protect the routine.",
+  "@healthActivityLevel4Rule": {
+    "description": "Shown at the final activity level, where there is no further level to reach."
+  },
+  "appDataResetNotice": "Data on this device could not be read, so it was reset. If you use an account, your progress is being restored from your backup.",
+  "@appDataResetNotice": {
+    "description": "Snackbar shown at startup when the local database was unreadable and had to be reset."
+  },
+  "appSaveFailedNotice": "Your latest changes could not be saved on this device. Check free storage space.",
+  "@appSaveFailedNotice": {
+    "description": "Snackbar shown when writing to local storage fails."
+  },
+  "appStartingUp": "Starting up...",
+  "@appStartingUp": {
+    "description": "Loading text on the startup screen."
+  },
+  "appStartupFailed": "Startup failed",
+  "@appStartupFailed": {
+    "description": "Heading on the screen shown when the app could not start."
+  },
+  "appUnknownError": "Unknown error",
+  "@appUnknownError": {
+    "description": "Fallback shown under 'Startup failed' when there is no error detail."
+  },
+  "appHabitNotFound": "Habit not found.",
+  "@appHabitNotFound": {
+    "description": "Shown when a link points to a habit that no longer exists."
+  },
+  "appQuestNotFound": "Quest not found.",
+  "@appQuestNotFound": {
+    "description": "Shown when a link points to a quest that no longer exists."
+  },
+  "categoryFinances": "Finances",
+  "@categoryFinances": {
+    "description": "Name of the finances life area (money, budgeting)."
+  },
+  "categoryHealth": "Health",
+  "@categoryHealth": {
+    "description": "Name of the health life area (food and physical activity)."
+  },
+  "categoryHabits": "Habits",
+  "@categoryHabits": {
+    "description": "Name of the habits life area."
+  },
+  "categoryCustom": "Custom",
+  "@categoryCustom": {
+    "description": "Name of the life area for the user's own quests."
+  },
+  "categoryFinancesTagline": "Stability to wealth",
+  "@categoryFinancesTagline": {
+    "description": "Short tagline under the Finances area name."
+  },
+  "categoryHealthTagline": "Food & physical activity",
+  "@categoryHealthTagline": {
+    "description": "Short tagline under the Health area name."
+  },
+  "categoryHabitsTagline": "Build identity, beat resistance",
+  "@categoryHabitsTagline": {
+    "description": "Short tagline under the Habits area name."
+  },
+  "categoryCustomTagline": "Your own quests",
+  "@categoryCustomTagline": {
+    "description": "Short tagline under the Custom area name."
+  },
+  "rankAwakened": "Awakened",
+  "@rankAwakened": {
+    "description": "Title of the lowest player rank (E-rank), game-style."
+  },
+  "rankSeeker": "Seeker",
+  "@rankSeeker": {
+    "description": "Title of the D-rank player rank, game-style."
+  },
+  "rankAdept": "Adept",
+  "@rankAdept": {
+    "description": "Title of the C-rank player rank, game-style."
+  },
+  "rankVeteran": "Veteran",
+  "@rankVeteran": {
+    "description": "Title of the B-rank player rank, game-style."
+  },
+  "rankElite": "Elite",
+  "@rankElite": {
+    "description": "Title of the A-rank player rank, game-style."
+  },
+  "rankSovereign": "Sovereign",
+  "@rankSovereign": {
+    "description": "Title of the highest player rank (S-rank), game-style."
+  },
+  "rankBadgeLabel": "{letter}-rank · {title}",
+  "@rankBadgeLabel": {
+    "description": "Rank badge, e.g. 'C-rank · Adept'. letter is the rank letter (E, D, C, B, A, S) and stays as is.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "rankNextAt": "{letter}-rank at level {level}",
+  "@rankNextAt": {
+    "description": "Hint for the level needed to reach the next rank, e.g. 'B-rank at level 20'.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedNotFoundTitle": "Not found",
+  "@sharedNotFoundTitle": {
+    "description": "App bar title of the page shown for missing pages or records."
+  },
+  "sharedPageNotFound": "This page does not exist.",
+  "sharedBackToDashboard": "Back to dashboard",
+  "@sharedBackToDashboard": {
+    "description": "Button that returns to the main dashboard screen."
+  },
+  "sharedLevelRingLabel": "LVL",
+  "@sharedLevelRingLabel": {
+    "description": "Very short uppercase abbreviation of 'level' shown above the level number in a progress ring."
+  },
+  "sharedXpProgress": "{current}/{total} XP",
+  "@sharedXpProgress": {
+    "description": "XP earned in the current level out of the XP needed for the next level.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedValueOfTarget": "{value} / {target}",
+  "@sharedValueOfTarget": {
+    "description": "Progress value next to its target, e.g. '1,200 kcal / 2,000 kcal'. Both values are already formatted.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedLevelUpBanner": "LEVEL UP! You reached Level {level}.",
+  "@sharedLevelUpBanner": {
+    "description": "Celebration banner shown when the player's overall level rises.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "notifyAllowRemindersTitle": "Allow reminders?",
+  "@notifyAllowRemindersTitle": {
+    "description": "Title of the dialog shown before the system notification permission prompt."
+  },
+  "notifyAllowRemindersBody": "{appName} only sends the reminders you set, at the time you choose. Nothing else.",
+  "@notifyAllowRemindersBody": {
+    "description": "Explains why the app asks for notification permission.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Leveling Solo"
+      }
+    }
+  },
+  "notifyPermissionDenied": "Notifications are off. You can turn them on in system settings.",
+  "notifyChannelHabitsName": "Habit reminders",
+  "@notifyChannelHabitsName": {
+    "description": "Name of the notification channel shown in the system notification settings."
+  },
+  "notifyChannelHabitsDescription": "Nudges to keep your streak alive",
+  "@notifyChannelHabitsDescription": {
+    "description": "Description of the habit reminder notification channel in system settings."
+  },
+  "authNeedsConnection": "Accounts need an internet connection. Try again later.",
+  "authGoogleFailed": "Google sign-in failed. Please try again.",
+  "authInvalidEmail": "That email address looks invalid.",
+  "authWrongCredentials": "Email or password is incorrect.",
+  "authEmailInUse": "An account already uses that email.",
+  "authWeakPassword": "Use a password with at least 6 characters.",
+  "authRecentLogin": "Please sign in again to continue.",
+  "authNetworkFailed": "No connection. Try again when online.",
+  "authTooManyRequests": "Too many attempts. Wait a moment and retry.",
+  "authFailed": "Authentication failed.",
+  "authLocalHero": "Local hero",
+  "@authLocalHero": {
+    "description": "Display name for a guest user whose data exists only on this device."
+  },
+  "authGuestHero": "Guest hero",
+  "@authGuestHero": {
+    "description": "Display name for a guest user without an account."
+  },
+  "authIntro": "Sign in to back up your progress and use it on all your devices. Everything you logged as a guest is kept.",
+  "authContinueWithGoogle": "Continue with Google",
+  "@authContinueWithGoogle": {
+    "description": "Button that signs in with a Google account."
+  },
+  "authEmailLabel": "Email",
+  "@authEmailLabel": {
+    "description": "Label of the email address field on the sign-in form."
+  },
+  "authPasswordLabel": "Password",
+  "@authPasswordLabel": {
+    "description": "Label of the password field on the sign-in form."
+  },
+  "authPleaseWait": "Please wait…",
+  "@authPleaseWait": {
+    "description": "Button text while sign-in is in progress."
+  },
+  "authCreateAccount": "Create account",
+  "@authCreateAccount": {
+    "description": "Submit button of the registration form."
+  },
+  "authSignIn": "Sign in",
+  "@authSignIn": {
+    "description": "Submit button of the sign-in form."
+  },
+  "authHaveAccount": "I already have an account",
+  "@authHaveAccount": {
+    "description": "Switches the form from registration to sign-in."
+  },
+  "authCreateNewAccount": "Create a new account",
+  "@authCreateNewAccount": {
+    "description": "Switches the form from sign-in to registration."
+  },
+  "authAccountsUnavailable": "Accounts are unavailable right now. You can keep using the app — progress is saved on this device.",
+  "authContinueAsGuest": "Continue as guest",
+  "@authContinueAsGuest": {
+    "description": "Button to keep using the app without an account."
+  },
+  "profileTitle": "Profile",
+  "@profileTitle": {
+    "description": "Title of the profile screen."
+  },
+  "profileDefaultName": "Hero",
+  "@profileDefaultName": {
+    "description": "Name shown on the profile when the user has none."
+  },
+  "profileGuest": "Guest",
+  "@profileGuest": {
+    "description": "Shown under the name on the profile when the user has no account."
+  },
+  "profileXpByCategory": "XP by category",
+  "@profileXpByCategory": {
+    "description": "Section heading listing XP earned in each life area."
+  },
+  "profileAccountSubtitleSignedIn": "Backup, sign out, delete account",
+  "@profileAccountSubtitleSignedIn": {
+    "description": "Subtitle of the 'Account & sync' link for signed-in users."
+  },
+  "profileAccountSubtitleGuest": "Sign in to back up your progress",
+  "@profileAccountSubtitleGuest": {
+    "description": "Subtitle of the 'Account & sync' link for guests."
+  },
+  "accountTitle": "Account & sync",
+  "@accountTitle": {
+    "description": "Title of the account and cloud sync screen, and the profile link to it."
+  },
+  "accountDeleteTitle": "Delete account",
+  "@accountDeleteTitle": {
+    "description": "Title of the account deletion page and heading of the deletion section."
+  },
+  "accountSignInOrCreate": "Sign in or create an account",
+  "@accountSignInOrCreate": {
+    "description": "Button that opens the sign-in screen."
+  },
+  "accountSignOut": "Sign out",
+  "@accountSignOut": {
+    "description": "Button (and dialog confirm button) that signs the user out."
+  },
+  "accountSignOutConfirmTitle": "Sign out?",
+  "@accountSignOutConfirmTitle": {
+    "description": "Title of the sign-out confirmation dialog."
+  },
+  "accountSignOutConfirmBody": "Your progress stays in your account. This device is cleared and starts a new guest session.",
+  "accountSignedOut": "Signed out.",
+  "@accountSignedOut": {
+    "description": "Snackbar after signing out."
+  },
+  "accountSignedIn": "Signed in",
+  "@accountSignedIn": {
+    "description": "Fallback title of the identity card when the account has no email or name."
+  },
+  "accountBackedUpToAccount": "Your progress is backed up to your account.",
+  "accountGuest": "Guest",
+  "@accountGuest": {
+    "description": "Identity card title for a guest session that is backed up to the cloud."
+  },
+  "accountGuestCloudBody": "Progress is backed up to this guest session. Sign in to keep it if you reinstall or switch devices.",
+  "accountGuestLocalTitle": "Guest (this device only)",
+  "@accountGuestLocalTitle": {
+    "description": "Identity card title for a guest whose data is only on this device."
+  },
+  "accountGuestLocalBody": "Progress is saved on this device.",
+  "accountSyncOff": "Sync is off — progress is saved on this device.",
+  "accountSyncOffline": "Offline — changes will upload when you reconnect.",
+  "accountSyncing": "Syncing…",
+  "@accountSyncing": {
+    "description": "Sync status while uploading or downloading."
+  },
+  "accountUpToDate": "Up to date.",
+  "@accountUpToDate": {
+    "description": "Sync status when everything is synced."
+  },
+  "accountUpToDateAt": "Up to date · {time}",
+  "@accountUpToDateAt": {
+    "description": "Sync status with the time of the last successful sync.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:45 PM"
+      }
+    }
+  },
+  "accountSyncError": "Some changes have not uploaded yet — retrying automatically.",
+  "accountSyncNow": "Sync now",
+  "@accountSyncNow": {
+    "description": "Tooltip of the button that starts a sync immediately."
+  },
+  "accountDeleteConfirmTitle": "Delete account and data?",
+  "@accountDeleteConfirmTitle": {
+    "description": "Title of the account deletion confirmation dialog."
+  },
+  "accountDeleteConfirmBody": "This permanently deletes your account and everything you logged — habits, health, finances, quests and XP — from the cloud and this device. It cannot be undone.",
+  "accountDeleteGoogleReauth": "You will be asked to sign in with Google again to confirm.",
+  "accountConfirmPassword": "Confirm your password",
+  "@accountConfirmPassword": {
+    "description": "Label of the password field in the account deletion dialog."
+  },
+  "accountDeleteForever": "Delete forever",
+  "@accountDeleteForever": {
+    "description": "Confirm button that permanently deletes the account."
+  },
+  "accountDeleted": "Your account and data were deleted.",
+  "accountDeleteFailed": "Deletion failed. Please try again.",
+  "accountDeleteDescription": "Removes your account and all data you logged, from the cloud and this device.",
+  "accountDeleteButton": "Delete account and data",
+  "@accountDeleteButton": {
+    "description": "Button that opens the account deletion dialog."
+  },
+  "privacyTitle": "Privacy policy",
+  "@privacyTitle": {
+    "description": "Title of the privacy policy screen and links to it."
+  },
+  "questsScreenTitle": "Custom",
+  "@questsScreenTitle": {
+    "description": "App bar title of the Custom tab, where the user manages personal quests (self-set goals in a self-improvement game)."
+  },
+  "questsEmptyHint": "No custom quests yet. Create one to start earning XP.",
+  "@questsEmptyHint": {
+    "description": "Shown on the Custom tab when the user has no active quests. A quest is a personal goal."
+  },
+  "questsArchivedHeader": "Archived",
+  "@questsArchivedHeader": {
+    "description": "Section header above the list of archived quests."
+  },
+  "questsNewQuestButton": "New quest",
+  "@questsNewQuestButton": {
+    "description": "Floating action button that opens the editor to create a new quest (personal goal)."
+  },
+  "questsSummaryTitle": "Design your own questline",
+  "@questsSummaryTitle": {
+    "description": "Heading of the intro card on the Custom tab. A questline is a chain of personal goals the user sets up."
+  },
+  "questsSummaryBody": "Create a personal objective, break each level into milestones, and level it up by finishing them. Five levels complete a quest.",
+  "@questsSummaryBody": {
+    "description": "Explanation on the Custom tab intro card. A milestone is one step toward the quest (personal goal)."
+  },
+  "questsActiveQuestsStat": "Active quests",
+  "@questsActiveQuestsStat": {
+    "description": "Label of a statistic: number of quests in progress. The number is shown below it."
+  },
+  "questsCompletedMilestonesStat": "Completed milestones",
+  "@questsCompletedMilestonesStat": {
+    "description": "Label of a statistic: number of finished milestones (steps toward a quest). The number is shown below it."
+  },
+  "questsCardStatusCompleted": "Completed · Level {level}",
+  "@questsCardStatusCompleted": {
+    "description": "Status line on a finished quest's card.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "questsCardStatusProgress": "Level {level}/{maxLevel} · {total, plural, =1{{completed}/{total} milestone} other{{completed}/{total} milestones}}",
+  "@questsCardStatusProgress": {
+    "description": "Status line on a quest card: current level out of the maximum, then milestones (steps) finished out of the milestones of this level, e.g. 'Level 2/5 · 1/3 milestones'.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "maxLevel": {
+        "type": "int"
+      },
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questsDetailTitle": "Quest details",
+  "@questsDetailTitle": {
+    "description": "App bar title of the screen showing one quest (personal goal)."
+  },
+  "questsNotFound": "Quest not found",
+  "@questsNotFound": {
+    "description": "Shown when the quest being opened no longer exists."
+  },
+  "questsDeleteDialogTitle": "Delete quest?",
+  "@questsDeleteDialogTitle": {
+    "description": "Title of the confirmation dialog before deleting a quest."
+  },
+  "questsDeleteDialogBody": "This removes \"{title}\", all of its milestones and the XP they earned.",
+  "@questsDeleteDialogBody": {
+    "description": "Body of the delete confirmation dialog. title is the quest name the user typed.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Learn guitar solos"
+      }
+    }
+  },
+  "questsLevelUpToast": "Quest level up! Level {level} — add its milestones.",
+  "@questsLevelUpToast": {
+    "description": "Snackbar after a quest reaches a new level; the user now adds that level's milestones (steps).",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "questsCompleteToast": "Quest complete! 🏆",
+  "@questsCompleteToast": {
+    "description": "Snackbar after the user finishes a quest at its final level."
+  },
+  "questsLevelMilestonesHeader": "Level {level} milestones",
+  "@questsLevelMilestonesHeader": {
+    "description": "Header above the list of milestones (steps) that belong to one quest level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "questsAddMilestoneLabel": "Add milestone",
+  "@questsAddMilestoneLabel": {
+    "description": "Label of the text field for adding a milestone (a step toward the quest)."
+  },
+  "questsNoMilestonesHint": "No milestones for this level yet. Add one above.",
+  "@questsNoMilestonesHint": {
+    "description": "Shown when the current quest level has no milestones; the add field is above this text."
+  },
+  "questsEarlierLevelsHeader": "Earlier levels",
+  "@questsEarlierLevelsHeader": {
+    "description": "Header above milestones of quest levels that are already done."
+  },
+  "questsPastMilestone": "Lv{level} · {title}",
+  "@questsPastMilestone": {
+    "description": "Row in the history of earlier levels: compact level label, then the milestone name the user typed.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String",
+        "example": "Practice scales daily"
+      }
+    }
+  },
+  "questsCompletedOn": "Quest complete on {date}.",
+  "@questsCompletedOn": {
+    "description": "Shown on a finished quest. date is the completion date, formatted for the locale.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "questsFinalLevelRequirement": "Final level: finish every milestone to complete the quest.",
+  "@questsFinalLevelRequirement": {
+    "description": "Hint on a quest at its last level."
+  },
+  "questsLevelRequirement": "Finish every Level {level} milestone to reach Level {nextLevel}.",
+  "@questsLevelRequirement": {
+    "description": "Hint explaining how the quest reaches its next level.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "nextLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "questsLevelOfMax": "Level {level} of {maxLevel}",
+  "@questsLevelOfMax": {
+    "description": "Quest progress under the quest name, e.g. 'Level 2 of 5'.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "maxLevel": {
+        "type": "int"
+      }
+    }
+  },
+  "questsCompletedButton": "Completed",
+  "@questsCompletedButton": {
+    "description": "Label of the disabled button on a quest that is already finished."
+  },
+  "questsCompleteQuestButton": "Complete quest",
+  "@questsCompleteQuestButton": {
+    "description": "Button that finishes a quest at its final level."
+  },
+  "questsLevelUpButton": "Level up",
+  "@questsLevelUpButton": {
+    "description": "Button (verb) that moves a quest to its next level."
+  },
+  "questsRestoreQuestButton": "Restore quest",
+  "@questsRestoreQuestButton": {
+    "description": "Button that moves an archived quest back to the active list."
+  },
+  "questsArchiveQuestButton": "Archive quest",
+  "@questsArchiveQuestButton": {
+    "description": "Button that archives a quest (hides it from the active list without deleting it)."
+  },
+  "questsDeleteQuestButton": "Delete quest",
+  "@questsDeleteQuestButton": {
+    "description": "Button that deletes a quest (asks for confirmation first)."
+  },
+  "questsRenameMilestoneTitle": "Rename milestone",
+  "@questsRenameMilestoneTitle": {
+    "description": "Title of the dialog for renaming a milestone (a step toward a quest)."
+  },
+  "questsMilestoneTitleLabel": "Milestone title",
+  "@questsMilestoneTitleLabel": {
+    "description": "Label of the text field holding a milestone's name."
+  },
+  "questsEditorEditTitle": "Edit quest",
+  "@questsEditorEditTitle": {
+    "description": "App bar title of the editor when changing an existing quest."
+  },
+  "questsEditorNewTitle": "New quest",
+  "@questsEditorNewTitle": {
+    "description": "App bar title of the editor when creating a quest."
+  },
+  "questsTitleLabel": "Quest title",
+  "@questsTitleLabel": {
+    "description": "Label of the text field for the quest's name."
+  },
+  "questsTitleHint": "e.g. Learn guitar solos",
+  "@questsTitleHint": {
+    "description": "Example quest name shown as a hint in the empty title field."
+  },
+  "questsTitleRequired": "Give the quest a title",
+  "@questsTitleRequired": {
+    "description": "Validation error when the quest title field is empty."
+  },
+  "questsDescriptionLabel": "Description",
+  "@questsDescriptionLabel": {
+    "description": "Label of the optional text field describing the quest."
+  },
+  "questsDescriptionHint": "What does success look like?",
+  "@questsDescriptionHint": {
+    "description": "Hint in the empty quest description field."
+  },
+  "questsEditorMilestonesHelp": "Finish all of them to reach level 2. You add the next level's milestones when you get there.",
+  "@questsEditorMilestonesHelp": {
+    "description": "Help text under 'Level 1 milestones' in the new-quest editor. 'them' refers to the level 1 milestones."
+  },
+  "questsMilestoneNumberLabel": "Milestone {number}",
+  "@questsMilestoneNumberLabel": {
+    "description": "Label of one of the milestone fields in the new-quest editor, e.g. 'Milestone 2'.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "questsOptionalHint": "Optional",
+  "@questsOptionalHint": {
+    "description": "Hint in an empty field that may be left blank."
+  },
+  "questsSaveChangesButton": "Save changes",
+  "@questsSaveChangesButton": {
+    "description": "Button that saves edits to an existing quest."
+  },
+  "questsCreateQuestButton": "Create quest",
+  "@questsCreateQuestButton": {
+    "description": "Button that creates the new quest."
+  }
+}

@@ -1,15 +1,4 @@
 {
-	"framework_name": "Progressive Financial Evolution Framework",
-	"version": "1.0.0",
-	"initial_score": {
-		"income_weight": 0.6,
-		"balance_weight": 0.4,
-		"bands": [
-			{ "level": 1, "min": 0.0, "max_exclusive": 0.6 },
-			{ "level": 2, "min": 0.6, "max_exclusive": 1.4 },
-			{ "level": 3, "min": 1.4, "max_exclusive": 2.2 },
-			{ "level": 4, "min": 2.2, "max_exclusive": 3.0 },
-			{ "level": 5, "min": 3.0, "max_exclusive": null }
-		]
-	}
+  "framework_name": "Progressive Financial Evolution Framework",
+  "version": "1.0.0"
 }

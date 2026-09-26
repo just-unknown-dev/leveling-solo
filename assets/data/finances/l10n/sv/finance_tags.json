@@ -1,0 +1,209 @@
+{
+  "tags": [
+    {
+      "tag": "Lönedag",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "Lön insatt",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "Bonus",
+      "type": "income",
+      "category": "salary"
+    },
+    {
+      "tag": "Ersättning",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "Gåva",
+      "type": "income",
+      "category": "gift"
+    },
+    {
+      "tag": "Kundbetalning",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "Extraknäck",
+      "type": "income",
+      "category": "business"
+    },
+    {
+      "tag": "Utdelning",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "Ränta",
+      "type": "income",
+      "category": "investment"
+    },
+    {
+      "tag": "Matvaror",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Matlådor",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Äta ute",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Kaffe",
+      "type": "expense",
+      "category": "food"
+    },
+    {
+      "tag": "Hyra",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "Bolån",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "Underhåll",
+      "type": "expense",
+      "category": "housing"
+    },
+    {
+      "tag": "Bränsle",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "Kollektivtrafik",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "Taxi",
+      "type": "expense",
+      "category": "transport"
+    },
+    {
+      "tag": "El",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Internet",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Försäkring",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Prenumeration",
+      "type": "expense",
+      "category": "bills"
+    },
+    {
+      "tag": "Buffert",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "Månadssparande",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "Pension",
+      "type": "expense",
+      "category": "savings"
+    },
+    {
+      "tag": "Apotek",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "Läkare",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "Provtagning",
+      "type": "expense",
+      "category": "healthCare"
+    },
+    {
+      "tag": "Kurs",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "Certifiering",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "Böcker",
+      "type": "expense",
+      "category": "education"
+    },
+    {
+      "tag": "Streaming",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "Bio",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "Evenemang",
+      "type": "expense",
+      "category": "entertainment"
+    },
+    {
+      "tag": "Kläder",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "Elektronik",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "Prylar",
+      "type": "expense",
+      "category": "shopping"
+    },
+    {
+      "tag": "Avgift",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "Oväntat",
+      "type": "expense",
+      "category": "other"
+    },
+    {
+      "tag": "Korrigering",
+      "type": "expense",
+      "category": "other"
+    }
+  ]
+}

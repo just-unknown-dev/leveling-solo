@@ -1,268 +1,424 @@
-import 'package:just_signals/just_signals.dart';
+import 'dart:async';
 
+import 'package:intl/intl.dart';
+import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
+
+import '../../../core/data/progress/level_event_repository.dart';
 import '../../../core/data/storage/kv_service.dart';
 import '../../../core/data/storage/storage_keys.dart';
 import '../../../core/data/sync/sync_service.dart';
-import '../../../core/leveling/life_category.dart';
 import '../../../core/leveling/xp_engine.dart';
-import '../../../core/services/currency_geolocation_service.dart';
-import '../../../core/util/date_keys.dart';
+import '../../../core/services/locale_currency_service.dart';
 import '../data/finance_config_service.dart';
 import '../data/finance_currency_service.dart';
 import '../data/finance_repository.dart';
-import '../data/finance_rules_service.dart';
 import '../data/money_transaction.dart';
 import '../domain/finance_framework.dart';
-import '../domain/finance_categories.dart';
-import '../domain/finance_rules.dart';
+import 'finance_month_view.dart';
 
-/// Reactive controller for the Finances feature: income/expense logging
-/// against budget/savings goals, the 5-level Progressive Financial Evolution
-/// Framework, per-level category unlocks, and spending cap enforcement.
+/// Reactive controller for Finances: logging income, expenses and savings
+/// transfers, the month's budget view, and the 5-level finance path.
+///
+/// Levels are earned from data: [levelUpStatus] evaluates recent complete
+/// months against [FinancePolicy] and [claimLevelUp] records the level once
+/// they qualify. All rupee targets are purchasing-power (INR-PPP) values,
+/// converted with [PppTable] into the user's currency.
 class FinancesController {
   FinancesController({
     required FinanceRepository repository,
     required FinanceConfigService config,
+    required LevelEventRepository levels,
     required XpEngine xpEngine,
     required KvService kv,
     required SyncService sync,
-    required CurrencyGeolocationService currencyGeolocation,
+    required LocaleCurrencyService localeCurrency,
     required FinanceCurrencyService currencyService,
-    required FinanceRulesService rulesService,
+    required Clock clock,
+    required UuidV7 uuid,
+    required String Function() ownerUid,
+    PppTable ppp = PppTable.standard,
   }) : _repo = repository,
        _config = config,
+       _levels = levels,
        _xp = xpEngine,
        _kv = kv,
        _sync = sync,
-       _currencyGeolocation = currencyGeolocation,
-       _currencyService = currencyService,
-       _rulesService = rulesService;
+       _localeCurrency = localeCurrency,
+       _fx = currencyService,
+       _clock = clock,
+       _uuid = uuid,
+       _ownerUid = ownerUid,
+       _ppp = ppp;
 
   final FinanceRepository _repo;
   final FinanceConfigService _config;
+  final LevelEventRepository _levels;
   final XpEngine _xp;
   final KvService _kv;
   final SyncService _sync;
-  final CurrencyGeolocationService _currencyGeolocation;
-  final FinanceCurrencyService _currencyService;
-  final FinanceRulesService _rulesService;
+  final LocaleCurrencyService _localeCurrency;
+  final FinanceCurrencyService _fx;
+  final Clock _clock;
+  final UuidV7 _uuid;
+  final String Function() _ownerUid;
+  final PppTable _ppp;
 
-  static const double _defaultSpendingBudget = 2000;
-  static const double _defaultSavingsGoal = 500;
-  static const String _defaultCurrencySymbol = r'$';
+  static const String _fallbackCurrency = 'INR';
+
+  /// Default targets (INR-PPP), converted into the user's currency.
+  static const int _defaultBudgetInr = 20000;
+  static const int _defaultSavingsInr = 5000;
+
+  /// Months of history loaded for level evaluation (longest window + 1).
+  static const int _historyMonths = 7;
 
   final Signal<List<MoneyTransaction>> monthTransactions =
       Signal<List<MoneyTransaction>>([]);
   final Signal<List<MoneyTransaction>> recentTransactions =
       Signal<List<MoneyTransaction>>([]);
-  final Signal<double> spendingBudget = Signal<double>(_defaultSpendingBudget);
-  final Signal<double> savingsGoal = Signal<double>(_defaultSavingsGoal);
+
+  /// The month the Finances screen is showing (current month by default).
+  final Signal<YearMonth> viewMonth = Signal<YearMonth>(YearMonth(1970, 1));
+  final Signal<List<MoneyTransaction>> viewedTransactions =
+      Signal<List<MoneyTransaction>>([]);
+  final Signal<double> spendingBudget = Signal<double>(0);
+  final Signal<double> savingsGoal = Signal<double>(0);
   final Signal<int> financeLevel = Signal<int>(1);
-  final Signal<String> currencySymbol = Signal<String>(_defaultCurrencySymbol);
+  final Signal<String> currencyCode = Signal<String>(_fallbackCurrency);
   final Signal<bool> loading = Signal<bool>(false);
   final Signal<bool> onboardingDone = Signal<bool>(false);
   final Signal<bool> onboardingLevelNeedsRecalc = Signal<bool>(false);
-  final Signal<double> monthlyIncome = Signal<double>(0);
-  final Signal<double> bankBalance = Signal<double>(0);
-  final Signal<List<RuleViolation>> activeRuleViolations =
-      Signal<List<RuleViolation>>([]);
+  final Signal<FinanceLevelUpStatus?> levelUpStatus =
+      Signal<FinanceLevelUpStatus?>(null);
+  final Signal<List<FinanceAlert>> alerts = Signal<List<FinanceAlert>>([]);
 
-  // --- Derived month state ---
+  List<MoneyTransaction> _history = [];
+  LocalDate _levelStartedOn = LocalDate(1970, 1, 1);
+  bool _claiming = false;
 
-  MonthSummary get _summary => summarize(monthTransactions.value);
-  double get monthIncome => _summary.income;
-  double get monthExpense => _summary.expense;
-  double get monthNet => _summary.net;
+  LocalDate get _today => _clock.today();
 
-  Map<TransactionCategory, double> get expenseBreakdown =>
-      expenseByCategory(monthTransactions.value);
+  // --- Formatting ---
 
-  double get budgetFraction => spendingBudget.value <= 0
+  String get currencySymbol =>
+      NumberFormat.simpleCurrency(name: currencyCode.value).currencySymbol;
+
+  /// Formats a major-unit amount in the display currency.
+  String format(double amount, {bool compact = false}) {
+    final digits = compact ? 0 : CurrencyUnits.minorDigits(currencyCode.value);
+    return NumberFormat.currency(
+      locale: Intl.getCurrentLocale(),
+      name: currencyCode.value,
+      symbol: currencySymbol,
+      decimalDigits: digits,
+    ).format(amount);
+  }
+
+  String formatMoney(Money money) => NumberFormat.currency(
+    locale: Intl.getCurrentLocale(),
+    name: money.currency,
+    symbol: NumberFormat.simpleCurrency(name: money.currency).currencySymbol,
+    decimalDigits: CurrencyUnits.minorDigits(money.currency),
+  ).format(money.major);
+
+  /// An INR-PPP amount expressed in the display currency.
+  double fromInr(num inr) =>
+      _ppp.fromInr(inr.toDouble(), currencyCode.value).major;
+
+  /// A display-currency amount expressed in INR-PPP.
+  double toInr(double amount) =>
+      _ppp.toInr(Money.fromMajor(amount, currencyCode.value));
+
+  double _inDisplay(Money money) =>
+      _fx.convert(money.major, from: money.currency, to: currencyCode.value);
+
+  // --- Month view (display currency) ---
+
+  /// This month's transactions and totals (dashboard, caps, alerts).
+  late final Computed<FinanceMonthView> currentMonthView = Computed(
+    () => FinanceMonthView(
+      month: _today.yearMonth,
+      transactions: monthTransactions.value,
+      toDisplay: _inDisplay,
+    ),
+  );
+
+  /// The month selected on the Finances screen.
+  late final Computed<FinanceMonthView> viewedMonthView = Computed(
+    () => FinanceMonthView(
+      month: viewMonth.value,
+      transactions: viewedTransactions.value,
+      toDisplay: _inDisplay,
+    ),
+  );
+
+  double get monthIncome => currentMonthView.value.income;
+  double get monthExpense => currentMonthView.value.expense;
+  double get monthTransfers => currentMonthView.value.transfers;
+
+  /// Money not spent this month (transfers count as saved, not spent).
+  double get monthNet => currentMonthView.value.net;
+
+  Map<FinanceCategory, double> get expenseBreakdown =>
+      currentMonthView.value.expenseBreakdown();
+
+  bool get viewingCurrentMonth => viewMonth.value == _today.yearMonth;
+
+  /// Budget use for [view] (the current month by default).
+  double budgetFractionOf(FinanceMonthView view) => spendingBudget.value <= 0
       ? 0
-      : (monthExpense / spendingBudget.value).clamp(0, 1).toDouble();
+      : (view.expense / spendingBudget.value).clamp(0, 1).toDouble();
 
-  double get savingsFraction => savingsGoal.value <= 0
+  /// Savings-goal progress for [view].
+  double savingsFractionOf(FinanceMonthView view) => savingsGoal.value <= 0
       ? 0
-      : (monthNet.clamp(0, double.infinity) / savingsGoal.value)
+      : (view.net.clamp(0, double.infinity) / savingsGoal.value)
             .clamp(0, 1)
             .toDouble();
 
-  // --- Derived level state ---
+  double get budgetFraction => budgetFractionOf(currentMonthView.value);
+
+  double get savingsFraction => savingsFractionOf(currentMonthView.value);
+
+  double spentThisMonthFor(FinanceCategory category) =>
+      currentMonthView.value.sum(TransactionKind.expense, category);
+
+  // --- Level & policy ---
+
+  FinanceLevelPolicy get levelPolicy =>
+      FinancePolicy.forLevel(financeLevel.value);
 
   FinanceLevelInfo get financeLevelInfo =>
-      FinanceFramework.forLevel(financeLevel.value);
+      _config.config.levelInfo(financeLevel.value);
 
-  bool get canLevelUpFinance => FinanceFramework.canLevelUp(financeLevel.value);
+  List<FinanceLevelInfo> get allFinanceLevels => [
+    for (var level = 1; level <= FinancePolicy.maxLevel; level++)
+      _config.config.levelInfo(level),
+  ];
 
-  String get frameworkName => _config.config.meta.frameworkName;
+  String get frameworkName => _config.config.frameworkName;
 
-  List<FinanceLevelInfo> get allFinanceLevels => _config.config.levels
-      .map((level) => level.toDomain())
-      .toList(growable: false);
+  bool isCategoryUnlocked(FinanceCategory category) =>
+      levelPolicy.isUnlocked(category);
 
-  double get currentCurrencyModifier =>
-      _currencyService.modifierForSymbol(currencySymbol.value);
-
-  // --- Category policy helpers ---
-
-  /// Returns the current month's spend total for a given [category].
-  double spentThisMonthFor(TransactionCategory category) => monthTransactions
-      .value
-      .where((t) => t.type == TransactionType.expense && t.category == category)
-      .fold(0.0, (sum, t) => sum + t.amount);
-
-  /// Whether adding [amount] to [category] would exceed the monthly cap at the
-  /// current level. Returns false if the category is uncapped or not found.
-  bool wouldExceedCap(TransactionCategory category, double amount) {
-    final cap = FinanceCategoryPolicy.monthlyCapFor(
-      financeLevel.value,
-      category,
-    );
-    if (cap == null) return false; // uncapped
-    return spentThisMonthFor(category) + amount > cap;
+  int minLevelFor(FinanceCategory category) {
+    for (final policy in FinancePolicy.levels) {
+      if (policy.isUnlocked(category)) return policy.level;
+    }
+    return FinancePolicy.maxLevel;
   }
 
-  /// Whether [category] is unlocked at the current finance level.
-  bool isCategoryUnlocked(TransactionType type, TransactionCategory category) =>
-      FinanceCategoryPolicy.isUnlocked(financeLevel.value, type, category);
+  /// This month's cap for [category] in the display currency; `null` if
+  /// uncapped at the current level.
+  double? capFor(FinanceCategory category) {
+    final capInr = levelPolicy.monthlyCapsInr[category];
+    return capInr == null ? null : fromInr(capInr);
+  }
 
-  /// Canonical subcategories for a category, sourced from JSON config.
-  List<String> subcategoriesFor(TransactionCategory category) {
+  bool wouldExceedCap(FinanceCategory category, Money amount) {
+    final cap = capFor(category);
+    if (cap == null) return false;
+    return spentThisMonthFor(category) + _inDisplay(amount) > cap;
+  }
+
+  /// Starting level for onboarding answers given in the display currency.
+  int recommendedStartLevel({
+    required double income,
+    required double balance,
+  }) => FinancePolicy.startLevel(
+    monthlyIncomeInr: toInr(income),
+    bankBalanceInr: toInr(balance),
+  );
+
+  // --- Config helpers ---
+
+  List<String> subcategoriesFor(FinanceCategory category) {
     for (final item in _config.config.categories) {
       if (item.key == category.name) return item.subcategories;
     }
     return const [];
   }
 
-  /// Popular tags for a type/category, sourced from JSON config.
-  List<String> popularTagsFor({
-    required TransactionType type,
-    required TransactionCategory category,
-  }) {
-    final set = <String>{};
-    for (final item in _config.config.tags) {
-      if (item.type != type.name || item.category != category.name) continue;
-      final tag = item.tag.trim();
-      if (tag.isNotEmpty) set.add(tag);
-    }
-    return set.toList(growable: false);
-  }
-
-  /// Distinct tags present in current month expense transactions.
-  List<String> monthExpenseTags() {
-    final set = <String>{};
-    for (final t in monthTransactions.value) {
-      if (t.type != TransactionType.expense) continue;
-      for (final tag in t.tags) {
-        final cleaned = tag.trim();
-        if (cleaned.isNotEmpty) set.add(cleaned);
-      }
-    }
-    final values = set.toList();
-    values.sort((a, b) => a.compareTo(b));
-    return values;
-  }
-
-  /// Expense totals by category, optionally scoped by a selected tag.
-  Map<TransactionCategory, double> expenseBreakdownFiltered({String? tag}) {
-    final selected = tag?.trim();
-    if (selected == null || selected.isEmpty) {
-      return expenseByCategory(monthTransactions.value);
-    }
-    final filtered = monthTransactions.value.where(
-      (t) => t.type == TransactionType.expense && t.tags.contains(selected),
-    );
-    return expenseByCategory(filtered);
-  }
+  List<String> popularTagsFor(FinanceCategory category) => {
+    for (final item in _config.config.tags)
+      if (item.category == category.name && item.tag.trim().isNotEmpty)
+        item.tag.trim(),
+  }.toList(growable: false);
 
   Future<String?> readExpenseTagFilter() async {
-    final tag = await _kv.readString(StorageKeys.financeExpenseTagFilter);
-    final cleaned = tag?.trim();
-    if (cleaned == null || cleaned.isEmpty) return null;
-    return cleaned;
+    final tag = (await _kv.readString(
+      StorageKeys.financeExpenseTagFilter,
+    ))?.trim();
+    return tag == null || tag.isEmpty ? null : tag;
   }
 
   Future<void> saveExpenseTagFilter(String? tag) async {
     final cleaned = tag?.trim();
     if (cleaned == null || cleaned.isEmpty) {
       await _kv.delete(StorageKeys.financeExpenseTagFilter);
-      return;
+    } else {
+      await _kv.writeString(StorageKeys.financeExpenseTagFilter, cleaned);
     }
-    await _kv.writeString(StorageKeys.financeExpenseTagFilter, cleaned);
   }
 
-  List<({String tag, double amount})> topExpenseTags({int limit = 4}) {
-    final totals = <String, double>{};
-    for (final t in monthTransactions.value) {
-      if (t.type != TransactionType.expense || t.tags.isEmpty) continue;
-      for (final tag in t.tags) {
-        final cleaned = tag.trim();
-        if (cleaned.isEmpty) continue;
-        totals[cleaned] = (totals[cleaned] ?? 0) + t.amount;
-      }
-    }
-    final ranked = totals.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return ranked
-        .take(limit)
-        .map((e) => (tag: e.key, amount: e.value))
-        .toList(growable: false);
-  }
+  // --- Loading ---
 
   Future<void> load() async {
     loading.value = true;
-    spendingBudget.value =
-        await _kv.readDouble(StorageKeys.monthlySpendingBudget) ??
-        _defaultSpendingBudget;
-    savingsGoal.value =
-        await _kv.readDouble(StorageKeys.monthlySavingsGoal) ??
-        _defaultSavingsGoal;
-    financeLevel.value = await _kv.readInt(StorageKeys.financeLevel) ?? 1;
-    final storedCurrency = (await _kv.readString(
-      StorageKeys.currencySymbol,
-    ))?.trim();
-    if (storedCurrency == null || storedCurrency.isEmpty) {
-      final autoSymbol = await _currencyGeolocation.detectCurrencySymbol();
-      final resolved = autoSymbol?.trim().isNotEmpty == true
-          ? autoSymbol!.trim()
-          : _defaultCurrencySymbol;
-      currencySymbol.value = resolved;
-      await _kv.writeString(StorageKeys.currencySymbol, resolved);
-    } else {
-      currencySymbol.value = storedCurrency;
-    }
-    onboardingDone.value =
-        (await _kv.readInt(StorageKeys.financeOnboardingDone) ?? 0) == 1;
-    onboardingLevelNeedsRecalc.value = false;
-    monthlyIncome.value =
-        await _kv.readDouble(StorageKeys.financeMonthlyIncome) ?? 0;
-    bankBalance.value =
-        await _kv.readDouble(StorageKeys.financeBankBalance) ?? 0;
+    try {
+      var code = (await _kv.readString(StorageKeys.currencyCode))?.trim();
+      if (code == null || code.isEmpty) {
+        code = _localeCurrencyCode() ?? _fallbackCurrency;
+        await _kv.writeString(StorageKeys.currencyCode, code);
+      }
+      currencyCode.value = code;
 
-    await _refresh();
-    await _rulesService.load();
-    _evaluateRules();
-    loading.value = false;
+      spendingBudget.value =
+          await _kv.readDouble(StorageKeys.monthlySpendingBudget) ??
+          fromInr(_defaultBudgetInr).roundToDouble();
+      savingsGoal.value =
+          await _kv.readDouble(StorageKeys.monthlySavingsGoal) ??
+          fromInr(_defaultSavingsInr).roundToDouble();
+
+      onboardingDone.value =
+          (await _kv.readInt(StorageKeys.financeOnboardingDone) ?? 0) == 1;
+      onboardingLevelNeedsRecalc.value = false;
+      await _loadLevel();
+      await _refresh();
+    } finally {
+      loading.value = false;
+    }
+  }
+
+  /// Level = the higher of the onboarding start level and the latest earned
+  /// level-up. Progress toward the next level counts from when it started.
+  Future<void> _loadLevel() async {
+    final startLevel = await _kv.readInt(StorageKeys.financeStartLevel) ?? 1;
+    final startedOn =
+        LocalDate.tryParse(
+          await _kv.readString(StorageKeys.financeStartedOn),
+        ) ??
+        LocalDate(1970, 1, 1);
+    final events = await _levels.forSubject(LevelDomain.finance);
+    final latest = events.isEmpty ? null : events.last;
+    if (latest != null && latest.level > startLevel) {
+      financeLevel.value = latest.level;
+      _levelStartedOn = latest.date;
+    } else {
+      financeLevel.value = startLevel;
+      _levelStartedOn = startedOn;
+    }
   }
 
   Future<void> _refresh() async {
-    final (start, end) = _currentMonthRange();
-    monthTransactions.value = await _repo.transactionsInRange(start, end);
-    recentTransactions.value = await _repo.recentTransactions();
+    final today = _today;
+    final month = today.yearMonth;
+    var first = month;
+    for (var i = 0; i < _historyMonths - 1; i++) {
+      first = first.previous;
+    }
+    _history = await _repo.inRange(first.firstDay, month.lastDay);
+    monthTransactions.value = _history
+        .where((t) => month.contains(t.date))
+        .toList();
+    recentTransactions.value = await _repo.recent();
+    await _loadViewedMonth();
+    _evaluate();
   }
 
-  Future<void> addTransaction(MoneyTransaction t) async {
-    await _repo.add(t);
-    await _refresh();
-    _evaluateRules();
-    await _xp.award(5, category: LifeCategory.finances);
-    _unawaitedSync();
+  // --- Month navigation ---
+
+  static int _monthIndex(YearMonth m) => m.year * 12 + m.month;
+
+  bool get canShowNextMonth =>
+      _monthIndex(viewMonth.value) < _monthIndex(_today.yearMonth);
+
+  /// Whether the view follows the current month (also across midnight at
+  /// the end of a month), rather than a month the user picked.
+  bool _followCurrentMonth = true;
+
+  Future<void> showMonth(YearMonth month) async {
+    _followCurrentMonth = _monthIndex(month) >= _monthIndex(_today.yearMonth);
+    viewMonth.value = month;
+    await _loadViewedMonth();
+  }
+
+  Future<void> showPreviousMonth() => showMonth(viewMonth.value.previous);
+
+  Future<void> showCurrentMonth() => showMonth(_today.yearMonth);
+
+  Future<void> showNextMonth() async {
+    if (canShowNextMonth) await showMonth(viewMonth.value.next);
+  }
+
+  /// Loads [viewMonth], clamped to the current month.
+  Future<void> _loadViewedMonth() async {
+    final current = _today.yearMonth;
+    if (_followCurrentMonth ||
+        _monthIndex(viewMonth.value) > _monthIndex(current)) {
+      _followCurrentMonth = true;
+      viewMonth.value = current;
+    }
+    final month = viewMonth.value;
+    viewedTransactions.value = month == current
+        ? monthTransactions.value
+        : _history.any((t) => month.contains(t.date))
+        ? _history.where((t) => month.contains(t.date)).toList()
+        : await _repo.inRange(month.firstDay, month.lastDay);
+  }
+
+  void _evaluate() {
+    final facts = [
+      for (final t in _history)
+        FinanceFact(
+          date: t.date,
+          category: t.category,
+          amountInr: _ppp.toInr(t.amount),
+        ),
+    ];
+    levelUpStatus.value = evaluateFinanceLevelUp(
+      level: financeLevel.value,
+      facts: facts,
+      today: _today,
+      levelStartedOn: _levelStartedOn,
+    );
+    alerts.value = financeAlerts(
+      level: financeLevel.value,
+      month: FinanceMonthSummary.of(_today.yearMonth, facts),
+    );
+  }
+
+  // --- Actions ---
+
+  Future<void> addTransaction({
+    required FinanceCategory category,
+    required Money amount,
+    String subcategory = '',
+    List<String> tags = const [],
+    String note = '',
+  }) async {
+    final now = _clock.nowUtcIso();
+    await _repo.add(
+      MoneyTransaction(
+        uid: _uuid.next(),
+        ownerUid: _ownerUid(),
+        createdAt: now,
+        updatedAt: now,
+        amount: amount,
+        category: category,
+        subcategory: subcategory,
+        tags: tags,
+        note: note,
+        date: _today,
+      ),
+    );
+    await _afterChange(_today);
   }
 
   Future<void> deleteTransaction(MoneyTransaction t) async {
-    if (t.id == null) return;
-    await _repo.delete(t.id!);
-    await _refresh();
+    await _repo.delete(t.uid, _clock.nowUtcIso());
+    await _afterChange(t.date);
   }
 
   Future<void> setTargets({
@@ -275,117 +431,77 @@ class FinancesController {
     await _kv.writeDouble(StorageKeys.monthlySavingsGoal, savings);
   }
 
-  Future<void> setCurrencySymbol(String symbol) async {
-    final trimmed = symbol.trim().isEmpty
-        ? _defaultCurrencySymbol
-        : symbol.trim();
-    final changed = currencySymbol.value != trimmed;
-    currencySymbol.value = trimmed;
-    await _kv.writeString(StorageKeys.currencySymbol, trimmed);
-
+  Future<void> setCurrency(String code) async {
+    final normalized = code.trim().toUpperCase();
+    if (normalized.isEmpty || !_fx.supports(normalized)) return;
+    final changed = currencyCode.value != normalized;
+    currencyCode.value = normalized;
+    await _kv.writeString(StorageKeys.currencyCode, normalized);
     if (changed && !onboardingDone.value) {
       onboardingLevelNeedsRecalc.value = true;
     }
+    _evaluate();
   }
 
-  /// Detects currency from the current location/locale and applies it.
-  /// Returns the resolved symbol when detection succeeds.
-  Future<String?> autoSelectCurrencyFromLocation() async {
-    final autoSymbol = await _currencyGeolocation.detectCurrencySymbol();
-    final trimmed = autoSymbol?.trim();
-    if (trimmed == null || trimmed.isEmpty) return null;
-    await setCurrencySymbol(trimmed);
-    return trimmed;
+  /// Applies the device locale's currency. Returns the code, or `null` when
+  /// the locale has no supported currency.
+  Future<String?> autoSelectCurrencyFromLocale() async {
+    final code = _localeCurrencyCode();
+    if (code == null) return null;
+    await setCurrency(code);
+    return code;
   }
 
-  /// Advances the financial level. Progression is manual — the user decides
-  /// when they have met the milestone for their current stage.
-  Future<void> levelUpFinance() async {
-    if (!canLevelUpFinance) return;
-    final next = financeLevel.value + 1;
-    financeLevel.value = next;
-    await _kv.writeInt(StorageKeys.financeLevel, next);
-    await _xp.award(50 * next, category: LifeCategory.finances);
+  String? _localeCurrencyCode() {
+    final code = _localeCurrency.detectCurrencyCode();
+    return code != null && _fx.supports(code) ? code : null;
   }
 
-  /// Saves onboarding inputs, calculates the starting level, and marks
-  /// onboarding complete.
+  /// Records the next level once [levelUpStatus] is eligible (earns XP).
+  Future<void> claimLevelUp() async {
+    if (_claiming || !(levelUpStatus.value?.eligible ?? false)) return;
+    _claiming = true;
+    try {
+      await _levels.record(
+        domain: LevelDomain.finance,
+        level: financeLevel.value + 1,
+        date: _today,
+        nowIso: _clock.nowUtcIso(),
+      );
+      await _loadLevel();
+      await _afterChange(_today);
+    } finally {
+      _claiming = false;
+    }
+  }
+
+  /// Saves onboarding answers (in the display currency) and sets the starting
+  /// level. The starting level never earns XP.
   Future<void> completeOnboarding({
     required double income,
     required double balance,
   }) async {
-    monthlyIncome.value = income;
-    bankBalance.value = balance;
     await _kv.writeDouble(StorageKeys.financeMonthlyIncome, income);
     await _kv.writeDouble(StorageKeys.financeBankBalance, balance);
-
-    final level = calculateFinanceStartLevel(
-      monthlyIncome: income,
-      bankBalance: balance,
-      currencyModifier: currentCurrencyModifier,
+    await _kv.writeInt(
+      StorageKeys.financeStartLevel,
+      recommendedStartLevel(income: income, balance: balance),
     );
-    financeLevel.value = level;
-    await _kv.writeInt(StorageKeys.financeLevel, level);
-
+    await _kv.writeString(StorageKeys.financeStartedOn, _today.key);
+    await _kv.writeInt(StorageKeys.financeOnboardingDone, 1);
     onboardingDone.value = true;
     onboardingLevelNeedsRecalc.value = false;
-    await _kv.writeInt(StorageKeys.financeOnboardingDone, 1);
+    await _loadLevel();
+    _evaluate();
   }
 
   void acknowledgeOnboardingCurrencyRecalcHint() {
     onboardingLevelNeedsRecalc.value = false;
   }
 
-  /// First and last day of the current calendar month as yyyy-MM-dd keys.
-  (String, String) _currentMonthRange() {
-    final now = DateTime.now();
-    final first = DateTime(now.year, now.month, 1);
-    final last = DateTime(now.year, now.month + 1, 0);
-    return (dateKey(first), dateKey(last));
-  }
-
-  void _unawaitedSync() {
-    // Fire-and-forget; sync is best-effort and offline-safe.
-    _sync.pushAll();
-  }
-
-  /// Evaluate finance rules for the current level and state, update violations.
-  void _evaluateRules() {
-    if (!_rulesService.isLoaded) return;
-
-    final context = FinanceRuleContext(
-      level: financeLevel.value,
-      monthlyIncome: monthlyIncome.value > 0 ? monthlyIncome.value : null,
-      monthlyExpense: monthExpense,
-      monthlyBudget: spendingBudget.value,
-      categorySpending: Map.fromEntries(
-        expenseBreakdown.entries.map((e) => MapEntry(e.key.name, e.value)),
-      ),
-      unlockedCategories: TransactionCategory.values
-          .where(
-            (c) => FinanceCategoryPolicy.isUnlocked(
-              financeLevel.value,
-              c.isIncome ? TransactionType.income : TransactionType.expense,
-              c,
-            ),
-          )
-          .map((c) => c.name)
-          .toList(),
-      bankBalance: bankBalance.value,
-      recentTransactions: monthTransactions.value
-          .map(
-            (t) => (
-              category: t.category.name,
-              amount: t.amount,
-              date: DateTime.tryParse(t.date) ?? DateTime.now(),
-            ),
-          )
-          .toList(),
-    );
-
-    activeRuleViolations.value = _rulesService.checkLevel(
-      financeLevel.value,
-      context,
-    );
+  Future<void> _afterChange(LocalDate date) async {
+    await _refresh();
+    await _xp.reconcileDay(date);
+    unawaited(_sync.pushAll());
   }
 }

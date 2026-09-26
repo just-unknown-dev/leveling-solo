@@ -4,7 +4,8 @@ import 'package:just_di/just_di.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
-import '../data/activity_log.dart';
+import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/form_widgets.dart';
 import '../domain/health_framework.dart';
 import '../state/health_controller.dart';
 
@@ -19,6 +20,7 @@ class ActivityLogEditorScreen extends StatefulWidget {
 }
 
 class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
+  bool _saving = false;
   final HealthController _controller = JustDi.get<HealthController>();
   final _title = TextEditingController();
   final _notes = TextEditingController();
@@ -35,22 +37,32 @@ class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
   }
 
   Future<void> _save() async {
-    final log = ActivityLog(
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _submit();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _submit() async {
+    await _controller.logActivity(
       type: _type,
       title: _title.text.trim(),
       durationMinutes: _minutes,
       intensity: _intensity,
       notes: _notes.text.trim(),
     );
-    await _controller.logActivity(log);
     if (mounted) context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final qualifies = HealthActivityFramework.isQualifyingSession(_minutes);
     return Scaffold(
-      appBar: AppBar(title: const Text('Log activity')),
+      appBar: AppBar(title: Text(l10n.healthLogActivity)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
@@ -59,7 +71,7 @@ class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
           96,
         ),
         children: [
-          const _Label('Activity'),
+          FieldLabel(l10n.healthActivity),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -77,18 +89,18 @@ class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
           const SizedBox(height: AppSpacing.lg),
           TextField(
             controller: _title,
-            decoration: const InputDecoration(
-              labelText: 'Label (optional)',
-              hintText: 'e.g. Morning park loop',
+            decoration: InputDecoration(
+              labelText: l10n.healthActivityLabelOptional,
+              hintText: l10n.healthActivityLabelHint,
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const _Label('Duration'),
+              FieldLabel(l10n.healthDuration),
               Text(
-                '$_minutes min',
+                l10n.commonMinutes(_minutes),
                 style: TextStyle(
                   color: qualifies ? AppColors.health : AppColors.textMuted,
                   fontWeight: FontWeight.w700,
@@ -101,17 +113,19 @@ class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
             min: 5,
             max: 120,
             divisions: 23,
-            label: '$_minutes min',
+            label: l10n.commonMinutes(_minutes),
             onChanged: (v) => setState(() => _minutes = v.round()),
           ),
           Text(
             qualifies
-                ? 'Counts toward your activity level progress.'
-                : 'Tip: 10+ minutes counts toward level progress.',
+                ? l10n.healthSessionQualifies
+                : l10n.healthSessionTip(
+                    HealthActivityFramework.minQualifyingMinutes,
+                  ),
             style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _Label('Intensity'),
+          FieldLabel(l10n.healthIntensity),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
@@ -128,27 +142,14 @@ class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
           TextField(
             controller: _notes,
             maxLines: 2,
-            decoration: const InputDecoration(labelText: 'Notes (optional)'),
+            decoration: InputDecoration(labelText: l10n.healthNotesOptional),
           ),
           const SizedBox(height: AppSpacing.xl),
-          FilledButton(onPressed: _save, child: const Text('Log session')),
+          FilledButton(
+            onPressed: _saving ? null : _save,
+            child: Text(l10n.healthLogSession),
+          ),
         ],
-      ),
-    );
-  }
-}
-
-class _Label extends StatelessWidget {
-  const _Label(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(
-        color: AppColors.textSecondary,
-        fontWeight: FontWeight.w600,
       ),
     );
   }

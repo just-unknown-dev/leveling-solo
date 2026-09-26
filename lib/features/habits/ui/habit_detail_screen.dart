@@ -2,20 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../data/habit.dart';
 import '../domain/habit_framework.dart';
 import '../state/habits_controller.dart';
+import 'habit_labels.dart';
+import 'widgets/habit_heatmap.dart';
 
-/// Detail view for a single habit: level progress, streak stats, the framework
-/// guidance and a level-up action.
+//// Detail view for a single habit: level progress, streak stats, the framework
+/// guidance and level actions.
 class HabitDetailScreen extends StatelessWidget {
-  const HabitDetailScreen({super.key, required this.habitId});
+  const HabitDetailScreen({super.key, required this.habitUid});
 
-  final int habitId;
+  final String habitUid;
 
   @override
   Widget build(BuildContext context) {
@@ -23,48 +27,51 @@ class HabitDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Habit'),
+        title: Text(context.l10n.habitsDetailTitle),
         actions: [
           IconButton(
+            tooltip: context.l10n.commonEdit,
             icon: const Icon(Icons.edit_rounded),
-            onPressed: () {
-              final habit = _find(controller);
-              if (habit != null) context.push('/habits/edit', extra: habit);
-            },
+            onPressed: () => context.push('/habits/$habitUid/edit'),
           ),
         ],
       ),
-      body: SignalBuilder<List<Habit>>(
-        signal: controller.habits,
-        builder: (context, habits, _) {
-          final habit = habits.where((h) => h.id == habitId).firstOrNull;
+      body: SignalBuilder<Map<String, HabitStats>>(
+        signal: controller.stats,
+        builder: (context, _, _) {
+          final habit = controller.habitByUid(habitUid);
           if (habit == null) {
-            return const Center(child: Text('Habit not found'));
+            return Center(child: Text(context.l10n.habitsNotFound));
           }
-          return _Body(habit: habit, controller: controller);
+          return _Body(
+            habit: habit,
+            stats: controller.statsFor(habit),
+            controller: controller,
+          );
         },
       ),
     );
   }
-
-  Habit? _find(HabitsController controller) =>
-      controller.habits.value.where((h) => h.id == habitId).firstOrNull;
 }
 
 class _Body extends StatelessWidget {
-  const _Body({required this.habit, required this.controller});
+  const _Body({
+    required this.habit,
+    required this.stats,
+    required this.controller,
+  });
   final Habit habit;
+  final HabitStats stats;
   final HabitsController controller;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final levelInfo = habit.levelInfo;
-    final progress = habit.daysRequiredForCurrentLevel == 0
-        ? 0.0
-        : (habit.levelProgressDays / habit.daysRequiredForCurrentLevel).clamp(
-            0.0,
-            1.0,
-          );
+    final progress = stats.periodsRequired == 0
+        ? 1.0
+        : (stats.levelProgress / stats.periodsRequired).clamp(0.0, 1.0);
+    final unit = stats.unit.name;
 
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -94,10 +101,17 @@ class _Body extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Level ${habit.level} · ${levelInfo.title}',
+                      l10n.habitsLevelWithTitle(habit.level, levelInfo.title),
                       style: TextStyle(
                         color: habit.category.color,
                         fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      scheduleLabel(habit.schedule),
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -113,8 +127,8 @@ class _Body extends StatelessWidget {
               child: _StatCard(
                 icon: Icons.local_fire_department_rounded,
                 color: AppColors.warning,
-                value: '${habit.currentStreak}',
-                label: 'Current streak',
+                value: '${stats.currentStreak}',
+                label: l10n.habitsCurrentStreakLabel(unit),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -122,8 +136,8 @@ class _Body extends StatelessWidget {
               child: _StatCard(
                 icon: Icons.emoji_events_rounded,
                 color: AppColors.secondary,
-                value: '${habit.longestStreak}',
-                label: 'Longest streak',
+                value: '${stats.longestStreak}',
+                label: l10n.habitsLongestStreakLabel(unit),
               ),
             ),
           ],
@@ -134,7 +148,7 @@ class _Body extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Level progress',
+                l10n.habitsLevelProgressTitle,
                 style: Theme.of(
                   context,
                 ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -153,36 +167,66 @@ class _Body extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                '${habit.levelProgressDays}/${habit.daysRequiredForCurrentLevel} qualifying days',
+                stats.isMaxLevel
+                    ? l10n.habitsMaxLevelNote
+                    : stats.unit == PeriodUnit.week
+                    ? l10n.habitsLevelProgressWeeks(
+                        stats.levelProgress,
+                        stats.periodsRequired,
+                      )
+                    : l10n.habitsLevelProgressDays(
+                        stats.levelProgress,
+                        stats.periodsRequired,
+                      ),
                 style: const TextStyle(color: AppColors.textSecondary),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                levelInfo.levelUpRule,
-                style: const TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: 13,
+              if (!stats.isMaxLevel) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  levelUpRequirement(habit.schedule, stats.periodsRequired),
+                  style: const TextStyle(
+                    color: AppColors.textMuted,
+                    fontSize: 13,
+                  ),
                 ),
-              ),
-              if (habit.canLevelUp) ...[
+              ],
+              if (stats.canLevelUp) ...[
                 const SizedBox(height: AppSpacing.md),
                 FilledButton.icon(
                   onPressed: () async {
                     await controller.levelUp(habit);
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Leveled up! New challenge unlocked.'),
+                        SnackBar(
+                          content: Text(context.l10n.habitsLeveledUpSnack),
                         ),
                       );
                     }
                   },
                   icon: const Icon(Icons.arrow_upward_rounded),
-                  label: Text('Level up to Lv${habit.level + 1}'),
+                  label: Text(l10n.habitsLevelUpButton(habit.level + 1)),
+                ),
+              ],
+              if (stats.canDropLevel) ...[
+                const SizedBox(height: AppSpacing.sm),
+                TextButton.icon(
+                  onPressed: () => _confirmDropLevel(context),
+                  icon: const Icon(Icons.arrow_downward_rounded),
+                  label: Text(
+                    stats.shouldSuggestDropLevel
+                        ? l10n.habitsDropLevelSuggested(habit.level - 1)
+                        : l10n.habitsDropLevelButton(habit.level - 1),
+                  ),
                 ),
               ],
             ],
           ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        HabitHeatmap(
+          habit: habit,
+          completions: controller.completionsFor(habit.uid),
+          today: controller.today,
         ),
         const SizedBox(height: AppSpacing.lg),
         _GuidanceCard(habit: habit),
@@ -192,9 +236,9 @@ class _Body extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'If-Then fallback',
-                  style: TextStyle(
+                Text(
+                  l10n.habitsIfThenTitle,
+                  style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -209,17 +253,17 @@ class _Body extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSpacing.xl),
-        if (!habit.isCompletedToday)
+        if (!stats.doneToday)
           FilledButton.icon(
             onPressed: () => controller.completeToday(habit),
             icon: const Icon(Icons.check_rounded),
-            label: const Text('Complete for today'),
+            label: Text(l10n.habitsCompleteForToday),
           )
         else
-          const Center(
+          Center(
             child: Text(
-              'Completed today ✓',
-              style: TextStyle(
+              l10n.habitsCompletedToday,
+              style: const TextStyle(
                 color: AppColors.success,
                 fontWeight: FontWeight.w700,
               ),
@@ -232,13 +276,34 @@ class _Body extends StatelessWidget {
             if (context.mounted) context.pop();
           },
           icon: const Icon(Icons.archive_rounded, color: AppColors.textMuted),
-          label: const Text(
-            'Archive habit',
-            style: TextStyle(color: AppColors.textMuted),
+          label: Text(
+            l10n.habitsArchiveHabit,
+            style: const TextStyle(color: AppColors.textMuted),
           ),
         ),
       ],
     );
+  }
+
+  Future<void> _confirmDropLevel(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.habitsDropLevelDialogTitle(habit.level - 1)),
+        content: Text(context.l10n.habitsDropLevelDialogBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(context.l10n.habitsDropLevelConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await controller.dropLevel(habit);
   }
 }
 
@@ -253,7 +318,7 @@ class _GuidanceCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'The level path',
+            context.l10n.habitsLevelPathTitle,
             style: Theme.of(
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
