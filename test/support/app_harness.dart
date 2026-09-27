@@ -30,6 +30,8 @@ import 'package:leveling_solo/features/finances/state/finances_controller.dart';
 import 'package:leveling_solo/features/habits/data/habit_repository.dart';
 import 'package:leveling_solo/features/habits/state/habits_controller.dart';
 import 'package:leveling_solo/features/health/data/health_repository.dart';
+import 'package:leveling_solo/features/health/data/user_foods_repository.dart';
+import 'package:leveling_solo/features/health/state/food_catalog_store.dart';
 import 'package:leveling_solo/features/health/state/health_controller.dart';
 import 'package:leveling_solo/features/pip/art/pip_image_cache.dart';
 import 'package:leveling_solo/features/rewards/data/rewards_repository.dart';
@@ -77,6 +79,9 @@ class AppHarness {
     // Not started: no midnight timer or lifecycle observer in tests.
     final lifecycle = AppLifecycleWatcher(clock: core.clock);
 
+    // The food library, loaded up front so screens list it at once.
+    await core.foods.ensureLoaded();
+
     final harness = AppHarness._(core, settings, auth, lifecycle);
     harness._register();
     await JustDi.get<DailyQuestsController>().load();
@@ -114,6 +119,7 @@ class AppHarness {
     add<LevelEventRepository>(h.levels);
     add<HabitRepository>(h.habitRepo);
     add<HealthRepository>(h.healthRepo);
+    add<UserFoodsRepository>(h.userFoodsRepo);
     add<FinanceRepository>(h.financeRepo);
     add<CustomRepository>(h.customRepo);
     add<XpEngine>(h.xp);
@@ -121,6 +127,7 @@ class AppHarness {
     add<SyncService>(h.sync);
     add<HabitsController>(h.habits);
     add<HealthController>(h.health);
+    add<FoodCatalogStore>(h.foods);
     add<FinancesController>(h.finances);
     add<CustomController>(h.custom);
     add<RewardsRepository>(h.rewardsRepo);

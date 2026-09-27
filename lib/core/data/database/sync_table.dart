@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:just_database/just_database.dart';
 import 'package:leveling_core/leveling_core.dart';
 
@@ -38,6 +39,66 @@ class SyncTable<T extends SyncRecord> {
         throw StateError('Index $name failed: ${result.errorMessage}');
       }
     }
+  }
+
+  /// Adds the table definition's columns that the stored table lacks: a
+  /// table created by an older build keeps its old columns, because
+  /// `CREATE TABLE IF NOT EXISTS` leaves an existing table as it was.
+  /// Existing rows get the column's default (or null), so a column added
+  /// after a table first shipped must be nullable or have a default.
+  ///
+  /// Call after [create], from the repository's `ensureSchema`. Returns the
+  /// names of the columns it added.
+  Future<List<String>> ensureColumns(JustDatabase db) async {
+    final present = await _columnNames(db);
+    final missing = [
+      for (final column in _table.columns)
+        if (!present.contains(column.name.toLowerCase())) column,
+    ];
+    for (final column in missing) {
+      final result = await db.execute(
+        'ALTER TABLE $tableName ADD COLUMN ${column.toSql()}',
+      );
+      if (!result.success) {
+        throw StateError(
+          'Adding $tableName.${column.name} failed: ${result.errorMessage}',
+        );
+      }
+    }
+    return [for (final column in missing) column.name];
+  }
+
+  /// Lower-cased names of the stored table's columns.
+  Future<Set<String>> _columnNames(JustDatabase db) async {
+    final schema = db.getTableSchema(tableName);
+    if (schema != null) {
+      return {for (final c in schema.columns) c.name.toLowerCase()};
+    }
+    // A worker-backed web database has no synchronous schema.
+    return probeColumns(db);
+  }
+
+  /// Which of the definition's columns the stored table has (lower-cased),
+  /// found with SQL alone: the engine rejects a SELECT naming an unknown
+  /// column, checking the names against the schema even when no row matches.
+  @visibleForTesting
+  Future<Set<String>> probeColumns(JustDatabase db) async {
+    Future<bool> selects(Iterable<String> names) async => (await db.query(
+      'SELECT ${names.join(', ')} FROM $tableName WHERE id = -1',
+    )).success;
+    final names = [for (final c in _table.columns) c.name];
+    if (await selects(names)) return {for (final n in names) n.toLowerCase()};
+    final present = {
+      for (final name in names)
+        if (await selects([name])) name.toLowerCase(),
+    };
+    // Every synced table has a uid: if even that cannot be selected, the
+    // probe itself is failing, and adding "missing" columns would duplicate
+    // existing ones.
+    if (!present.contains('uid')) {
+      throw StateError('Cannot read the columns of $tableName');
+    }
+    return present;
   }
 
   /// Rows that are not soft-deleted, optionally filtered by [where].

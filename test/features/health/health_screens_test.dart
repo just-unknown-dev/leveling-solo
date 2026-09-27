@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_solo/app/router/routes.dart';
 import 'package:leveling_solo/app/theme/app_tokens.dart';
+import 'package:leveling_solo/features/health/domain/food/food_model.dart';
 import 'package:leveling_solo/features/health/domain/health_framework.dart';
 import 'package:leveling_solo/features/health/ui/activity_log_editor_screen.dart';
-import 'package:leveling_solo/features/health/ui/food_entry_editor_screen.dart';
+import 'package:leveling_solo/features/health/ui/food/add_food_screen.dart';
+import 'package:leveling_solo/features/health/ui/food/custom_food_editor_screen.dart';
+import 'package:leveling_solo/features/health/ui/food/food_amount_sheet.dart';
+import 'package:leveling_solo/features/health/ui/food/plate_review_screen.dart';
+import 'package:leveling_solo/features/health/ui/food/quick_add_sheet.dart';
 import 'package:leveling_solo/features/health/ui/health_screen.dart';
 import 'package:leveling_solo/features/health/ui/health_settings_screen.dart';
 import 'package:leveling_solo/features/health/ui/widgets/health_widgets.dart';
-import 'package:leveling_solo/shared/widgets/app_choice_chip.dart';
 import 'package:leveling_solo/shared/widgets/game_tile.dart';
 import 'package:leveling_solo/shared/widgets/xp_bar.dart';
 
@@ -32,9 +36,16 @@ void expectIconButtonsHaveTooltips(WidgetTester tester) {
   }
 }
 
+/// The page's vertical list (not a text field's or a chip row's).
+Finder verticalList() => find
+    .byWidgetPredicate(
+      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    )
+    .first;
+
 /// Scrolls the page's main list to the end, checking each step.
 Future<void> scrollThrough(WidgetTester tester) async {
-  final list = find.byType(Scrollable).first;
+  final list = verticalList();
   for (var i = 0; i < 6; i++) {
     await tester.drag(list, const Offset(0, -400));
     await settle(tester);
@@ -72,9 +83,10 @@ void main() {
   });
   tearDown(AppHarness.reset);
 
-  const pages = <String, Type>{
+  final pages = <String, Type>{
     Routes.health: HealthScreen,
-    Routes.foodNew: FoodEntryEditorScreen,
+    Routes.foodNew: AddFoodScreen,
+    Routes.customFoodNew(): CustomFoodEditorScreen,
     Routes.activityNew: ActivityLogEditorScreen,
     Routes.healthSettings: HealthSettingsScreen,
   };
@@ -223,7 +235,7 @@ void main() {
 
       await tester.tap(food);
       await settle(tester);
-      expect(find.byType(FoodEntryEditorScreen), findsOneWidget);
+      expect(find.byType(AddFoodScreen), findsOneWidget);
     });
 
     testWidgets('says how far over the target once above it', (tester) async {
@@ -260,73 +272,232 @@ void main() {
     });
   });
 
-  group('food editor', () {
+  group('logged meals', () {
+    FoodDef food(String id) => app.core.foods.catalog.value.byId(id)!;
+
+    Future<void> logDinner(WidgetTester tester) => tester.runAsync(
+      () => app.core.health.logPlate([
+        PlateItem.of(
+          food('rajma'),
+          unit: food('rajma').unit(FoodUnitKind.katori),
+          qty: 1,
+        ),
+        PlateItem.of(food('roti'), qty: 2),
+      ], mealType: MealType.dinner),
+    );
+
+    testWidgets('shows each meal with its totals and items', (tester) async {
+      await logDinner(tester);
+      await pumpApp(tester, location: Routes.health);
+
+      await tester.scrollUntilVisible(
+        find.text('Rajma'),
+        200,
+        scrollable: verticalList(),
+      );
+      await settle(tester);
+      expect(find.text('Dinner'), findsOneWidget);
+      // Stored values: 179 + 206 kcal, 10 + 7 g protein, 8 + 6 g fibre.
+      expect(find.text('385 kcal · 17 g protein · 14 g fibre'), findsOneWidget);
+      expect(find.text('1 katori · 179 kcal'), findsOneWidget);
+      expect(find.text('2 medium · 206 kcal'), findsOneWidget);
+      // A typed-in entry shows its protein instead of an amount.
+      expect(find.text('150 kcal · 5 g protein'), findsOneWidget);
+    });
+
+    testWidgets('tapping an item changes its amount', (tester) async {
+      await logDinner(tester);
+      await pumpApp(tester, location: Routes.health);
+      final health = app.core.health;
+      final before = health.todayFood.value.firstWhere(
+        (e) => e.name == 'Rajma',
+      );
+
+      await tester.scrollUntilVisible(
+        find.text('Rajma'),
+        200,
+        scrollable: verticalList(),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Rajma'));
+      await settle(tester);
+      expect(find.byType(FoodAmountSheet), findsOneWidget);
+      expect(find.text('Save'), findsOneWidget);
+      expect(find.text('Delete'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Increase by ½ katori'));
+      await settle(tester);
+      await tester.tap(find.text('Save'));
+      await settle(tester);
+
+      final after = health.todayFood.value.firstWhere((e) => e.name == 'Rajma');
+      expect(after.uid, before.uid);
+      expect(after.mealId, before.mealId);
+      expect(after.qty, 1.5);
+      expect(after.grams, 225);
+      expect(after.calories, 268);
+      expect(find.text('1½ katoris · 268 kcal'), findsOneWidget);
+    });
+
+    testWidgets('a typed-in item reopens with its values', (tester) async {
+      await pumpApp(tester, location: Routes.health);
+      await tester.scrollUntilVisible(
+        find.text('Oats'),
+        200,
+        scrollable: verticalList(),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Oats'));
+      await settle(tester);
+      expect(find.byType(QuickAddSheet), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Calories (kcal)'),
+        '180',
+      );
+      await tester.tap(find.text('Save'));
+      await settle(tester);
+      final oats = app.core.health.todayFood.value.firstWhere(
+        (e) => e.name == 'Oats',
+      );
+      expect(oats.calories, 180);
+      expect(oats.protein, 5);
+    });
+
+    testWidgets('a meal moves, saves and deletes from its menu', (
+      tester,
+    ) async {
+      await pumpApp(tester, location: Routes.health);
+      final health = app.core.health;
+      final xpBefore = app.core.totalXp;
+
+      Future<void> menu(String meal, String item) async {
+        await tester.ensureVisible(find.byTooltip('Options for $meal'));
+        await settle(tester);
+        await tester.tap(find.byTooltip('Options for $meal'));
+        await settle(tester);
+        await tester.tap(find.text(item));
+        await settle(tester);
+      }
+
+      await menu('Lunch', 'Move to Dinner');
+      expect(
+        health.todayFood.value
+            .singleWhere((e) => e.name == 'Chicken breast')
+            .mealType,
+        MealType.dinner,
+      );
+
+      await menu('Dinner', 'Save as my meal');
+      expect(find.text('My dinner'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await settle(tester);
+      expect(health.savedMeals.value.single.name, 'My dinner');
+      expect(find.text('Saved as My dinner'), findsOneWidget);
+
+      await menu('Breakfast', 'Delete meal');
+      expect(health.todayFood.value.map((f) => f.name), ['Chicken breast']);
+      expect(app.core.totalXp, xpBefore - 5);
+      expect(find.text('Removed Breakfast'), findsOneWidget);
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+      expect(health.todayFood.value, hasLength(2));
+      expect(app.core.totalXp, xpBefore);
+    });
+  });
+
+  group('add food', () {
     testWidgets('defaults the meal to the time of day', (tester) async {
       app.core.clock.value = DateTime(2026, 9, 25, 19, 30);
       await pumpApp(tester, location: Routes.foodNew);
-
-      bool selected(String meal) => tester
-          .widget<AppChoiceChip>(find.widgetWithText(AppChoiceChip, meal))
-          .selected;
-      expect(selected('Dinner'), isTrue);
-      expect(selected('Breakfast'), isFalse);
+      expect(find.text('DINNER · TODAY'), findsOneWidget);
     });
 
-    testWidgets('lists recent foods first and logs a scaled portion', (
-      tester,
-    ) async {
-      usePhone(tester);
+    testWidgets('lists recent foods first', (tester) async {
       await pumpApp(tester, location: Routes.foodNew);
-      final health = app.core.health;
-
       expect(find.text('RECENT'), findsOneWidget);
       expect(find.text('Oats'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('Banana'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.ensureVisible(find.text('Banana'));
-      await settle(tester);
-      await tester.tap(find.text('Banana'));
-      await settle(tester);
-      // The pick is lifted as the active tile, with a health-coloured edge.
-      final picked = tester.widget<GameTile>(
-        find.ancestor(of: find.text('Banana'), matching: find.byType(GameTile)),
-      );
-      expect(picked.state, GameTileState.active);
-      expect(picked.accent, AppTokens.night.areaHealth);
-      await tester.tap(find.text('×2'));
-      await settle(tester);
-      expect(
-        find.textContaining('210 kcal · 2g protein', findRichText: true),
-        findsOneWidget,
-      );
-
-      await tester.tap(find.text('Add to log'));
-      await settle(tester);
-
-      final banana = health.todayFood.value.singleWhere(
-        (f) => f.name == 'Banana',
-      );
-      expect(banana.calories, 210);
-      expect(banana.protein, 2);
-      expect(banana.carbs, 54);
-      expect(banana.fat, 0);
-      expect(banana.mealType, MealType.breakfast);
-      expect(find.byType(HealthScreen), findsOneWidget);
+      expect(find.text('Chicken breast'), findsOneWidget);
     });
 
-    testWidgets('asks for a pick before adding', (tester) async {
-      await pumpApp(tester, location: Routes.foodNew);
+    for (final mode in [ThemeMode.dark, ThemeMode.light]) {
+      final name = mode == ThemeMode.dark ? 'Night' : 'Day';
+      testWidgets('the whole flow fits a small phone in $name', (tester) async {
+        await tester.runAsync(
+          () => app.core.health.saveMeal('My usual breakfast', [
+            PlateItem.quick(
+              name: 'Oats',
+              nutrients: const Nutrients(kcal: 150),
+            ),
+          ]),
+        );
+        usePhone(tester);
+        await pumpApp(tester, location: Routes.foodNew, themeMode: mode);
+        expectIconButtonsHaveTooltips(tester);
 
-      await tester.tap(find.text('Add to log'));
-      await settle(tester);
+        Future<void> checked() async {
+          await settle(tester);
+          expect(tester.takeException(), isNull);
+          expectIconButtonsHaveTooltips(tester);
+        }
 
-      expect(find.text('Pick a food or use Manual entry'), findsOneWidget);
-      expect(app.core.health.todayFood.value, hasLength(2));
-    });
+        Future<void> search(String query) async {
+          await tester.enterText(
+            find.descendant(
+              of: find.byType(AddFoodScreen),
+              matching: find.byType(TextField),
+            ),
+            query,
+          );
+          await checked();
+        }
+
+        for (final (query, food) in [
+          ('rajma', 'Rajma'),
+          ('aloo paratha', 'Aloo paratha'),
+          ('lassi', 'Sweet lassi'),
+        ]) {
+          await search(query);
+          await tester.tap(find.byTooltip('Add $food').first);
+          await checked();
+        }
+        expect(find.text('Plate · 3 items'), findsOneWidget);
+
+        // The amount sheet of a food with sizes and household measures.
+        await search('mango');
+        await tester.tap(find.text('Mango').first);
+        await checked();
+        expect(find.byType(FoodAmountSheet), findsOneWidget);
+        await tester.drag(find.byType(FoodAmountSheet), const Offset(0, -300));
+        await checked();
+        Navigator.of(tester.element(find.byType(FoodAmountSheet))).pop();
+        await checked();
+
+        await tester.tap(find.text('Quick add'));
+        await checked();
+        expect(find.byType(QuickAddSheet), findsOneWidget);
+        Navigator.of(tester.element(find.byType(QuickAddSheet))).pop();
+        await checked();
+
+        // The start page and the whole library scroll without overflow.
+        await tester.tap(find.byTooltip('Clear search'));
+        await checked();
+        await scrollThrough(tester);
+
+        await tester.tap(find.text('Review'));
+        await checked();
+        expect(find.byType(PlateReviewScreen), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Save as my meal'),
+          200,
+          scrollable: verticalList(),
+        );
+        await checked();
+        await tester.tap(find.text('Save as my meal'));
+        await checked();
+        await scrollThrough(tester);
+      });
+    }
   });
 
   group('settings', () {
@@ -349,6 +520,26 @@ void main() {
 
       expect(app.core.health.calorieTarget.value, 2100);
       expect(app.core.health.proteinTarget.value, 115);
+    });
+
+    testWidgets('sets the daily fibre target', (tester) async {
+      await pumpApp(tester, location: Routes.healthSettings);
+      expect(find.text('Daily fibre'), findsOneWidget);
+      expect(find.text('30 g'), findsOneWidget);
+
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byTooltip('Increase by 1 g'));
+        await settle(tester);
+      }
+      expect(find.text('32 g'), findsOneWidget);
+      await tester.ensureVisible(find.text('Save targets'));
+      await tester.tap(find.text('Save targets'));
+      await settle(tester);
+
+      expect(app.core.health.fiberTarget.value, 32);
+      // The nutrition panel measures fibre against it.
+      expect(find.text('FIBRE'), findsOneWidget);
+      expect(find.text('0 / 32 g'), findsOneWidget);
     });
   });
 

@@ -789,11 +789,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthNoFoodToday => '今天还没有饮食记录。';
 
   @override
-  String healthFoodEntrySummary(int calories, int protein) {
-    return '$calories 千卡 · 蛋白质 $protein 克';
-  }
-
-  @override
   String healthActivityCardTitle(int level) {
     return '运动 · 等级 $level';
   }
@@ -844,32 +839,6 @@ class AppLocalizationsZh extends AppLocalizations {
     final String dateString = dateDateFormat.format(date);
 
     return '$minutes 分钟 · $intensity · $dateString';
-  }
-
-  @override
-  String get healthFoodFromLibrary => '从食物库选择';
-
-  @override
-  String get healthFoodManual => '手动输入';
-
-  @override
-  String get healthAddToLog => '添加到记录';
-
-  @override
-  String get healthSearchFoods => '搜索食物';
-
-  @override
-  String get healthRegionAll => '全部';
-
-  @override
-  String get healthFoodNoMatches => '没有匹配结果。切换到“手动输入”可添加自定义食物。';
-
-  @override
-  String get healthFoodPickRequired => '请选择一种食物，或使用“手动输入”';
-
-  @override
-  String healthFoodItemSummary(int calories, int protein, String serving) {
-    return '$calories 千卡 · 蛋白质 $protein 克 · $serving';
   }
 
   @override
@@ -972,18 +941,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get healthIntensityVigorous => '高强度';
-
-  @override
-  String get healthRegionGlobal => '全球';
-
-  @override
-  String get healthRegionSouthAsian => '南亚';
-
-  @override
-  String get healthRegionEastAsian => '东亚';
-
-  @override
-  String get healthRegionMediterranean => '地中海';
 
   @override
   String get healthActivityLevel1Title => '打基础，养习惯';
@@ -1918,21 +1875,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get healthRecentFoods => '最近';
-
-  @override
-  String get healthFoodLibrary => '食物库';
-
-  @override
-  String get healthPortion => '份量';
-
-  @override
-  String get healthPortionHalf => '×½';
-
-  @override
-  String get healthPortionOne => '×1';
-
-  @override
-  String get healthPortionTwo => '×2';
 
   @override
   String healthStepDown(String amount) {
@@ -3654,4 +3596,506 @@ class AppLocalizationsZh extends AppLocalizations {
   String grovePipRenameTitle(String name) {
     return '给$name改名';
   }
+
+  @override
+  String get foodCategoryBreakfast => '早餐';
+
+  @override
+  String get foodCategoryBreadsRice => '米饭与面饼';
+
+  @override
+  String get foodCategoryDals => '豆类';
+
+  @override
+  String get foodCategoryCurries => '咖喱';
+
+  @override
+  String get foodCategorySouthIndian => '南印度菜';
+
+  @override
+  String get foodCategorySnacks => '小吃';
+
+  @override
+  String get foodCategorySweets => '甜点';
+
+  @override
+  String get foodCategoryDrinks => '饮品';
+
+  @override
+  String get foodCategoryFruitsVeg => '果蔬';
+
+  @override
+  String get foodCategoryProtein => '奶、蛋和坚果';
+
+  @override
+  String get foodCategoryGlobal => '日常与国际';
+
+  @override
+  String get foodCategoryMine => '我的食物';
+
+  @override
+  String get foodFilterAll => '全部';
+
+  @override
+  String get foodFilterMine => '我的食物';
+
+  @override
+  String get foodUnitGram => '克';
+
+  @override
+  String get foodUnitMl => '毫升';
+
+  @override
+  String foodUnitSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '小份',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitMedium(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '中份',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '大份',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPiece(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitKatori(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '小碗',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitBowl(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '碗',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPlate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '盘',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitCup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '杯',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitGlass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '玻璃杯',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTbsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '汤匙',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '茶匙',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitSlice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitScoop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '勺',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAmount(String qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String foodAmountWithWeight(String amount, String weight) {
+    return '$amount（$weight）';
+  }
+
+  @override
+  String foodProteinAmount(String value) {
+    return '蛋白质 $value 克';
+  }
+
+  @override
+  String foodFibreAmount(String value) {
+    return '纤维 $value 克';
+  }
+
+  @override
+  String foodTotalsSummary(String kcal, String protein, String fibre) {
+    return '$kcal 千卡 · 蛋白质 $protein 克 · 纤维 $fibre 克';
+  }
+
+  @override
+  String foodPer100g(String values) {
+    return '每 100 克：$values';
+  }
+
+  @override
+  String foodPer100ml(String values) {
+    return '每 100 毫升：$values';
+  }
+
+  @override
+  String get foodFibre => '纤维';
+
+  @override
+  String get foodKcalUnit => '千卡';
+
+  @override
+  String foodMealToday(String meal) {
+    return '$meal · 今天';
+  }
+
+  @override
+  String get foodChangeMeal => '更换餐次';
+
+  @override
+  String get foodQuickAdd => '快速添加';
+
+  @override
+  String get foodSearchHint => '搜索食物：poha、dal、chawal…';
+
+  @override
+  String get foodSearchClear => '清除搜索';
+
+  @override
+  String get foodMyMeals => '我的餐食';
+
+  @override
+  String foodSavedMealSummary(int count, String kcal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 项 · $kcal 千卡',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodAddAll => '全部添加';
+
+  @override
+  String foodAddAllOf(String name) {
+    return '把“$name”全部加入餐盘';
+  }
+
+  @override
+  String foodOptionsFor(String name) {
+    return '“$name”的选项';
+  }
+
+  @override
+  String get foodDeleteSavedMeal => '删除已保存的餐食';
+
+  @override
+  String foodDeleted(String name) {
+    return '已删除“$name”';
+  }
+
+  @override
+  String get foodSavePlateTitle => '保存餐盘';
+
+  @override
+  String get foodSavePlateBody => '下次一键再次记录';
+
+  @override
+  String foodLibraryCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '食物库 · $countString 种',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个结果',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAddTooltip(String name) {
+    return '添加“$name”';
+  }
+
+  @override
+  String foodAdded(String name) {
+    return '已添加“$name”';
+  }
+
+  @override
+  String get foodYours => '我的';
+
+  @override
+  String get foodCantFind => '找不到？';
+
+  @override
+  String get foodCreateFood => '创建食物';
+
+  @override
+  String foodNoMatches(String query) {
+    return '没有找到“$query”';
+  }
+
+  @override
+  String get foodNoMatchesBody => '创建一次，下次就能在这里找到；也可以快速添加数值。';
+
+  @override
+  String foodPlateItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '餐盘 · $count 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodReview => '查看';
+
+  @override
+  String get foodDiscardTitle => '放弃当前餐盘？';
+
+  @override
+  String get foodDiscardBody => '盘中的食物不会被记录。';
+
+  @override
+  String get foodDiscard => '放弃';
+
+  @override
+  String get foodLoading => '正在加载食物';
+
+  @override
+  String get foodSize => '大小';
+
+  @override
+  String get foodMeasure => '单位';
+
+  @override
+  String get foodGramsChip => '克';
+
+  @override
+  String get foodMlChip => '毫升';
+
+  @override
+  String get foodTotalWeight => '总重量';
+
+  @override
+  String get foodAddToPlate => '加入餐盘';
+
+  @override
+  String get foodLogJustThis => '只记录这一项';
+
+  @override
+  String get foodUpdate => '更新';
+
+  @override
+  String get foodRemove => '移除';
+
+  @override
+  String get foodEditFood => '编辑食物';
+
+  @override
+  String get foodYourPlate => '你的餐盘';
+
+  @override
+  String get foodBackToSearch => '返回搜索';
+
+  @override
+  String foodChangeAmountOf(String name) {
+    return '更改“$name”的份量';
+  }
+
+  @override
+  String foodRemoveItem(String name) {
+    return '移除“$name”';
+  }
+
+  @override
+  String get foodAddMore => '添加更多食物';
+
+  @override
+  String get foodPlateEmpty => '餐盘是空的。';
+
+  @override
+  String get foodOnThisPlate => '千卡 · 本餐盘';
+
+  @override
+  String get foodAfterThisMeal => '加上这一餐';
+
+  @override
+  String get foodEstimates => '数值仅为估算';
+
+  @override
+  String get foodSaveAsMeal => '存为我的餐食';
+
+  @override
+  String get foodSaveAsMealBody => '下次一键再次记录这一餐';
+
+  @override
+  String get foodMealName => '餐食名称';
+
+  @override
+  String foodDefaultMealName(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '我的早餐',
+      'lunch': '我的午餐',
+      'dinner': '我的晚餐',
+      'other': '我的加餐',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodLogMeal(String kcal) {
+    return '记录本餐 · $kcal 千卡';
+  }
+
+  @override
+  String foodMealLogged(String meal, String kcal) {
+    return '已记录$meal · $kcal 千卡';
+  }
+
+  @override
+  String foodMealSaved(String name) {
+    return '已保存为“$name”';
+  }
+
+  @override
+  String get foodQuickAddBody => '输入食品标签或菜单上的数值。';
+
+  @override
+  String get foodKcalLabel => '热量（千卡）';
+
+  @override
+  String get foodKcalRequired => '请输入热量';
+
+  @override
+  String get foodFibreGrams => '纤维（克）';
+
+  @override
+  String foodValueTooHigh(String max) {
+    return '最多 $max';
+  }
+
+  @override
+  String get foodEditorPer100 => '每 100 克的数值';
+
+  @override
+  String get foodEditorPer100Hint => '可以照着包装或食谱填写，之后也能修改。';
+
+  @override
+  String get foodPieceWeight => '单个重量（可选）';
+
+  @override
+  String get foodPieceWeightHelp => '填写后即可按个记录。';
+
+  @override
+  String get foodSaveFood => '保存食物';
+
+  @override
+  String get foodNotFound => '这个食物已不存在。';
+
+  @override
+  String foodEditItem(String name) {
+    return '编辑“$name”';
+  }
+
+  @override
+  String foodMoveTo(String meal) {
+    return '移到$meal';
+  }
+
+  @override
+  String get foodDeleteMeal => '删除这一餐';
+
+  @override
+  String get healthDailyFibre => '每日纤维';
+
+  @override
+  String get foodEnterNumber => '请输入数字';
 }

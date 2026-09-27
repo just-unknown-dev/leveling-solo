@@ -1,6 +1,6 @@
 # Leveling Solo Privacy Policy
 
-Last updated: 26 September 2026
+Last updated: 27 September 2026
 
 Leveling Solo ("the app", "we") helps you build habits and track your health, finances and personal quests as a game. This policy explains what data the app handles, why, and the choices you have.
 
@@ -15,7 +15,7 @@ Leveling Solo ("the app", "we") helps you build habits and track your health, fi
 The app stores what you choose to log:
 
 - Habits: names, categories, schedules, reminder times, completions and levels.
-- Health: food entries (name, calories, protein, carbs, fat), activities (type and duration) and your daily targets.
+- Health: food entries (name, amount, calories, protein, carbs, fat, fibre and the meal they belong to), foods you create yourself (name, values per 100 g and portion sizes), meals you save to log again (name and items), activities (type and duration) and your daily targets.
 - Finances: transactions (amount, currency, category, date, note), budgets, savings goals, and the income and balance you give during finance onboarding.
 - Quests: quest names, milestones and levels.
 - Progress: XP entries and levels calculated from the above.

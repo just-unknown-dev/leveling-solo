@@ -2,10 +2,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:just_database/just_database.dart';
 import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/core/data/database/app_database.dart';
+import 'package:leveling_solo/core/data/database/sync_record.dart';
 import 'package:leveling_solo/core/data/database/sync_table.dart';
 import 'package:leveling_solo/core/data/progress/level_event.dart';
+import 'package:leveling_solo/features/health/data/food_entry.dart';
+import 'package:leveling_solo/features/health/data/health_repository.dart';
+import 'package:leveling_solo/features/health/data/health_table.dart';
 
 import '../support/harness.dart';
+
+/// `food_entries` as shipped before meals, amounts and fibre.
+class LegacyFoodEntryTable extends DbTable<FoodEntry> {
+  @override
+  String get tableName => 'food_entries';
+
+  @override
+  List<DbColumn> get columns => [
+    ...syncColumns(),
+    DbColumn.text('name', notNull: true),
+    DbColumn.integer('calories', defaultValue: 0),
+    DbColumn.integer('protein', defaultValue: 0),
+    DbColumn.integer('carbs', defaultValue: 0),
+    DbColumn.integer('fat', defaultValue: 0),
+    DbColumn.text('meal_type', defaultValue: 'snack'),
+    DbColumn.text('date', notNull: true),
+  ];
+
+  @override
+  FoodEntry fromRow(Map<String, dynamic> row) => FoodEntry.fromRow(row);
+}
+
+const List<String> newFoodColumns = [
+  'fiber',
+  'grams',
+  'food_id',
+  'unit',
+  'qty',
+  'meal_id',
+];
 
 LevelEvent event(String uid, {String updatedAt = '2026-09-25T00:00:00Z'}) =>
     LevelEvent(
@@ -179,6 +213,100 @@ void main() {
       final fresh = await table.pending(db.db);
       await fresh.single.markSynced();
       expect(await table.pending(db.db), isEmpty);
+    });
+  });
+
+  group('column migration', () {
+    late AppDatabase db;
+
+    /// A database whose food table was created by the previous build, with
+    /// one entry in it.
+    setUp(() async {
+      db = await memoryDatabase();
+      await SyncTable(
+        LegacyFoodEntryTable(),
+        collection: 'food_entries',
+      ).create(db.db);
+      final insert = await db.db.execute(
+        'INSERT INTO food_entries (uid, owner_uid, created_at, updated_at, '
+        'synced, name, calories, protein, carbs, fat, meal_type, date) '
+        "VALUES ('old-1', 'u', '2026-09-25T08:00:00.000Z', "
+        "'2026-09-25T08:00:00.000Z', 1, 'Poha', 250, 6, 45, 7, 'breakfast', "
+        "'2026-09-25')",
+      );
+      expect(insert.success, isTrue, reason: insert.errorMessage);
+    });
+
+    Set<String> columnsOf(String table) => {
+      for (final c in db.db.getTableSchema(table)!.columns) c.name,
+    };
+
+    test('an old table gains the new columns once', () async {
+      final table = SyncTable(FoodEntryTable(), collection: 'food_entries');
+      expect(columnsOf('food_entries'), isNot(contains('meal_id')));
+
+      expect(await table.ensureColumns(db.db), newFoodColumns);
+      expect(columnsOf('food_entries'), containsAll(newFoodColumns));
+
+      expect(await table.ensureColumns(db.db), isEmpty, reason: 'idempotent');
+      final names = db.db
+          .getTableSchema('food_entries')!
+          .columns
+          .map((c) => c.name);
+      expect(names.length, names.toSet().length, reason: 'no duplicates');
+    });
+
+    test('the SQL probe sees the same columns as the schema', () async {
+      final table = SyncTable(FoodEntryTable(), collection: 'food_entries');
+      final before = await table.probeColumns(db.db);
+      expect(before, containsAll(['uid', 'name', 'date', 'meal_type']));
+      expect(before.intersection(newFoodColumns.toSet()), isEmpty);
+
+      await table.ensureColumns(db.db);
+      expect(await table.probeColumns(db.db), containsAll(newFoodColumns));
+    });
+
+    test('old rows read back with the defaults and earn as before', () async {
+      final repo = HealthRepository(db);
+      await repo.ensureSchema();
+
+      final day = LocalDate(2026, 9, 25);
+      final old = (await repo.foodForDate(day)).single;
+      expect(old.name, 'Poha');
+      expect(old.calories, 250);
+      expect(old.fiber, 0);
+      expect(old.grams, isNull);
+      expect(old.foodId, isNull);
+      expect(old.unit, isNull);
+      expect(old.qty, isNull);
+      expect(old.mealId, 'old-1', reason: 'its own meal');
+      expect((await repo.xpSourcesOn(day)).map((s) => s.ledgerId), [
+        'food:old-1',
+      ]);
+
+      // New entries are stored in full next to it.
+      await repo.addFood(
+        FoodEntry(
+          uid: 'new-1',
+          ownerUid: 'u',
+          createdAt: '2026-09-25T09:00:00.000Z',
+          updatedAt: '2026-09-25T09:00:00.000Z',
+          name: 'Banana',
+          calories: 105,
+          protein: 1,
+          fiber: 3,
+          date: day,
+          grams: 118,
+          foodId: 'banana',
+          unit: 'medium',
+          qty: 1,
+        ),
+      );
+      final both = await repo.foodForDate(day);
+      expect(both.map((e) => e.uid), ['old-1', 'new-1']);
+      expect(both.last.fiber, 3);
+      expect(both.last.qty, 1.0);
+      expect(both.last.mealId, 'new-1');
     });
   });
 }

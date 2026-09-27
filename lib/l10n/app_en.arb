@@ -1039,18 +1039,6 @@
   "@healthNoFoodToday": {
     "description": "Empty state under the nutrition card."
   },
-  "healthFoodEntrySummary": "{calories} kcal · {protein}g protein",
-  "@healthFoodEntrySummary": {
-    "description": "Subtitle of a logged food entry: energy and protein grams.",
-    "placeholders": {
-      "calories": {
-        "type": "int"
-      },
-      "protein": {
-        "type": "int"
-      }
-    }
-  },
   "healthActivityCardTitle": "Activity · Level {level}",
   "@healthActivityCardTitle": {
     "description": "Heading of the physical-activity card with the user's current activity level.",
@@ -1125,50 +1113,6 @@
       "date": {
         "type": "DateTime",
         "format": "MMMd"
-      }
-    }
-  },
-  "healthFoodFromLibrary": "From library",
-  "@healthFoodFromLibrary": {
-    "description": "Segmented-button option: pick a food from the built-in food list."
-  },
-  "healthFoodManual": "Manual",
-  "@healthFoodManual": {
-    "description": "Segmented-button option: type a food and its macros by hand. Also referred to in healthFoodNoMatches and healthFoodPickRequired."
-  },
-  "healthAddToLog": "Add to log",
-  "@healthAddToLog": {
-    "description": "Save button of the food entry editor."
-  },
-  "healthSearchFoods": "Search foods",
-  "@healthSearchFoods": {
-    "description": "Label of the search field in the food library."
-  },
-  "healthRegionAll": "All",
-  "@healthRegionAll": {
-    "description": "Filter chip showing foods from every cuisine/region."
-  },
-  "healthFoodNoMatches": "No matches. Switch to Manual to add a custom item.",
-  "@healthFoodNoMatches": {
-    "description": "Shown when the food library search finds nothing. 'Manual' is the healthFoodManual option."
-  },
-  "healthFoodPickRequired": "Pick a food or use Manual entry",
-  "@healthFoodPickRequired": {
-    "description": "Validation error when saving without choosing a food from the library. 'Manual' is the healthFoodManual option."
-  },
-  "healthFoodItemSummary": "{calories} kcal · {protein}g protein · {serving}",
-  "@healthFoodItemSummary": {
-    "description": "Subtitle of a food in the library: energy, protein grams, and the serving size (serving text is not translated).",
-    "placeholders": {
-      "calories": {
-        "type": "int"
-      },
-      "protein": {
-        "type": "int"
-      },
-      "serving": {
-        "type": "String",
-        "example": "1 cup cooked"
       }
     }
   },
@@ -1308,22 +1252,6 @@
   "healthIntensityVigorous": "Vigorous",
   "@healthIntensityVigorous": {
     "description": "Exercise intensity (high effort)."
-  },
-  "healthRegionGlobal": "Global",
-  "@healthRegionGlobal": {
-    "description": "Food library filter: international staple foods."
-  },
-  "healthRegionSouthAsian": "South Asian",
-  "@healthRegionSouthAsian": {
-    "description": "Food library filter: South Asian cuisine."
-  },
-  "healthRegionEastAsian": "East Asian",
-  "@healthRegionEastAsian": {
-    "description": "Food library filter: East Asian cuisine."
-  },
-  "healthRegionMediterranean": "Mediterranean",
-  "@healthRegionMediterranean": {
-    "description": "Food library filter: Mediterranean cuisine."
   },
   "healthActivityLevel1Title": "Foundation & Habit Building",
   "@healthActivityLevel1Title": {
@@ -2563,26 +2491,6 @@
   "healthRecentFoods": "Recent",
   "@healthRecentFoods": {
     "description": "Heading (shown in small capitals) above foods logged in the last two weeks, at the top of the food picker."
-  },
-  "healthFoodLibrary": "Food library",
-  "@healthFoodLibrary": {
-    "description": "Heading (shown in small capitals) above the built-in list of foods in the food picker."
-  },
-  "healthPortion": "Portion",
-  "@healthPortion": {
-    "description": "Label before the portion size choices (half, one, two servings) in the food editor."
-  },
-  "healthPortionHalf": "×½",
-  "@healthPortionHalf": {
-    "description": "Portion choice: half a serving. Keep it this short."
-  },
-  "healthPortionOne": "×1",
-  "@healthPortionOne": {
-    "description": "Portion choice: one serving. Keep it this short."
-  },
-  "healthPortionTwo": "×2",
-  "@healthPortionTwo": {
-    "description": "Portion choice: two servings. Keep it this short."
   },
   "healthStepDown": "Decrease by {amount}",
   "@healthStepDown": {
@@ -5249,5 +5157,688 @@
         "example": "Pip"
       }
     }
+  },
+  "foodCategoryBreakfast": "Breakfast",
+  "@foodCategoryBreakfast": {
+    "description": "Shelf of the food library and filter chip in Add food: breakfast dishes (poha, upma, paratha)."
+  },
+  "foodCategoryBreadsRice": "Rice & breads",
+  "@foodCategoryBreadsRice": {
+    "description": "Shelf of the food library and filter chip: rotis, naans, rice dishes."
+  },
+  "foodCategoryDals": "Dals",
+  "@foodCategoryDals": {
+    "description": "Shelf of the food library and filter chip: lentil and bean dishes (dal, rajma, chole)."
+  },
+  "foodCategoryCurries": "Curries",
+  "@foodCategoryCurries": {
+    "description": "Shelf of the food library and filter chip: vegetable, paneer and meat curries."
+  },
+  "foodCategorySouthIndian": "South Indian",
+  "@foodCategorySouthIndian": {
+    "description": "Shelf of the food library and filter chip: idli, dosa, sambar and similar."
+  },
+  "foodCategorySnacks": "Snacks",
+  "@foodCategorySnacks": {
+    "description": "Shelf of the food library and filter chip: samosa, pakora, chaat, namkeen."
+  },
+  "foodCategorySweets": "Sweets",
+  "@foodCategorySweets": {
+    "description": "Shelf of the food library and filter chip: desserts and mithai."
+  },
+  "foodCategoryDrinks": "Drinks",
+  "@foodCategoryDrinks": {
+    "description": "Shelf of the food library and filter chip: chai, lassi, juices, milk."
+  },
+  "foodCategoryFruitsVeg": "Fruit & veg",
+  "@foodCategoryFruitsVeg": {
+    "description": "Shelf of the food library and filter chip: fruits, salads and plain vegetables."
+  },
+  "foodCategoryProtein": "Dairy, eggs & nuts",
+  "@foodCategoryProtein": {
+    "description": "Shelf of the food library and filter chip: milk, curd, paneer, eggs, nuts, protein powder."
+  },
+  "foodCategoryGlobal": "Everyday & global",
+  "@foodCategoryGlobal": {
+    "description": "Shelf of the food library and filter chip: foods from outside India and everyday basics (bread, pasta, oats)."
+  },
+  "foodCategoryMine": "My food",
+  "@foodCategoryMine": {
+    "description": "Small label (shown in capitals) above the name of a food the user created, in the amount sheet."
+  },
+  "foodFilterAll": "All",
+  "@foodFilterAll": {
+    "description": "First filter chip in Add food: every food."
+  },
+  "foodFilterMine": "My foods",
+  "@foodFilterMine": {
+    "description": "Filter chip in Add food (and heading) listing only the foods the user created."
+  },
+  "foodUnitGram": "g",
+  "@foodUnitGram": {
+    "description": "Unit after an amount of grams, e.g. '100 g'."
+  },
+  "foodUnitMl": "ml",
+  "@foodUnitMl": {
+    "description": "Unit after an amount of millilitres, e.g. '250 ml'."
+  },
+  "foodUnitSmall": "{count, plural, other{small}}",
+  "@foodUnitSmall": {
+    "description": "Size word after a number of whole foods, e.g. '1 small' (apple). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitMedium": "{count, plural, other{medium}}",
+  "@foodUnitMedium": {
+    "description": "Size word after a number of whole foods, e.g. '1½ medium' (parathas). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitLarge": "{count, plural, other{large}}",
+  "@foodUnitLarge": {
+    "description": "Size word after a number of whole foods, e.g. '2 large' (bananas). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitPiece": "{count, plural, =1{piece} other{pieces}}",
+  "@foodUnitPiece": {
+    "description": "Unit after a number, e.g. '2 pieces' (idli, samosa). count is 1 for amounts up to 1 (½ piece, 1 piece), 2 for more (1½ pieces).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitKatori": "{count, plural, =1{katori} other{katoris}}",
+  "@foodUnitKatori": {
+    "description": "Indian household measure: a small steel bowl (about 150 g of dal). Keep the Indian word where natural. count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitBowl": "{count, plural, =1{bowl} other{bowls}}",
+  "@foodUnitBowl": {
+    "description": "Household measure: a bowl, bigger than a katori. count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitPlate": "{count, plural, =1{plate} other{plates}}",
+  "@foodUnitPlate": {
+    "description": "Household measure: a plate of food (rice, poha). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitCup": "{count, plural, =1{cup} other{cups}}",
+  "@foodUnitCup": {
+    "description": "Household measure: a cup (chai, coffee). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitGlass": "{count, plural, =1{glass} other{glasses}}",
+  "@foodUnitGlass": {
+    "description": "Household measure: a glass (lassi, milk, juice). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitTbsp": "{count, plural, other{tbsp}}",
+  "@foodUnitTbsp": {
+    "description": "Abbreviation of tablespoon after a number, e.g. '2 tbsp' (ghee, chutney). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitTsp": "{count, plural, other{tsp}}",
+  "@foodUnitTsp": {
+    "description": "Abbreviation of teaspoon after a number, e.g. '1 tsp' (sugar). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitSlice": "{count, plural, =1{slice} other{slices}}",
+  "@foodUnitSlice": {
+    "description": "Unit after a number, e.g. '2 slices' (bread, pizza). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodUnitScoop": "{count, plural, =1{scoop} other{scoops}}",
+  "@foodUnitScoop": {
+    "description": "Unit after a number, e.g. '1 scoop' (protein powder, ice cream). count is 1 for amounts up to 1, 2 for more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodAmount": "{qty} {unit}",
+  "@foodAmount": {
+    "description": "An amount of food: a number (may be '1½') and its unit word, e.g. '1½ katori', '100 g'.",
+    "placeholders": {
+      "qty": {
+        "type": "String",
+        "example": "1½"
+      },
+      "unit": {
+        "type": "String",
+        "example": "katori"
+      }
+    }
+  },
+  "foodAmountWithWeight": "{amount} ({weight})",
+  "@foodAmountWithWeight": {
+    "description": "A counted amount followed by its weight, e.g. '1 medium (80 g)'.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "1 medium"
+      },
+      "weight": {
+        "type": "String",
+        "example": "80 g"
+      }
+    }
+  },
+  "foodProteinAmount": "{value} g protein",
+  "@foodProteinAmount": {
+    "description": "Grams of protein in a food row, e.g. '5 g protein'. value may have one decimal.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "5"
+      }
+    }
+  },
+  "foodFibreAmount": "{value} g fibre",
+  "@foodFibreAmount": {
+    "description": "Grams of dietary fibre in a food row, e.g. '2.5 g fibre'. value may have one decimal.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "2.5"
+      }
+    }
+  },
+  "foodTotalsSummary": "{kcal} kcal · {protein} g protein · {fibre} g fibre",
+  "@foodTotalsSummary": {
+    "description": "Totals of a plate or a logged meal, e.g. '612 kcal · 22 g protein · 14 g fibre'. Values are already formatted.",
+    "placeholders": {
+      "kcal": {
+        "type": "String",
+        "example": "612"
+      },
+      "protein": {
+        "type": "String",
+        "example": "22"
+      },
+      "fibre": {
+        "type": "String",
+        "example": "14"
+      }
+    }
+  },
+  "foodPer100g": "Per 100 g: {values}",
+  "@foodPer100g": {
+    "description": "Under a food's name in the amount sheet: its values for 100 grams, e.g. 'Per 100 g: 290 kcal · 6 g protein · 2.5 g fibre'.",
+    "placeholders": {
+      "values": {
+        "type": "String",
+        "example": "290 kcal · 6 g protein · 2.5 g fibre"
+      }
+    }
+  },
+  "foodPer100ml": "Per 100 ml: {values}",
+  "@foodPer100ml": {
+    "description": "Under a drink's name in the amount sheet: its values for 100 millilitres.",
+    "placeholders": {
+      "values": {
+        "type": "String",
+        "example": "62 kcal · 3 g protein · 0 g fibre"
+      }
+    }
+  },
+  "foodFibre": "Fibre",
+  "@foodFibre": {
+    "description": "Dietary fibre, next to Protein, Carbs and Fat."
+  },
+  "foodKcalUnit": "kcal",
+  "@foodKcalUnit": {
+    "description": "Unit next to a big calorie number (kilocalories)."
+  },
+  "foodMealToday": "{meal} · Today",
+  "@foodMealToday": {
+    "description": "Small label (shown in capitals) above 'Add food': the meal being logged, today. Tapping it changes the meal.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      }
+    }
+  },
+  "foodChangeMeal": "Change meal",
+  "@foodChangeMeal": {
+    "description": "Tooltip of the meal label at the top of Add food; opens a menu of Breakfast, Lunch, Dinner, Snack."
+  },
+  "foodQuickAdd": "Quick add",
+  "@foodQuickAdd": {
+    "description": "Button in Add food (and sheet title): type in calories and macros yourself instead of picking a food."
+  },
+  "foodSearchHint": "Search foods: poha, dal, chawal…",
+  "@foodSearchHint": {
+    "description": "Hint in the food search field; the examples are Indian dishes (keep them, or use common local foods)."
+  },
+  "foodSearchClear": "Clear search",
+  "@foodSearchClear": {
+    "description": "Tooltip of the x button in the food search field."
+  },
+  "foodMyMeals": "My meals",
+  "@foodMyMeals": {
+    "description": "Small heading (shown in capitals) above the user's saved meals in Add food."
+  },
+  "foodSavedMealSummary": "{count, plural, =1{1 item · {kcal} kcal} other{{count} items · {kcal} kcal}}",
+  "@foodSavedMealSummary": {
+    "description": "Under a saved meal's name: how many foods it has and its calories.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "kcal": {
+        "type": "String",
+        "example": "420"
+      }
+    }
+  },
+  "foodAddAll": "Add all",
+  "@foodAddAll": {
+    "description": "Button on a saved meal card: puts all its foods on the plate."
+  },
+  "foodAddAllOf": "Add all of {name} to the plate",
+  "@foodAddAllOf": {
+    "description": "Screen reader label of the Add all button of a saved meal.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "My usual breakfast"
+      }
+    }
+  },
+  "foodOptionsFor": "Options for {name}",
+  "@foodOptionsFor": {
+    "description": "Tooltip of the ⋮ menu button of a saved meal or a logged meal.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lunch"
+      }
+    }
+  },
+  "foodDeleteSavedMeal": "Delete saved meal",
+  "@foodDeleteSavedMeal": {
+    "description": "Menu item of a saved meal in Add food."
+  },
+  "foodDeleted": "Deleted {name}",
+  "@foodDeleted": {
+    "description": "Snack bar after deleting a saved meal or a food the user created; it has an Undo action.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "My usual breakfast"
+      }
+    }
+  },
+  "foodSavePlateTitle": "Save a plate",
+  "@foodSavePlateTitle": {
+    "description": "Title of the dashed card shown in My meals when there are no saved meals yet."
+  },
+  "foodSavePlateBody": "Log it again in one tap",
+  "@foodSavePlateBody": {
+    "description": "Text of the dashed 'Save a plate' card: saved meals can be logged again with one tap."
+  },
+  "foodLibraryCount": "{count, plural, =1{Library · 1 food} other{Library · {count} foods}}",
+  "@foodLibraryCount": {
+    "description": "Small heading (shown in capitals) above the list of foods in Add food.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "foodMatches": "{count, plural, =1{1 match} other{{count} matches}}",
+  "@foodMatches": {
+    "description": "Small heading (shown in capitals) above the search results in Add food.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodAddTooltip": "Add {name}",
+  "@foodAddTooltip": {
+    "description": "Tooltip of the round + button of a food row: puts its usual amount on the plate.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Rajma"
+      }
+    }
+  },
+  "foodAdded": "Added {name}",
+  "@foodAdded": {
+    "description": "Tooltip of a food row's + button for a moment after it was pressed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Rajma"
+      }
+    }
+  },
+  "foodYours": "Yours",
+  "@foodYours": {
+    "description": "Tag in front of a food row's details when the user created that food."
+  },
+  "foodCantFind": "Can't find it?",
+  "@foodCantFind": {
+    "description": "Under the food list, before the 'Create a food' link."
+  },
+  "foodCreateFood": "Create a food",
+  "@foodCreateFood": {
+    "description": "Link and editor title: add your own food with its values per 100 g."
+  },
+  "foodNoMatches": "No matches for “{query}”",
+  "@foodNoMatches": {
+    "description": "Empty search result in Add food.",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "khakhra"
+      }
+    }
+  },
+  "foodNoMatchesBody": "Create it once and it's here next time, or quick add the numbers.",
+  "@foodNoMatchesBody": {
+    "description": "Under 'No matches': the two ways forward, the Create a food and Quick add buttons below."
+  },
+  "foodPlateItems": "{count, plural, =1{Plate · 1 item} other{Plate · {count} items}}",
+  "@foodPlateItems": {
+    "description": "Bar at the bottom of Add food while foods are on the plate.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foodReview": "Review",
+  "@foodReview": {
+    "description": "Button on the plate bar: opens the plate to check it and log it."
+  },
+  "foodDiscardTitle": "Discard this plate?",
+  "@foodDiscardTitle": {
+    "description": "Dialog when leaving Add food with foods on the plate."
+  },
+  "foodDiscardBody": "The foods on it won't be logged.",
+  "@foodDiscardBody": {
+    "description": "Body of the 'Discard this plate?' dialog."
+  },
+  "foodDiscard": "Discard",
+  "@foodDiscard": {
+    "description": "Confirm button of the 'Discard this plate?' dialog."
+  },
+  "foodLoading": "Loading foods",
+  "@foodLoading": {
+    "description": "Screen reader label of the spinner while the food library loads."
+  },
+  "foodSize": "Size",
+  "@foodSize": {
+    "description": "Label above the Small / Medium / Large chips in the amount sheet."
+  },
+  "foodMeasure": "Measure",
+  "@foodMeasure": {
+    "description": "Label above household measure chips (katori, bowl, piece…) in the amount sheet."
+  },
+  "foodGramsChip": "Grams",
+  "@foodGramsChip": {
+    "description": "Chip in the amount sheet: measure the food in grams."
+  },
+  "foodMlChip": "ml",
+  "@foodMlChip": {
+    "description": "Chip in the amount sheet for drinks: measure in millilitres."
+  },
+  "foodTotalWeight": "Total weight",
+  "@foodTotalWeight": {
+    "description": "Screen reader label of the editable grams field in the amount sheet; typing in it measures the food in grams."
+  },
+  "foodAddToPlate": "Add to plate",
+  "@foodAddToPlate": {
+    "description": "Main button of the amount and quick add sheets: puts the food on the plate being put together."
+  },
+  "foodLogJustThis": "Log just this",
+  "@foodLogJustThis": {
+    "description": "Second button of the amount and quick add sheets: logs this one food as a meal right away."
+  },
+  "foodUpdate": "Update",
+  "@foodUpdate": {
+    "description": "Button of the amount sheet when changing a food already on the plate."
+  },
+  "foodRemove": "Remove",
+  "@foodRemove": {
+    "description": "Button of the amount sheet: takes the food off the plate."
+  },
+  "foodEditFood": "Edit food",
+  "@foodEditFood": {
+    "description": "Tooltip of the edit button in the amount sheet of a food the user created; also the editor's title."
+  },
+  "foodYourPlate": "Your plate",
+  "@foodYourPlate": {
+    "description": "Title of the plate review page."
+  },
+  "foodBackToSearch": "Back to search",
+  "@foodBackToSearch": {
+    "description": "Tooltip of the back button of the plate review page."
+  },
+  "foodChangeAmountOf": "Change amount of {name}",
+  "@foodChangeAmountOf": {
+    "description": "Screen reader label of the amount button of a food on the plate.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Rajma"
+      }
+    }
+  },
+  "foodRemoveItem": "Remove {name}",
+  "@foodRemoveItem": {
+    "description": "Tooltip of the x button of a food on the plate.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Rajma"
+      }
+    }
+  },
+  "foodAddMore": "Add more food",
+  "@foodAddMore": {
+    "description": "Link on the plate review page back to the food search."
+  },
+  "foodPlateEmpty": "Your plate is empty.",
+  "@foodPlateEmpty": {
+    "description": "Plate review page after removing every food."
+  },
+  "foodOnThisPlate": "kcal on this plate",
+  "@foodOnThisPlate": {
+    "description": "After the big calorie number of the plate review, e.g. '514 kcal on this plate'."
+  },
+  "foodAfterThisMeal": "After this meal",
+  "@foodAfterThisMeal": {
+    "description": "Label of the bar showing today's calories including this plate, against the daily target."
+  },
+  "foodEstimates": "Values are estimates",
+  "@foodEstimates": {
+    "description": "Small note on the plate review: calories and nutrients are approximate."
+  },
+  "foodSaveAsMeal": "Save as my meal",
+  "@foodSaveAsMeal": {
+    "description": "Switch on the plate review (and menu item of a logged meal): keep this plate to log again later."
+  },
+  "foodSaveAsMealBody": "Log this plate again in one tap",
+  "@foodSaveAsMealBody": {
+    "description": "Under the 'Save as my meal' switch."
+  },
+  "foodMealName": "Meal name",
+  "@foodMealName": {
+    "description": "Label of the name field of a meal being saved."
+  },
+  "foodDefaultMealName": "{meal, select, breakfast{My breakfast} lunch{My lunch} dinner{My dinner} other{My snack}}",
+  "@foodDefaultMealName": {
+    "description": "Suggested name of a saved meal, from the meal it was logged as.",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "foodLogMeal": "Log meal · {kcal} kcal",
+  "@foodLogMeal": {
+    "description": "Main button of the plate review page.",
+    "placeholders": {
+      "kcal": {
+        "type": "String",
+        "example": "514"
+      }
+    }
+  },
+  "foodMealLogged": "{meal} logged · {kcal} kcal",
+  "@foodMealLogged": {
+    "description": "Snack bar after logging a meal; it has an Undo action.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      },
+      "kcal": {
+        "type": "String",
+        "example": "514"
+      }
+    }
+  },
+  "foodMealSaved": "Saved as {name}",
+  "@foodMealSaved": {
+    "description": "Snack bar after saving a logged meal to My meals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "My lunch"
+      }
+    }
+  },
+  "foodQuickAddBody": "Type in the values from a label or a menu.",
+  "@foodQuickAddBody": {
+    "description": "Under the Quick add sheet title."
+  },
+  "foodKcalLabel": "Calories (kcal)",
+  "@foodKcalLabel": {
+    "description": "Label of the calories field in Quick add and in the food editor."
+  },
+  "foodKcalRequired": "Enter the calories",
+  "@foodKcalRequired": {
+    "description": "Error under an empty calories field."
+  },
+  "foodFibreGrams": "Fibre (g)",
+  "@foodFibreGrams": {
+    "description": "Label of the fibre field in grams."
+  },
+  "foodValueTooHigh": "At most {max}",
+  "@foodValueTooHigh": {
+    "description": "Error under a number field whose value is too high.",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "900"
+      }
+    }
+  },
+  "foodEditorPer100": "Values per 100 g",
+  "@foodEditorPer100": {
+    "description": "Heading in the food editor above the calorie and macro fields."
+  },
+  "foodEditorPer100Hint": "Copy them from the pack or a recipe. You can change them later.",
+  "@foodEditorPer100Hint": {
+    "description": "Under 'Values per 100 g' in the food editor."
+  },
+  "foodPieceWeight": "One piece weighs (optional)",
+  "@foodPieceWeight": {
+    "description": "Label of an optional field in the food editor: the weight of one piece in grams."
+  },
+  "foodPieceWeightHelp": "Lets you log it by the piece.",
+  "@foodPieceWeightHelp": {
+    "description": "Helper under the piece weight field."
+  },
+  "foodSaveFood": "Save food",
+  "@foodSaveFood": {
+    "description": "Button of the food editor."
+  },
+  "foodNotFound": "This food no longer exists.",
+  "@foodNotFound": {
+    "description": "Shown when opening a created food that was deleted."
+  },
+  "foodEditItem": "Edit {name}",
+  "@foodEditItem": {
+    "description": "Screen reader hint of a logged food on the Health page: tapping changes its amount.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Rajma"
+      }
+    }
+  },
+  "foodMoveTo": "Move to {meal}",
+  "@foodMoveTo": {
+    "description": "Menu item of a logged meal: change its meal type.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Dinner"
+      }
+    }
+  },
+  "foodDeleteMeal": "Delete meal",
+  "@foodDeleteMeal": {
+    "description": "Menu item of a logged meal on the Health page."
+  },
+  "healthDailyFibre": "Daily fibre",
+  "@healthDailyFibre": {
+    "description": "Label of the daily fibre target in the Health targets settings."
+  },
+  "foodEnterNumber": "Enter a number",
+  "@foodEnterNumber": {
+    "description": "Error under a number field holding something that is not a number."
   }
 }

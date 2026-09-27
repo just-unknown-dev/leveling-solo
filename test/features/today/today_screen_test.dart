@@ -9,7 +9,7 @@ import 'package:leveling_solo/features/finances/ui/finance_onboarding_screen.dar
 import 'package:leveling_solo/features/grove/grove_screen.dart';
 import 'package:leveling_solo/features/habits/domain/habit_framework.dart';
 import 'package:leveling_solo/features/habits/ui/habit_editor_screen.dart';
-import 'package:leveling_solo/features/health/ui/food_entry_editor_screen.dart';
+import 'package:leveling_solo/features/health/ui/food/add_food_screen.dart';
 import 'package:leveling_solo/features/pip/ui/character_portrait.dart';
 import 'package:leveling_solo/features/profile/profile_screen.dart';
 import 'package:leveling_solo/features/today/today_screen.dart';
@@ -288,7 +288,7 @@ void main() {
     await scrollTo(tester, find.byTooltip('Complete: Log a meal'));
     await tester.tap(find.byTooltip('Complete: Log a meal'));
     await settle(tester);
-    expect(find.byType(FoodEntryEditorScreen), findsOneWidget);
+    expect(find.byType(AddFoodScreen), findsOneWidget);
 
     await tester.pageBack();
     await settle(tester);

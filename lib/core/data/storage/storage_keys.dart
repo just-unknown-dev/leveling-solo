@@ -11,6 +11,7 @@ abstract final class StorageKeys {
   // Health — nutrition targets.
   static const String dailyCalorieTarget = 'health.target.calories';
   static const String dailyProteinTarget = 'health.target.protein';
+  static const String dailyFiberTarget = 'health.target.fiber';
 
   // Finances — targets (display currency) and currency.
   static const String monthlySpendingBudget = 'finance.budget.spending';
@@ -81,6 +82,7 @@ abstract final class StorageKeys {
   static const List<String> syncedSettings = [
     dailyCalorieTarget,
     dailyProteinTarget,
+    dailyFiberTarget,
     monthlySpendingBudget,
     monthlySavingsGoal,
     currencyCode,

@@ -30,6 +30,8 @@ class LocalDataScope {
     'quest_milestones',
     'food_entries',
     'activity_logs',
+    'custom_foods',
+    'saved_meals',
     'transactions',
     'level_events',
     'xp_ledger',

@@ -33,6 +33,8 @@ import '../../features/finances/state/finances_controller.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/data/health_repository.dart';
+import '../../features/health/data/user_foods_repository.dart';
+import '../../features/health/state/food_catalog_store.dart';
 import '../../features/health/state/health_controller.dart';
 import '../../features/onboarding/onboarding_gate.dart';
 import '../../features/pip/art/pip_image_cache.dart';
@@ -82,6 +84,9 @@ Future<void> setupServiceLocator() async {
   JustDi.registerSingleton<GameHost>(gameHost);
 
   // --- Static JSON config ---
+  // The food library is read on first need (Add food, editing a meal).
+  JustDi.registerSingleton<FoodCatalogStore>(FoodCatalogStore());
+
   final configRegistry = ConfigRegistry();
   JustDi.registerSingleton<ConfigRegistry>(configRegistry);
 
@@ -123,6 +128,11 @@ Future<void> setupServiceLocator() async {
   final healthRepo = HealthRepository(appDb);
   await healthRepo.ensureSchema();
   JustDi.registerSingleton<HealthRepository>(healthRepo);
+
+  // Custom foods and saved meals (the user's own food library; never XP).
+  final userFoodsRepo = UserFoodsRepository(appDb);
+  await userFoodsRepo.ensureSchema();
+  JustDi.registerSingleton<UserFoodsRepository>(userFoodsRepo);
 
   final financeRepo = FinanceRepository(appDb);
   await financeRepo.ensureSchema();
@@ -180,6 +190,7 @@ Future<void> setupServiceLocator() async {
     repositories: [
       habitRepo,
       healthRepo,
+      userFoodsRepo,
       financeRepo,
       customRepo,
       levels,
@@ -232,6 +243,7 @@ Future<void> setupServiceLocator() async {
 
   healthController = HealthController(
     repository: healthRepo,
+    userFoods: userFoodsRepo,
     levels: levels,
     xpEngine: xpEngine,
     kv: kv,

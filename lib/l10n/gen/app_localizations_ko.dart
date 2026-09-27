@@ -798,11 +798,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthNoFoodToday => '오늘 기록한 음식이 아직 없어요.';
 
   @override
-  String healthFoodEntrySummary(int calories, int protein) {
-    return '${calories}kcal · 단백질 ${protein}g';
-  }
-
-  @override
   String healthActivityCardTitle(int level) {
     return '활동 · 레벨 $level';
   }
@@ -853,32 +848,6 @@ class AppLocalizationsKo extends AppLocalizations {
     final String dateString = dateDateFormat.format(date);
 
     return '$minutes분 · $intensity · $dateString';
-  }
-
-  @override
-  String get healthFoodFromLibrary => '목록에서';
-
-  @override
-  String get healthFoodManual => '직접 입력';
-
-  @override
-  String get healthAddToLog => '기록에 추가';
-
-  @override
-  String get healthSearchFoods => '음식 검색';
-
-  @override
-  String get healthRegionAll => '전체';
-
-  @override
-  String get healthFoodNoMatches => '검색 결과가 없어요. ‘직접 입력’으로 전환해 항목을 추가하세요.';
-
-  @override
-  String get healthFoodPickRequired => '음식을 선택하거나 ‘직접 입력’을 사용하세요';
-
-  @override
-  String healthFoodItemSummary(int calories, int protein, String serving) {
-    return '${calories}kcal · 단백질 ${protein}g · $serving';
   }
 
   @override
@@ -981,18 +950,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get healthIntensityVigorous => '고강도';
-
-  @override
-  String get healthRegionGlobal => '글로벌';
-
-  @override
-  String get healthRegionSouthAsian => '남아시아';
-
-  @override
-  String get healthRegionEastAsian => '동아시아';
-
-  @override
-  String get healthRegionMediterranean => '지중해';
 
   @override
   String get healthActivityLevel1Title => '기초와 습관 만들기';
@@ -1936,21 +1893,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get healthRecentFoods => '최근';
-
-  @override
-  String get healthFoodLibrary => '음식 목록';
-
-  @override
-  String get healthPortion => '분량';
-
-  @override
-  String get healthPortionHalf => '×½';
-
-  @override
-  String get healthPortionOne => '×1';
-
-  @override
-  String get healthPortionTwo => '×2';
 
   @override
   String healthStepDown(String amount) {
@@ -3676,4 +3618,506 @@ class AppLocalizationsKo extends AppLocalizations {
   String grovePipRenameTitle(String name) {
     return '$name 이름 바꾸기';
   }
+
+  @override
+  String get foodCategoryBreakfast => '아침 메뉴';
+
+  @override
+  String get foodCategoryBreadsRice => '밥·빵';
+
+  @override
+  String get foodCategoryDals => '달·콩 요리';
+
+  @override
+  String get foodCategoryCurries => '커리';
+
+  @override
+  String get foodCategorySouthIndian => '남인도 요리';
+
+  @override
+  String get foodCategorySnacks => '간식';
+
+  @override
+  String get foodCategorySweets => '디저트';
+
+  @override
+  String get foodCategoryDrinks => '음료';
+
+  @override
+  String get foodCategoryFruitsVeg => '과일·채소';
+
+  @override
+  String get foodCategoryProtein => '유제품·달걀·견과';
+
+  @override
+  String get foodCategoryGlobal => '일상·세계 음식';
+
+  @override
+  String get foodCategoryMine => '내 음식';
+
+  @override
+  String get foodFilterAll => '전체';
+
+  @override
+  String get foodFilterMine => '내 음식';
+
+  @override
+  String get foodUnitGram => 'g';
+
+  @override
+  String get foodUnitMl => 'ml';
+
+  @override
+  String foodUnitSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '개(소)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitMedium(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '개(중)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '개(대)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPiece(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitKatori(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '카토리',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitBowl(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '그릇',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPlate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '접시',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitCup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '컵',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitGlass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '잔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTbsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '큰술',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '작은술',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitSlice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '조각',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitScoop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '스쿱',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAmount(String qty, String unit) {
+    return '$qty$unit';
+  }
+
+  @override
+  String foodAmountWithWeight(String amount, String weight) {
+    return '$amount / $weight';
+  }
+
+  @override
+  String foodProteinAmount(String value) {
+    return '단백질 ${value}g';
+  }
+
+  @override
+  String foodFibreAmount(String value) {
+    return '식이섬유 ${value}g';
+  }
+
+  @override
+  String foodTotalsSummary(String kcal, String protein, String fibre) {
+    return '${kcal}kcal · 단백질 ${protein}g · 식이섬유 ${fibre}g';
+  }
+
+  @override
+  String foodPer100g(String values) {
+    return '100g당: $values';
+  }
+
+  @override
+  String foodPer100ml(String values) {
+    return '100ml당: $values';
+  }
+
+  @override
+  String get foodFibre => '식이섬유';
+
+  @override
+  String get foodKcalUnit => 'kcal';
+
+  @override
+  String foodMealToday(String meal) {
+    return '$meal · 오늘';
+  }
+
+  @override
+  String get foodChangeMeal => '식사 변경';
+
+  @override
+  String get foodQuickAdd => '빠른 추가';
+
+  @override
+  String get foodSearchHint => '음식 검색: poha, dal, chawal…';
+
+  @override
+  String get foodSearchClear => '검색어 지우기';
+
+  @override
+  String get foodMyMeals => '내 식사';
+
+  @override
+  String foodSavedMealSummary(int count, String kcal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '음식 $count개 · ${kcal}kcal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodAddAll => '모두 추가';
+
+  @override
+  String foodAddAllOf(String name) {
+    return '$name 전부 접시에 담기';
+  }
+
+  @override
+  String foodOptionsFor(String name) {
+    return '$name 옵션';
+  }
+
+  @override
+  String get foodDeleteSavedMeal => '저장한 식사 삭제';
+
+  @override
+  String foodDeleted(String name) {
+    return '$name 삭제됨';
+  }
+
+  @override
+  String get foodSavePlateTitle => '접시 저장하기';
+
+  @override
+  String get foodSavePlateBody => '탭 한 번으로 다시 기록해요';
+
+  @override
+  String foodLibraryCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '라이브러리 · 음식 $countString개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '검색 결과 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAddTooltip(String name) {
+    return '$name 추가';
+  }
+
+  @override
+  String foodAdded(String name) {
+    return '$name 추가됨';
+  }
+
+  @override
+  String get foodYours => '내 음식';
+
+  @override
+  String get foodCantFind => '찾는 음식이 없나요?';
+
+  @override
+  String get foodCreateFood => '새 음식 등록';
+
+  @override
+  String foodNoMatches(String query) {
+    return '“$query” 검색 결과가 없어요';
+  }
+
+  @override
+  String get foodNoMatchesBody => '한 번 등록해 두면 다음부터 바로 나와요. 수치만 빠르게 추가해도 돼요.';
+
+  @override
+  String foodPlateItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '접시 · 음식 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodReview => '확인하기';
+
+  @override
+  String get foodDiscardTitle => '이 접시를 비울까요?';
+
+  @override
+  String get foodDiscardBody => '담은 음식은 기록되지 않아요.';
+
+  @override
+  String get foodDiscard => '비우기';
+
+  @override
+  String get foodLoading => '음식을 불러오는 중';
+
+  @override
+  String get foodSize => '크기';
+
+  @override
+  String get foodMeasure => '단위';
+
+  @override
+  String get foodGramsChip => '그램';
+
+  @override
+  String get foodMlChip => 'ml';
+
+  @override
+  String get foodTotalWeight => '총 중량';
+
+  @override
+  String get foodAddToPlate => '접시에 담기';
+
+  @override
+  String get foodLogJustThis => '이것만 기록';
+
+  @override
+  String get foodUpdate => '변경';
+
+  @override
+  String get foodRemove => '빼기';
+
+  @override
+  String get foodEditFood => '음식 수정';
+
+  @override
+  String get foodYourPlate => '내 접시';
+
+  @override
+  String get foodBackToSearch => '검색으로 돌아가기';
+
+  @override
+  String foodChangeAmountOf(String name) {
+    return '$name 양 변경';
+  }
+
+  @override
+  String foodRemoveItem(String name) {
+    return '$name 빼기';
+  }
+
+  @override
+  String get foodAddMore => '음식 더 추가';
+
+  @override
+  String get foodPlateEmpty => '접시가 비어 있어요.';
+
+  @override
+  String get foodOnThisPlate => 'kcal · 이 접시';
+
+  @override
+  String get foodAfterThisMeal => '이 식사 후';
+
+  @override
+  String get foodEstimates => '수치는 추정치예요';
+
+  @override
+  String get foodSaveAsMeal => '내 식사로 저장';
+
+  @override
+  String get foodSaveAsMealBody => '탭 한 번으로 이 접시를 다시 기록해요';
+
+  @override
+  String get foodMealName => '식사 이름';
+
+  @override
+  String foodDefaultMealName(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '내 아침',
+      'lunch': '내 점심',
+      'dinner': '내 저녁',
+      'other': '내 간식',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodLogMeal(String kcal) {
+    return '식사 기록 · ${kcal}kcal';
+  }
+
+  @override
+  String foodMealLogged(String meal, String kcal) {
+    return '$meal 기록됨 · ${kcal}kcal';
+  }
+
+  @override
+  String foodMealSaved(String name) {
+    return '‘$name’ 이름으로 저장했어요';
+  }
+
+  @override
+  String get foodQuickAddBody => '라벨이나 메뉴에 있는 수치를 입력하세요.';
+
+  @override
+  String get foodKcalLabel => '칼로리 (kcal)';
+
+  @override
+  String get foodKcalRequired => '칼로리를 입력하세요';
+
+  @override
+  String get foodFibreGrams => '식이섬유 (g)';
+
+  @override
+  String foodValueTooHigh(String max) {
+    return '최대 $max';
+  }
+
+  @override
+  String get foodEditorPer100 => '100g당 영양 성분';
+
+  @override
+  String get foodEditorPer100Hint => '포장지나 레시피에서 옮겨 적으세요. 나중에 바꿀 수 있어요.';
+
+  @override
+  String get foodPieceWeight => '1개 무게 (선택)';
+
+  @override
+  String get foodPieceWeightHelp => '개수로 기록할 수 있어요.';
+
+  @override
+  String get foodSaveFood => '음식 저장';
+
+  @override
+  String get foodNotFound => '더 이상 없는 음식이에요.';
+
+  @override
+  String foodEditItem(String name) {
+    return '$name 수정';
+  }
+
+  @override
+  String foodMoveTo(String meal) {
+    return '$meal으로 옮기기';
+  }
+
+  @override
+  String get foodDeleteMeal => '식사 삭제';
+
+  @override
+  String get healthDailyFibre => '일일 식이섬유';
+
+  @override
+  String get foodEnterNumber => '숫자를 입력하세요';
 }

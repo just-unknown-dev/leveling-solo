@@ -827,11 +827,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get healthNoFoodToday => 'Ingen mat loggad idag än.';
 
   @override
-  String healthFoodEntrySummary(int calories, int protein) {
-    return '$calories kcal · $protein g protein';
-  }
-
-  @override
   String healthActivityCardTitle(int level) {
     return 'Aktivitet · Nivå $level';
   }
@@ -883,34 +878,6 @@ class AppLocalizationsSv extends AppLocalizations {
     final String dateString = dateDateFormat.format(date);
 
     return '$minutes min · $intensity · $dateString';
-  }
-
-  @override
-  String get healthFoodFromLibrary => 'Från biblioteket';
-
-  @override
-  String get healthFoodManual => 'Manuellt';
-
-  @override
-  String get healthAddToLog => 'Lägg till i loggen';
-
-  @override
-  String get healthSearchFoods => 'Sök livsmedel';
-
-  @override
-  String get healthRegionAll => 'Alla';
-
-  @override
-  String get healthFoodNoMatches =>
-      'Inga träffar. Byt till Manuellt för att lägga till något eget.';
-
-  @override
-  String get healthFoodPickRequired =>
-      'Välj ett livsmedel eller använd Manuellt';
-
-  @override
-  String healthFoodItemSummary(int calories, int protein, String serving) {
-    return '$calories kcal · $protein g protein · $serving';
   }
 
   @override
@@ -1014,18 +981,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get healthIntensityVigorous => 'Hård';
-
-  @override
-  String get healthRegionGlobal => 'Globalt';
-
-  @override
-  String get healthRegionSouthAsian => 'Sydasiatiskt';
-
-  @override
-  String get healthRegionEastAsian => 'Östasiatiskt';
-
-  @override
-  String get healthRegionMediterranean => 'Medelhavet';
 
   @override
   String get healthActivityLevel1Title => 'Grund & vanebygge';
@@ -1996,21 +1951,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get healthRecentFoods => 'Senaste';
-
-  @override
-  String get healthFoodLibrary => 'Matbibliotek';
-
-  @override
-  String get healthPortion => 'Mängd';
-
-  @override
-  String get healthPortionHalf => '×½';
-
-  @override
-  String get healthPortionOne => '×1';
-
-  @override
-  String get healthPortionTwo => '×2';
 
   @override
   String healthStepDown(String amount) {
@@ -3796,4 +3736,522 @@ class AppLocalizationsSv extends AppLocalizations {
   String grovePipRenameTitle(String name) {
     return 'Byt namn på $name';
   }
+
+  @override
+  String get foodCategoryBreakfast => 'Frukost';
+
+  @override
+  String get foodCategoryBreadsRice => 'Ris & bröd';
+
+  @override
+  String get foodCategoryDals => 'Dal';
+
+  @override
+  String get foodCategoryCurries => 'Curryrätter';
+
+  @override
+  String get foodCategorySouthIndian => 'Sydindiskt';
+
+  @override
+  String get foodCategorySnacks => 'Snacks';
+
+  @override
+  String get foodCategorySweets => 'Sötsaker';
+
+  @override
+  String get foodCategoryDrinks => 'Drycker';
+
+  @override
+  String get foodCategoryFruitsVeg => 'Frukt & grönt';
+
+  @override
+  String get foodCategoryProtein => 'Mejeri, ägg & nötter';
+
+  @override
+  String get foodCategoryGlobal => 'Vardagligt & globalt';
+
+  @override
+  String get foodCategoryMine => 'Min mat';
+
+  @override
+  String get foodFilterAll => 'Alla';
+
+  @override
+  String get foodFilterMine => 'Min mat';
+
+  @override
+  String get foodUnitGram => 'g';
+
+  @override
+  String get foodUnitMl => 'ml';
+
+  @override
+  String foodUnitSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'små',
+      one: 'liten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitMedium(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mellanstora',
+      one: 'mellanstor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'stora',
+      one: 'stor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPiece(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'styck',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitKatori(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'katorier',
+      one: 'katori',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitBowl(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skålar',
+      one: 'skål',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPlate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tallrikar',
+      one: 'tallrik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitCup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'koppar',
+      one: 'kopp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitGlass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'glas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTbsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'msk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tsk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitSlice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skivor',
+      one: 'skiva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitScoop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'skopor',
+      one: 'skopa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAmount(String qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String foodAmountWithWeight(String amount, String weight) {
+    return '$amount ($weight)';
+  }
+
+  @override
+  String foodProteinAmount(String value) {
+    return '$value g protein';
+  }
+
+  @override
+  String foodFibreAmount(String value) {
+    return '$value g fiber';
+  }
+
+  @override
+  String foodTotalsSummary(String kcal, String protein, String fibre) {
+    return '$kcal kcal · $protein g protein · $fibre g fiber';
+  }
+
+  @override
+  String foodPer100g(String values) {
+    return 'Per 100 g: $values';
+  }
+
+  @override
+  String foodPer100ml(String values) {
+    return 'Per 100 ml: $values';
+  }
+
+  @override
+  String get foodFibre => 'Fiber';
+
+  @override
+  String get foodKcalUnit => 'kcal';
+
+  @override
+  String foodMealToday(String meal) {
+    return '$meal · Idag';
+  }
+
+  @override
+  String get foodChangeMeal => 'Byt måltid';
+
+  @override
+  String get foodQuickAdd => 'Snabbtillägg';
+
+  @override
+  String get foodSearchHint => 'Sök mat: poha, dal, chawal…';
+
+  @override
+  String get foodSearchClear => 'Rensa sökning';
+
+  @override
+  String get foodMyMeals => 'Mina måltider';
+
+  @override
+  String foodSavedMealSummary(int count, String kcal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count livsmedel · $kcal kcal',
+      one: '1 livsmedel · $kcal kcal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodAddAll => 'Lägg till alla';
+
+  @override
+  String foodAddAllOf(String name) {
+    return 'Lägg allt från $name på tallriken';
+  }
+
+  @override
+  String foodOptionsFor(String name) {
+    return 'Alternativ för $name';
+  }
+
+  @override
+  String get foodDeleteSavedMeal => 'Radera sparad måltid';
+
+  @override
+  String foodDeleted(String name) {
+    return '$name raderades';
+  }
+
+  @override
+  String get foodSavePlateTitle => 'Spara en tallrik';
+
+  @override
+  String get foodSavePlateBody => 'Logga den igen med ett tryck';
+
+  @override
+  String foodLibraryCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bibliotek · $countString livsmedel',
+      one: 'Bibliotek · 1 livsmedel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count träffar',
+      one: '1 träff',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAddTooltip(String name) {
+    return 'Lägg till $name';
+  }
+
+  @override
+  String foodAdded(String name) {
+    return 'Lade till $name';
+  }
+
+  @override
+  String get foodYours => 'Egen';
+
+  @override
+  String get foodCantFind => 'Hittar du den inte?';
+
+  @override
+  String get foodCreateFood => 'Skapa egen mat';
+
+  @override
+  String foodNoMatches(String query) {
+    return 'Inga träffar för ”$query”';
+  }
+
+  @override
+  String get foodNoMatchesBody =>
+      'Skapa den en gång så finns den här nästa gång, eller använd snabbtillägg.';
+
+  @override
+  String foodPlateItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tallrik · $count livsmedel',
+      one: 'Tallrik · 1 livsmedel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodReview => 'Granska';
+
+  @override
+  String get foodDiscardTitle => 'Töm tallriken?';
+
+  @override
+  String get foodDiscardBody => 'Maten på den loggas inte.';
+
+  @override
+  String get foodDiscard => 'Töm';
+
+  @override
+  String get foodLoading => 'Läser in mat';
+
+  @override
+  String get foodSize => 'Storlek';
+
+  @override
+  String get foodMeasure => 'Mått';
+
+  @override
+  String get foodGramsChip => 'Gram';
+
+  @override
+  String get foodMlChip => 'ml';
+
+  @override
+  String get foodTotalWeight => 'Total vikt';
+
+  @override
+  String get foodAddToPlate => 'Lägg på tallriken';
+
+  @override
+  String get foodLogJustThis => 'Logga bara den här';
+
+  @override
+  String get foodUpdate => 'Uppdatera';
+
+  @override
+  String get foodRemove => 'Ta bort';
+
+  @override
+  String get foodEditFood => 'Redigera mat';
+
+  @override
+  String get foodYourPlate => 'Din tallrik';
+
+  @override
+  String get foodBackToSearch => 'Tillbaka till sökningen';
+
+  @override
+  String foodChangeAmountOf(String name) {
+    return 'Ändra mängd för $name';
+  }
+
+  @override
+  String foodRemoveItem(String name) {
+    return 'Ta bort $name';
+  }
+
+  @override
+  String get foodAddMore => 'Lägg till mer mat';
+
+  @override
+  String get foodPlateEmpty => 'Din tallrik är tom.';
+
+  @override
+  String get foodOnThisPlate => 'kcal på tallriken';
+
+  @override
+  String get foodAfterThisMeal => 'Efter den här måltiden';
+
+  @override
+  String get foodEstimates => 'Värdena är ungefärliga';
+
+  @override
+  String get foodSaveAsMeal => 'Spara som min måltid';
+
+  @override
+  String get foodSaveAsMealBody => 'Logga tallriken igen med ett tryck';
+
+  @override
+  String get foodMealName => 'Måltidens namn';
+
+  @override
+  String foodDefaultMealName(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Min frukost',
+      'lunch': 'Min lunch',
+      'dinner': 'Min middag',
+      'other': 'Mitt mellanmål',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodLogMeal(String kcal) {
+    return 'Logga måltid · $kcal kcal';
+  }
+
+  @override
+  String foodMealLogged(String meal, String kcal) {
+    return '$meal loggades · $kcal kcal';
+  }
+
+  @override
+  String foodMealSaved(String name) {
+    return 'Sparad som $name';
+  }
+
+  @override
+  String get foodQuickAddBody =>
+      'Skriv in värdena från förpackningen eller menyn.';
+
+  @override
+  String get foodKcalLabel => 'Kalorier (kcal)';
+
+  @override
+  String get foodKcalRequired => 'Ange kalorier';
+
+  @override
+  String get foodFibreGrams => 'Fiber (g)';
+
+  @override
+  String foodValueTooHigh(String max) {
+    return 'Högst $max';
+  }
+
+  @override
+  String get foodEditorPer100 => 'Värden per 100 g';
+
+  @override
+  String get foodEditorPer100Hint =>
+      'Kopiera dem från förpackningen eller ett recept. Du kan ändra dem senare.';
+
+  @override
+  String get foodPieceWeight => 'Vikt per styck (valfritt)';
+
+  @override
+  String get foodPieceWeightHelp => 'Då kan du logga den styckvis.';
+
+  @override
+  String get foodSaveFood => 'Spara mat';
+
+  @override
+  String get foodNotFound => 'Den här maten finns inte längre.';
+
+  @override
+  String foodEditItem(String name) {
+    return 'Redigera $name';
+  }
+
+  @override
+  String foodMoveTo(String meal) {
+    return 'Flytta till $meal';
+  }
+
+  @override
+  String get foodDeleteMeal => 'Radera måltid';
+
+  @override
+  String get healthDailyFibre => 'Daglig fiber';
+
+  @override
+  String get foodEnterNumber => 'Ange ett tal';
 }

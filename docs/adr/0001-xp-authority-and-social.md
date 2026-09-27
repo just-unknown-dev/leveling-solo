@@ -48,6 +48,27 @@ model must not need a rewrite when the server takes over.
    Because ids are deterministic, entries the clients already wrote are simply
    overwritten by identical server entries — no data migration.
 
+## Meals: one food log per meal (2026-09-27)
+
+Food is logged as a meal of one or more items. Each item is its own
+`food_entries` record; the items of a meal share `meal_id`, the uid of the
+meal's first item (an item logged on its own is a meal of one). XP counts
+**meals**, not items: `foodLogSources` in `leveling_core` groups a day's live
+entries by `meal_id` and emits one `FoodLogSource` per meal, ledger id
+`food:{mealId}` (source path `food_entries/{mealId}`).
+
+- A meal earns `foodLog` XP once and uses one of the `foodLogsPerDay` slots,
+  so amounts and caps are unchanged and `XpPolicy.v1` (and the golden file)
+  still hold. Boss hits and the meals achievement count ledger entries, so
+  they count meals too.
+- The meal keeps its entry while any of its items is live, including when
+  the first item (the one its id names) is deleted; deleting every item
+  revokes it.
+- Entries from before meals have no `meal_id` and are their own meal, so
+  their ledger ids stay `food:{uid}`: no existing entry changes.
+- The server derivation must group the same way (by `meal_id`, falling back
+  to the entry's uid).
+
 ## Reserved collections (not created yet)
 
 | Path | Purpose | Visibility |

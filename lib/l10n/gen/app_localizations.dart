@@ -1294,12 +1294,6 @@ abstract class AppLocalizations {
   /// **'No food logged yet today.'**
   String get healthNoFoodToday;
 
-  /// Subtitle of a logged food entry: energy and protein grams.
-  ///
-  /// In en, this message translates to:
-  /// **'{calories} kcal · {protein}g protein'**
-  String healthFoodEntrySummary(int calories, int protein);
-
   /// Heading of the physical-activity card with the user's current activity level.
   ///
   /// In en, this message translates to:
@@ -1351,54 +1345,6 @@ abstract class AppLocalizations {
     String intensity,
     DateTime date,
   );
-
-  /// Segmented-button option: pick a food from the built-in food list.
-  ///
-  /// In en, this message translates to:
-  /// **'From library'**
-  String get healthFoodFromLibrary;
-
-  /// Segmented-button option: type a food and its macros by hand. Also referred to in healthFoodNoMatches and healthFoodPickRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual'**
-  String get healthFoodManual;
-
-  /// Save button of the food entry editor.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to log'**
-  String get healthAddToLog;
-
-  /// Label of the search field in the food library.
-  ///
-  /// In en, this message translates to:
-  /// **'Search foods'**
-  String get healthSearchFoods;
-
-  /// Filter chip showing foods from every cuisine/region.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get healthRegionAll;
-
-  /// Shown when the food library search finds nothing. 'Manual' is the healthFoodManual option.
-  ///
-  /// In en, this message translates to:
-  /// **'No matches. Switch to Manual to add a custom item.'**
-  String get healthFoodNoMatches;
-
-  /// Validation error when saving without choosing a food from the library. 'Manual' is the healthFoodManual option.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a food or use Manual entry'**
-  String get healthFoodPickRequired;
-
-  /// Subtitle of a food in the library: energy, protein grams, and the serving size (serving text is not translated).
-  ///
-  /// In en, this message translates to:
-  /// **'{calories} kcal · {protein}g protein · {serving}'**
-  String healthFoodItemSummary(int calories, int protein, String serving);
 
   /// Label of the name field for a manually entered food.
   ///
@@ -1597,30 +1543,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vigorous'**
   String get healthIntensityVigorous;
-
-  /// Food library filter: international staple foods.
-  ///
-  /// In en, this message translates to:
-  /// **'Global'**
-  String get healthRegionGlobal;
-
-  /// Food library filter: South Asian cuisine.
-  ///
-  /// In en, this message translates to:
-  /// **'South Asian'**
-  String get healthRegionSouthAsian;
-
-  /// Food library filter: East Asian cuisine.
-  ///
-  /// In en, this message translates to:
-  /// **'East Asian'**
-  String get healthRegionEastAsian;
-
-  /// Food library filter: Mediterranean cuisine.
-  ///
-  /// In en, this message translates to:
-  /// **'Mediterranean'**
-  String get healthRegionMediterranean;
 
   /// Name of activity level 1 of 4.
   ///
@@ -3115,36 +3037,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent'**
   String get healthRecentFoods;
-
-  /// Heading (shown in small capitals) above the built-in list of foods in the food picker.
-  ///
-  /// In en, this message translates to:
-  /// **'Food library'**
-  String get healthFoodLibrary;
-
-  /// Label before the portion size choices (half, one, two servings) in the food editor.
-  ///
-  /// In en, this message translates to:
-  /// **'Portion'**
-  String get healthPortion;
-
-  /// Portion choice: half a serving. Keep it this short.
-  ///
-  /// In en, this message translates to:
-  /// **'×½'**
-  String get healthPortionHalf;
-
-  /// Portion choice: one serving. Keep it this short.
-  ///
-  /// In en, this message translates to:
-  /// **'×1'**
-  String get healthPortionOne;
-
-  /// Portion choice: two servings. Keep it this short.
-  ///
-  /// In en, this message translates to:
-  /// **'×2'**
-  String get healthPortionTwo;
 
   /// Tooltip of the minus button next to a daily target or duration.
   ///
@@ -5635,6 +5527,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename {name}'**
   String grovePipRenameTitle(String name);
+
+  /// Shelf of the food library and filter chip in Add food: breakfast dishes (poha, upma, paratha).
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get foodCategoryBreakfast;
+
+  /// Shelf of the food library and filter chip: rotis, naans, rice dishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice & breads'**
+  String get foodCategoryBreadsRice;
+
+  /// Shelf of the food library and filter chip: lentil and bean dishes (dal, rajma, chole).
+  ///
+  /// In en, this message translates to:
+  /// **'Dals'**
+  String get foodCategoryDals;
+
+  /// Shelf of the food library and filter chip: vegetable, paneer and meat curries.
+  ///
+  /// In en, this message translates to:
+  /// **'Curries'**
+  String get foodCategoryCurries;
+
+  /// Shelf of the food library and filter chip: idli, dosa, sambar and similar.
+  ///
+  /// In en, this message translates to:
+  /// **'South Indian'**
+  String get foodCategorySouthIndian;
+
+  /// Shelf of the food library and filter chip: samosa, pakora, chaat, namkeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get foodCategorySnacks;
+
+  /// Shelf of the food library and filter chip: desserts and mithai.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweets'**
+  String get foodCategorySweets;
+
+  /// Shelf of the food library and filter chip: chai, lassi, juices, milk.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinks'**
+  String get foodCategoryDrinks;
+
+  /// Shelf of the food library and filter chip: fruits, salads and plain vegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit & veg'**
+  String get foodCategoryFruitsVeg;
+
+  /// Shelf of the food library and filter chip: milk, curd, paneer, eggs, nuts, protein powder.
+  ///
+  /// In en, this message translates to:
+  /// **'Dairy, eggs & nuts'**
+  String get foodCategoryProtein;
+
+  /// Shelf of the food library and filter chip: foods from outside India and everyday basics (bread, pasta, oats).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday & global'**
+  String get foodCategoryGlobal;
+
+  /// Small label (shown in capitals) above the name of a food the user created, in the amount sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'My food'**
+  String get foodCategoryMine;
+
+  /// First filter chip in Add food: every food.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get foodFilterAll;
+
+  /// Filter chip in Add food (and heading) listing only the foods the user created.
+  ///
+  /// In en, this message translates to:
+  /// **'My foods'**
+  String get foodFilterMine;
+
+  /// Unit after an amount of grams, e.g. '100 g'.
+  ///
+  /// In en, this message translates to:
+  /// **'g'**
+  String get foodUnitGram;
+
+  /// Unit after an amount of millilitres, e.g. '250 ml'.
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get foodUnitMl;
+
+  /// Size word after a number of whole foods, e.g. '1 small' (apple). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{small}}'**
+  String foodUnitSmall(int count);
+
+  /// Size word after a number of whole foods, e.g. '1½ medium' (parathas). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{medium}}'**
+  String foodUnitMedium(int count);
+
+  /// Size word after a number of whole foods, e.g. '2 large' (bananas). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{large}}'**
+  String foodUnitLarge(int count);
+
+  /// Unit after a number, e.g. '2 pieces' (idli, samosa). count is 1 for amounts up to 1 (½ piece, 1 piece), 2 for more (1½ pieces).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{piece} other{pieces}}'**
+  String foodUnitPiece(int count);
+
+  /// Indian household measure: a small steel bowl (about 150 g of dal). Keep the Indian word where natural. count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{katori} other{katoris}}'**
+  String foodUnitKatori(int count);
+
+  /// Household measure: a bowl, bigger than a katori. count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{bowl} other{bowls}}'**
+  String foodUnitBowl(int count);
+
+  /// Household measure: a plate of food (rice, poha). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{plate} other{plates}}'**
+  String foodUnitPlate(int count);
+
+  /// Household measure: a cup (chai, coffee). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{cup} other{cups}}'**
+  String foodUnitCup(int count);
+
+  /// Household measure: a glass (lassi, milk, juice). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{glass} other{glasses}}'**
+  String foodUnitGlass(int count);
+
+  /// Abbreviation of tablespoon after a number, e.g. '2 tbsp' (ghee, chutney). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{tbsp}}'**
+  String foodUnitTbsp(int count);
+
+  /// Abbreviation of teaspoon after a number, e.g. '1 tsp' (sugar). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{tsp}}'**
+  String foodUnitTsp(int count);
+
+  /// Unit after a number, e.g. '2 slices' (bread, pizza). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{slice} other{slices}}'**
+  String foodUnitSlice(int count);
+
+  /// Unit after a number, e.g. '1 scoop' (protein powder, ice cream). count is 1 for amounts up to 1, 2 for more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{scoop} other{scoops}}'**
+  String foodUnitScoop(int count);
+
+  /// An amount of food: a number (may be '1½') and its unit word, e.g. '1½ katori', '100 g'.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} {unit}'**
+  String foodAmount(String qty, String unit);
+
+  /// A counted amount followed by its weight, e.g. '1 medium (80 g)'.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({weight})'**
+  String foodAmountWithWeight(String amount, String weight);
+
+  /// Grams of protein in a food row, e.g. '5 g protein'. value may have one decimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} g protein'**
+  String foodProteinAmount(String value);
+
+  /// Grams of dietary fibre in a food row, e.g. '2.5 g fibre'. value may have one decimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} g fibre'**
+  String foodFibreAmount(String value);
+
+  /// Totals of a plate or a logged meal, e.g. '612 kcal · 22 g protein · 14 g fibre'. Values are already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} kcal · {protein} g protein · {fibre} g fibre'**
+  String foodTotalsSummary(String kcal, String protein, String fibre);
+
+  /// Under a food's name in the amount sheet: its values for 100 grams, e.g. 'Per 100 g: 290 kcal · 6 g protein · 2.5 g fibre'.
+  ///
+  /// In en, this message translates to:
+  /// **'Per 100 g: {values}'**
+  String foodPer100g(String values);
+
+  /// Under a drink's name in the amount sheet: its values for 100 millilitres.
+  ///
+  /// In en, this message translates to:
+  /// **'Per 100 ml: {values}'**
+  String foodPer100ml(String values);
+
+  /// Dietary fibre, next to Protein, Carbs and Fat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibre'**
+  String get foodFibre;
+
+  /// Unit next to a big calorie number (kilocalories).
+  ///
+  /// In en, this message translates to:
+  /// **'kcal'**
+  String get foodKcalUnit;
+
+  /// Small label (shown in capitals) above 'Add food': the meal being logged, today. Tapping it changes the meal.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} · Today'**
+  String foodMealToday(String meal);
+
+  /// Tooltip of the meal label at the top of Add food; opens a menu of Breakfast, Lunch, Dinner, Snack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change meal'**
+  String get foodChangeMeal;
+
+  /// Button in Add food (and sheet title): type in calories and macros yourself instead of picking a food.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get foodQuickAdd;
+
+  /// Hint in the food search field; the examples are Indian dishes (keep them, or use common local foods).
+  ///
+  /// In en, this message translates to:
+  /// **'Search foods: poha, dal, chawal…'**
+  String get foodSearchHint;
+
+  /// Tooltip of the x button in the food search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get foodSearchClear;
+
+  /// Small heading (shown in capitals) above the user's saved meals in Add food.
+  ///
+  /// In en, this message translates to:
+  /// **'My meals'**
+  String get foodMyMeals;
+
+  /// Under a saved meal's name: how many foods it has and its calories.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item · {kcal} kcal} other{{count} items · {kcal} kcal}}'**
+  String foodSavedMealSummary(int count, String kcal);
+
+  /// Button on a saved meal card: puts all its foods on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all'**
+  String get foodAddAll;
+
+  /// Screen reader label of the Add all button of a saved meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all of {name} to the plate'**
+  String foodAddAllOf(String name);
+
+  /// Tooltip of the ⋮ menu button of a saved meal or a logged meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String foodOptionsFor(String name);
+
+  /// Menu item of a saved meal in Add food.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved meal'**
+  String get foodDeleteSavedMeal;
+
+  /// Snack bar after deleting a saved meal or a food the user created; it has an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}'**
+  String foodDeleted(String name);
+
+  /// Title of the dashed card shown in My meals when there are no saved meals yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a plate'**
+  String get foodSavePlateTitle;
+
+  /// Text of the dashed 'Save a plate' card: saved meals can be logged again with one tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it again in one tap'**
+  String get foodSavePlateBody;
+
+  /// Small heading (shown in capitals) above the list of foods in Add food.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Library · 1 food} other{Library · {count} foods}}'**
+  String foodLibraryCount(int count);
+
+  /// Small heading (shown in capitals) above the search results in Add food.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 match} other{{count} matches}}'**
+  String foodMatches(int count);
+
+  /// Tooltip of the round + button of a food row: puts its usual amount on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String foodAddTooltip(String name);
+
+  /// Tooltip of a food row's + button for a moment after it was pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {name}'**
+  String foodAdded(String name);
+
+  /// Tag in front of a food row's details when the user created that food.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get foodYours;
+
+  /// Under the food list, before the 'Create a food' link.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find it?'**
+  String get foodCantFind;
+
+  /// Link and editor title: add your own food with its values per 100 g.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a food'**
+  String get foodCreateFood;
+
+  /// Empty search result in Add food.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for “{query}”'**
+  String foodNoMatches(String query);
+
+  /// Under 'No matches': the two ways forward, the Create a food and Quick add buttons below.
+  ///
+  /// In en, this message translates to:
+  /// **'Create it once and it\'s here next time, or quick add the numbers.'**
+  String get foodNoMatchesBody;
+
+  /// Bar at the bottom of Add food while foods are on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Plate · 1 item} other{Plate · {count} items}}'**
+  String foodPlateItems(int count);
+
+  /// Button on the plate bar: opens the plate to check it and log it.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get foodReview;
+
+  /// Dialog when leaving Add food with foods on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this plate?'**
+  String get foodDiscardTitle;
+
+  /// Body of the 'Discard this plate?' dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'The foods on it won\'t be logged.'**
+  String get foodDiscardBody;
+
+  /// Confirm button of the 'Discard this plate?' dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get foodDiscard;
+
+  /// Screen reader label of the spinner while the food library loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading foods'**
+  String get foodLoading;
+
+  /// Label above the Small / Medium / Large chips in the amount sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get foodSize;
+
+  /// Label above household measure chips (katori, bowl, piece…) in the amount sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure'**
+  String get foodMeasure;
+
+  /// Chip in the amount sheet: measure the food in grams.
+  ///
+  /// In en, this message translates to:
+  /// **'Grams'**
+  String get foodGramsChip;
+
+  /// Chip in the amount sheet for drinks: measure in millilitres.
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get foodMlChip;
+
+  /// Screen reader label of the editable grams field in the amount sheet; typing in it measures the food in grams.
+  ///
+  /// In en, this message translates to:
+  /// **'Total weight'**
+  String get foodTotalWeight;
+
+  /// Main button of the amount and quick add sheets: puts the food on the plate being put together.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to plate'**
+  String get foodAddToPlate;
+
+  /// Second button of the amount and quick add sheets: logs this one food as a meal right away.
+  ///
+  /// In en, this message translates to:
+  /// **'Log just this'**
+  String get foodLogJustThis;
+
+  /// Button of the amount sheet when changing a food already on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get foodUpdate;
+
+  /// Button of the amount sheet: takes the food off the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get foodRemove;
+
+  /// Tooltip of the edit button in the amount sheet of a food the user created; also the editor's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit food'**
+  String get foodEditFood;
+
+  /// Title of the plate review page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plate'**
+  String get foodYourPlate;
+
+  /// Tooltip of the back button of the plate review page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to search'**
+  String get foodBackToSearch;
+
+  /// Screen reader label of the amount button of a food on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Change amount of {name}'**
+  String foodChangeAmountOf(String name);
+
+  /// Tooltip of the x button of a food on the plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String foodRemoveItem(String name);
+
+  /// Link on the plate review page back to the food search.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more food'**
+  String get foodAddMore;
+
+  /// Plate review page after removing every food.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plate is empty.'**
+  String get foodPlateEmpty;
+
+  /// After the big calorie number of the plate review, e.g. '514 kcal on this plate'.
+  ///
+  /// In en, this message translates to:
+  /// **'kcal on this plate'**
+  String get foodOnThisPlate;
+
+  /// Label of the bar showing today's calories including this plate, against the daily target.
+  ///
+  /// In en, this message translates to:
+  /// **'After this meal'**
+  String get foodAfterThisMeal;
+
+  /// Small note on the plate review: calories and nutrients are approximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Values are estimates'**
+  String get foodEstimates;
+
+  /// Switch on the plate review (and menu item of a logged meal): keep this plate to log again later.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as my meal'**
+  String get foodSaveAsMeal;
+
+  /// Under the 'Save as my meal' switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Log this plate again in one tap'**
+  String get foodSaveAsMealBody;
+
+  /// Label of the name field of a meal being saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal name'**
+  String get foodMealName;
+
+  /// Suggested name of a saved meal, from the meal it was logged as.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal, select, breakfast{My breakfast} lunch{My lunch} dinner{My dinner} other{My snack}}'**
+  String foodDefaultMealName(String meal);
+
+  /// Main button of the plate review page.
+  ///
+  /// In en, this message translates to:
+  /// **'Log meal · {kcal} kcal'**
+  String foodLogMeal(String kcal);
+
+  /// Snack bar after logging a meal; it has an Undo action.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} logged · {kcal} kcal'**
+  String foodMealLogged(String meal, String kcal);
+
+  /// Snack bar after saving a logged meal to My meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as {name}'**
+  String foodMealSaved(String name);
+
+  /// Under the Quick add sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in the values from a label or a menu.'**
+  String get foodQuickAddBody;
+
+  /// Label of the calories field in Quick add and in the food editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories (kcal)'**
+  String get foodKcalLabel;
+
+  /// Error under an empty calories field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the calories'**
+  String get foodKcalRequired;
+
+  /// Label of the fibre field in grams.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibre (g)'**
+  String get foodFibreGrams;
+
+  /// Error under a number field whose value is too high.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max}'**
+  String foodValueTooHigh(String max);
+
+  /// Heading in the food editor above the calorie and macro fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Values per 100 g'**
+  String get foodEditorPer100;
+
+  /// Under 'Values per 100 g' in the food editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy them from the pack or a recipe. You can change them later.'**
+  String get foodEditorPer100Hint;
+
+  /// Label of an optional field in the food editor: the weight of one piece in grams.
+  ///
+  /// In en, this message translates to:
+  /// **'One piece weighs (optional)'**
+  String get foodPieceWeight;
+
+  /// Helper under the piece weight field.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets you log it by the piece.'**
+  String get foodPieceWeightHelp;
+
+  /// Button of the food editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Save food'**
+  String get foodSaveFood;
+
+  /// Shown when opening a created food that was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'This food no longer exists.'**
+  String get foodNotFound;
+
+  /// Screen reader hint of a logged food on the Health page: tapping changes its amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String foodEditItem(String name);
+
+  /// Menu item of a logged meal: change its meal type.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {meal}'**
+  String foodMoveTo(String meal);
+
+  /// Menu item of a logged meal on the Health page.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meal'**
+  String get foodDeleteMeal;
+
+  /// Label of the daily fibre target in the Health targets settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily fibre'**
+  String get healthDailyFibre;
+
+  /// Error under a number field holding something that is not a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get foodEnterNumber;
 }
 
 class _AppLocalizationsDelegate

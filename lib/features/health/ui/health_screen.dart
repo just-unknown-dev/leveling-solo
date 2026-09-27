@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:just_di/just_di.dart';
@@ -19,8 +20,15 @@ import '../../../shared/widgets/undo_snackbar.dart';
 import '../../../shared/widgets/xp_bar.dart';
 import '../data/activity_log.dart';
 import '../data/food_entry.dart';
+import '../data/user_foods_repository.dart';
+import '../domain/food/food_model.dart';
 import '../domain/health_framework.dart';
+import '../state/food_catalog_store.dart';
 import '../state/health_controller.dart';
+import 'food/food_amount_sheet.dart';
+import 'food/food_format.dart';
+import 'food/food_widgets.dart';
+import 'food/quick_add_sheet.dart';
 import 'widgets/health_widgets.dart';
 
 /// Health home: nutrition tracking against daily targets plus the 4-level
@@ -37,6 +45,68 @@ class HealthScreen extends StatefulWidget {
 
 class _HealthScreenState extends State<HealthScreen> {
   final HealthController _controller = JustDi.get<HealthController>();
+
+  /// Looks up the food behind a logged entry: the library (read on first
+  /// need) or the user's own foods.
+  Future<FoodDef? Function(String id)> _lookup() async {
+    final catalog = await JustDi.get<FoodCatalogStore>().ensureLoaded();
+    return (String id) => catalog.byId(id) ?? _controller.customFood(id);
+  }
+
+  /// Opens a logged food at its amount (or its typed values) to change or
+  /// delete it.
+  Future<void> _editFood(FoodEntry entry) async {
+    final lookup = await _lookup();
+    if (!mounted) return;
+    final item = _controller.plateFor(entry, lookup);
+    final sheet = item.isQuick
+        ? showQuickAddSheet(context, item: item, mode: FoodSheetMode.editLogged)
+        : showFoodAmountSheet(
+            context,
+            item: item,
+            mode: FoodSheetMode.editLogged,
+          );
+    final result = await sheet;
+    if (!mounted || result == null) return;
+    switch (result.action) {
+      case FoodSheetAction.save:
+        await _controller.updateEntry(entry, item: result.item);
+      case FoodSheetAction.remove:
+        await _deleteFood(entry);
+      default:
+        break;
+    }
+  }
+
+  Future<void> _deleteMeal(MealGroup meal) async {
+    final entries = await _controller.deleteMeal(meal.mealId);
+    if (!mounted || entries.isEmpty) return;
+    showUndoSnackBar(
+      context,
+      message: context.l10n.healthEntryRemoved(meal.mealType.title),
+      onUndo: () => _controller.restoreMeal(entries),
+    );
+  }
+
+  /// Keeps a logged meal in My meals, under a name the person confirms.
+  Future<void> _saveMeal(MealGroup meal) async {
+    final l10n = context.l10n;
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _MealNameDialog(
+        initial: l10n.foodDefaultMealName(meal.mealType.name),
+      ),
+    );
+    if (name == null || !mounted) return;
+    final lookup = await _lookup();
+    await _controller.saveMeal(name, [
+      for (final entry in meal.entries) _controller.plateFor(entry, lookup),
+    ], mealType: meal.mealType);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.foodMealSaved(name))));
+  }
 
   Future<void> _deleteFood(FoodEntry entry) async {
     await _controller.deleteFood(entry);
@@ -66,10 +136,12 @@ class _HealthScreenState extends State<HealthScreen> {
         child: SignalConsumer(
           signals: [
             _controller.todayFood,
+            _controller.todayMeals,
             _controller.todayActivities,
             _controller.recentActivities,
             _controller.calorieTarget,
             _controller.proteinTarget,
+            _controller.fiberTarget,
             _controller.activityLevel,
             _controller.activityProgressDays,
           ],
@@ -85,7 +157,15 @@ class _HealthScreenState extends State<HealthScreen> {
               const SizedBox(height: AppSpacing.md),
               _NutritionPanel(controller: _controller),
               const SizedBox(height: AppSpacing.xl),
-              _TodayMeals(controller: _controller, onDelete: _deleteFood),
+              _TodayMeals(
+                controller: _controller,
+                onEdit: _editFood,
+                onDelete: _deleteFood,
+                onMove: (meal, type) =>
+                    _controller.setMealType(meal.mealId, type),
+                onSave: _saveMeal,
+                onDeleteMeal: _deleteMeal,
+              ),
               const SizedBox(height: AppSpacing.xl),
               _ActivityCard(controller: _controller),
               const SizedBox(height: AppSpacing.xl),
@@ -152,7 +232,8 @@ class _Header extends StatelessWidget {
 }
 
 /// Today's calories against the target ("N kcal left") on a segmented bar,
-/// then protein and the other macros, in the screen's one status panel.
+/// then protein and fibre against their targets and the other macros, in
+/// the screen's one status panel.
 class _NutritionPanel extends StatelessWidget {
   const _NutritionPanel({required this.controller});
 
@@ -169,6 +250,10 @@ class _NutritionPanel extends StatelessWidget {
     final protein = l10n.sharedValueOfTarget(
       '${controller.proteinToday}',
       l10n.commonGrams(controller.proteinTarget.value),
+    );
+    final fiber = l10n.sharedValueOfTarget(
+      '${controller.fiberToday}',
+      l10n.commonGrams(controller.fiberTarget.value),
     );
 
     return StatusPanel(
@@ -242,11 +327,19 @@ class _NutritionPanel extends StatelessWidget {
                   fraction: controller.proteinFraction,
                 ),
                 const SizedBox(height: AppSpacing.md),
+                _MacroStat(
+                  glyph: PixelGlyph.leaf,
+                  label: l10n.foodFibre,
+                  value: fiber,
+                  color: t.areaHealth,
+                  fraction: controller.fiberFraction,
+                ),
+                const SizedBox(height: AppSpacing.md),
                 Row(
                   children: [
                     Expanded(
                       child: _MacroStat(
-                        glyph: PixelGlyph.leaf,
+                        glyph: PixelGlyph.star,
                         label: l10n.healthCarbs,
                         value: l10n.commonGrams(controller.carbsToday),
                         color: t.reward,
@@ -313,13 +406,18 @@ class _MacroStat extends StatelessWidget {
               PixelIcon(glyph, color: color, size: 12),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(
-                  label.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textStyles.hud.copyWith(
-                    color: t.text2,
-                    fontSize: 11,
+                // Long names ("Kohlenhydrate") shrink rather than lose
+                // their ends.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    label.toUpperCase(),
+                    maxLines: 1,
+                    style: context.textStyles.hud.copyWith(
+                      color: t.text2,
+                      fontSize: 11,
+                    ),
                   ),
                 ),
               ),
@@ -356,22 +454,33 @@ class _SectionHeader extends StatelessWidget {
   );
 }
 
-/// Today's food, one tile per meal type.
+/// Today's food, one card per meal in the order they were logged.
 class _TodayMeals extends StatelessWidget {
-  const _TodayMeals({required this.controller, required this.onDelete});
+  const _TodayMeals({
+    required this.controller,
+    required this.onEdit,
+    required this.onDelete,
+    required this.onMove,
+    required this.onSave,
+    required this.onDeleteMeal,
+  });
 
   final HealthController controller;
+  final ValueChanged<FoodEntry> onEdit;
   final ValueChanged<FoodEntry> onDelete;
+  final void Function(MealGroup meal, MealType type) onMove;
+  final ValueChanged<MealGroup> onSave;
+  final ValueChanged<MealGroup> onDeleteMeal;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final entries = controller.todayFood.value;
+    final meals = controller.todayMeals.value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SectionHeader(l10n.healthMealsToday),
-        if (entries.isEmpty)
+        if (meals.isEmpty)
           HealthInviteTile(
             message: l10n.healthNoFoodToday,
             action: l10n.healthAddFood,
@@ -380,13 +489,16 @@ class _TodayMeals extends StatelessWidget {
         else
           TileList(
             children: [
-              for (final meal in MealType.values)
-                if (entries.any((e) => e.mealType == meal))
-                  _MealTile(
-                    meal: meal,
-                    entries: entries.where((e) => e.mealType == meal).toList(),
-                    onDelete: onDelete,
-                  ),
+              for (final meal in meals)
+                _MealCard(
+                  key: ValueKey(meal.mealId),
+                  meal: meal,
+                  onEdit: onEdit,
+                  onDelete: onDelete,
+                  onMove: (type) => onMove(meal, type),
+                  onSave: () => onSave(meal),
+                  onDeleteMeal: () => onDeleteMeal(meal),
+                ),
             ],
           ),
       ],
@@ -394,18 +506,27 @@ class _TodayMeals extends StatelessWidget {
   }
 }
 
-/// One meal: its icon tile, name and calories, then each food with a
-/// delete button.
-class _MealTile extends StatelessWidget {
-  const _MealTile({
+enum _MealCommand { save, delete }
+
+/// One logged meal: its type, time and totals with a menu (move, save,
+/// delete), then each food; tapping a food changes its amount.
+class _MealCard extends StatelessWidget {
+  const _MealCard({
+    super.key,
     required this.meal,
-    required this.entries,
+    required this.onEdit,
     required this.onDelete,
+    required this.onMove,
+    required this.onSave,
+    required this.onDeleteMeal,
   });
 
-  final MealType meal;
-  final List<FoodEntry> entries;
+  final MealGroup meal;
+  final ValueChanged<FoodEntry> onEdit;
   final ValueChanged<FoodEntry> onDelete;
+  final ValueChanged<MealType> onMove;
+  final VoidCallback onSave;
+  final VoidCallback onDeleteMeal;
 
   /// Food rows line up under the meal name: icon tile plus its gap.
   static const double _indent = 46;
@@ -415,82 +536,228 @@ class _MealTile extends StatelessWidget {
     final t = context.tokens;
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
-    final subtotal = sumNutrition(entries).calories;
-    final kcalColor = t.isNight
-        ? Color.lerp(t.areaHealth, t.text, 0.35)!
-        : t.areaHealth;
+    final type = meal.mealType;
+    final time = DateFormat.jm(l10n.localeName).format(meal.loggedAt);
 
     return GameTile(
       padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 0, 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 14),
-            child: Row(
-              children: [
-                AreaIconTile.icon(icon: meal.icon, color: t.areaHealth),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      meal.title,
-                      style: text.titleSmall!.copyWith(color: t.text),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Text(
-                  l10n.commonKcal(subtotal),
-                  style: context.textStyles.stat.copyWith(
-                    fontSize: 13,
-                    color: kcalColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 2),
-          for (final entry in entries)
-            Padding(
-              key: ValueKey(entry.uid),
-              padding: const EdgeInsetsDirectional.only(start: _indent),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AreaIconTile.icon(icon: type.icon, color: t.areaHealth),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Text(
-                          entry.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.bodyMedium!.copyWith(
-                            color: t.text,
-                            fontWeight: FontWeight.w600,
+                        Flexible(
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              type.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: text.titleSmall!.copyWith(color: t.text),
+                            ),
                           ),
                         ),
                         Text(
-                          l10n.healthFoodEntrySummary(
-                            entry.calories,
-                            entry.protein,
-                          ),
-                          style: text.bodySmall!.copyWith(color: t.text2),
+                          ' · $time',
+                          style: text.bodySmall!.copyWith(color: t.muted),
                         ),
                       ],
                     ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.foodTotals(meal.totals),
+                      style: context.textStyles.stat.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: healthNumberColor(t),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuButton<Object>(
+                tooltip: l10n.foodOptionsFor(type.title),
+                icon: Icon(Icons.more_vert_rounded, size: 20, color: t.muted),
+                style: IconButton.styleFrom(minimumSize: const Size.square(44)),
+                onSelected: (choice) => switch (choice) {
+                  final MealType other => onMove(other),
+                  _MealCommand.save => onSave(),
+                  _MealCommand.delete => onDeleteMeal(),
+                  _ => null,
+                },
+                itemBuilder: (context) => [
+                  for (final other in MealType.values)
+                    if (other != type)
+                      PopupMenuItem<Object>(
+                        value: other,
+                        child: Text(l10n.foodMoveTo(other.title)),
+                      ),
+                  const PopupMenuDivider(),
+                  PopupMenuItem<Object>(
+                    value: _MealCommand.save,
+                    child: Text(l10n.foodSaveAsMeal),
                   ),
-                  HealthDeleteButton(
-                    name: entry.name,
-                    onPressed: () => onDelete(entry),
+                  PopupMenuItem<Object>(
+                    value: _MealCommand.delete,
+                    child: Text(l10n.foodDeleteMeal),
                   ),
                 ],
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          for (final entry in meal.entries)
+            Padding(
+              key: ValueKey(entry.uid),
+              padding: const EdgeInsetsDirectional.only(start: _indent),
+              child: _LoggedFoodRow(
+                entry: entry,
+                onTap: () => onEdit(entry),
+                onDelete: () => onDelete(entry),
               ),
             ),
         ],
       ),
+    );
+  }
+}
+
+/// A logged food: its name and amount (tap to change), and delete.
+class _LoggedFoodRow extends StatelessWidget {
+  const _LoggedFoodRow({
+    required this.entry,
+    required this.onTap,
+    required this.onDelete,
+  });
+
+  final FoodEntry entry;
+  final VoidCallback onTap;
+  final VoidCallback onDelete;
+
+  /// "1 katori · 210 kcal"; typed-in and older entries show their protein
+  /// instead of an amount.
+  static String summary(AppLocalizations l10n, FoodEntry entry) {
+    final kind = entry.unitKind;
+    final qty = entry.qty;
+    final kcal = l10n.commonKcal(entry.calories);
+    if (entry.isQuick || kind == null || qty == null || qty <= 0) {
+      return [kcal, l10n.foodProteinAmount('${entry.protein}')].join(' · ');
+    }
+    return [l10n.foodAmountOf(kind, qty), kcal].join(' · ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            hint: l10n.foodEditItem(entry.name),
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(10),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        entry.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodyMedium!.copyWith(
+                          color: t.text,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Text(
+                        summary(l10n, entry),
+                        style: text.bodySmall!.copyWith(color: t.text2),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        HealthDeleteButton(name: entry.name, onPressed: onDelete),
+      ],
+    );
+  }
+}
+
+/// Asks for the name to save a logged meal under (at most 80 characters).
+class _MealNameDialog extends StatefulWidget {
+  const _MealNameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_MealNameDialog> createState() => _MealNameDialogState();
+}
+
+class _MealNameDialogState extends State<_MealNameDialog> {
+  late final TextEditingController _name = TextEditingController(
+    text: widget.initial,
+  );
+  String? _error;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final name = _name.text.trim();
+    if (name.isEmpty) {
+      setState(() => _error = context.l10n.healthFoodNameRequired);
+      return;
+    }
+    Navigator.of(context).pop(name);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.foodSaveAsMeal),
+      content: TextField(
+        controller: _name,
+        autofocus: true,
+        textCapitalization: TextCapitalization.sentences,
+        inputFormatters: [
+          LengthLimitingTextInputFormatter(UserFoodsRepository.maxNameLength),
+        ],
+        decoration: InputDecoration(
+          labelText: l10n.foodMealName,
+          errorText: _error,
+        ),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(onPressed: _submit, child: Text(l10n.commonSave)),
+      ],
     );
   }
 }

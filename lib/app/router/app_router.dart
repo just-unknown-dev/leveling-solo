@@ -24,8 +24,11 @@ import '../../features/habits/state/habits_controller.dart';
 import '../../features/habits/ui/habit_detail_screen.dart';
 import '../../features/habits/ui/habit_editor_screen.dart';
 import '../../features/habits/ui/habits_screen.dart';
+import '../../features/health/domain/health_framework.dart';
+import '../../features/health/state/health_controller.dart';
 import '../../features/health/ui/activity_log_editor_screen.dart';
-import '../../features/health/ui/food_entry_editor_screen.dart';
+import '../../features/health/ui/food/add_food_screen.dart';
+import '../../features/health/ui/food/custom_food_editor_screen.dart';
 import '../../features/health/ui/health_screen.dart';
 import '../../features/health/ui/health_settings_screen.dart';
 import '../../features/onboarding/welcome_screen.dart';
@@ -202,10 +205,31 @@ GoRoute _health() => GoRoute(
   path: Routes.health,
   builder: (_, _) => const HealthScreen(),
   routes: [
+    // Reads `?meal=` (a MealType name) itself.
     GoRoute(
       path: 'food/new',
       parentNavigatorKey: rootNavigatorKey,
-      builder: (_, _) => const FoodEntryEditorScreen(),
+      builder: (_, state) =>
+          AddFoodScreen(meal: _mealType(state.uri.queryParameters['meal'])),
+    ),
+    GoRoute(
+      path: 'food/custom/new',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, state) => CustomFoodEditorScreen(
+        initialName: state.uri.queryParameters['name'],
+      ),
+    ),
+    GoRoute(
+      path: 'food/custom/:id',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (context, state) {
+        final food = JustDi.get<HealthController>().customFood(
+          state.pathParameters['id'] ?? '',
+        );
+        return food == null
+            ? NotFoundScreen(message: context.l10n.foodNotFound)
+            : CustomFoodEditorScreen(existing: food);
+      },
     ),
     GoRoute(
       path: 'activity/new',
@@ -272,6 +296,14 @@ GoRoute _quests() => GoRoute(
     ),
   ],
 );
+
+/// The meal named by a `?meal=` query, if it is one.
+MealType? _mealType(String? name) {
+  for (final meal in MealType.values) {
+    if (meal.name == name) return meal;
+  }
+  return null;
+}
 
 /// The `:uid` path parameter (a record's cross-device id).
 String _uid(GoRouterState state) => state.pathParameters['uid'] ?? '';

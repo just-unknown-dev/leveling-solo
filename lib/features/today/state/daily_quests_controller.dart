@@ -340,8 +340,9 @@ class DailyQuestsController {
       date: today,
       habitsDue: habitsDue,
       hasHabits: _habits.habits.value.isNotEmpty,
-      foodLogsToday: _health.todayFood.value
-          .where((f) => f.date == today)
+      // One meal is one log, however many foods are on the plate.
+      foodLogsToday: _health.todayMeals.value
+          .where((m) => m.date == today)
           .length,
       longestActivityMinutesToday: longest,
       transactionsToday: transactionsToday,

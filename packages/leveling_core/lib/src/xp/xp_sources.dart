@@ -73,6 +73,8 @@ final class HabitCompletionSource extends XpSource {
   XpCategory get category => XpCategory.habits;
 }
 
+/// One food log: a meal (one or more items logged together) or an item
+/// logged on its own. Build them with [foodLogSources].
 final class FoodLogSource extends XpSource {
   const FoodLogSource({
     required this.entryUid,
@@ -80,6 +82,8 @@ final class FoodLogSource extends XpSource {
     super.recordedOn,
   });
 
+  /// The meal's id: the uid of its first food entry (an item logged on its
+  /// own is a meal of one, so this is simply its uid).
   final String entryUid;
 
   @override
@@ -90,6 +94,31 @@ final class FoodLogSource extends XpSource {
 
   @override
   XpCategory get category => XpCategory.health;
+}
+
+/// A live food entry, as far as XP is concerned: its [uid], the meal it was
+/// logged in ([mealId]; `null` for entries logged before meals existed) and
+/// its day.
+typedef FoodLogItem = ({String uid, String? mealId, LocalDate date});
+
+/// The food-log XP sources of live food entries: one per meal.
+///
+/// Items logged together share a meal id (the uid of the meal's first item),
+/// so a meal is one food log however many items it has, and it keeps earning
+/// while any of its items is live. An entry without a meal id is a meal of
+/// its own, so its ledger id stays `food:<uid>`.
+///
+/// A meal's items share one day; the first item seen sets the source's date.
+List<FoodLogSource> foodLogSources(Iterable<FoodLogItem> items) {
+  final meals = <String, FoodLogSource>{};
+  for (final item in items) {
+    final mealId = item.mealId ?? item.uid;
+    meals.putIfAbsent(
+      mealId,
+      () => FoodLogSource(entryUid: mealId, date: item.date),
+    );
+  }
+  return meals.values.toList();
 }
 
 final class ActivityLogSource extends XpSource {

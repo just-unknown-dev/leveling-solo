@@ -110,6 +110,7 @@ flutter:
     - .env.uat
     - .env.prod
     - assets/data/finances/
+    - assets/data/health/
     - assets/data/finances/l10n/de/
     - assets/data/finances/l10n/fr/
     - assets/data/finances/l10n/hi/

@@ -17,6 +17,24 @@ abstract final class Routes {
 
   // --- Health ---
   static const String foodNew = '/health/food/new';
+
+  /// Add food, logging as [meal] (a `MealType` name) instead of the meal
+  /// for the time of day.
+  static String foodNewFor(String meal) =>
+      Uri(path: foodNew, queryParameters: {'meal': meal}).toString();
+
+  /// The editor for a new food of the user's own, its name preset to [name].
+  static String customFoodNew({String? name}) => name == null || name.isEmpty
+      ? '/health/food/custom/new'
+      : Uri(
+          path: '/health/food/custom/new',
+          queryParameters: {'name': name},
+        ).toString();
+
+  /// The editor for the user's food [id] (`custom:<uid>`).
+  static String customFood(String id) =>
+      '/health/food/custom/${Uri.encodeComponent(id)}';
+
   static const String activityNew = '/health/activity/new';
   static const String healthSettings = '/health/settings';
 

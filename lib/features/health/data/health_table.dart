@@ -19,6 +19,14 @@ class FoodEntryTable extends DbTable<FoodEntry> {
     DbColumn.integer('fat', defaultValue: 0),
     DbColumn.text('meal_type', defaultValue: 'snack'),
     DbColumn.text('date', notNull: true),
+    // Added with meals and amounts; existing tables gain them through
+    // SyncTable.ensureColumns, so they must stay nullable or defaulted.
+    DbColumn.integer('fiber', defaultValue: 0),
+    DbColumn.integer('grams'),
+    DbColumn.text('food_id'),
+    DbColumn.text('unit'),
+    DbColumn.real('qty'),
+    DbColumn.text('meal_id'),
   ];
 
   @override

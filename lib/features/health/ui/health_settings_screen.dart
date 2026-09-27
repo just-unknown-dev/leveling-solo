@@ -9,7 +9,8 @@ import '../../../shared/widgets/pixel_art.dart';
 import '../state/health_controller.dart';
 import 'widgets/health_widgets.dart';
 
-/// Set the daily calorie and protein targets used by the nutrition panel.
+/// Set the daily calorie, protein and fibre targets used by the nutrition
+/// panel.
 class HealthSettingsScreen extends StatefulWidget {
   const HealthSettingsScreen({super.key});
 
@@ -24,6 +25,9 @@ class _HealthSettingsScreenState extends State<HealthSettingsScreen> {
   static const int _minProtein = 40;
   static const int _maxProtein = 250;
   static const int _proteinStep = 5;
+  static const int _minFiber = 10;
+  static const int _maxFiber = 60;
+  static const int _fiberStep = 1;
 
   final HealthController _controller = JustDi.get<HealthController>();
 
@@ -35,9 +39,14 @@ class _HealthSettingsScreenState extends State<HealthSettingsScreen> {
     _minProtein,
     _maxProtein,
   );
+  late int _fiber = _controller.fiberTarget.value.clamp(_minFiber, _maxFiber);
 
   Future<void> _save() async {
-    await _controller.setTargets(calories: _calories, protein: _protein);
+    await _controller.setTargets(
+      calories: _calories,
+      protein: _protein,
+      fiber: _fiber,
+    );
     if (mounted) context.pop();
   }
 
@@ -79,6 +88,18 @@ class _HealthSettingsScreenState extends State<HealthSettingsScreen> {
                   format: l10n.commonGrams,
                   glyph: PixelGlyph.bolt,
                   onChanged: (v) => setState(() => _protein = v),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                TargetStepper(
+                  label: l10n.healthDailyFibre,
+                  value: _fiber,
+                  min: _minFiber,
+                  max: _maxFiber,
+                  step: _fiberStep,
+                  format: l10n.commonGrams,
+                  color: t.areaHealth,
+                  glyph: PixelGlyph.leaf,
+                  onChanged: (v) => setState(() => _fiber = v),
                 ),
               ],
             ),

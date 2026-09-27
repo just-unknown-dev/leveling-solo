@@ -366,6 +366,155 @@ describe('rewards', () => {
   });
 });
 
+describe('food', () => {
+  const put = (path, data) => setDoc(doc(db('alice'), path), data);
+  const legacyEntry = (id, extra = {}) =>
+    record('alice', id, {
+      name: 'Poha',
+      calories: 250,
+      protein: 6,
+      carbs: 45,
+      fat: 7,
+      meal_type: 'breakfast',
+      date: '2026-09-25',
+      ...extra,
+    });
+  const entry = (id, extra = {}) =>
+    legacyEntry(id, {
+      fiber: 3,
+      grams: 236,
+      food_id: 'banana',
+      unit: 'medium',
+      qty: 2,
+      meal_id: 'm-1',
+      ...extra,
+    });
+  const customFood = (id, extra = {}) =>
+    record('alice', id, {
+      name: 'Peanut chikki',
+      kcal: 520,
+      protein: 15,
+      carbs: 55.5,
+      fat: 27,
+      fiber: 5,
+      units: '[{"kind":"piece","grams":25}]',
+      default_unit: 'piece',
+      default_qty: 2,
+      ...extra,
+    });
+  const savedMeal = (id, extra = {}) =>
+    record('alice', id, {
+      name: 'My usual breakfast',
+      meal_type: 'breakfast',
+      items: '[{"food_id":"poha","name":"Poha","unit":"katori","qty":1}]',
+      ...extra,
+    });
+
+  it('accepts food entries from older builds and with amounts', async () => {
+    await assertSucceeds(put('users/alice/food_entries/f-1', legacyEntry('f-1')));
+    await assertSucceeds(put('users/alice/food_entries/f-2', entry('f-2')));
+    // A quick item: typed values, no food, unit or quantity.
+    await assertSucceeds(
+      put(
+        'users/alice/food_entries/f-3',
+        entry('f-3', { grams: 0, food_id: null, unit: null, qty: null }),
+      ),
+    );
+    // Weighed foods count grams, up to 5 kg.
+    await assertSucceeds(
+      put('users/alice/food_entries/f-4', entry('f-4', { unit: 'gram', qty: 450 })),
+    );
+    await assertSucceeds(
+      put('users/alice/food_entries/f-5', entry('f-5', { unit: 'ml', qty: 5000 })),
+    );
+  });
+
+  it('rejects bad fibre, amounts and references', async () => {
+    const bad = [
+      { fiber: -1 },
+      { fiber: 2.5 },
+      { grams: 5001 },
+      { grams: -1 },
+      { grams: 12.5 },
+      { qty: -1 },
+      { qty: 101 },
+      { unit: 'gram', qty: 5001 },
+      { qty: '2' },
+      { unit: 'x'.repeat(21) },
+      { food_id: 'x'.repeat(101) },
+      { meal_id: 'x'.repeat(65) },
+      { meal_id: 42 },
+    ];
+    for (const extra of bad) {
+      await assertFails(put('users/alice/food_entries/f-1', entry('f-1', extra)));
+    }
+  });
+
+  it('accepts custom foods and their tombstones', async () => {
+    const path = 'users/alice/custom_foods/c-1';
+    await assertSucceeds(put(path, customFood('c-1')));
+    await assertSucceeds(
+      put(
+        path,
+        customFood('c-1', {
+          updated_at: '2026-09-26T09:00:00.000Z',
+          deleted_at: '2026-09-26T09:00:00.000Z',
+        }),
+      ),
+    );
+  });
+
+  it('rejects implausible custom foods', async () => {
+    const bad = [
+      { name: 'x'.repeat(81) },
+      { kcal: 901 },
+      { kcal: -1 },
+      { protein: 101 },
+      { carbs: 100.5 },
+      { fat: -0.5 },
+      { fiber: 101 },
+      { kcal: '520' },
+      { units: 'x'.repeat(1001) },
+      { default_qty: 5001 },
+      { default_unit: null },
+    ];
+    for (const extra of bad) {
+      await assertFails(put('users/alice/custom_foods/c-1', customFood('c-1', extra)));
+    }
+  });
+
+  it('accepts saved meals with or without a meal type', async () => {
+    await assertSucceeds(put('users/alice/saved_meals/s-1', savedMeal('s-1')));
+    await assertSucceeds(
+      put('users/alice/saved_meals/s-2', savedMeal('s-2', { meal_type: null })),
+    );
+  });
+
+  it('rejects oversized or unknown saved meals', async () => {
+    const bad = [
+      { name: 'x'.repeat(81) },
+      { items: 'x'.repeat(8001) },
+      { items: [] },
+      { meal_type: 'brunch' },
+    ];
+    for (const extra of bad) {
+      await assertFails(put('users/alice/saved_meals/s-1', savedMeal('s-1', extra)));
+    }
+  });
+
+  it('keeps a meal one food log in the ledger', async () => {
+    const entry = record('alice', 'food:m-1', {
+      source: 'food_entries/m-1',
+      category: 'health',
+      amount: 5,
+      date: '2026-09-25',
+      policy_version: 1,
+      authority: 'client',
+    });
+    await assertSucceeds(put('users/alice/xp_ledger/food:m-1', entry));
+  });
+});
+
 describe('profile', () => {
   it('allows the main profile document only', async () => {
     const alice = db('alice');

@@ -42,28 +42,6 @@ enum MealType {
   );
 }
 
-/// How much of a food's listed serving was eaten. Scales its calories and
-/// macros when it is logged.
-enum FoodPortion {
-  half(0.5),
-  one(1),
-  two(2);
-
-  const FoodPortion(this.factor);
-
-  final double factor;
-
-  String get label => switch (this) {
-    FoodPortion.half => L10n.current.healthPortionHalf,
-    FoodPortion.one => L10n.current.healthPortionOne,
-    FoodPortion.two => L10n.current.healthPortionTwo,
-  };
-
-  /// [value] (calories or grams for one serving) scaled to this portion,
-  /// rounded to a whole number.
-  int apply(int value) => (value * factor).round();
-}
-
 /// The kind of physical activity logged.
 enum ActivityType {
   walking,

@@ -828,11 +828,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get healthNoFoodToday => 'Heute noch kein Essen eingetragen.';
 
   @override
-  String healthFoodEntrySummary(int calories, int protein) {
-    return '$calories kcal · $protein g Eiweiß';
-  }
-
-  @override
   String healthActivityCardTitle(int level) {
     return 'Aktivität · Level $level';
   }
@@ -884,34 +879,6 @@ class AppLocalizationsDe extends AppLocalizations {
     final String dateString = dateDateFormat.format(date);
 
     return '$minutes Min. · $intensity · $dateString';
-  }
-
-  @override
-  String get healthFoodFromLibrary => 'Aus Bibliothek';
-
-  @override
-  String get healthFoodManual => 'Manuell';
-
-  @override
-  String get healthAddToLog => 'Eintragen';
-
-  @override
-  String get healthSearchFoods => 'Lebensmittel suchen';
-
-  @override
-  String get healthRegionAll => 'Alle';
-
-  @override
-  String get healthFoodNoMatches =>
-      'Keine Treffer. Wechsle zu „Manuell“, um einen eigenen Eintrag hinzuzufügen.';
-
-  @override
-  String get healthFoodPickRequired =>
-      'Wähle ein Lebensmittel oder nutze „Manuell“';
-
-  @override
-  String healthFoodItemSummary(int calories, int protein, String serving) {
-    return '$calories kcal · $protein g Eiweiß · $serving';
   }
 
   @override
@@ -1015,18 +982,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get healthIntensityVigorous => 'Intensiv';
-
-  @override
-  String get healthRegionGlobal => 'International';
-
-  @override
-  String get healthRegionSouthAsian => 'Südasiatisch';
-
-  @override
-  String get healthRegionEastAsian => 'Ostasiatisch';
-
-  @override
-  String get healthRegionMediterranean => 'Mediterran';
 
   @override
   String get healthActivityLevel1Title => 'Fundament & Gewohnheit';
@@ -2004,21 +1959,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get healthRecentFoods => 'Zuletzt';
-
-  @override
-  String get healthFoodLibrary => 'Bibliothek';
-
-  @override
-  String get healthPortion => 'Portionen';
-
-  @override
-  String get healthPortionHalf => '×½';
-
-  @override
-  String get healthPortionOne => '×1';
-
-  @override
-  String get healthPortionTwo => '×2';
 
   @override
   String healthStepDown(String amount) {
@@ -3823,4 +3763,523 @@ class AppLocalizationsDe extends AppLocalizations {
   String grovePipRenameTitle(String name) {
     return '$name umbenennen';
   }
+
+  @override
+  String get foodCategoryBreakfast => 'Frühstück';
+
+  @override
+  String get foodCategoryBreadsRice => 'Reis & Brot';
+
+  @override
+  String get foodCategoryDals => 'Dals';
+
+  @override
+  String get foodCategoryCurries => 'Currys';
+
+  @override
+  String get foodCategorySouthIndian => 'Südindisch';
+
+  @override
+  String get foodCategorySnacks => 'Snacks';
+
+  @override
+  String get foodCategorySweets => 'Süßes';
+
+  @override
+  String get foodCategoryDrinks => 'Getränke';
+
+  @override
+  String get foodCategoryFruitsVeg => 'Obst & Gemüse';
+
+  @override
+  String get foodCategoryProtein => 'Milch, Eier & Nüsse';
+
+  @override
+  String get foodCategoryGlobal => 'Alltag & international';
+
+  @override
+  String get foodCategoryMine => 'Mein Lebensmittel';
+
+  @override
+  String get foodFilterAll => 'Alle';
+
+  @override
+  String get foodFilterMine => 'Meine Lebensmittel';
+
+  @override
+  String get foodUnitGram => 'g';
+
+  @override
+  String get foodUnitMl => 'ml';
+
+  @override
+  String foodUnitSmall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'klein',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitMedium(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mittel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'groß',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPiece(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Stück',
+      one: 'Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitKatori(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Katoris',
+      one: 'Katori',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitBowl(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Schüsseln',
+      one: 'Schüssel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitPlate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Teller',
+      one: 'Teller',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitCup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tassen',
+      one: 'Tasse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitGlass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gläser',
+      one: 'Glas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTbsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'EL',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitTsp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'TL',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitSlice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scheiben',
+      one: 'Scheibe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodUnitScoop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Messlöffel',
+      one: 'Messlöffel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAmount(String qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String foodAmountWithWeight(String amount, String weight) {
+    return '$amount ($weight)';
+  }
+
+  @override
+  String foodProteinAmount(String value) {
+    return '$value g Eiweiß';
+  }
+
+  @override
+  String foodFibreAmount(String value) {
+    return '$value g Ballaststoffe';
+  }
+
+  @override
+  String foodTotalsSummary(String kcal, String protein, String fibre) {
+    return '$kcal kcal · $protein g Eiweiß · $fibre g Ballaststoffe';
+  }
+
+  @override
+  String foodPer100g(String values) {
+    return 'Pro 100 g: $values';
+  }
+
+  @override
+  String foodPer100ml(String values) {
+    return 'Pro 100 ml: $values';
+  }
+
+  @override
+  String get foodFibre => 'Ballaststoffe';
+
+  @override
+  String get foodKcalUnit => 'kcal';
+
+  @override
+  String foodMealToday(String meal) {
+    return '$meal · Heute';
+  }
+
+  @override
+  String get foodChangeMeal => 'Mahlzeit ändern';
+
+  @override
+  String get foodQuickAdd => 'Schnelleintrag';
+
+  @override
+  String get foodSearchHint => 'Lebensmittel suchen: poha, dal, chawal…';
+
+  @override
+  String get foodSearchClear => 'Suche leeren';
+
+  @override
+  String get foodMyMeals => 'Meine Mahlzeiten';
+
+  @override
+  String foodSavedMealSummary(int count, String kcal) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Lebensmittel · $kcal kcal',
+      one: '1 Lebensmittel · $kcal kcal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodAddAll => 'Alle hinzufügen';
+
+  @override
+  String foodAddAllOf(String name) {
+    return 'Alles aus $name auf den Teller legen';
+  }
+
+  @override
+  String foodOptionsFor(String name) {
+    return 'Optionen für $name';
+  }
+
+  @override
+  String get foodDeleteSavedMeal => 'Gespeicherte Mahlzeit löschen';
+
+  @override
+  String foodDeleted(String name) {
+    return '$name gelöscht';
+  }
+
+  @override
+  String get foodSavePlateTitle => 'Teller speichern';
+
+  @override
+  String get foodSavePlateBody => 'Mit einem Tippen wieder eintragen';
+
+  @override
+  String foodLibraryCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bibliothek · $countString Lebensmittel',
+      one: 'Bibliothek · 1 Lebensmittel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Treffer',
+      one: '1 Treffer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodAddTooltip(String name) {
+    return '$name hinzufügen';
+  }
+
+  @override
+  String foodAdded(String name) {
+    return '$name hinzugefügt';
+  }
+
+  @override
+  String get foodYours => 'Eigenes';
+
+  @override
+  String get foodCantFind => 'Nicht dabei?';
+
+  @override
+  String get foodCreateFood => 'Lebensmittel erstellen';
+
+  @override
+  String foodNoMatches(String query) {
+    return 'Keine Treffer für „$query“';
+  }
+
+  @override
+  String get foodNoMatchesBody =>
+      'Erstell es einmal, dann ist es beim nächsten Mal da. Oder trag die Werte per Schnelleintrag ein.';
+
+  @override
+  String foodPlateItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Teller · $count Lebensmittel',
+      one: 'Teller · 1 Lebensmittel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foodReview => 'Prüfen';
+
+  @override
+  String get foodDiscardTitle => 'Diesen Teller verwerfen?';
+
+  @override
+  String get foodDiscardBody =>
+      'Die Lebensmittel darauf werden nicht eingetragen.';
+
+  @override
+  String get foodDiscard => 'Verwerfen';
+
+  @override
+  String get foodLoading => 'Lebensmittel werden geladen';
+
+  @override
+  String get foodSize => 'Größe';
+
+  @override
+  String get foodMeasure => 'Einheit';
+
+  @override
+  String get foodGramsChip => 'Gramm';
+
+  @override
+  String get foodMlChip => 'ml';
+
+  @override
+  String get foodTotalWeight => 'Gesamtgewicht';
+
+  @override
+  String get foodAddToPlate => 'Auf den Teller';
+
+  @override
+  String get foodLogJustThis => 'Nur das eintragen';
+
+  @override
+  String get foodUpdate => 'Aktualisieren';
+
+  @override
+  String get foodRemove => 'Entfernen';
+
+  @override
+  String get foodEditFood => 'Lebensmittel bearbeiten';
+
+  @override
+  String get foodYourPlate => 'Dein Teller';
+
+  @override
+  String get foodBackToSearch => 'Zurück zur Suche';
+
+  @override
+  String foodChangeAmountOf(String name) {
+    return 'Menge von $name ändern';
+  }
+
+  @override
+  String foodRemoveItem(String name) {
+    return '$name entfernen';
+  }
+
+  @override
+  String get foodAddMore => 'Mehr Essen hinzufügen';
+
+  @override
+  String get foodPlateEmpty => 'Dein Teller ist leer.';
+
+  @override
+  String get foodOnThisPlate => 'kcal auf diesem Teller';
+
+  @override
+  String get foodAfterThisMeal => 'Nach dieser Mahlzeit';
+
+  @override
+  String get foodEstimates => 'Werte sind geschätzt';
+
+  @override
+  String get foodSaveAsMeal => 'Als eigene Mahlzeit speichern';
+
+  @override
+  String get foodSaveAsMealBody =>
+      'Diesen Teller mit einem Tippen wieder eintragen';
+
+  @override
+  String get foodMealName => 'Name der Mahlzeit';
+
+  @override
+  String foodDefaultMealName(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Mein Frühstück',
+      'lunch': 'Mein Mittagessen',
+      'dinner': 'Mein Abendessen',
+      'other': 'Mein Snack',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodLogMeal(String kcal) {
+    return 'Mahlzeit eintragen · $kcal kcal';
+  }
+
+  @override
+  String foodMealLogged(String meal, String kcal) {
+    return '$meal eingetragen · $kcal kcal';
+  }
+
+  @override
+  String foodMealSaved(String name) {
+    return 'Als „$name“ gespeichert';
+  }
+
+  @override
+  String get foodQuickAddBody =>
+      'Trag die Werte von der Verpackung oder der Speisekarte ein.';
+
+  @override
+  String get foodKcalLabel => 'Kalorien (kcal)';
+
+  @override
+  String get foodKcalRequired => 'Gib die Kalorien ein';
+
+  @override
+  String get foodFibreGrams => 'Ballaststoffe (g)';
+
+  @override
+  String foodValueTooHigh(String max) {
+    return 'Höchstens $max';
+  }
+
+  @override
+  String get foodEditorPer100 => 'Werte pro 100 g';
+
+  @override
+  String get foodEditorPer100Hint =>
+      'Übernimm sie von der Verpackung oder aus einem Rezept. Du kannst sie später ändern.';
+
+  @override
+  String get foodPieceWeight => 'Gewicht pro Stück (optional)';
+
+  @override
+  String get foodPieceWeightHelp => 'So kannst du es stückweise eintragen.';
+
+  @override
+  String get foodSaveFood => 'Lebensmittel speichern';
+
+  @override
+  String get foodNotFound => 'Dieses Lebensmittel gibt es nicht mehr.';
+
+  @override
+  String foodEditItem(String name) {
+    return '$name bearbeiten';
+  }
+
+  @override
+  String foodMoveTo(String meal) {
+    return 'Zum $meal verschieben';
+  }
+
+  @override
+  String get foodDeleteMeal => 'Mahlzeit löschen';
+
+  @override
+  String get healthDailyFibre => 'Ballaststoffe pro Tag';
+
+  @override
+  String get foodEnterNumber => 'Gib eine Zahl ein';
 }

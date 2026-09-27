@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/services.dart';
 import 'package:just_database/just_database.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
@@ -22,6 +23,9 @@ import 'package:leveling_solo/features/finances/state/finances_controller.dart';
 import 'package:leveling_solo/features/habits/data/habit_repository.dart';
 import 'package:leveling_solo/features/habits/state/habits_controller.dart';
 import 'package:leveling_solo/features/health/data/health_repository.dart';
+import 'package:leveling_solo/features/health/data/user_foods_repository.dart';
+import 'package:leveling_solo/features/health/domain/food/food_catalog.dart';
+import 'package:leveling_solo/features/health/state/food_catalog_store.dart';
 import 'package:leveling_solo/features/health/state/health_controller.dart';
 import 'package:leveling_solo/features/rewards/data/rewards_repository.dart';
 import 'package:leveling_solo/features/rewards/state/achievements_controller.dart';
@@ -149,9 +153,17 @@ class Harness {
   /// Daily quests done today (drives rewarded mini-game plays).
   final Signal<int> dailyQuestsDone = Signal<int>(0);
 
+  /// The real food library (assets/data/health/foods.json), read from the
+  /// test asset bundle once per test file, when first needed.
+  late final FoodCatalogStore foods = FoodCatalogStore(
+    load: () => _library ??= FoodCatalog.load(rootBundle),
+  );
+  static Future<FoodCatalog>? _library;
+
   late final LevelEventRepository levels;
   late final HabitRepository habitRepo;
   late final HealthRepository healthRepo;
+  late final UserFoodsRepository userFoodsRepo;
   late final CustomRepository customRepo;
   late final FinanceRepository financeRepo;
   late final RewardsRepository rewardsRepo;
@@ -184,6 +196,7 @@ class Harness {
     levels = LevelEventRepository(db, ownerUid: ownerUid);
     habitRepo = HabitRepository(db);
     healthRepo = HealthRepository(db);
+    userFoodsRepo = UserFoodsRepository(db);
     customRepo = CustomRepository(db);
     financeRepo = FinanceRepository(db);
     rewardsRepo = RewardsRepository(db);
@@ -191,6 +204,7 @@ class Harness {
       levels.ensureSchema,
       habitRepo.ensureSchema,
       healthRepo.ensureSchema,
+      userFoodsRepo.ensureSchema,
       customRepo.ensureSchema,
       financeRepo.ensureSchema,
       rewardsRepo.ensureSchema,
@@ -214,6 +228,7 @@ class Harness {
       repositories: [
         habitRepo,
         healthRepo,
+        userFoodsRepo,
         financeRepo,
         customRepo,
         levels,
@@ -245,6 +260,7 @@ class Harness {
     );
     health = HealthController(
       repository: healthRepo,
+      userFoods: userFoodsRepo,
       levels: levels,
       xpEngine: xp,
       kv: kv,

@@ -17,6 +17,7 @@ void main() {
     Routes.today,
     Routes.habits,
     Routes.health,
+    Routes.foodNew,
     Routes.finances,
     Routes.quests,
     Routes.profile,

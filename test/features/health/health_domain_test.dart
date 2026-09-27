@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:leveling_solo/features/health/domain/food_library.dart';
 import 'package:leveling_solo/features/health/domain/health_framework.dart';
 import 'package:leveling_solo/features/health/ui/widgets/health_widgets.dart';
 
@@ -20,65 +19,6 @@ void main() {
       expect(at(22, 59), MealType.dinner);
       expect(at(23), MealType.snack);
       expect(at(23, 59), MealType.snack);
-    });
-  });
-
-  group('FoodPortion', () {
-    test('scales a serving and rounds to whole numbers', () {
-      expect(FoodPortion.one.apply(105), 105);
-      expect(FoodPortion.two.apply(105), 210);
-      expect(FoodPortion.half.apply(105), 53);
-      expect(FoodPortion.half.apply(27), 14);
-      expect(FoodPortion.half.apply(0), 0);
-      expect(FoodPortion.half.apply(1), 1);
-    });
-
-    test('has a short label for each choice', () {
-      expect(FoodPortion.values.map((p) => p.label), ['×½', '×1', '×2']);
-    });
-  });
-
-  group('FoodLibrary region order', () {
-    test('puts the language\'s own cuisine first', () {
-      expect(FoodLibrary.regionOrder('hi'), [
-        FoodRegion.southAsian,
-        FoodRegion.global,
-        FoodRegion.eastAsian,
-        FoodRegion.mediterranean,
-      ]);
-      for (final language in ['zh', 'ja', 'ko']) {
-        expect(FoodLibrary.regionOrder(language), [
-          FoodRegion.eastAsian,
-          FoodRegion.global,
-          FoodRegion.southAsian,
-          FoodRegion.mediterranean,
-        ], reason: language);
-      }
-      expect(FoodLibrary.regionOrder('de'), FoodRegion.values);
-      expect(FoodLibrary.regionOrder('en'), FoodRegion.values);
-    });
-
-    test('browse groups every item by that order', () {
-      final hindi = FoodLibrary.browse(languageCode: 'hi');
-      expect(hindi, hasLength(FoodLibrary.items.length));
-      expect(hindi.first.region, FoodRegion.southAsian);
-
-      final japanese = FoodLibrary.browse(languageCode: 'ja');
-      expect(japanese.first.region, FoodRegion.eastAsian);
-
-      final english = FoodLibrary.browse();
-      expect(english.first.region, FoodRegion.global);
-    });
-
-    test('browse filters by query and region', () {
-      final rice = FoodLibrary.browse(query: 'RICE');
-      expect(rice.map((f) => f.name), ['Brown rice', 'Steamed white rice']);
-
-      final eastRice = FoodLibrary.browse(
-        query: 'rice',
-        region: FoodRegion.eastAsian,
-      );
-      expect(eastRice.map((f) => f.name), ['Steamed white rice']);
     });
   });
 

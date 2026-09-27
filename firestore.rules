@@ -55,6 +55,57 @@ service cloud.firestore {
         && data()[field] >= min && data()[field] <= max;
     }
 
+    function numberInRange(field, min, max) {
+      return data()[field] is number
+        && data()[field] >= min && data()[field] <= max;
+    }
+
+    // Fields added after a collection first shipped: absent (older builds)
+    // or null, else valid.
+    function absent(field) {
+      return data().get(field, null) == null;
+    }
+
+    function optionalShortText(field, max) {
+      return absent(field) || shortText(field, max);
+    }
+
+    // Food entries: fibre, the amount eaten and the meal it belongs to.
+    // A quantity counts units (up to 100 pieces, katoris, ...) or, for
+    // grams and millilitres, the weight itself (up to 5 kg).
+    function validFoodAmounts() {
+      return (absent('fiber') || nonNegativeInt('fiber'))
+        && (absent('grams') || intInRange('grams', 0, 5000))
+        && (absent('qty')
+          || numberInRange('qty', 0, 100)
+          || (data().get('unit', null) in ['gram', 'ml']
+            && numberInRange('qty', 0, 5000)))
+        && optionalShortText('unit', 20)
+        && optionalShortText('food_id', 100)
+        && optionalShortText('meal_id', 64);
+    }
+
+    // The user's own foods: values per 100 g and their measures (JSON).
+    function validCustomFood() {
+      return shortText('name', 80)
+        && numberInRange('kcal', 0, 900)
+        && numberInRange('protein', 0, 100)
+        && numberInRange('carbs', 0, 100)
+        && numberInRange('fat', 0, 100)
+        && numberInRange('fiber', 0, 100)
+        && shortText('units', 1000)
+        && shortText('default_unit', 20)
+        && numberInRange('default_qty', 0, 5000);
+    }
+
+    // A named plate to log again: its items with their values (JSON).
+    function validSavedMeal() {
+      return shortText('name', 80)
+        && shortText('items', 8000)
+        && (absent('meal_type')
+          || data().meal_type in ['breakfast', 'lunch', 'dinner', 'snack']);
+    }
+
     // Reward records (motes only; they can never write XP). Their ids are
     // deterministic so a play slot, unlock or purchase exists at most once.
     function validGameSession() {
@@ -105,7 +156,10 @@ service cloud.firestore {
         || (collection == 'food_entries'
           && shortText('name', 200)
           && nonNegativeInt('calories')
-          && dateKey('date'))
+          && dateKey('date')
+          && validFoodAmounts())
+        || (collection == 'custom_foods' && validCustomFood())
+        || (collection == 'saved_meals' && validSavedMeal())
         || (collection == 'activity_logs'
           && nonNegativeInt('duration_minutes')
           && data().duration_minutes <= 1440
@@ -133,7 +187,8 @@ service cloud.firestore {
           && collection in [
             'habits', 'habit_completions', 'quests', 'quest_milestones',
             'food_entries', 'activity_logs', 'transactions', 'level_events',
-            'game_sessions', 'unlocks', 'purchases'
+            'game_sessions', 'unlocks', 'purchases', 'custom_foods',
+            'saved_meals'
           ]
           && validRecord(uid, docId)
           && validFields(collection);
