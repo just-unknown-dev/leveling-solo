@@ -5113,5 +5113,141 @@
         "example": "20"
       }
     }
+  },
+  "grovePipGreetMorning": "Good morning! The pond is still waking up.",
+  "@grovePipGreetMorning": {
+    "description": "Pip (the pixel companion, speaking as itself) in a speech bubble when tapped in its grove, in the morning (5 am to noon). Calm and warm."
+  },
+  "grovePipGreetAfternoon": "Good afternoon. The grass is warm today.",
+  "@grovePipGreetAfternoon": {
+    "description": "Pip's speech bubble when tapped in its grove in the afternoon (noon to 6 pm). Calm and warm."
+  },
+  "grovePipGreetEvening": "Good evening. The grove is so quiet now.",
+  "@grovePipGreetEvening": {
+    "description": "Pip's speech bubble when tapped in its grove in the evening or at night (from 6 pm). Calm and warm."
+  },
+  "grovePipGreetName": "Hi, {name}. I’m glad you came by.",
+  "@grovePipGreetName": {
+    "description": "Pip greets the user by the name they gave in onboarding, in a speech bubble when tapped in its grove.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "grovePipNudge": "{count, plural, =1{{count} rewarded play left. {game}?} other{{count} rewarded plays left. {game}?}}",
+  "@grovePipNudge": {
+    "description": "Pip gently suggests a mini game in a speech bubble while rewarded plays (plays that earn motes) are left today. {game} is a game's name, e.g. 'Pip Hop', 'Breathe', 'Firefly Catch', 'Leaf Glide' or 'Lantern Echo'. Short, never pushy.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      },
+      "game": {
+        "type": "String",
+        "example": "Pip Hop"
+      }
+    }
+  },
+  "grovePipMotes": "{count, plural, =1{{count} mote saved so far. They add up.} other{{count} motes saved so far. They add up.}}",
+  "@grovePipMotes": {
+    "description": "Pip comments on the user's motes balance (motes are the soft currency for the shop) in a speech bubble in its grove.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "grovePipMotesNone": "No motes yet. Rewarded plays bring a few.",
+  "@grovePipMotesNone": {
+    "description": "Pip's speech bubble in its grove when the user has no motes (the shop's soft currency) yet."
+  },
+  "grovePipIdleFireflies": "The fireflies are out tonight.",
+  "@grovePipIdleFireflies": {
+    "description": "An idle thought from Pip in its grove, in the Night theme (the grove shows fireflies)."
+  },
+  "grovePipIdlePollen": "Look, the pollen is dancing.",
+  "@grovePipIdlePollen": {
+    "description": "An idle thought from Pip in its grove, in the Day theme (tiny pollen specks drift over the meadow)."
+  },
+  "grovePipIdleHere": "I like it here.",
+  "@grovePipIdleHere": {
+    "description": "An idle thought from Pip in its grove."
+  },
+  "grovePipIdlePond": "The pond is so still. Nice, isn’t it?",
+  "@grovePipIdlePond": {
+    "description": "An idle thought from Pip about the pond in its grove."
+  },
+  "grovePipIdleTree": "The old tree hums when the wind blows.",
+  "@grovePipIdleTree": {
+    "description": "An idle thought from Pip about the glowing tree in its grove."
+  },
+  "grovePipTickles": "That tickles!",
+  "@grovePipTickles": {
+    "description": "Pip giggles in a speech bubble after being petted (stroked) three times in a row in its grove."
+  },
+  "grovePipWake": "Oh! Just resting my eyes.",
+  "@grovePipWake": {
+    "description": "Pip in a speech bubble when woken up from a doze in its grove. Playful."
+  },
+  "grovePipLabel": "{name}. Tap to talk, long-press for {name}’s card",
+  "@grovePipLabel": {
+    "description": "Screen reader label of Pip, the pixel companion, standing in its grove. {name} is the name the user gave Pip (default 'Pip'). Pip's card shows its form, growth marks and what it wears.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "grovePipPetAction": "Pet {name}",
+  "@grovePipPetAction": {
+    "description": "Screen reader action on Pip in its grove: pets (strokes) Pip, which makes it happy. {name} is the name the user gave Pip (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
+  },
+  "grovePipCardForm": "{form} form",
+  "@grovePipCardForm": {
+    "description": "Pip's card: its current form (body shape, one per rank), e.g. 'Bud form'. {form} is a form name such as Sprout, Two leaves, Bud, Bloom, Leaf crown or Crown.",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "Bud"
+      }
+    }
+  },
+  "grovePipCardMarks": "{count} of {total} growth marks",
+  "@grovePipCardMarks": {
+    "description": "Pip's card: growth marks (small details Pip gains one per level; they reset when Pip evolves) earned in its current form, e.g. '7 of 15 growth marks'.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "total": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "grovePipCardWearingNone": "Nothing yet. The shop has a few treats.",
+  "@grovePipCardWearingNone": {
+    "description": "Pip's card, under the 'Wearing' label, when Pip wears no shop accessory."
+  },
+  "grovePipRenameTitle": "Rename {name}",
+  "@grovePipRenameTitle": {
+    "description": "Title of the dialog that renames Pip, the pixel companion. {name} is its current name (default 'Pip').",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pip"
+      }
+    }
   }
 }

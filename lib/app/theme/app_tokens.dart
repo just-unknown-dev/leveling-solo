@@ -141,7 +141,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     brightness: Brightness.dark,
     bg: Color(0xFF0E1216),
     surface: Color(0xFF151B21),
-    raised: Color(0xFF172123),
+    raised: Color(0xFF182129),
     line: Color(0xFF26313B),
     text: Color(0xFFE6EDF1),
     text2: Color(0xFFA7B3BC),

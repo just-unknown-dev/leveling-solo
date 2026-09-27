@@ -8,10 +8,13 @@ import 'package:leveling_core/leveling_core.dart';
 import '../../pip/ui/pip_avatar.dart';
 import '../art/decoration_art.dart';
 import '../art/grove_art.dart';
+import '../art/pip_fx_art.dart';
+import '../pip/grove_pip.dart';
 
 /// Pip's grove drawn with Flutter when the game engine is not available:
 /// the same pixel scene, stars, glow, fireflies and decorations as the
-/// engine scene, with Pip idling on the grass.
+/// engine scene, with Pip strolling on the grass as [pip]'s walker says
+/// (with its hearts and Z's).
 ///
 /// Fills its box; the box should be [GroveArt.size] times a crisp scale.
 class GroveFallback extends StatefulWidget {
@@ -19,12 +22,16 @@ class GroveFallback extends StatefulWidget {
     super.key,
     required this.night,
     required this.decorations,
+    required this.pip,
   });
 
   final bool night;
 
   /// Owned, visible decorations.
   final List<ShopItemId> decorations;
+
+  /// Pip in the grove (shared with the engine scene).
+  final GrovePip pip;
 
   @override
   State<GroveFallback> createState() => _GroveFallbackState();
@@ -35,6 +42,17 @@ class _GroveFallbackState extends State<GroveFallback>
   late final Ticker _ticker = createTicker(_tick);
   final ValueNotifier<double> _time = ValueNotifier<double>(0);
   bool _reduceMotion = false;
+
+  /// Pip's sprite per expression and size, kept so the per-frame rebuilds
+  /// reuse the same widget.
+  final Map<(PipExpression, double), Widget> _avatars = {};
+
+  Widget _avatar(PipExpression expression, double size) =>
+      _avatars[(expression, size)] ??= PipAvatar.me(
+        expression: expression,
+        size: size,
+        excludeFromSemantics: true,
+      );
 
   void _tick(Duration elapsed) =>
       _time.value = elapsed.inMicroseconds / Duration.microsecondsPerSecond;
@@ -60,12 +78,12 @@ class _GroveFallbackState extends State<GroveFallback>
   @override
   Widget build(BuildContext context) {
     final palette = GrovePalette.of(night: widget.night);
+    final pip = widget.pip;
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
         final scale = size.width / GroveArt.width;
-        final pip = GroveArt.pipSize * scale;
-        final feet = GroveArt.pipFeet * scale;
+        final side = GroveArt.pipSize * scale;
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -77,35 +95,37 @@ class _GroveFallbackState extends State<GroveFallback>
                 reduceMotion: _reduceMotion,
               ),
             ),
-            Positioned(
-              left: feet.dx - pip / 2,
-              top: feet.dy - pip,
-              width: pip,
-              height: pip,
-              child: ValueListenableBuilder<double>(
-                valueListenable: _time,
-                builder: (context, t, child) {
-                  final (sx, sy) = GroveArt.pipSquash(
-                    t,
-                    reduceMotion: _reduceMotion,
-                  );
-                  return Transform(
-                    alignment: Alignment.bottomCenter,
-                    transform: Matrix4.diagonal3Values(sx, sy, 1),
-                    child: child,
-                  );
-                },
-                child: PipAvatar.me(
-                  expression: PipExpression.happy,
-                  size: pip,
-                  excludeFromSemantics: true,
-                ),
-              ),
+            ListenableBuilder(
+              listenable: pip,
+              builder: (context, _) {
+                final walker = pip.walker;
+                final (sx, sy) = walker.squash;
+                final feet = Offset(walker.drawX, walker.drawY - walker.lift);
+                return Positioned(
+                  left: (feet.dx - GroveArt.pipSize / 2) * scale,
+                  top: (feet.dy - GroveArt.pipSize) * scale,
+                  width: side,
+                  height: side,
+                  child: Transform.rotate(
+                    angle: walker.tilt,
+                    child: Transform(
+                      alignment: Alignment.bottomCenter,
+                      transform: Matrix4.diagonal3Values(
+                        walker.facing < 0 ? -sx : sx,
+                        sy,
+                        1,
+                      ),
+                      child: _avatar(walker.expression, side),
+                    ),
+                  ),
+                );
+              },
             ),
             CustomPaint(
               painter: _GroveFrontPainter(
                 palette: palette,
                 time: _time,
+                pip: pip,
                 reduceMotion: _reduceMotion,
               ),
             ),
@@ -180,11 +200,15 @@ class _GroveFrontPainter extends CustomPainter {
   _GroveFrontPainter({
     required this.palette,
     required this.time,
+    required this.pip,
     required this.reduceMotion,
-  }) : super(repaint: time);
+  }) : super(repaint: Listenable.merge([time, pip]));
 
   final GrovePalette palette;
   final ValueListenable<double> time;
+
+  /// Hearts and Z's floating up from Pip.
+  final GrovePip pip;
   final bool reduceMotion;
 
   @override
@@ -193,6 +217,7 @@ class _GroveFrontPainter extends CustomPainter {
       ..save()
       ..clipRect(Offset.zero & size)
       ..scale(size.width / GroveArt.width);
+    PipFxArt.paint(canvas, palette, pip.walker.particles);
     GroveArt.paintFireflies(
       canvas,
       palette,
@@ -206,5 +231,6 @@ class _GroveFrontPainter extends CustomPainter {
   bool shouldRepaint(_GroveFrontPainter oldDelegate) =>
       oldDelegate.palette != palette ||
       oldDelegate.time != time ||
+      oldDelegate.pip != pip ||
       oldDelegate.reduceMotion != reduceMotion;
 }

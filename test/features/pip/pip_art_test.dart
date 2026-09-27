@@ -70,7 +70,9 @@ void main() {
       // The crown keeps its gold where the sparkles would overlap it.
       expect(cheer.rows[2], '.YYYGGGGGGGGYYY.');
       final sleepy = at(1, expression: PipExpression.sleepy);
-      expect(sleepy.rows[1], '......LLLl..ZZZ.');
+      expect(sleepy.rows[0], '.......LL...ZZZZ');
+      expect(sleepy.rows[1], '......LLLl....Z.');
+      expect(sleepy.rows[3], '........T...ZZZZ');
     });
   });
 

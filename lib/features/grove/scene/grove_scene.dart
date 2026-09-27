@@ -8,10 +8,17 @@ import '../../../core/game/pip_renderable.dart';
 import '../../pip/art/pip_image_cache.dart';
 import '../art/decoration_art.dart';
 import '../art/grove_art.dart';
+import '../art/pip_fx_art.dart';
+import '../pip/pip_walker.dart';
 
 /// Pip's grove in the game engine: the static pixel scene, twinkling stars,
 /// glowing tree motes, drifting fireflies, the owned decorations and Pip
-/// idling on the grass.
+/// strolling on the grass.
+///
+/// Pip follows [PipWalker]: where it stands, which way it faces, its face,
+/// hop, bob and wiggle, and the hearts and Z's floating up. The grove screen
+/// shares its walker (and runs it) so this scene and the Flutter fallback
+/// agree; without one the scene runs a walker of its own.
 ///
 /// World units are grove grid pixels ([worldSize] is [GroveArt.size]): the
 /// host zooms the camera by a whole number of physical pixels per grid
@@ -21,11 +28,19 @@ class GroveScene extends GameScene {
     required PipSpriteKey pip,
     required List<ShopItemId> decorations,
     required bool night,
+    PipWalker? walker,
   }) : _pipKey = pip,
        _decorations = List.of(decorations),
-       _palette = GrovePalette.of(night: night);
+       _palette = GrovePalette.of(night: night),
+       _walker = walker ?? PipWalker(),
+       _ownsWalker = walker == null;
 
   PipSpriteKey _pipKey;
+  final PipWalker _walker;
+  final bool _ownsWalker;
+
+  /// Pip's image for each expression.
+  final Map<PipExpression, ui.Image> _pipImages = {};
   List<ShopItemId> _decorations;
   final GrovePalette _palette;
 
@@ -43,6 +58,9 @@ class GroveScene extends GameScene {
 
   /// Decorations currently drawn.
   List<ShopItemId> get decorations => List.unmodifiable(_decorations);
+
+  /// The Pip model this scene draws.
+  PipWalker get walker => _walker;
 
   /// Whether the scene is entered and built.
   bool get isBuilt => _background != null;
@@ -64,11 +82,15 @@ class GroveScene extends GameScene {
     _ctx = ctx;
     final generation = ++_generation;
     _time = 0;
+    if (_ownsWalker) _walker.reduceMotion = ctx.reduceMotion;
 
     final background = await GroveArt.background(_palette).toImage();
-    final pipImage = await ctx.pipImages.image(_pipKey);
+    final pipImages = await _loadPip(ctx.pipImages, _pipKey);
     final decorImages = await _decorationImages(_decorations);
     if (generation != _generation) return;
+    _pipImages
+      ..clear()
+      ..addAll(pipImages);
 
     final rendering = ctx.engine.rendering;
     void add(jge.Renderable r) {
@@ -107,11 +129,18 @@ class GroveScene extends GameScene {
       _decor[entry.key] = sprite;
       add(sprite);
     }
-    add(_pip = PixelRenderable(image: pipImage, size: 1, layer: 3));
+    add(
+      _pip = PixelRenderable(
+        image: pipImages[_walker.expression]!,
+        size: 1,
+        layer: 3,
+      ),
+    );
     add(
       jge.CustomRenderable(
         layer: 4,
         onRender: (canvas, _) => _inGrid(canvas, () {
+          PipFxArt.paint(canvas, _palette, _walker.particles);
           GroveArt.paintFireflies(
             canvas,
             _palette,
@@ -127,6 +156,23 @@ class GroveScene extends GameScene {
     _placeDecorations();
     _placePip();
   }
+
+  /// Pip's images for [key] in every expression.
+  static Future<Map<PipExpression, ui.Image>> _loadPip(
+    PipImageCache cache,
+    PipSpriteKey key,
+  ) async => {
+    for (final expression in PipExpression.values)
+      expression: await cache.image(
+        PipSpriteKey(
+          level: key.level,
+          expression: expression,
+          sashArea: key.sashArea,
+          accessories: key.accessories,
+          night: key.night,
+        ),
+      ),
+  };
 
   Future<Map<ShopItemId, ui.Image>> _decorationImages(
     List<ShopItemId> items,
@@ -177,19 +223,26 @@ class GroveScene extends GameScene {
   void _placePip() {
     final pip = _pip;
     if (pip == null) return;
-    final (sx, sy) = GroveArt.pipSquash(_time, reduceMotion: _reduceMotion);
+    final walker = _walker;
+    final (sx, sy) = walker.squash;
     // Keep the feet planted while squashing.
     final height = GroveArt.pipSize * sy;
+    final feet = ui.Offset(walker.drawX, walker.drawY - walker.lift);
     pip
       ..size = GroveArt.pipSize
       ..scaleX = sx
       ..scaleY = sy
-      ..position = _world(GroveArt.pipFeet - ui.Offset(0, height / 2));
+      ..flipX = walker.facing < 0
+      ..rotation = walker.tilt
+      ..position = _world(feet - ui.Offset(0, height / 2));
+    final image = _pipImages[walker.expression];
+    if (image != null && !identical(image, pip.image)) pip.image = image;
   }
 
   @override
   void update(double dt) {
     _time += dt;
+    if (_ownsWalker) _walker.advance(dt);
     _placePip();
     if (_decor.containsKey(ShopItemId.koi)) _placeDecorations();
   }
@@ -238,9 +291,12 @@ class GroveScene extends GameScene {
     final pip = _pip;
     if (ctx == null || pip == null) return;
     final generation = _generation;
-    final image = await ctx.pipImages.image(key);
+    final images = await _loadPip(ctx.pipImages, key);
     if (generation != _generation) return;
-    pip.image = image;
+    _pipImages
+      ..clear()
+      ..addAll(images);
+    _placePip();
   }
 
   @override

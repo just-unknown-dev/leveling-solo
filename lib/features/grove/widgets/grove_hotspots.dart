@@ -14,7 +14,8 @@ enum _Spot { breathe, boss, hop, firefly, glide, lantern }
 ///
 /// Buttons sit at their grid anchors scaled to the scene; when large text
 /// makes two overlap, the later one moves to the nearest free place below
-/// (or above) the others.
+/// (or above) the others. [onPlaced] hears where they ended up, so Pip never
+/// stops under one.
 class GroveHotspots extends StatelessWidget {
   const GroveHotspots({
     super.key,
@@ -24,6 +25,7 @@ class GroveHotspots extends StatelessWidget {
     required this.onFirefly,
     required this.onGlide,
     required this.onLantern,
+    this.onPlaced,
   });
 
   final VoidCallback onHop;
@@ -33,12 +35,17 @@ class GroveHotspots extends StatelessWidget {
   final VoidCallback onGlide;
   final VoidCallback onLantern;
 
+  /// Called on every layout with the buttons' rectangles in grove grid
+  /// units ([GroveArt.size]). It runs during layout: it must not rebuild or
+  /// notify anyone.
+  final ValueChanged<List<Rect>>? onPlaced;
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final l10n = context.l10n;
     return CustomMultiChildLayout(
-      delegate: _HotspotLayout(),
+      delegate: _HotspotLayout(onPlaced),
       children: [
         LayoutId(
           id: _Spot.breathe,
@@ -182,6 +189,10 @@ class _JarIconPainter extends CustomPainter {
 }
 
 class _HotspotLayout extends MultiChildLayoutDelegate {
+  _HotspotLayout(this.onPlaced);
+
+  final ValueChanged<List<Rect>>? onPlaced;
+
   static const double _margin = 6;
   static const double _gap = 6;
 
@@ -248,8 +259,21 @@ class _HotspotLayout extends MultiChildLayoutDelegate {
       positionChild(spot, rect.topLeft);
       placed.add(rect);
     }
+    final report = onPlaced;
+    if (report != null && scale > 0) {
+      report([
+        for (final r in placed)
+          Rect.fromLTRB(
+            r.left / scale,
+            r.top / scale,
+            r.right / scale,
+            r.bottom / scale,
+          ),
+      ]);
+    }
   }
 
   @override
-  bool shouldRelayout(_HotspotLayout oldDelegate) => false;
+  bool shouldRelayout(_HotspotLayout oldDelegate) =>
+      oldDelegate.onPlaced != onPlaced;
 }

@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_solo/app/router/routes.dart';
 import 'package:leveling_solo/features/grove/art/grove_art.dart';
+import 'package:leveling_solo/features/grove/pip/grove_pip_bubble.dart';
+import 'package:leveling_solo/features/grove/pip/grove_pip_layer.dart';
 import 'package:leveling_solo/features/grove/widgets/grove_fallback.dart';
 
 import '../../support/app_harness.dart';
@@ -157,6 +159,42 @@ void main() {
           expect(tester.takeException(), isNull);
         });
       }
+    }
+  }
+
+  for (final width in [360.0, 412.0]) {
+    for (final text in [1.0, 1.3]) {
+      testWidgets('Pip’s speech bubble keeps clear of the game buttons '
+          'at $width text $text', (tester) async {
+        tester.view
+          ..physicalSize = Size(width * 3, 2400)
+          ..devicePixelRatio = 3;
+        tester.platformDispatcher.textScaleFactorTestValue = text;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pumpApp(tester, location: Routes.grove);
+
+        await tester.tapAt(tester.getCenter(find.byKey(GrovePipLayer.pipKey)));
+        await tester.pump(const Duration(milliseconds: 300));
+        final bubble = tester.getRect(
+          find
+              .descendant(
+                of: find.byType(GrovePipBubble),
+                matching: find.byType(DecoratedBox),
+              )
+              .first,
+        );
+        for (final label in _hotspots) {
+          final pill = tester.getRect(
+            find.ancestor(of: find.text(label), matching: find.byType(InkWell)),
+          );
+          expect(bubble.overlaps(pill), isFalse, reason: 'covers $label');
+        }
+        // Let the bubble fade so no frame is left pending.
+        for (var i = 0; i < 50; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      });
     }
   }
 }

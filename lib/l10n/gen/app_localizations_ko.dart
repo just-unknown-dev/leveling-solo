@@ -3590,4 +3590,90 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get grovePipGreetMorning => '좋은 아침! 연못이 이제 막 깨어나고 있어요.';
+
+  @override
+  String get grovePipGreetAfternoon => '좋은 오후예요. 오늘은 풀이 따뜻해요.';
+
+  @override
+  String get grovePipGreetEvening => '좋은 저녁이에요. 숲이 참 조용하네요.';
+
+  @override
+  String grovePipGreetName(String name) {
+    return '안녕, $name. 와 줘서 기뻐요.';
+  }
+
+  @override
+  String grovePipNudge(int count, String game) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '보상 플레이가 $count번 남았어요. $game 어때요?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String grovePipMotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '빛방울을 $count개 모았어요. 조금씩 쌓여요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grovePipMotesNone => '아직 빛방울이 없어요. 보상 플레이를 하면 조금 생겨요.';
+
+  @override
+  String get grovePipIdleFireflies => '오늘 밤엔 반딧불이 나왔어요.';
+
+  @override
+  String get grovePipIdlePollen => '봐요, 꽃가루가 춤을 춰요.';
+
+  @override
+  String get grovePipIdleHere => '여기가 좋아요.';
+
+  @override
+  String get grovePipIdlePond => '연못이 참 고요해요. 좋죠?';
+
+  @override
+  String get grovePipIdleTree => '바람이 불면 오래된 나무가 흥얼거려요.';
+
+  @override
+  String get grovePipTickles => '간지러워요!';
+
+  @override
+  String get grovePipWake => '앗! 잠깐 눈만 쉬고 있었어요.';
+
+  @override
+  String grovePipLabel(String name) {
+    return '$name. 탭하면 대화, 길게 누르면 $name 카드';
+  }
+
+  @override
+  String grovePipPetAction(String name) {
+    return '$name 쓰다듬기';
+  }
+
+  @override
+  String grovePipCardForm(String form) {
+    return '모습: $form';
+  }
+
+  @override
+  String grovePipCardMarks(int count, int total) {
+    return '성장 표식 $total개 중 $count개';
+  }
+
+  @override
+  String get grovePipCardWearingNone => '아직 없어요. 상점에 몇 가지가 있어요.';
+
+  @override
+  String grovePipRenameTitle(String name) {
+    return '$name 이름 바꾸기';
+  }
 }

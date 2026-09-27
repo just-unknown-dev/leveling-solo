@@ -139,10 +139,13 @@ abstract final class PipArt {
       2: '............YYY.',
       3: '.............Y..',
     },
+    // A 4×4 Z: at 3×3 the middle pixel sits straight down the centre and
+    // reads as an "I".
     PipExpression.sleepy: {
-      1: '............ZZZ.',
+      0: '............ZZZZ',
+      1: '..............Z.',
       2: '.............Z..',
-      3: '............ZZZ.',
+      3: '............ZZZZ',
     },
   };
 

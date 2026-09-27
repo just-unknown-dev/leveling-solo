@@ -3581,4 +3581,90 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get grovePipGreetMorning => 'おはよう！池はまだ目をさましたところだよ。';
+
+  @override
+  String get grovePipGreetAfternoon => 'こんにちは。今日は草があったかいね。';
+
+  @override
+  String get grovePipGreetEvening => 'こんばんは。森がとっても静かだね。';
+
+  @override
+  String grovePipGreetName(String name) {
+    return 'やあ、$name。来てくれてうれしいな。';
+  }
+
+  @override
+  String grovePipNudge(int count, String game) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ごほうびプレイがあと$count回あるよ。$gameはどう？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String grovePipMotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ひかりつぶが$count個たまったよ。少しずつ増えるね。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grovePipMotesNone => 'まだひかりつぶはないよ。ごほうびプレイで少しもらえるよ。';
+
+  @override
+  String get grovePipIdleFireflies => '今夜はホタルが出てるね。';
+
+  @override
+  String get grovePipIdlePollen => '見て、花粉が踊ってる。';
+
+  @override
+  String get grovePipIdleHere => 'ここが好きなんだ。';
+
+  @override
+  String get grovePipIdlePond => '池がとても静かだね。いいよね？';
+
+  @override
+  String get grovePipIdleTree => '風が吹くと、古い木がハミングするんだ。';
+
+  @override
+  String get grovePipTickles => 'くすぐったい！';
+
+  @override
+  String get grovePipWake => 'あっ！ちょっと目を休めてただけだよ。';
+
+  @override
+  String grovePipLabel(String name) {
+    return '$name。タップで話す、長押しで$nameのカード';
+  }
+
+  @override
+  String grovePipPetAction(String name) {
+    return '$nameをなでる';
+  }
+
+  @override
+  String grovePipCardForm(String form) {
+    return '$formの姿';
+  }
+
+  @override
+  String grovePipCardMarks(int count, int total) {
+    return '成長のしるし $count／$total';
+  }
+
+  @override
+  String get grovePipCardWearingNone => 'まだ何もないよ。ショップにいくつかあるよ。';
+
+  @override
+  String grovePipRenameTitle(String name) {
+    return '$nameの名前を変える';
+  }
 }

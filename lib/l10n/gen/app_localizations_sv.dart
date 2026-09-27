@@ -3705,4 +3705,95 @@ class AppLocalizationsSv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get grovePipGreetMorning =>
+      'God morgon! Dammen håller just på att vakna.';
+
+  @override
+  String get grovePipGreetAfternoon =>
+      'God eftermiddag. Gräset är varmt i dag.';
+
+  @override
+  String get grovePipGreetEvening => 'God kväll. Det är så tyst i gläntan nu.';
+
+  @override
+  String grovePipGreetName(String name) {
+    return 'Hej, $name. Vad kul att du tittade in.';
+  }
+
+  @override
+  String grovePipNudge(int count, String game) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count belönade rundor kvar. $game?',
+      one: '$count belönad runda kvar. $game?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String grovePipMotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ljuskorn sparade hittills. Det blir fler.',
+      one: '$count ljuskorn sparat hittills. Det blir fler.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grovePipMotesNone =>
+      'Inga ljuskorn än. Belönade rundor ger några.';
+
+  @override
+  String get grovePipIdleFireflies => 'Eldflugorna är ute i kväll.';
+
+  @override
+  String get grovePipIdlePollen => 'Titta, pollenet dansar.';
+
+  @override
+  String get grovePipIdleHere => 'Jag trivs här.';
+
+  @override
+  String get grovePipIdlePond => 'Dammen är så stilla. Fint, va?';
+
+  @override
+  String get grovePipIdleTree => 'Det gamla trädet nynnar när det blåser.';
+
+  @override
+  String get grovePipTickles => 'Det kittlas!';
+
+  @override
+  String get grovePipWake => 'Oj! Jag vilade bara ögonen.';
+
+  @override
+  String grovePipLabel(String name) {
+    return '$name. Tryck för att prata, håll kvar för kortet om $name';
+  }
+
+  @override
+  String grovePipPetAction(String name) {
+    return 'Klappa $name';
+  }
+
+  @override
+  String grovePipCardForm(String form) {
+    return 'Form: $form';
+  }
+
+  @override
+  String grovePipCardMarks(int count, int total) {
+    return '$count av $total kännetecken';
+  }
+
+  @override
+  String get grovePipCardWearingNone => 'Inget än. Butiken har några godsaker.';
+
+  @override
+  String grovePipRenameTitle(String name) {
+    return 'Byt namn på $name';
+  }
 }

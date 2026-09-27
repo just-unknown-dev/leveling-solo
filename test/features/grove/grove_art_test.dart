@@ -12,6 +12,7 @@ import 'package:leveling_solo/features/grove/art/decoration_art.dart';
 import 'package:leveling_solo/features/grove/art/decoration_sprite.dart';
 import 'package:leveling_solo/features/grove/art/grove_art.dart';
 import 'package:leveling_solo/features/grove/art/pixel_art.dart';
+import 'package:leveling_solo/features/grove/pip/pip_walker.dart';
 import 'package:leveling_solo/features/grove/scene/grove_scene.dart';
 import 'package:leveling_solo/features/pip/art/pip_image_cache.dart';
 
@@ -276,6 +277,63 @@ void main() {
       expect(scene.renderableCount, 5);
       scene.exit();
       engine.stop();
+    });
+
+    test('draws Pip where a shared walker says, without running it', () async {
+      final engine = jge.Engine();
+      expect(await engine.initialize(), isTrue);
+      final ctx = SceneContext(
+        engine: engine,
+        viewport: const Size(350, 470),
+        pipImages: PipImageCache(),
+        sfx: SfxService(),
+        haptics: HapticsService(),
+        reduceMotion: false,
+      );
+      final walker = PipWalker(seed: 1);
+      final scene = GroveScene(
+        pip: const PipSpriteKey(level: 5),
+        decorations: const [],
+        night: true,
+        walker: walker,
+      );
+      expect(scene.walker, same(walker));
+      await scene.enter(ctx);
+      // Background, sky layer, Pip, fireflies (hearts and Z's share their
+      // layer).
+      expect(scene.renderableCount, 4);
+      final pip = engine.rendering.renderables
+          .whereType<PixelRenderable>()
+          .firstWhere((r) => r.layer == 3);
+      final happy = pip.image;
+
+      walker.tapPip(const GroveTalkFacts(hour: 9));
+      scene.update(1 / 60);
+      expect(walker.expression, PipExpression.cheer);
+      expect(pip.image, isNot(same(happy)), reason: 'a new face');
+
+      final time = walker.time;
+      scene.update(0.5);
+      expect(walker.time, time, reason: 'the screen runs a shared walker');
+
+      expect(walker.tapGround(const GridPoint(30, 160)), isTrue);
+      walker.advance(2);
+      scene.update(1 / 60);
+      expect(pip.flipX, isTrue, reason: 'walking left');
+      expect(pip.position.x, walker.drawX - GroveArt.width / 2);
+      expect(
+        pip.position.y,
+        closeTo(walker.drawY - walker.lift - GroveArt.height / 2 - 24, 1.5),
+      );
+
+      walker.pet();
+      final recorder = ui.PictureRecorder();
+      engine.rendering.render(Canvas(recorder), const Size(350, 470));
+      recorder.endRecording().dispose();
+      expect(scene.renderableCount, 4);
+
+      scene.exit();
+      expect(engine.rendering.renderableCount, 0);
     });
 
     test('exiting while entering leaves nothing behind', () async {

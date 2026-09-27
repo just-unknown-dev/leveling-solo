@@ -5515,6 +5515,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{score, plural, =1{Perfect echo! You echoed {score} round.} other{Perfect echo! You echoed all {score} rounds.}}'**
   String lanternPerfectAnnounce(int score);
+
+  /// Pip (the pixel companion, speaking as itself) in a speech bubble when tapped in its grove, in the morning (5 am to noon). Calm and warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning! The pond is still waking up.'**
+  String get grovePipGreetMorning;
+
+  /// Pip's speech bubble when tapped in its grove in the afternoon (noon to 6 pm). Calm and warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon. The grass is warm today.'**
+  String get grovePipGreetAfternoon;
+
+  /// Pip's speech bubble when tapped in its grove in the evening or at night (from 6 pm). Calm and warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening. The grove is so quiet now.'**
+  String get grovePipGreetEvening;
+
+  /// Pip greets the user by the name they gave in onboarding, in a speech bubble when tapped in its grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}. I’m glad you came by.'**
+  String grovePipGreetName(String name);
+
+  /// Pip gently suggests a mini game in a speech bubble while rewarded plays (plays that earn motes) are left today. {game} is a game's name, e.g. 'Pip Hop', 'Breathe', 'Firefly Catch', 'Leaf Glide' or 'Lantern Echo'. Short, never pushy.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} rewarded play left. {game}?} other{{count} rewarded plays left. {game}?}}'**
+  String grovePipNudge(int count, String game);
+
+  /// Pip comments on the user's motes balance (motes are the soft currency for the shop) in a speech bubble in its grove.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} mote saved so far. They add up.} other{{count} motes saved so far. They add up.}}'**
+  String grovePipMotes(int count);
+
+  /// Pip's speech bubble in its grove when the user has no motes (the shop's soft currency) yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No motes yet. Rewarded plays bring a few.'**
+  String get grovePipMotesNone;
+
+  /// An idle thought from Pip in its grove, in the Night theme (the grove shows fireflies).
+  ///
+  /// In en, this message translates to:
+  /// **'The fireflies are out tonight.'**
+  String get grovePipIdleFireflies;
+
+  /// An idle thought from Pip in its grove, in the Day theme (tiny pollen specks drift over the meadow).
+  ///
+  /// In en, this message translates to:
+  /// **'Look, the pollen is dancing.'**
+  String get grovePipIdlePollen;
+
+  /// An idle thought from Pip in its grove.
+  ///
+  /// In en, this message translates to:
+  /// **'I like it here.'**
+  String get grovePipIdleHere;
+
+  /// An idle thought from Pip about the pond in its grove.
+  ///
+  /// In en, this message translates to:
+  /// **'The pond is so still. Nice, isn’t it?'**
+  String get grovePipIdlePond;
+
+  /// An idle thought from Pip about the glowing tree in its grove.
+  ///
+  /// In en, this message translates to:
+  /// **'The old tree hums when the wind blows.'**
+  String get grovePipIdleTree;
+
+  /// Pip giggles in a speech bubble after being petted (stroked) three times in a row in its grove.
+  ///
+  /// In en, this message translates to:
+  /// **'That tickles!'**
+  String get grovePipTickles;
+
+  /// Pip in a speech bubble when woken up from a doze in its grove. Playful.
+  ///
+  /// In en, this message translates to:
+  /// **'Oh! Just resting my eyes.'**
+  String get grovePipWake;
+
+  /// Screen reader label of Pip, the pixel companion, standing in its grove. {name} is the name the user gave Pip (default 'Pip'). Pip's card shows its form, growth marks and what it wears.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. Tap to talk, long-press for {name}’s card'**
+  String grovePipLabel(String name);
+
+  /// Screen reader action on Pip in its grove: pets (strokes) Pip, which makes it happy. {name} is the name the user gave Pip (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'Pet {name}'**
+  String grovePipPetAction(String name);
+
+  /// Pip's card: its current form (body shape, one per rank), e.g. 'Bud form'. {form} is a form name such as Sprout, Two leaves, Bud, Bloom, Leaf crown or Crown.
+  ///
+  /// In en, this message translates to:
+  /// **'{form} form'**
+  String grovePipCardForm(String form);
+
+  /// Pip's card: growth marks (small details Pip gains one per level; they reset when Pip evolves) earned in its current form, e.g. '7 of 15 growth marks'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} growth marks'**
+  String grovePipCardMarks(int count, int total);
+
+  /// Pip's card, under the 'Wearing' label, when Pip wears no shop accessory.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. The shop has a few treats.'**
+  String get grovePipCardWearingNone;
+
+  /// Title of the dialog that renames Pip, the pixel companion. {name} is its current name (default 'Pip').
+  ///
+  /// In en, this message translates to:
+  /// **'Rename {name}'**
+  String grovePipRenameTitle(String name);
 }
 
 class _AppLocalizationsDelegate

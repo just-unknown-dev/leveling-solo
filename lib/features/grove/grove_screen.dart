@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
@@ -10,12 +13,19 @@ import 'package:leveling_core/leveling_core.dart';
 import '../../app/router/routes.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../core/game/game_surface.dart';
+import '../../core/game/haptics_service.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/widgets/hud_label.dart';
 import '../games/widgets/game_widgets.dart';
 import '../games/widgets/my_pip.dart';
+import '../pip/ui/pip_card.dart';
 import '../rewards/state/rewards_controller.dart';
+import '../today/state/daily_quests_controller.dart';
 import 'art/grove_art.dart';
+import 'pip/grove_lines.dart';
+import 'pip/grove_pip.dart';
+import 'pip/grove_pip_bubble.dart';
+import 'pip/grove_pip_layer.dart';
 import 'scene/grove_scene.dart';
 import 'widgets/grove_fallback.dart';
 import 'widgets/grove_hotspots.dart';
@@ -26,6 +36,12 @@ import 'widgets/rewarded_plays_panel.dart';
 /// Pip Hop, Breathe, Firefly Catch, Leaf Glide, Lantern Echo and the Weekly
 /// Boss; below it, today's rewarded plays. The Shop button sits in the
 /// header, next to the motes it spends.
+///
+/// Pip is interactive: tap it to talk, stroke it to pet it, long-press it
+/// for its card, or tap the meadow to send it strolling. Left alone it
+/// wanders and, after a while, dozes. One [GrovePip] drives both the engine
+/// scene and the fallback; it runs only while this route is the current one
+/// (and the app is in front).
 class GroveScreen extends StatefulWidget {
   const GroveScreen({super.key});
 
@@ -33,13 +49,22 @@ class GroveScreen extends StatefulWidget {
   State<GroveScreen> createState() => _GroveScreenState();
 }
 
-class _GroveScreenState extends State<GroveScreen> {
+class _GroveScreenState extends State<GroveScreen>
+    with SingleTickerProviderStateMixin {
   late final RewardsController _rewards = JustDi.get<RewardsController>();
-  late final Listenable _pip = Listenable.merge(myPipListenables());
+  late final Clock _clock = JustDi.getOrNull<Clock>() ?? const SystemClock();
+  late final Listenable _pipLook = Listenable.merge(myPipListenables());
   late final Listenable _decorations = Listenable.merge([
     _rewards.balance,
     _rewards.hiddenDecorations,
   ]);
+  late final GrovePip _pip = GrovePip(
+    seed: _clock.now().millisecondsSinceEpoch,
+    facts: _talkFacts,
+    onSay: _announce,
+  );
+  late final Ticker _ticker = createTicker(_tick);
+  Duration _lastTick = Duration.zero;
   GroveScene? _scene;
   bool? _night;
 
@@ -48,7 +73,7 @@ class _GroveScreenState extends State<GroveScreen> {
     super.initState();
     unawaited(_rewards.load());
     _decorations.addListener(_syncDecorations);
-    _pip.addListener(_syncPip);
+    _pipLook.addListener(_syncPip);
   }
 
   @override
@@ -61,8 +86,55 @@ class _GroveScreenState extends State<GroveScreen> {
         pip: myPipKey(night: night),
         decorations: _rewards.visibleDecorations,
         night: night,
+        walker: _pip.walker,
       );
     }
+    _pip.reduceMotion = MediaQuery.disableAnimationsOf(context);
+    // Pip rests while another route (a game, the shop, Pip's card) is on
+    // top. In the background no frames come, so the ticker waits too.
+    final current = ModalRoute.of(context)?.isCurrent ?? true;
+    if (current && !_ticker.isActive) {
+      _lastTick = Duration.zero;
+      unawaited(_ticker.start());
+    } else if (!current && _ticker.isActive) {
+      _ticker.stop();
+    }
+  }
+
+  void _tick(Duration elapsed) {
+    final dt = (elapsed - _lastTick).inMicroseconds / 1e6;
+    _lastTick = elapsed;
+    // A long gap (a pause) is not time Pip spent walking.
+    _pip.tick(dt.clamp(0.0, 0.1));
+  }
+
+  GroveTalkFacts _talkFacts() => GroveTalkFacts(
+    hour: _clock.now().hour,
+    night: _night ?? true,
+    playsLeft: _rewards.playsLeftToday,
+    motes: _rewards.motes,
+    name: JustDi.getOrNull<DailyQuestsController>()?.profileName.value,
+  );
+
+  /// Screen readers hear each new line: the bubble is a live region on
+  /// Android; elsewhere it is announced.
+  void _announce(GroveLine line) {
+    if (!mounted) return;
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return;
+    final view = View.maybeOf(context);
+    if (view == null) return;
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        view,
+        groveLineText(context.l10n, line),
+        Directionality.of(context),
+      ),
+    );
+  }
+
+  void _openCard() {
+    JustDi.getOrNull<HapticsService>()?.selection();
+    unawaited(showPipCard(context));
   }
 
   void _syncDecorations() {
@@ -83,7 +155,9 @@ class _GroveScreenState extends State<GroveScreen> {
   @override
   void dispose() {
     _decorations.removeListener(_syncDecorations);
-    _pip.removeListener(_syncPip);
+    _pipLook.removeListener(_syncPip);
+    _ticker.dispose();
+    _pip.dispose();
     super.dispose();
   }
 
@@ -176,15 +250,26 @@ class _GroveScreenState extends State<GroveScreen> {
                 builder: (context, _) => GroveFallback(
                   night: night,
                   decorations: _rewards.visibleDecorations,
+                  pip: _pip,
                 ),
               ),
-              overlay: GroveHotspots(
-                onHop: () => context.push(Routes.groveHop),
-                onBreathe: () => context.push(Routes.groveBreathe),
-                onBoss: () => context.push(Routes.boss),
-                onFirefly: () => context.push(Routes.groveFirefly),
-                onGlide: () => context.push(Routes.groveGlide),
-                onLantern: () => context.push(Routes.groveLantern),
+              // Pip's touch layer sits under the hotspot buttons, so their
+              // taps win; the bubble floats over everything, touch-through.
+              overlay: Stack(
+                fit: StackFit.expand,
+                children: [
+                  GrovePipLayer(pip: _pip, onCard: _openCard),
+                  GroveHotspots(
+                    onHop: () => context.push(Routes.groveHop),
+                    onBreathe: () => context.push(Routes.groveBreathe),
+                    onBoss: () => context.push(Routes.boss),
+                    onFirefly: () => context.push(Routes.groveFirefly),
+                    onGlide: () => context.push(Routes.groveGlide),
+                    onLantern: () => context.push(Routes.groveLantern),
+                    onPlaced: _pip.setBlocked,
+                  ),
+                  GrovePipBubble(pip: _pip),
+                ],
               ),
             ),
           ),

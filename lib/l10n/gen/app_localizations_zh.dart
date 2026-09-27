@@ -3568,4 +3568,90 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get grovePipGreetMorning => '早上好！池塘才刚醒来呢。';
+
+  @override
+  String get grovePipGreetAfternoon => '下午好。今天的草地暖暖的。';
+
+  @override
+  String get grovePipGreetEvening => '晚上好。小树林现在好安静。';
+
+  @override
+  String grovePipGreetName(String name) {
+    return '嗨，$name。很高兴你来看我。';
+  }
+
+  @override
+  String grovePipNudge(int count, String game) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还剩 $count 次奖励局。玩玩$game吗？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String grovePipMotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已经攒了 $count 光点，慢慢就多了。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grovePipMotesNone => '还没有光点。奖励局能带来一些。';
+
+  @override
+  String get grovePipIdleFireflies => '今晚萤火虫出来了。';
+
+  @override
+  String get grovePipIdlePollen => '看，花粉在跳舞。';
+
+  @override
+  String get grovePipIdleHere => '我喜欢这里。';
+
+  @override
+  String get grovePipIdlePond => '池塘好安静，很美吧？';
+
+  @override
+  String get grovePipIdleTree => '风一吹，老树就会哼歌。';
+
+  @override
+  String get grovePipTickles => '好痒！';
+
+  @override
+  String get grovePipWake => '啊！我只是闭目养神一下。';
+
+  @override
+  String grovePipLabel(String name) {
+    return '$name。轻点聊天，长按查看$name的卡片';
+  }
+
+  @override
+  String grovePipPetAction(String name) {
+    return '摸摸$name';
+  }
+
+  @override
+  String grovePipCardForm(String form) {
+    return '$form形态';
+  }
+
+  @override
+  String grovePipCardMarks(int count, int total) {
+    return '成长印记 $count/$total';
+  }
+
+  @override
+  String get grovePipCardWearingNone => '还什么都没有。商店里有一些小东西。';
+
+  @override
+  String grovePipRenameTitle(String name) {
+    return '给$name改名';
+  }
 }

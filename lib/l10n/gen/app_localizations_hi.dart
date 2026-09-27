@@ -3701,4 +3701,94 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get grovePipGreetMorning => 'सुप्रभात! तालाब अभी-अभी जाग रहा है।';
+
+  @override
+  String get grovePipGreetAfternoon => 'नमस्ते। आज घास गुनगुनी है।';
+
+  @override
+  String get grovePipGreetEvening => 'शुभ संध्या। बगिया अब कितनी शांत है।';
+
+  @override
+  String grovePipGreetName(String name) {
+    return 'नमस्ते, $name। अच्छा लगा कि आप आए।';
+  }
+
+  @override
+  String grovePipNudge(int count, String game) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count इनाम वाले खेल बाकी हैं। $game?',
+      one: '$count इनाम वाला खेल बाकी है। $game?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String grovePipMotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अब तक $count चमकियाँ जमा हुईं। धीरे-धीरे बढ़ती हैं।',
+      one: 'अब तक $count चमकी जमा हुई। धीरे-धीरे बढ़ती है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get grovePipMotesNone =>
+      'अभी कोई चमकी नहीं। इनाम वाले खेलों से कुछ मिलेंगी।';
+
+  @override
+  String get grovePipIdleFireflies => 'आज रात जुगनू निकले हैं।';
+
+  @override
+  String get grovePipIdlePollen => 'देखो, पराग नाच रहा है।';
+
+  @override
+  String get grovePipIdleHere => 'मुझे यहाँ अच्छा लगता है।';
+
+  @override
+  String get grovePipIdlePond => 'तालाब कितना शांत है। अच्छा है न?';
+
+  @override
+  String get grovePipIdleTree => 'हवा चलने पर पुराना पेड़ गुनगुनाता है।';
+
+  @override
+  String get grovePipTickles => 'गुदगुदी होती है!';
+
+  @override
+  String get grovePipWake => 'ओह! बस ज़रा आँखें आराम कर रही थीं।';
+
+  @override
+  String grovePipLabel(String name) {
+    return '$name। बात करने के लिए टैप करें, $name का कार्ड देखने के लिए देर तक दबाएँ';
+  }
+
+  @override
+  String grovePipPetAction(String name) {
+    return '$name को सहलाएँ';
+  }
+
+  @override
+  String grovePipCardForm(String form) {
+    return 'रूप: $form';
+  }
+
+  @override
+  String grovePipCardMarks(int count, int total) {
+    return '$total में से $count बढ़त के निशान';
+  }
+
+  @override
+  String get grovePipCardWearingNone =>
+      'अभी कुछ नहीं। दुकान में कुछ चीज़ें हैं।';
+
+  @override
+  String grovePipRenameTitle(String name) {
+    return '$name का नाम बदलें';
+  }
 }
