@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_solo/app/router/routes.dart';
@@ -36,7 +37,7 @@ const _hotspots = [
   'Weekly Boss',
   'Firefly Catch',
   'Leaf Glide',
-  'Shop',
+  'Lantern Echo',
 ];
 
 /// Grid areas the game hotspots must not cover.
@@ -62,8 +63,9 @@ void main() {
   for (final width in [360.0, 412.0]) {
     for (final mode in [ThemeMode.dark, ThemeMode.light]) {
       for (final text in [1.0, 1.3]) {
-        testWidgets('Firefly Catch sits on the meadow and Leaf Glide by the '
-            'tree at $width ${mode.name} text $text', (tester) async {
+        testWidgets('Firefly Catch sits on the meadow, Leaf Glide by the '
+            'tree and Lantern Echo in the sky at $width ${mode.name} text '
+            '$text', (tester) async {
           tester.view
             ..physicalSize = Size(width * 3, 2400)
             ..devicePixelRatio = 3;
@@ -101,7 +103,7 @@ void main() {
             scene.left + grid.right * k,
             scene.top + grid.bottom * k,
           );
-          for (final game in ['Firefly Catch', 'Leaf Glide']) {
+          for (final game in ['Firefly Catch', 'Leaf Glide', 'Lantern Echo']) {
             for (final MapEntry(key: name, value: grid) in _keepClear.entries) {
               expect(
                 pills[game]!.overlaps(onScreen(grid)),
@@ -120,6 +122,38 @@ void main() {
           expect(glide.top, greaterThan(onScreen(_keepClear['moon']!).bottom));
           expect(glide.right, greaterThan(tree.left));
           expect(glide.center.dx, greaterThan(scene.center.dx));
+          // Lantern Echo: high in the sky on the left, above Pip's head.
+          final lantern = pills['Lantern Echo']!;
+          expect(lantern.bottom, lessThan(onScreen(_keepClear['Pip']!).top));
+          expect(lantern.center.dx, lessThan(scene.center.dx));
+          for (final pill in pills.values) {
+            expect(scene.inflate(0.5).contains(pill.topLeft), isTrue);
+            expect(scene.inflate(0.5).contains(pill.bottomRight), isTrue);
+          }
+
+          // The Shop is a 44 px button in the header, next to the motes,
+          // and the header's label stays whole.
+          expect(find.text('Shop'), findsNothing);
+          final shop = find.byTooltip('Shop');
+          expect(shop, findsOneWidget);
+          expect(tester.getSize(shop), const Size(44, 44));
+          expect(tester.getRect(shop).bottom, lessThan(scene.top));
+          final motes = find.bySemanticsLabel('0 motes');
+          expect(
+            tester.getRect(motes).right,
+            lessThanOrEqualTo(tester.getRect(shop).left),
+          );
+          expect(
+            tester
+                .renderObject<RenderParagraph>(
+                  find.descendant(
+                    of: find.text('PIP’S GROVE'),
+                    matching: find.byType(RichText),
+                  ),
+                )
+                .didExceedMaxLines,
+            isFalse,
+          );
           expect(tester.takeException(), isNull);
         });
       }

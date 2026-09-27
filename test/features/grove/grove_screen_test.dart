@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/app/router/routes.dart';
 import 'package:leveling_solo/features/games/firefly/firefly_catch_screen.dart';
 import 'package:leveling_solo/features/games/glide/leaf_glide_screen.dart';
 import 'package:leveling_solo/features/games/hop/pip_hop_screen.dart';
+import 'package:leveling_solo/features/games/lantern/lantern_echo_screen.dart';
 import 'package:leveling_solo/features/grove/grove_screen.dart';
 import 'package:leveling_solo/features/grove/widgets/grove_fallback.dart';
 import 'package:leveling_solo/features/rewards/data/game_session.dart';
 import 'package:leveling_solo/features/rewards/state/rewards_controller.dart';
+import 'package:leveling_solo/features/shop/shop_screen.dart';
 
 import '../../support/app_harness.dart';
 
@@ -28,7 +31,7 @@ const _hotspots = [
   'Weekly Boss',
   'Firefly Catch',
   'Leaf Glide',
-  'Shop',
+  'Lantern Echo',
 ];
 
 void expectTooltipsAndTargets(WidgetTester tester) {
@@ -43,6 +46,9 @@ void expectTooltipsAndTargets(WidgetTester tester) {
     expect(target, findsOneWidget, reason: label);
     expect(tester.getSize(target).height, greaterThanOrEqualTo(44));
   }
+  // The Shop is a header button, not a scene hotspot.
+  expect(find.byTooltip('Shop'), findsOneWidget);
+  expect(tester.getSize(find.byTooltip('Shop')).height, 44);
 }
 
 void main() {
@@ -167,6 +173,43 @@ void main() {
     await tester.tap(find.text('Back to grove'));
     await settle(tester);
     expect(find.byType(GroveScreen), findsOneWidget);
+  });
+
+  testWidgets('the high sky hotspot opens Lantern Echo', (tester) async {
+    usePhone(tester);
+    await pumpApp(tester, location: Routes.grove);
+    await tester.tap(find.text('Lantern Echo'));
+    await settle(tester);
+    expect(find.byType(LanternEchoScreen), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Pause'));
+    await settle(tester);
+    await tester.tap(find.text('Back to grove'));
+    await settle(tester);
+    expect(find.byType(GroveScreen), findsOneWidget);
+  });
+
+  testWidgets('the header Shop button opens the shop', (tester) async {
+    usePhone(tester);
+    await pumpApp(tester, location: Routes.grove);
+    await tester.tap(find.byTooltip('Shop'));
+    await settle(tester);
+    expect(find.byType(ShopScreen), findsOneWidget);
+  });
+
+  testWidgets('screen readers hear the Lantern Echo hotspot and the Shop', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpApp(tester, location: Routes.grove);
+    final node = tester.getSemantics(find.text('Lantern Echo'));
+    expect(node.label, contains('Lantern Echo'));
+    expect(node.hint, 'Watch the lanterns light up, then echo them in order');
+    final shop = tester.getSemantics(find.byTooltip('Shop')).getSemanticsData();
+    expect(shop.tooltip, 'Shop');
+    expect(shop.hint, 'Spend motes on decorations and accessories');
+    expect(shop.hasAction(SemanticsAction.tap), isTrue);
+    handle.dispose();
   });
 
   testWidgets('screen readers hear the Leaf Glide hotspot', (tester) async {

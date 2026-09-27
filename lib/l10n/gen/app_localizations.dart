@@ -5383,6 +5383,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{score, plural, =1{Out of hearts. You scored {score} point.} other{Out of hearts. You scored {score} points.}}'**
   String glideOutOfHeartsAnnounce(int score);
+
+  /// Name of the calm memory mini game: four lanterns light up in a sequence and the player taps them back in the same order; hotspot button in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Echo'**
+  String get lanternTitle;
+
+  /// Screen reader hint of the Lantern Echo hotspot in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the lanterns light up, then echo them in order'**
+  String get lanternHotspotHint;
+
+  /// Screen reader label of the Lantern Echo play area.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern Echo. Watch the lanterns light up, then tap them in the same order.'**
+  String get lanternGameLabel;
+
+  /// How to play Lantern Echo, shown at the bottom of the game until the first round is completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the lanterns · then tap them in order'**
+  String get lanternHint;
+
+  /// Small HUD label (shown in capitals) next to the number of the round being played; each round adds one lantern to the sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get lanternRound;
+
+  /// Screen reader text of the round counter in the Lantern Echo HUD.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}'**
+  String lanternRoundLabel(int round);
+
+  /// Status pill (shown in capitals) while the lanterns play the sequence and taps are ignored. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get lanternWatch;
+
+  /// Status pill (shown in capitals) when the player repeats the sequence; also announced to screen readers when the lanterns finish playing. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get lanternYourTurn;
+
+  /// Next to the status pill instead of dots when the sequence is long: steps shown or tapped so far out of the sequence's length (e.g. '7/15').
+  ///
+  /// In en, this message translates to:
+  /// **'{step}/{total}'**
+  String lanternProgress(int step, int total);
+
+  /// Screen reader text of the status pill while the lanterns play.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch: step {step} of {total}'**
+  String lanternWatchStatus(int step, int total);
+
+  /// Screen reader text of the status pill while the player repeats the sequence (steps tapped so far).
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn: step {step} of {total}'**
+  String lanternTurnStatus(int step, int total);
+
+  /// Name of the green lantern with a leaf on it (used in 'Leaf lantern').
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get lanternLeaf;
+
+  /// Name of the blue lantern with a crescent moon on it (used in 'Moon lantern').
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get lanternMoon;
+
+  /// Name of the amber lantern with a star on it (used in 'Star lantern').
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get lanternStar;
+
+  /// Name of the teal lantern with a water drop on it (used in 'Drop lantern').
+  ///
+  /// In en, this message translates to:
+  /// **'Drop'**
+  String get lanternDrop;
+
+  /// Screen reader label of a lantern button; {name} is one of the lantern names (Leaf, Moon, Star, Drop).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} lantern'**
+  String lanternButton(String name);
+
+  /// Screen reader label of a lantern button while that lantern is lit; {name} is one of the lantern names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} lantern, lit'**
+  String lanternButtonLit(String name);
+
+  /// Screen reader announcement after tapping a wrong lantern: a heart is lost and the same sequence plays again.
+  ///
+  /// In en, this message translates to:
+  /// **'Not that one. Watch again.'**
+  String get lanternMistakeAnnounce;
+
+  /// Label on the Lantern Echo results: lanterns tapped in the right order over the whole run (short).
+  ///
+  /// In en, this message translates to:
+  /// **'Lanterns'**
+  String get lanternLanterns;
+
+  /// Title of the Lantern Echo results after echoing every round (the longest sequence) without running out of hearts.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect echo!'**
+  String get lanternPerfect;
+
+  /// Screen reader announcement when a Lantern Echo run ends because all hearts are lost; the score is the number of rounds repeated.
+  ///
+  /// In en, this message translates to:
+  /// **'{score, plural, =1{Out of hearts. You echoed {score} round.} other{Out of hearts. You echoed {score} rounds.}}'**
+  String lanternOutOfHeartsAnnounce(int score);
+
+  /// Screen reader announcement when a Lantern Echo run ends after the last round.
+  ///
+  /// In en, this message translates to:
+  /// **'{score, plural, =1{Perfect echo! You echoed {score} round.} other{Perfect echo! You echoed all {score} rounds.}}'**
+  String lanternPerfectAnnounce(int score);
 }
 
 class _AppLocalizationsDelegate

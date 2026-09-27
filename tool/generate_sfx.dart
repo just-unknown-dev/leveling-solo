@@ -30,6 +30,10 @@ final Map<String, Float64List Function()> sounds = {
   'breathe_out.wav': _breatheOut,
   'boss_hit.wav': _bossHit,
   'purchase.wav': _purchase,
+  'lantern_1.wav': () => _lantern(_c5),
+  'lantern_2.wav': () => _lantern(_e5),
+  'lantern_3.wav': () => _lantern(_g5),
+  'lantern_4.wav': () => _lantern(_c6),
 };
 
 void main(List<String> args) {
@@ -110,6 +114,11 @@ Float64List _tap() =>
           curve: 4,
         ))
         .finish();
+
+/// One lantern of Lantern Echo: a single soft bell, long enough to hear
+/// while the lantern glows.
+Float64List _lantern(double freq) =>
+    (Voice(0.7)..pluck(0, freq, 0.7, 0.9, partials: _bell)).finish();
 
 /// A soft two-note chime (E5 → B5).
 Float64List _questDone() =>

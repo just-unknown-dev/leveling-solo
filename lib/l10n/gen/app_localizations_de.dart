@@ -3632,4 +3632,101 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get lanternTitle => 'Laternenecho';
+
+  @override
+  String get lanternHotspotHint =>
+      'Sieh zu, wie die Laternen aufleuchten, und wiederhole sie in derselben Reihenfolge';
+
+  @override
+  String get lanternGameLabel =>
+      'Laternenecho. Sieh zu, wie die Laternen aufleuchten, und tippe sie dann in derselben Reihenfolge an.';
+
+  @override
+  String get lanternHint =>
+      'Sieh den Laternen zu · tippe sie dann der Reihe nach an';
+
+  @override
+  String get lanternRound => 'Runde';
+
+  @override
+  String lanternRoundLabel(int round) {
+    return 'Runde $round';
+  }
+
+  @override
+  String get lanternWatch => 'Zuschauen';
+
+  @override
+  String get lanternYourTurn => 'Du bist dran';
+
+  @override
+  String lanternProgress(int step, int total) {
+    return '$step/$total';
+  }
+
+  @override
+  String lanternWatchStatus(int step, int total) {
+    return 'Zuschauen: Schritt $step von $total';
+  }
+
+  @override
+  String lanternTurnStatus(int step, int total) {
+    return 'Du bist dran: Schritt $step von $total';
+  }
+
+  @override
+  String get lanternLeaf => 'Blatt';
+
+  @override
+  String get lanternMoon => 'Mond';
+
+  @override
+  String get lanternStar => 'Stern';
+
+  @override
+  String get lanternDrop => 'Tropfen';
+
+  @override
+  String lanternButton(String name) {
+    return 'Laterne $name';
+  }
+
+  @override
+  String lanternButtonLit(String name) {
+    return 'Laterne $name, leuchtet';
+  }
+
+  @override
+  String get lanternMistakeAnnounce => 'Nicht diese. Sieh noch einmal zu.';
+
+  @override
+  String get lanternLanterns => 'Laternen';
+
+  @override
+  String get lanternPerfect => 'Perfektes Echo!';
+
+  @override
+  String lanternOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Keine Herzen mehr. Du hast $score Runden wiederholt.',
+      one: 'Keine Herzen mehr. Du hast $score Runde wiederholt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lanternPerfectAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Perfektes Echo! Du hast alle $score Runden wiederholt.',
+      one: 'Perfektes Echo! Du hast $score Runde wiederholt.',
+    );
+    return '$_temp0';
+  }
 }

@@ -19,6 +19,8 @@ class MotePolicy {
     required this.fireflyBaseMotes,
     required this.fireflyPointsPerMote,
     required this.glideBaseMotes,
+    required this.lanternBaseMotes,
+    required this.lanternMotesPerRound,
     required this.bossDefeat,
     required this.achievementRewards,
   });
@@ -32,6 +34,8 @@ class MotePolicy {
     fireflyBaseMotes: 5,
     fireflyPointsPerMote: 3,
     glideBaseMotes: 5,
+    lanternBaseMotes: 5,
+    lanternMotesPerRound: 3,
     bossDefeat: 50,
     achievementRewards: {
       AchievementTier.bronze: 10,
@@ -66,6 +70,11 @@ class MotePolicy {
   /// Leaf Glide: this plus the score, up to [maxPlayMotes].
   final int glideBaseMotes;
 
+  /// Lantern Echo: this plus [lanternMotesPerRound] per round completed
+  /// (the score), up to [maxPlayMotes].
+  final int lanternBaseMotes;
+  final int lanternMotesPerRound;
+
   /// Defeating the weekly boss.
   final int bossDefeat;
 
@@ -81,6 +90,11 @@ class MotePolicy {
 
   int glideMotes(int score) =>
       math.min(maxPlayMotes, glideBaseMotes + math.max(0, score));
+
+  int lanternMotes(int rounds) => math.min(
+    maxPlayMotes,
+    lanternBaseMotes + lanternMotesPerRound * math.max(0, rounds),
+  );
 
   int achievementReward(AchievementTier tier) => achievementRewards[tier] ?? 0;
 }

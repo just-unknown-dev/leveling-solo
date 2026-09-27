@@ -5,11 +5,12 @@ import '../../../l10n/l10n.dart';
 import '../../games/widgets/game_widgets.dart';
 import '../art/grove_art.dart';
 
-enum _Spot { shop, breathe, boss, hop, firefly, glide }
+enum _Spot { breathe, boss, hop, firefly, glide, lantern }
 
 /// The grove's buttons over the scene: Pip Hop at the pond, Breathe at the
 /// tree, the Weekly Boss at the notice board, Firefly Catch on the meadow,
-/// Leaf Glide over the tree's crown and the Shop in the sky.
+/// Leaf Glide over the tree's crown and Lantern Echo high in the sky on the
+/// left. (The Shop is not a game: it sits in the grove's header.)
 ///
 /// Buttons sit at their grid anchors scaled to the scene; when large text
 /// makes two overlap, the later one moves to the nearest free place below
@@ -22,7 +23,7 @@ class GroveHotspots extends StatelessWidget {
     required this.onBoss,
     required this.onFirefly,
     required this.onGlide,
-    required this.onShop,
+    required this.onLantern,
   });
 
   final VoidCallback onHop;
@@ -30,7 +31,7 @@ class GroveHotspots extends StatelessWidget {
   final VoidCallback onBoss;
   final VoidCallback onFirefly;
   final VoidCallback onGlide;
-  final VoidCallback onShop;
+  final VoidCallback onLantern;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +40,6 @@ class GroveHotspots extends StatelessWidget {
     return CustomMultiChildLayout(
       delegate: _HotspotLayout(),
       children: [
-        LayoutId(
-          id: _Spot.shop,
-          child: GamePillButton(
-            label: l10n.groveShop,
-            hint: l10n.groveShopHint,
-            icon: Icon(Icons.storefront_outlined, size: 16, color: t.reward),
-            onPressed: onShop,
-          ),
-        ),
         LayoutId(
           id: _Spot.breathe,
           child: GamePillButton(
@@ -94,6 +86,15 @@ class GroveHotspots extends StatelessWidget {
             onPressed: onGlide,
           ),
         ),
+        LayoutId(
+          id: _Spot.lantern,
+          child: GamePillButton(
+            label: l10n.lanternTitle,
+            hint: l10n.lanternHotspotHint,
+            icon: LineIcon(_lantern, color: t.areaHabits),
+            onPressed: onLantern,
+          ),
+        ),
       ],
     );
   }
@@ -113,6 +114,24 @@ void _leaf(Path p) => p
   ..lineTo(11, 18)
   ..moveTo(14, 18)
   ..lineTo(17, 18);
+
+/// A hanging paper lantern (Lantern Echo), drawn like the other 24×24 line
+/// icons.
+void _lantern(Path p) => p
+  // The string and the top cap.
+  ..moveTo(12, 1.5)
+  ..lineTo(12, 4)
+  ..moveTo(8.5, 4)
+  ..lineTo(15.5, 4)
+  // The paper body and its two ribs.
+  ..addRRect(RRect.fromLTRBR(5, 6.5, 19, 18, const Radius.circular(5)))
+  ..moveTo(9.5, 7)
+  ..cubicTo(8.5, 10, 8.5, 14.5, 9.5, 17.5)
+  ..moveTo(14.5, 7)
+  ..cubicTo(15.5, 10, 15.5, 14.5, 14.5, 17.5)
+  // The bottom cap.
+  ..moveTo(8.5, 20.5)
+  ..lineTo(15.5, 20.5);
 
 /// A glass jar with a firefly in it (Firefly Catch), drawn like the other
 /// 24×24 line icons.
@@ -167,12 +186,12 @@ class _HotspotLayout extends MultiChildLayoutDelegate {
   static const double _gap = 6;
 
   static Offset _anchor(_Spot spot) => switch (spot) {
-    _Spot.shop => const Offset(6, 6),
     _Spot.breathe => GroveArt.hotspotAnchor(GroveHotspot.breathe),
     _Spot.boss => GroveArt.hotspotAnchor(GroveHotspot.boss),
     _Spot.hop => GroveArt.hotspotAnchor(GroveHotspot.hop),
     _Spot.firefly => GroveArt.hotspotAnchor(GroveHotspot.firefly),
     _Spot.glide => GroveArt.hotspotAnchor(GroveHotspot.glide),
+    _Spot.lantern => GroveArt.hotspotAnchor(GroveHotspot.lantern),
   };
 
   @override

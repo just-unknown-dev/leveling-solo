@@ -4965,5 +4965,153 @@
         "example": "14"
       }
     }
+  },
+  "lanternTitle": "Lantern Echo",
+  "@lanternTitle": {
+    "description": "Name of the calm memory mini game: four lanterns light up in a sequence and the player taps them back in the same order; hotspot button in Pip's grove."
+  },
+  "lanternHotspotHint": "Watch the lanterns light up, then echo them in order",
+  "@lanternHotspotHint": {
+    "description": "Screen reader hint of the Lantern Echo hotspot in Pip's grove."
+  },
+  "lanternGameLabel": "Lantern Echo. Watch the lanterns light up, then tap them in the same order.",
+  "@lanternGameLabel": {
+    "description": "Screen reader label of the Lantern Echo play area."
+  },
+  "lanternHint": "Watch the lanterns · then tap them in order",
+  "@lanternHint": {
+    "description": "How to play Lantern Echo, shown at the bottom of the game until the first round is completed."
+  },
+  "lanternRound": "Round",
+  "@lanternRound": {
+    "description": "Small HUD label (shown in capitals) next to the number of the round being played; each round adds one lantern to the sequence."
+  },
+  "lanternRoundLabel": "Round {round}",
+  "@lanternRoundLabel": {
+    "description": "Screen reader text of the round counter in the Lantern Echo HUD.",
+    "placeholders": {
+      "round": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "lanternWatch": "Watch",
+  "@lanternWatch": {
+    "description": "Status pill (shown in capitals) while the lanterns play the sequence and taps are ignored. Short."
+  },
+  "lanternYourTurn": "Your turn",
+  "@lanternYourTurn": {
+    "description": "Status pill (shown in capitals) when the player repeats the sequence; also announced to screen readers when the lanterns finish playing. Short."
+  },
+  "lanternProgress": "{step}/{total}",
+  "@lanternProgress": {
+    "description": "Next to the status pill instead of dots when the sequence is long: steps shown or tapped so far out of the sequence's length (e.g. '7/15').",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "7"
+      },
+      "total": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "lanternWatchStatus": "Watch: step {step} of {total}",
+  "@lanternWatchStatus": {
+    "description": "Screen reader text of the status pill while the lanterns play.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "lanternTurnStatus": "Your turn: step {step} of {total}",
+  "@lanternTurnStatus": {
+    "description": "Screen reader text of the status pill while the player repeats the sequence (steps tapped so far).",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "lanternLeaf": "Leaf",
+  "@lanternLeaf": {
+    "description": "Name of the green lantern with a leaf on it (used in 'Leaf lantern')."
+  },
+  "lanternMoon": "Moon",
+  "@lanternMoon": {
+    "description": "Name of the blue lantern with a crescent moon on it (used in 'Moon lantern')."
+  },
+  "lanternStar": "Star",
+  "@lanternStar": {
+    "description": "Name of the amber lantern with a star on it (used in 'Star lantern')."
+  },
+  "lanternDrop": "Drop",
+  "@lanternDrop": {
+    "description": "Name of the teal lantern with a water drop on it (used in 'Drop lantern')."
+  },
+  "lanternButton": "{name} lantern",
+  "@lanternButton": {
+    "description": "Screen reader label of a lantern button; {name} is one of the lantern names (Leaf, Moon, Star, Drop).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Moon"
+      }
+    }
+  },
+  "lanternButtonLit": "{name} lantern, lit",
+  "@lanternButtonLit": {
+    "description": "Screen reader label of a lantern button while that lantern is lit; {name} is one of the lantern names.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Moon"
+      }
+    }
+  },
+  "lanternMistakeAnnounce": "Not that one. Watch again.",
+  "@lanternMistakeAnnounce": {
+    "description": "Screen reader announcement after tapping a wrong lantern: a heart is lost and the same sequence plays again."
+  },
+  "lanternLanterns": "Lanterns",
+  "@lanternLanterns": {
+    "description": "Label on the Lantern Echo results: lanterns tapped in the right order over the whole run (short)."
+  },
+  "lanternPerfect": "Perfect echo!",
+  "@lanternPerfect": {
+    "description": "Title of the Lantern Echo results after echoing every round (the longest sequence) without running out of hearts."
+  },
+  "lanternOutOfHeartsAnnounce": "{score, plural, =1{Out of hearts. You echoed {score} round.} other{Out of hearts. You echoed {score} rounds.}}",
+  "@lanternOutOfHeartsAnnounce": {
+    "description": "Screen reader announcement when a Lantern Echo run ends because all hearts are lost; the score is the number of rounds repeated.",
+    "placeholders": {
+      "score": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "lanternPerfectAnnounce": "{score, plural, =1{Perfect echo! You echoed {score} round.} other{Perfect echo! You echoed all {score} rounds.}}",
+  "@lanternPerfectAnnounce": {
+    "description": "Screen reader announcement when a Lantern Echo run ends after the last round.",
+    "placeholders": {
+      "score": {
+        "type": "int",
+        "example": "20"
+      }
+    }
   }
 }

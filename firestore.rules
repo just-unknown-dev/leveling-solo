@@ -58,7 +58,7 @@ service cloud.firestore {
     // Reward records (motes only; they can never write XP). Their ids are
     // deterministic so a play slot, unlock or purchase exists at most once.
     function validGameSession() {
-      return data().game in ['hop', 'breathe', 'firefly', 'glide']
+      return data().game in ['hop', 'breathe', 'firefly', 'glide', 'lantern']
         && intInRange('slot', 1, 3)
         && dateKey('date')
         && data().uid == 'play:' + data().date + ':' + string(data().slot)

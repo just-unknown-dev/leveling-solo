@@ -23,8 +23,9 @@ import 'widgets/rewarded_plays_panel.dart';
 
 /// Pip's Grove: the calm game hub. A pixel night scene (dawn in the Day
 /// theme) with Pip, the decorations bought in the shop, and hotspots for
-/// Pip Hop, Breathe, Firefly Catch, Leaf Glide, the Weekly Boss and the
-/// Shop; below it, today's rewarded plays.
+/// Pip Hop, Breathe, Firefly Catch, Leaf Glide, Lantern Echo and the Weekly
+/// Boss; below it, today's rewarded plays. The Shop button sits in the
+/// header, next to the motes it spends.
 class GroveScreen extends StatefulWidget {
   const GroveScreen({super.key});
 
@@ -117,7 +118,11 @@ class _GroveScreenState extends State<GroveScreen> {
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
                     child: Column(
                       children: [
-                        _Header(onBack: _back, rewards: _rewards),
+                        _Header(
+                          onBack: _back,
+                          onShop: () => context.push(Routes.shop),
+                          rewards: _rewards,
+                        ),
                         const SizedBox(height: 16),
                         _sceneCard(GroveArt.size * scale),
                         const SizedBox(height: 16),
@@ -179,7 +184,7 @@ class _GroveScreenState extends State<GroveScreen> {
                 onBoss: () => context.push(Routes.boss),
                 onFirefly: () => context.push(Routes.groveFirefly),
                 onGlide: () => context.push(Routes.groveGlide),
-                onShop: () => context.push(Routes.shop),
+                onLantern: () => context.push(Routes.groveLantern),
               ),
             ),
           ),
@@ -189,45 +194,112 @@ class _GroveScreenState extends State<GroveScreen> {
   }
 }
 
+/// Back, the grove's title, the motes balance and the Shop.
+///
+/// The motes chip drops its unit ("motes") when the row is too narrow for
+/// it and a whole "PIP'S GROVE" label (small phones with large text).
 class _Header extends StatelessWidget {
-  const _Header({required this.onBack, required this.rewards});
+  const _Header({
+    required this.onBack,
+    required this.onShop,
+    required this.rewards,
+  });
 
   final VoidCallback onBack;
+  final VoidCallback onShop;
   final RewardsController rewards;
+
+  /// Back and Shop buttons and the gaps between the four parts.
+  static const double _fixed = 44 + 10 + 10 + 8 + 44;
+
+  /// The motes chip around its number and unit: border, padding, the
+  /// diamond and the gaps (see [MotesChip]).
+  static const double _chipChrome = 2 + 12 + 12 + 6 + 4 + 12;
+
+  /// Whether the chip's unit fits beside a whole title label in [width].
+  static bool _roomForUnit(BuildContext context, double width, int count) {
+    final l10n = context.l10n;
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double measure(String text, TextStyle? style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final w = painter.width;
+      painter.dispose();
+      return w;
+    }
+
+    final label = measure(l10n.groveHud.toUpperCase(), context.textStyles.hud);
+    final number = measure(
+      '$count',
+      context.textStyles.stat.copyWith(fontSize: 14),
+    );
+    final unit = measure(
+      l10n.groveMotesUnit(count),
+      Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
+    );
+    return width - _fixed - (_chipChrome + number + unit) >= label;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.tokens;
     final l10n = context.l10n;
-    return Row(
-      children: [
-        GameCircleButton(
-          icon: Icons.arrow_back_ios_new_rounded,
-          iconSize: 18,
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: onBack,
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              HudLabel(l10n.groveHud),
-              const SizedBox(height: 2),
-              Text(
-                l10n.groveTitle,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ],
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        children: [
+          GameCircleButton(
+            icon: Icons.arrow_back_ios_new_rounded,
+            iconSize: 18,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: onBack,
           ),
-        ),
-        const SizedBox(width: 10),
-        SignalBuilder<MoteBalance>(
-          signal: rewards.balance,
-          builder: (context, balance, _) => MotesChip(count: balance.balance),
-        ),
-      ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                HudLabel(l10n.groveHud),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.groveTitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          SignalBuilder<MoteBalance>(
+            signal: rewards.balance,
+            builder: (context, balance, _) => MotesChip(
+              count: balance.balance,
+              showUnit: _roomForUnit(
+                context,
+                constraints.maxWidth,
+                balance.balance,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          MergeSemantics(
+            child: Semantics(
+              hint: l10n.groveShopHint,
+              child: GameCircleButton(
+                icon: Icons.storefront_outlined,
+                tooltip: l10n.groveShop,
+                foreground: t.reward,
+                onPressed: onShop,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

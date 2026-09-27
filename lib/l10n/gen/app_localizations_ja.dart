@@ -3489,4 +3489,96 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get lanternTitle => 'ランタンエコー';
+
+  @override
+  String get lanternHotspotHint => 'ランタンが光る順番を見て、同じ順にくり返します';
+
+  @override
+  String get lanternGameLabel => 'ランタンエコー。ランタンが光る順番を見て、同じ順にタップします。';
+
+  @override
+  String get lanternHint => 'ランタンを見て · 同じ順にタップ';
+
+  @override
+  String get lanternRound => 'ラウンド';
+
+  @override
+  String lanternRoundLabel(int round) {
+    return 'ラウンド$round';
+  }
+
+  @override
+  String get lanternWatch => '見て';
+
+  @override
+  String get lanternYourTurn => 'あなたの番';
+
+  @override
+  String lanternProgress(int step, int total) {
+    return '$step/$total';
+  }
+
+  @override
+  String lanternWatchStatus(int step, int total) {
+    return '見て：$total中$step番目';
+  }
+
+  @override
+  String lanternTurnStatus(int step, int total) {
+    return 'あなたの番：$total中$step番目';
+  }
+
+  @override
+  String get lanternLeaf => '葉っぱ';
+
+  @override
+  String get lanternMoon => '月';
+
+  @override
+  String get lanternStar => '星';
+
+  @override
+  String get lanternDrop => 'しずく';
+
+  @override
+  String lanternButton(String name) {
+    return '$nameのランタン';
+  }
+
+  @override
+  String lanternButtonLit(String name) {
+    return '$nameのランタン、点灯中';
+  }
+
+  @override
+  String get lanternMistakeAnnounce => 'それじゃないよ。もう一度見てね。';
+
+  @override
+  String get lanternLanterns => 'ランタン';
+
+  @override
+  String get lanternPerfect => 'パーフェクトエコー！';
+
+  @override
+  String lanternOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'ハート切れ。$scoreラウンドくり返しました。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lanternPerfectAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'パーフェクトエコー！全$scoreラウンドをくり返しました。',
+    );
+    return '$_temp0';
+  }
 }

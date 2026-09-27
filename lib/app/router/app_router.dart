@@ -18,6 +18,7 @@ import '../../features/games/breathe/breathe_screen.dart';
 import '../../features/games/firefly/firefly_catch_screen.dart';
 import '../../features/games/glide/leaf_glide_screen.dart';
 import '../../features/games/hop/pip_hop_screen.dart';
+import '../../features/games/lantern/lantern_echo_screen.dart';
 import '../../features/grove/grove_screen.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/habits/ui/habit_detail_screen.dart';
@@ -114,6 +115,10 @@ GoRouter buildRouter({String? initialLocation}) {
             builder: (_, _) => const FireflyCatchScreen(),
           ),
           GoRoute(path: 'glide', builder: (_, _) => const LeafGlideScreen()),
+          GoRoute(
+            path: 'lantern',
+            builder: (_, _) => const LanternEchoScreen(),
+          ),
         ],
       ),
       GoRoute(path: Routes.boss, builder: (_, _) => const BossScreen()),

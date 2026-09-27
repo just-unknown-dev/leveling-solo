@@ -1,6 +1,6 @@
 # Leveling Solo
 
-Leveling Solo is a Flutter life-management app with local-first data, XP-based progression, and optional Firebase cloud sync. Its "Calm System" look pairs a game-like structure with a quiet surface (Night and Day themes), and Pip, a pixel companion, grows with every level. Pip's Grove, four mini games (Pip Hop, Firefly Catch, Leaf Glide, Breathe) and a Weekly Boss add play that earns cosmetic motes, never XP.
+Leveling Solo is a Flutter life-management app with local-first data, XP-based progression, and optional Firebase cloud sync. Its "Calm System" look pairs a game-like structure with a quiet surface (Night and Day themes), and Pip, a pixel companion, grows with every level. Pip's Grove, five mini games (Pip Hop, Firefly Catch, Leaf Glide, Lantern Echo, Breathe) and a Weekly Boss add play that earns cosmetic motes, never XP.
 
 ## Table of Contents
 

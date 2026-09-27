@@ -17,7 +17,13 @@ enum Sfx {
   breatheIn,
   breatheOut,
   bossHit,
-  purchase;
+  purchase,
+
+  /// Lantern Echo's four lanterns: soft bells on C5, E5, G5 and C6.
+  lantern1,
+  lantern2,
+  lantern3,
+  lantern4;
 
   /// The file in `assets/audio/`.
   String get fileName => switch (this) {
@@ -32,6 +38,10 @@ enum Sfx {
     Sfx.breatheOut => 'breathe_out.wav',
     Sfx.bossHit => 'boss_hit.wav',
     Sfx.purchase => 'purchase.wav',
+    Sfx.lantern1 => 'lantern_1.wav',
+    Sfx.lantern2 => 'lantern_2.wav',
+    Sfx.lantern3 => 'lantern_3.wav',
+    Sfx.lantern4 => 'lantern_4.wav',
   };
 
   /// Path for the engine's audio (it prefixes `assets/`).

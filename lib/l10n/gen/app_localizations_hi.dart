@@ -3605,4 +3605,100 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get lanternTitle => 'लालटेन की गूँज';
+
+  @override
+  String get lanternHotspotHint =>
+      'लालटेनों को जलते देखें, फिर उसी क्रम में दोहराएँ';
+
+  @override
+  String get lanternGameLabel =>
+      'लालटेन की गूँज। लालटेनों को जलते देखें, फिर उन्हें उसी क्रम में टैप करें।';
+
+  @override
+  String get lanternHint => 'लालटेनों को देखें · फिर उसी क्रम में टैप करें';
+
+  @override
+  String get lanternRound => 'राउंड';
+
+  @override
+  String lanternRoundLabel(int round) {
+    return 'राउंड $round';
+  }
+
+  @override
+  String get lanternWatch => 'देखें';
+
+  @override
+  String get lanternYourTurn => 'आपकी बारी';
+
+  @override
+  String lanternProgress(int step, int total) {
+    return '$step/$total';
+  }
+
+  @override
+  String lanternWatchStatus(int step, int total) {
+    return 'देखें: $total में से कदम $step';
+  }
+
+  @override
+  String lanternTurnStatus(int step, int total) {
+    return 'आपकी बारी: $total में से कदम $step';
+  }
+
+  @override
+  String get lanternLeaf => 'पत्ता';
+
+  @override
+  String get lanternMoon => 'चाँद';
+
+  @override
+  String get lanternStar => 'तारा';
+
+  @override
+  String get lanternDrop => 'बूँद';
+
+  @override
+  String lanternButton(String name) {
+    return '$name लालटेन';
+  }
+
+  @override
+  String lanternButtonLit(String name) {
+    return '$name लालटेन, जल रही है';
+  }
+
+  @override
+  String get lanternMistakeAnnounce => 'यह नहीं। फिर से देखें।';
+
+  @override
+  String get lanternLanterns => 'लालटेन';
+
+  @override
+  String get lanternPerfect => 'बेहतरीन गूँज!';
+
+  @override
+  String lanternOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'दिल ख़त्म। आपने $score राउंड दोहराए।',
+      one: 'दिल ख़त्म। आपने $score राउंड दोहराया।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lanternPerfectAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'बेहतरीन गूँज! आपने सभी $score राउंड दोहराए।',
+      one: 'बेहतरीन गूँज! आपने $score राउंड दोहराया।',
+    );
+    return '$_temp0';
+  }
 }

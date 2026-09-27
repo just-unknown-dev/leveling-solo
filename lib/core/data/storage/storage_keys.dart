@@ -65,12 +65,16 @@ abstract final class StorageKeys {
   /// Best Leaf Glide score on this device.
   static const String glideBest = 'game.glide.best';
 
+  /// Best Lantern Echo score (rounds) on this device.
+  static const String lanternBest = 'game.lantern.best';
+
   /// Device-only game state cleared on sign-out.
   static const List<String> deviceGameState = [
     bossSeen,
     hopBest,
     fireflyBest,
     glideBest,
+    lanternBest,
   ];
 
   /// Settings that follow the user across devices (profile document).

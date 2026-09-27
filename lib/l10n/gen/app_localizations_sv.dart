@@ -3609,4 +3609,100 @@ class AppLocalizationsSv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get lanternTitle => 'Lykteko';
+
+  @override
+  String get lanternHotspotHint =>
+      'Se lyktorna tändas och upprepa dem i samma ordning';
+
+  @override
+  String get lanternGameLabel =>
+      'Lykteko. Se lyktorna tändas och tryck sedan på dem i samma ordning.';
+
+  @override
+  String get lanternHint => 'Titta på lyktorna · tryck sedan i samma ordning';
+
+  @override
+  String get lanternRound => 'Omgång';
+
+  @override
+  String lanternRoundLabel(int round) {
+    return 'Omgång $round';
+  }
+
+  @override
+  String get lanternWatch => 'Titta';
+
+  @override
+  String get lanternYourTurn => 'Din tur';
+
+  @override
+  String lanternProgress(int step, int total) {
+    return '$step/$total';
+  }
+
+  @override
+  String lanternWatchStatus(int step, int total) {
+    return 'Titta: steg $step av $total';
+  }
+
+  @override
+  String lanternTurnStatus(int step, int total) {
+    return 'Din tur: steg $step av $total';
+  }
+
+  @override
+  String get lanternLeaf => 'Löv';
+
+  @override
+  String get lanternMoon => 'Måne';
+
+  @override
+  String get lanternStar => 'Stjärna';
+
+  @override
+  String get lanternDrop => 'Droppe';
+
+  @override
+  String lanternButton(String name) {
+    return 'Lyktan $name';
+  }
+
+  @override
+  String lanternButtonLit(String name) {
+    return 'Lyktan $name, tänd';
+  }
+
+  @override
+  String get lanternMistakeAnnounce => 'Inte den. Titta igen.';
+
+  @override
+  String get lanternLanterns => 'Lyktor';
+
+  @override
+  String get lanternPerfect => 'Perfekt eko!';
+
+  @override
+  String lanternOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Slut på hjärtan. Du upprepade $score omgångar.',
+      one: 'Slut på hjärtan. Du upprepade $score omgång.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lanternPerfectAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Perfekt eko! Du upprepade alla $score omgångar.',
+      one: 'Perfekt eko! Du upprepade $score omgång.',
+    );
+    return '$_temp0';
+  }
 }

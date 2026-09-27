@@ -3476,4 +3476,96 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get lanternTitle => '灯笼回声';
+
+  @override
+  String get lanternHotspotHint => '看灯笼依次亮起，再按同样的顺序点亮';
+
+  @override
+  String get lanternGameLabel => '灯笼回声。看灯笼依次亮起，然后按同样的顺序轻点。';
+
+  @override
+  String get lanternHint => '先看灯笼 · 再按顺序轻点';
+
+  @override
+  String get lanternRound => '回合';
+
+  @override
+  String lanternRoundLabel(int round) {
+    return '第 $round 回合';
+  }
+
+  @override
+  String get lanternWatch => '观看';
+
+  @override
+  String get lanternYourTurn => '轮到你了';
+
+  @override
+  String lanternProgress(int step, int total) {
+    return '$step/$total';
+  }
+
+  @override
+  String lanternWatchStatus(int step, int total) {
+    return '观看：第 $step 步，共 $total 步';
+  }
+
+  @override
+  String lanternTurnStatus(int step, int total) {
+    return '轮到你了：第 $step 步，共 $total 步';
+  }
+
+  @override
+  String get lanternLeaf => '叶子';
+
+  @override
+  String get lanternMoon => '月亮';
+
+  @override
+  String get lanternStar => '星星';
+
+  @override
+  String get lanternDrop => '水滴';
+
+  @override
+  String lanternButton(String name) {
+    return '$name灯笼';
+  }
+
+  @override
+  String lanternButtonLit(String name) {
+    return '$name灯笼，已点亮';
+  }
+
+  @override
+  String get lanternMistakeAnnounce => '不是这个。再看一遍。';
+
+  @override
+  String get lanternLanterns => '灯笼';
+
+  @override
+  String get lanternPerfect => '完美回声！';
+
+  @override
+  String lanternOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '爱心用完了。你重复了 $score 个回合。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lanternPerfectAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '完美回声！你重复了全部 $score 个回合。',
+    );
+    return '$_temp0';
+  }
 }

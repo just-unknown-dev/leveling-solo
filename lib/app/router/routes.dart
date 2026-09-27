@@ -51,6 +51,7 @@ abstract final class Routes {
   static const String groveBreathe = '/grove/breathe';
   static const String groveFirefly = '/grove/firefly';
   static const String groveGlide = '/grove/glide';
+  static const String groveLantern = '/grove/lantern';
   static const String boss = '/boss';
   static const String shop = '/shop';
   static const String achievements = '/achievements';

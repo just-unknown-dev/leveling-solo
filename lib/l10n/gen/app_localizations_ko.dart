@@ -3498,4 +3498,96 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get lanternTitle => '등불 메아리';
+
+  @override
+  String get lanternHotspotHint => '등불이 켜지는 순서를 보고, 같은 순서로 따라 해요';
+
+  @override
+  String get lanternGameLabel => '등불 메아리. 등불이 켜지는 순서를 보고 같은 순서로 탭해요.';
+
+  @override
+  String get lanternHint => '등불을 보고 · 같은 순서로 탭해요';
+
+  @override
+  String get lanternRound => '라운드';
+
+  @override
+  String lanternRoundLabel(int round) {
+    return '라운드 $round';
+  }
+
+  @override
+  String get lanternWatch => '보기';
+
+  @override
+  String get lanternYourTurn => '내 차례';
+
+  @override
+  String lanternProgress(int step, int total) {
+    return '$step/$total';
+  }
+
+  @override
+  String lanternWatchStatus(int step, int total) {
+    return '보기: $total단계 중 $step단계';
+  }
+
+  @override
+  String lanternTurnStatus(int step, int total) {
+    return '내 차례: $total단계 중 $step단계';
+  }
+
+  @override
+  String get lanternLeaf => '잎';
+
+  @override
+  String get lanternMoon => '달';
+
+  @override
+  String get lanternStar => '별';
+
+  @override
+  String get lanternDrop => '물방울';
+
+  @override
+  String lanternButton(String name) {
+    return '$name 등불';
+  }
+
+  @override
+  String lanternButtonLit(String name) {
+    return '$name 등불, 켜짐';
+  }
+
+  @override
+  String get lanternMistakeAnnounce => '그게 아니에요. 다시 봐요.';
+
+  @override
+  String get lanternLanterns => '등불';
+
+  @override
+  String get lanternPerfect => '완벽한 메아리!';
+
+  @override
+  String lanternOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '하트를 다 썼어요. $score라운드를 따라 했어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lanternPerfectAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '완벽한 메아리! $score라운드를 모두 따라 했어요.',
+    );
+    return '$_temp0';
+  }
 }

@@ -51,6 +51,12 @@ void main() {
       expect(policy.glideMotes(25), 30);
       expect(policy.glideMotes(400), 30);
       expect(policy.glideMotes(-2), 5);
+      expect(policy.lanternMotes(0), 5);
+      expect(policy.lanternMotes(4), 17);
+      expect(policy.lanternMotes(8), 29);
+      expect(policy.lanternMotes(9), 30);
+      expect(policy.lanternMotes(40), 30);
+      expect(policy.lanternMotes(-1), 5);
       expect(policy.bossDefeat, 50);
       expect(policy.achievementReward(AchievementTier.bronze), 10);
       expect(policy.achievementReward(AchievementTier.silver), 25);

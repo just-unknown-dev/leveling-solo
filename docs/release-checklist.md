@@ -60,7 +60,7 @@ Firebase project: `leveling-solo-2685a` (one project for DEV, UAT and PROD; ever
   - sign out, then sign in again: data comes back;
   - delete account removes the account (check Firebase Console);
   - a level-up shows the level-up sheet once, and a rank-up shows the full celebration; neither replays after a restart or on a second device;
-  - Pip's Grove, Pip Hop, Firefly Catch, Leaf Glide and Breathe run smoothly, pause and resume, and the grove's rewarded plays follow finished daily quests (up to 3);
+  - Pip's Grove, Pip Hop, Firefly Catch, Leaf Glide, Lantern Echo and Breathe run smoothly, pause and resume, and the grove's rewarded plays follow finished daily quests (up to 3);
   - with Sound on, effects play (the first one too) and stay quiet with Sound off; haptics follow their switch;
   - with the system's reduce-motion setting on, celebrations and games use their calm fallbacks;
   - two devices on one account: a purchase or rewarded play made offline on both settles to the same motes balance after syncing.

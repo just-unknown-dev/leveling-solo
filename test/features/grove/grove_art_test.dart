@@ -168,6 +168,21 @@ void main() {
       }
       expect(glide.bottom, lessThan(86), reason: 'above the crown');
       expect(glide.right, greaterThan(126), reason: 'over the tree');
+
+      // Lantern Echo hangs high in the sky on the left: a pill about 160 px
+      // wide at the mockup's 2x scale.
+      final lantern =
+          GroveArt.hotspotAnchor(GroveHotspot.lantern) & const Size(80, 22);
+      final high = <String, Rect>{
+        ...sky,
+        'Leaf Glide': glide,
+        'pond': const Rect.fromLTRB(10, 170, 80, 202),
+      };
+      for (final MapEntry(key: name, value: rect) in high.entries) {
+        expect(lantern.overlaps(rect), isFalse, reason: 'Lantern Echo / $name');
+      }
+      expect(lantern.bottom, lessThan(pip.top), reason: 'above Pip');
+      expect(lantern.left, lessThan(GroveArt.width / 2), reason: 'on the left');
     });
 
     test('motion stays still with reduced motion', () {
