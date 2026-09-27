@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "Glühwürmchen",
   "fireflyGolden": "Goldene",
-  "fireflyResultAnnounce": "{score, plural, =1{Die Zeit ist um! Du hast {score} Punkt geholt.} other{Die Zeit ist um! Du hast {score} Punkte geholt.}}"
+  "fireflyResultAnnounce": "{score, plural, =1{Die Zeit ist um! Du hast {score} Punkt geholt.} other{Die Zeit ist um! Du hast {score} Punkte geholt.}}",
+  "glideTitle": "Blattgleiter",
+  "glideHotspotHint": "Reite auf einem fallenden Blatt durch die Zweige",
+  "glideGameLabel": "Blattgleiter. Tippe, um aufzusteigen, und gleite durch die Lücken zwischen den Zweigen.",
+  "glideHint": "Tippen zum Aufsteigen · gleite durch die Lücken",
+  "glideScoreLabel": "{count, plural, =1{Punktestand: {count} Punkt} other{Punktestand: {count} Punkte}}",
+  "glideGaps": "Lücken",
+  "glideDew": "Tau",
+  "glideOutOfHeartsAnnounce": "{score, plural, =1{Keine Herzen mehr. Du hast {score} Punkt geholt.} other{Keine Herzen mehr. Du hast {score} Punkte geholt.}}"
 }

@@ -235,6 +235,7 @@ class RewardsController {
     final motes = switch (game) {
       GameSession.hop => _policy.hopMotes(score),
       GameSession.firefly => _policy.fireflyMotes(score),
+      GameSession.glide => _policy.glideMotes(score),
       _ => _policy.breatheMotes,
     }.clamp(0, RewardsRepository.maxSessionMotes);
     while (true) {

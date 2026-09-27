@@ -16,6 +16,7 @@ import '../../features/finances/ui/finances_screen.dart';
 import '../../features/finances/ui/transaction_editor_screen.dart';
 import '../../features/games/breathe/breathe_screen.dart';
 import '../../features/games/firefly/firefly_catch_screen.dart';
+import '../../features/games/glide/leaf_glide_screen.dart';
 import '../../features/games/hop/pip_hop_screen.dart';
 import '../../features/grove/grove_screen.dart';
 import '../../features/habits/state/habits_controller.dart';
@@ -112,6 +113,7 @@ GoRouter buildRouter({String? initialLocation}) {
             path: 'firefly',
             builder: (_, _) => const FireflyCatchScreen(),
           ),
+          GoRoute(path: 'glide', builder: (_, _) => const LeafGlideScreen()),
         ],
       ),
       GoRoute(path: Routes.boss, builder: (_, _) => const BossScreen()),

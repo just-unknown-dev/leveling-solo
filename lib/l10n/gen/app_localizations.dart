@@ -5335,6 +5335,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{score, plural, =1{Time’s up! You scored {score} point.} other{Time’s up! You scored {score} points.}}'**
   String fireflyResultAnnounce(int score);
+
+  /// Name of the mini game where Pip rides a falling leaf through gaps between branches; hotspot button in the sky by the grove's tree.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf Glide'**
+  String get glideTitle;
+
+  /// Screen reader hint of the Leaf Glide hotspot in Pip's grove.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride a falling leaf through the branches'**
+  String get glideHotspotHint;
+
+  /// Screen reader label of the Leaf Glide play area.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf Glide. Tap to float and glide through the gaps between the branches.'**
+  String get glideGameLabel;
+
+  /// How to play Leaf Glide, shown at the bottom of the game until the first gap is passed. Each tap is a soft gust that lifts Pip's leaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to float · glide through the gaps'**
+  String get glideHint;
+
+  /// Screen reader text of the score counter in the Leaf Glide HUD (gaps passed plus dew drops so far).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Score: {count} point} other{Score: {count} points}}'**
+  String glideScoreLabel(int count);
+
+  /// Label on the Leaf Glide results: gaps between branches the leaf floated through (short).
+  ///
+  /// In en, this message translates to:
+  /// **'Gaps'**
+  String get glideGaps;
+
+  /// Label on the Leaf Glide results: dew drops collected in the gaps (short).
+  ///
+  /// In en, this message translates to:
+  /// **'Dew'**
+  String get glideDew;
+
+  /// Screen reader announcement when a Leaf Glide run ends because all hearts are lost.
+  ///
+  /// In en, this message translates to:
+  /// **'{score, plural, =1{Out of hearts. You scored {score} point.} other{Out of hearts. You scored {score} points.}}'**
+  String glideOutOfHeartsAnnounce(int score);
 }
 
 class _AppLocalizationsDelegate

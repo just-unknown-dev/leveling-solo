@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "Vaga-lumes",
   "fireflyGolden": "Douradas",
-  "fireflyResultAnnounce": "{score, plural, =1{Acabou o tempo! Você fez {score} ponto.} other{Acabou o tempo! Você fez {score} pontos.}}"
+  "fireflyResultAnnounce": "{score, plural, =1{Acabou o tempo! Você fez {score} ponto.} other{Acabou o tempo! Você fez {score} pontos.}}",
+  "glideTitle": "Voo da Folha",
+  "glideHotspotHint": "Voe numa folha caindo entre os galhos",
+  "glideGameLabel": "Voo da Folha. Toque para subir e passe pelos espaços entre os galhos.",
+  "glideHint": "Toque para subir · passe entre os galhos",
+  "glideScoreLabel": "{count, plural, =1{Pontos: {count} ponto} other{Pontos: {count} pontos}}",
+  "glideGaps": "Passagens",
+  "glideDew": "Orvalho",
+  "glideOutOfHeartsAnnounce": "{score, plural, =1{Sem corações. Você fez {score} ponto.} other{Sem corações. Você fez {score} pontos.}}"
 }

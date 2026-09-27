@@ -3573,4 +3573,45 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => 'Voo da Folha';
+
+  @override
+  String get glideHotspotHint => 'Voe numa folha caindo entre os galhos';
+
+  @override
+  String get glideGameLabel =>
+      'Voo da Folha. Toque para subir e passe pelos espaços entre os galhos.';
+
+  @override
+  String get glideHint => 'Toque para subir · passe entre os galhos';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pontos: $count pontos',
+      one: 'Pontos: $count ponto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => 'Passagens';
+
+  @override
+  String get glideDew => 'Orvalho';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Sem corações. Você fez $score pontos.',
+      one: 'Sem corações. Você fez $score ponto.',
+    );
+    return '$_temp0';
+  }
 }

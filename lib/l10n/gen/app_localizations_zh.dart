@@ -3438,4 +3438,42 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => '落叶滑翔';
+
+  @override
+  String get glideHotspotHint => '乘着落叶穿过树枝';
+
+  @override
+  String get glideGameLabel => '落叶滑翔。轻点让叶子飘起，穿过树枝间的空隙。';
+
+  @override
+  String get glideHint => '轻点飘起 · 穿过空隙';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '得分：$count 分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => '空隙';
+
+  @override
+  String get glideDew => '露珠';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '爱心用完了。你获得了 $score 分。',
+    );
+    return '$_temp0';
+  }
 }

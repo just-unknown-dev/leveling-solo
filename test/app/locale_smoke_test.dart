@@ -24,6 +24,7 @@ void main() {
     Routes.achievements,
     Routes.grove,
     Routes.groveFirefly,
+    Routes.groveGlide,
     Routes.shop,
     Routes.boss,
   ];

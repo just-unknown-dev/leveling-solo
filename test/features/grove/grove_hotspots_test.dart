@@ -35,8 +35,24 @@ const _hotspots = [
   'Breathe',
   'Weekly Boss',
   'Firefly Catch',
+  'Leaf Glide',
   'Shop',
 ];
+
+/// Grid areas the game hotspots must not cover.
+final _keepClear = {
+  'Pip': Rect.fromLTRB(
+    GroveArt.pipFeet.dx - GroveArt.pipSize / 2,
+    GroveArt.pipFeet.dy - GroveArt.pipSize,
+    GroveArt.pipFeet.dx + GroveArt.pipSize / 2,
+    GroveArt.pipFeet.dy,
+  ),
+  'pond': const Rect.fromLTRB(10, 170, 80, 202),
+  'tree': const Rect.fromLTRB(126, 86, 170, 152),
+  'trunk': const Rect.fromLTRB(148, 118, 154, 152),
+  'board': const Rect.fromLTRB(102, 132, 134, 166),
+  'moon': const Rect.fromLTRB(130, 16, 144, 30),
+};
 
 void main() {
   setUpAll(_loadFonts);
@@ -46,8 +62,8 @@ void main() {
   for (final width in [360.0, 412.0]) {
     for (final mode in [ThemeMode.dark, ThemeMode.light]) {
       for (final text in [1.0, 1.3]) {
-        testWidgets('Firefly Catch sits on the meadow at $width '
-            '${mode.name} text $text', (tester) async {
+        testWidgets('Firefly Catch sits on the meadow and Leaf Glide by the '
+            'tree at $width ${mode.name} text $text', (tester) async {
           tester.view
             ..physicalSize = Size(width * 3, 2400)
             ..devicePixelRatio = 3;
@@ -85,27 +101,25 @@ void main() {
             scene.left + grid.right * k,
             scene.top + grid.bottom * k,
           );
-          final firefly = pills['Firefly Catch']!;
-          final keepClear = {
-            'Pip': Rect.fromLTRB(
-              GroveArt.pipFeet.dx - GroveArt.pipSize / 2,
-              GroveArt.pipFeet.dy - GroveArt.pipSize,
-              GroveArt.pipFeet.dx + GroveArt.pipSize / 2,
-              GroveArt.pipFeet.dy,
-            ),
-            'pond': const Rect.fromLTRB(10, 170, 80, 202),
-            'tree': const Rect.fromLTRB(126, 86, 170, 152),
-            'board': const Rect.fromLTRB(102, 132, 134, 166),
-          };
-          for (final MapEntry(key: name, value: grid) in keepClear.entries) {
-            expect(
-              firefly.overlaps(onScreen(grid)),
-              isFalse,
-              reason: 'Firefly Catch covers the $name',
-            );
+          for (final game in ['Firefly Catch', 'Leaf Glide']) {
+            for (final MapEntry(key: name, value: grid) in _keepClear.entries) {
+              expect(
+                pills[game]!.overlaps(onScreen(grid)),
+                isFalse,
+                reason: '$game covers the $name',
+              );
+            }
           }
-          // On the meadow, below the notice board.
-          expect(firefly.top, greaterThan(onScreen(keepClear['board']!).top));
+          // Firefly Catch: on the meadow, below the notice board.
+          final firefly = pills['Firefly Catch']!;
+          expect(firefly.top, greaterThan(onScreen(_keepClear['board']!).top));
+          // Leaf Glide: in the sky over the tree's crown, under the moon.
+          final glide = pills['Leaf Glide']!;
+          final tree = onScreen(_keepClear['tree']!);
+          expect(glide.bottom, lessThan(tree.top));
+          expect(glide.top, greaterThan(onScreen(_keepClear['moon']!).bottom));
+          expect(glide.right, greaterThan(tree.left));
+          expect(glide.center.dx, greaterThan(scene.center.dx));
           expect(tester.takeException(), isNull);
         });
       }

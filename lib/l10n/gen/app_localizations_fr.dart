@@ -3598,4 +3598,46 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => 'Vol de feuille';
+
+  @override
+  String get glideHotspotHint =>
+      'Glisse sur une feuille qui tombe, entre les branches';
+
+  @override
+  String get glideGameLabel =>
+      'Vol de feuille. Touche pour t’élever et glisse entre les branches.';
+
+  @override
+  String get glideHint => 'Touche pour t’élever · passe entre les branches';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Score : $count points',
+      one: 'Score : $count point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => 'Passages';
+
+  @override
+  String get glideDew => 'Rosée';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Plus de cœurs. Tu as marqué $score points.',
+      one: 'Plus de cœurs. Tu as marqué $score point.',
+    );
+    return '$_temp0';
+  }
 }

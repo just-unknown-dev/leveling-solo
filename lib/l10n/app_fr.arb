@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "Lucioles",
   "fireflyGolden": "Dorées",
-  "fireflyResultAnnounce": "{score, plural, =1{Temps écoulé ! Tu as marqué {score} point.} other{Temps écoulé ! Tu as marqué {score} points.}}"
+  "fireflyResultAnnounce": "{score, plural, =1{Temps écoulé ! Tu as marqué {score} point.} other{Temps écoulé ! Tu as marqué {score} points.}}",
+  "glideTitle": "Vol de feuille",
+  "glideHotspotHint": "Glisse sur une feuille qui tombe, entre les branches",
+  "glideGameLabel": "Vol de feuille. Touche pour t’élever et glisse entre les branches.",
+  "glideHint": "Touche pour t’élever · passe entre les branches",
+  "glideScoreLabel": "{count, plural, =1{Score : {count} point} other{Score : {count} points}}",
+  "glideGaps": "Passages",
+  "glideDew": "Rosée",
+  "glideOutOfHeartsAnnounce": "{score, plural, =1{Plus de cœurs. Tu as marqué {score} point.} other{Plus de cœurs. Tu as marqué {score} points.}}"
 }

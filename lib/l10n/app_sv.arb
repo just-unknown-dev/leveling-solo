@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "Eldflugor",
   "fireflyGolden": "Gyllene",
-  "fireflyResultAnnounce": "{score, plural, =1{Tiden är slut! Du fick {score} poäng.} other{Tiden är slut! Du fick {score} poäng.}}"
+  "fireflyResultAnnounce": "{score, plural, =1{Tiden är slut! Du fick {score} poäng.} other{Tiden är slut! Du fick {score} poäng.}}",
+  "glideTitle": "Lövglid",
+  "glideHotspotHint": "Rid på ett fallande löv mellan grenarna",
+  "glideGameLabel": "Lövglid. Tryck för att sväva uppåt och glid genom luckorna mellan grenarna.",
+  "glideHint": "Tryck för att sväva · glid genom luckorna",
+  "glideScoreLabel": "{count, plural, =1{Poäng: {count}} other{Poäng: {count}}}",
+  "glideGaps": "Luckor",
+  "glideDew": "Dagg",
+  "glideOutOfHeartsAnnounce": "{score, plural, =1{Slut på hjärtan. Du fick {score} poäng.} other{Slut på hjärtan. Du fick {score} poäng.}}"
 }

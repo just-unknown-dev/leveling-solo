@@ -151,6 +151,23 @@ void main() {
       for (final home in GroveArt.fireflyHomes) {
         expect(pill.inflate(-2).contains(home), isFalse, reason: '$home');
       }
+
+      // Leaf Glide floats in the sky over the tree's crown, under the moon.
+      final glide =
+          GroveArt.hotspotAnchor(GroveHotspot.glide) & const Size(70, 22);
+      final sky = <String, Rect>{
+        'Pip': pip,
+        'tree': const Rect.fromLTRB(126, 86, 170, 152),
+        'board': const Rect.fromLTRB(102, 132, 134, 166),
+        'moon': const Rect.fromLTRB(130, 16, 144, 30),
+        'Breathe':
+            GroveArt.hotspotAnchor(GroveHotspot.breathe) & const Size(60, 22),
+      };
+      for (final MapEntry(key: name, value: rect) in sky.entries) {
+        expect(glide.overlaps(rect), isFalse, reason: 'Leaf Glide / $name');
+      }
+      expect(glide.bottom, lessThan(86), reason: 'above the crown');
+      expect(glide.right, greaterThan(126), reason: 'over the tree');
     });
 
     test('motion stays still with reduced motion', () {

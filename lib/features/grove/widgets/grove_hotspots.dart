@@ -5,11 +5,11 @@ import '../../../l10n/l10n.dart';
 import '../../games/widgets/game_widgets.dart';
 import '../art/grove_art.dart';
 
-enum _Spot { shop, breathe, boss, hop, firefly }
+enum _Spot { shop, breathe, boss, hop, firefly, glide }
 
 /// The grove's buttons over the scene: Pip Hop at the pond, Breathe at the
-/// tree, the Weekly Boss at the notice board, Firefly Catch on the meadow
-/// and the Shop in the sky.
+/// tree, the Weekly Boss at the notice board, Firefly Catch on the meadow,
+/// Leaf Glide over the tree's crown and the Shop in the sky.
 ///
 /// Buttons sit at their grid anchors scaled to the scene; when large text
 /// makes two overlap, the later one moves to the nearest free place below
@@ -21,6 +21,7 @@ class GroveHotspots extends StatelessWidget {
     required this.onBreathe,
     required this.onBoss,
     required this.onFirefly,
+    required this.onGlide,
     required this.onShop,
   });
 
@@ -28,6 +29,7 @@ class GroveHotspots extends StatelessWidget {
   final VoidCallback onBreathe;
   final VoidCallback onBoss;
   final VoidCallback onFirefly;
+  final VoidCallback onGlide;
   final VoidCallback onShop;
 
   @override
@@ -83,10 +85,34 @@ class GroveHotspots extends StatelessWidget {
             onPressed: onFirefly,
           ),
         ),
+        LayoutId(
+          id: _Spot.glide,
+          child: GamePillButton(
+            label: l10n.glideTitle,
+            hint: l10n.glideHotspotHint,
+            icon: LineIcon(_leaf, color: t.areaMoney),
+            onPressed: onGlide,
+          ),
+        ),
       ],
     );
   }
 }
+
+/// A falling leaf with a breath of wind under it (Leaf Glide), drawn like
+/// the other 24×24 line icons.
+void _leaf(Path p) => p
+  // The leaf, tilted, and its vein.
+  ..moveTo(5, 13)
+  ..cubicTo(8, 7, 14, 5, 20, 6)
+  ..cubicTo(18, 12, 12, 15, 5, 13)
+  ..moveTo(5, 13)
+  ..lineTo(14, 9.5)
+  // The wind.
+  ..moveTo(4, 18)
+  ..lineTo(11, 18)
+  ..moveTo(14, 18)
+  ..lineTo(17, 18);
 
 /// A glass jar with a firefly in it (Firefly Catch), drawn like the other
 /// 24×24 line icons.
@@ -146,6 +172,7 @@ class _HotspotLayout extends MultiChildLayoutDelegate {
     _Spot.boss => GroveArt.hotspotAnchor(GroveHotspot.boss),
     _Spot.hop => GroveArt.hotspotAnchor(GroveHotspot.hop),
     _Spot.firefly => GroveArt.hotspotAnchor(GroveHotspot.firefly),
+    _Spot.glide => GroveArt.hotspotAnchor(GroveHotspot.glide),
   };
 
   @override

@@ -3590,4 +3590,46 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => 'Blattgleiter';
+
+  @override
+  String get glideHotspotHint =>
+      'Reite auf einem fallenden Blatt durch die Zweige';
+
+  @override
+  String get glideGameLabel =>
+      'Blattgleiter. Tippe, um aufzusteigen, und gleite durch die Lücken zwischen den Zweigen.';
+
+  @override
+  String get glideHint => 'Tippen zum Aufsteigen · gleite durch die Lücken';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Punktestand: $count Punkte',
+      one: 'Punktestand: $count Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => 'Lücken';
+
+  @override
+  String get glideDew => 'Tau';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Keine Herzen mehr. Du hast $score Punkte geholt.',
+      one: 'Keine Herzen mehr. Du hast $score Punkt geholt.',
+    );
+    return '$_temp0';
+  }
 }

@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "जुगनू",
   "fireflyGolden": "सुनहरी",
-  "fireflyResultAnnounce": "{score, plural, =1{समय पूरा! आपने {score} अंक बनाया।} other{समय पूरा! आपने {score} अंक बनाए।}}"
+  "fireflyResultAnnounce": "{score, plural, =1{समय पूरा! आपने {score} अंक बनाया।} other{समय पूरा! आपने {score} अंक बनाए।}}",
+  "glideTitle": "पत्ते की उड़ान",
+  "glideHotspotHint": "गिरते पत्ते पर बैठकर डालियों के बीच से निकलें",
+  "glideGameLabel": "पत्ते की उड़ान। ऊपर उठने के लिए टैप करें और डालियों के बीच की जगह से निकलें।",
+  "glideHint": "ऊपर उठने के लिए टैप करें · डालियों के बीच से निकलें",
+  "glideScoreLabel": "{count, plural, =1{स्कोर: {count} अंक} other{स्कोर: {count} अंक}}",
+  "glideGaps": "रास्ते",
+  "glideDew": "ओस",
+  "glideOutOfHeartsAnnounce": "{score, plural, =1{दिल ख़त्म। आपने {score} अंक बनाया।} other{दिल ख़त्म। आपने {score} अंक बनाए।}}"
 }

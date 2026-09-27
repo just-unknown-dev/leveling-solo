@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "萤火虫",
   "fireflyGolden": "金色光点",
-  "fireflyResultAnnounce": "{score, plural, other{时间到！你获得了 {score} 分。}}"
+  "fireflyResultAnnounce": "{score, plural, other{时间到！你获得了 {score} 分。}}",
+  "glideTitle": "落叶滑翔",
+  "glideHotspotHint": "乘着落叶穿过树枝",
+  "glideGameLabel": "落叶滑翔。轻点让叶子飘起，穿过树枝间的空隙。",
+  "glideHint": "轻点飘起 · 穿过空隙",
+  "glideScoreLabel": "{count, plural, other{得分：{count} 分}}",
+  "glideGaps": "空隙",
+  "glideDew": "露珠",
+  "glideOutOfHeartsAnnounce": "{score, plural, other{爱心用完了。你获得了 {score} 分。}}"
 }

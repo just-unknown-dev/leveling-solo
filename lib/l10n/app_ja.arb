@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "ホタル",
   "fireflyGolden": "金色",
-  "fireflyResultAnnounce": "{score, plural, other{時間切れ！{score}ポイント獲得しました。}}"
+  "fireflyResultAnnounce": "{score, plural, other{時間切れ！{score}ポイント獲得しました。}}",
+  "glideTitle": "リーフグライド",
+  "glideHotspotHint": "落ち葉に乗って枝のあいだをすり抜けます",
+  "glideGameLabel": "リーフグライド。タップでふわっと浮かんで、枝のすき間をすり抜けます。",
+  "glideHint": "タップでふわっと上昇 · すき間をすり抜けよう",
+  "glideScoreLabel": "{count, plural, other{スコア：{count}ポイント}}",
+  "glideGaps": "すき間",
+  "glideDew": "しずく",
+  "glideOutOfHeartsAnnounce": "{score, plural, other{ハート切れ。{score}ポイント獲得しました。}}"
 }

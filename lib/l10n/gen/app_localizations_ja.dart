@@ -3451,4 +3451,42 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => 'リーフグライド';
+
+  @override
+  String get glideHotspotHint => '落ち葉に乗って枝のあいだをすり抜けます';
+
+  @override
+  String get glideGameLabel => 'リーフグライド。タップでふわっと浮かんで、枝のすき間をすり抜けます。';
+
+  @override
+  String get glideHint => 'タップでふわっと上昇 · すき間をすり抜けよう';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'スコア：$countポイント',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => 'すき間';
+
+  @override
+  String get glideDew => 'しずく';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'ハート切れ。$scoreポイント獲得しました。',
+    );
+    return '$_temp0';
+  }
 }

@@ -62,8 +62,16 @@ abstract final class StorageKeys {
   /// Best Firefly Catch score on this device.
   static const String fireflyBest = 'game.firefly.best';
 
+  /// Best Leaf Glide score on this device.
+  static const String glideBest = 'game.glide.best';
+
   /// Device-only game state cleared on sign-out.
-  static const List<String> deviceGameState = [bossSeen, hopBest, fireflyBest];
+  static const List<String> deviceGameState = [
+    bossSeen,
+    hopBest,
+    fireflyBest,
+    glideBest,
+  ];
 
   /// Settings that follow the user across devices (profile document).
   static const List<String> syncedSettings = [

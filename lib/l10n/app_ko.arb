@@ -869,5 +869,13 @@
   "fireflyPoints": "+{points}",
   "fireflyFireflies": "반딧불",
   "fireflyGolden": "황금",
-  "fireflyResultAnnounce": "{score, plural, other{시간 종료! {score}점을 얻었어요.}}"
+  "fireflyResultAnnounce": "{score, plural, other{시간 종료! {score}점을 얻었어요.}}",
+  "glideTitle": "나뭇잎 활공",
+  "glideHotspotHint": "떨어지는 나뭇잎을 타고 나뭇가지 사이를 지나가요",
+  "glideGameLabel": "나뭇잎 활공. 탭해서 떠오르고 나뭇가지 사이 틈으로 지나가요.",
+  "glideHint": "탭해서 떠오르기 · 틈 사이로 지나가요",
+  "glideScoreLabel": "{count, plural, other{점수: {count}점}}",
+  "glideGaps": "통과",
+  "glideDew": "이슬",
+  "glideOutOfHeartsAnnounce": "{score, plural, other{하트를 다 썼어요. {score}점을 얻었어요.}}"
 }

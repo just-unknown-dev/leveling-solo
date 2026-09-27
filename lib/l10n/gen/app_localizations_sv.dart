@@ -3568,4 +3568,45 @@ class AppLocalizationsSv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => 'Lövglid';
+
+  @override
+  String get glideHotspotHint => 'Rid på ett fallande löv mellan grenarna';
+
+  @override
+  String get glideGameLabel =>
+      'Lövglid. Tryck för att sväva uppåt och glid genom luckorna mellan grenarna.';
+
+  @override
+  String get glideHint => 'Tryck för att sväva · glid genom luckorna';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Poäng: $count',
+      one: 'Poäng: $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => 'Luckor';
+
+  @override
+  String get glideDew => 'Dagg';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Slut på hjärtan. Du fick $score poäng.',
+      one: 'Slut på hjärtan. Du fick $score poäng.',
+    );
+    return '$_temp0';
+  }
 }

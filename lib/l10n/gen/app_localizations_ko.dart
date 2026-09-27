@@ -3460,4 +3460,42 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => '나뭇잎 활공';
+
+  @override
+  String get glideHotspotHint => '떨어지는 나뭇잎을 타고 나뭇가지 사이를 지나가요';
+
+  @override
+  String get glideGameLabel => '나뭇잎 활공. 탭해서 떠오르고 나뭇가지 사이 틈으로 지나가요.';
+
+  @override
+  String get glideHint => '탭해서 떠오르기 · 틈 사이로 지나가요';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '점수: $count점',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => '통과';
+
+  @override
+  String get glideDew => '이슬';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '하트를 다 썼어요. $score점을 얻었어요.',
+    );
+    return '$_temp0';
+  }
 }

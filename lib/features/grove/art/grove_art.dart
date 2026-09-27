@@ -130,7 +130,7 @@ class GroveStar {
 }
 
 /// The grove's game hotspots.
-enum GroveHotspot { hop, breathe, boss, firefly }
+enum GroveHotspot { hop, breathe, boss, firefly, glide }
 
 /// Pip's grove as pixel art on a [width]×[height] grid (the approved
 /// mockup's 175×235 viewBox), drawn scaled by a whole number of device
@@ -183,11 +183,14 @@ abstract final class GroveArt {
   ///
   /// Firefly Catch sits on the meadow under the tree, where the fireflies
   /// float: below the notice board, right of the pond and above the bench.
+  /// Leaf Glide floats in the sky right over the tree's crown, where the
+  /// leaves come from: under the moon and above Breathe.
   static Offset hotspotAnchor(GroveHotspot spot) => switch (spot) {
     GroveHotspot.hop => const Offset(16, 163),
     GroveHotspot.breathe => const Offset(113, 71),
     GroveHotspot.boss => const Offset(98, 159),
     GroveHotspot.firefly => const Offset(92, 185),
+    GroveHotspot.glide => const Offset(84, 40),
   };
 
   /// Top-left grid point where a decoration's art is placed.

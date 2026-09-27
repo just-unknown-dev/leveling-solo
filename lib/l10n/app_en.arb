@@ -4921,5 +4921,49 @@
         "example": "48"
       }
     }
+  },
+  "glideTitle": "Leaf Glide",
+  "@glideTitle": {
+    "description": "Name of the mini game where Pip rides a falling leaf through gaps between branches; hotspot button in the sky by the grove's tree."
+  },
+  "glideHotspotHint": "Ride a falling leaf through the branches",
+  "@glideHotspotHint": {
+    "description": "Screen reader hint of the Leaf Glide hotspot in Pip's grove."
+  },
+  "glideGameLabel": "Leaf Glide. Tap to float and glide through the gaps between the branches.",
+  "@glideGameLabel": {
+    "description": "Screen reader label of the Leaf Glide play area."
+  },
+  "glideHint": "Tap to float · glide through the gaps",
+  "@glideHint": {
+    "description": "How to play Leaf Glide, shown at the bottom of the game until the first gap is passed. Each tap is a soft gust that lifts Pip's leaf."
+  },
+  "glideScoreLabel": "{count, plural, =1{Score: {count} point} other{Score: {count} points}}",
+  "@glideScoreLabel": {
+    "description": "Screen reader text of the score counter in the Leaf Glide HUD (gaps passed plus dew drops so far).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "glideGaps": "Gaps",
+  "@glideGaps": {
+    "description": "Label on the Leaf Glide results: gaps between branches the leaf floated through (short)."
+  },
+  "glideDew": "Dew",
+  "@glideDew": {
+    "description": "Label on the Leaf Glide results: dew drops collected in the gaps (short)."
+  },
+  "glideOutOfHeartsAnnounce": "{score, plural, =1{Out of hearts. You scored {score} point.} other{Out of hearts. You scored {score} points.}}",
+  "@glideOutOfHeartsAnnounce": {
+    "description": "Screen reader announcement when a Leaf Glide run ends because all hearts are lost.",
+    "placeholders": {
+      "score": {
+        "type": "int",
+        "example": "14"
+      }
+    }
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/app/router/routes.dart';
 import 'package:leveling_solo/features/games/firefly/firefly_catch_screen.dart';
+import 'package:leveling_solo/features/games/glide/leaf_glide_screen.dart';
 import 'package:leveling_solo/features/games/hop/pip_hop_screen.dart';
 import 'package:leveling_solo/features/grove/grove_screen.dart';
 import 'package:leveling_solo/features/grove/widgets/grove_fallback.dart';
@@ -26,6 +27,7 @@ const _hotspots = [
   'Breathe',
   'Weekly Boss',
   'Firefly Catch',
+  'Leaf Glide',
   'Shop',
 ];
 
@@ -153,6 +155,29 @@ void main() {
     expect(find.byType(GroveScreen), findsOneWidget);
   });
 
+  testWidgets('the sky hotspot opens Leaf Glide', (tester) async {
+    usePhone(tester);
+    await pumpApp(tester, location: Routes.grove);
+    await tester.tap(find.text('Leaf Glide'));
+    await settle(tester);
+    expect(find.byType(LeafGlideScreen), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Pause'));
+    await settle(tester);
+    await tester.tap(find.text('Back to grove'));
+    await settle(tester);
+    expect(find.byType(GroveScreen), findsOneWidget);
+  });
+
+  testWidgets('screen readers hear the Leaf Glide hotspot', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpApp(tester, location: Routes.grove);
+    final node = tester.getSemantics(find.text('Leaf Glide'));
+    expect(node.label, contains('Leaf Glide'));
+    expect(node.hint, 'Ride a falling leaf through the branches');
+    handle.dispose();
+  });
+
   testWidgets('screen readers hear the Firefly Catch hotspot', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpApp(tester, location: Routes.grove);
@@ -168,7 +193,7 @@ void main() {
         // (The test font is about twice as wide as DM Sans, so this is a
         // crowded grove; grove_hotspots_test checks the real layout.)
         testWidgets(
-          'the five hotspots stay apart at $width ${mode.name} text $text',
+          'the six hotspots stay apart at $width ${mode.name} text $text',
           (tester) async {
             tester.view
               ..physicalSize = Size(width * 3, 2400)

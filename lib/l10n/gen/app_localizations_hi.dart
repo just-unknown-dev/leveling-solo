@@ -3563,4 +3563,46 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get glideTitle => 'पत्ते की उड़ान';
+
+  @override
+  String get glideHotspotHint =>
+      'गिरते पत्ते पर बैठकर डालियों के बीच से निकलें';
+
+  @override
+  String get glideGameLabel =>
+      'पत्ते की उड़ान। ऊपर उठने के लिए टैप करें और डालियों के बीच की जगह से निकलें।';
+
+  @override
+  String get glideHint => 'ऊपर उठने के लिए टैप करें · डालियों के बीच से निकलें';
+
+  @override
+  String glideScoreLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'स्कोर: $count अंक',
+      one: 'स्कोर: $count अंक',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glideGaps => 'रास्ते';
+
+  @override
+  String get glideDew => 'ओस';
+
+  @override
+  String glideOutOfHeartsAnnounce(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'दिल ख़त्म। आपने $score अंक बनाए।',
+      one: 'दिल ख़त्म। आपने $score अंक बनाया।',
+    );
+    return '$_temp0';
+  }
 }

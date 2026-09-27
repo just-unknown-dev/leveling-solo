@@ -232,6 +232,17 @@ describe('rewards', () => {
       ),
     );
     await assertSucceeds(
+      put(
+        'users/alice/game_sessions/play:2026-09-26:1',
+        session('play:2026-09-26:1', {
+          game: 'glide',
+          date: '2026-09-26',
+          slot: 1,
+          score: 24,
+        }),
+      ),
+    );
+    await assertSucceeds(
       put('users/alice/unlocks/ach:first_steps', unlock('ach:first_steps')),
     );
     await assertSucceeds(
