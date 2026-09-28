@@ -20,7 +20,10 @@ import '../../shared/widgets/hud_label.dart';
 import '../../shared/widgets/pixel_stars.dart';
 import '../../shared/widgets/undo_snackbar.dart';
 import '../auth/auth_controller.dart';
+import '../health/domain/health_framework.dart';
 import '../health/state/health_controller.dart';
+import '../health/state/meal_plan_controller.dart';
+import '../health/ui/plan/plan_format.dart';
 import '../pip/ui/pip_mood.dart';
 import 'state/daily_quests_controller.dart';
 import 'widgets/character_card.dart';
@@ -121,17 +124,18 @@ class _TodayScreenState extends State<TodayScreen>
     );
   }
 
-  /// Full-screen editors are pushed; tab pages (a habit, a quest, Money)
-  /// are gone to.
+  /// Full-screen editors are pushed (Add food with any query, e.g. the next
+  /// planned meal); tab pages (a habit, a quest, Money) are gone to.
   void _open(String route) {
     const pushed = {
-      Routes.foodNew,
       Routes.activityNew,
       Routes.habitNew,
       Routes.questNew,
       Routes.financeOnboarding,
     };
-    if (pushed.contains(route) || route.startsWith(Routes.transactionNew())) {
+    if (pushed.contains(route) ||
+        route.startsWith(Routes.foodNew) ||
+        route.startsWith(Routes.transactionNew())) {
       unawaited(context.push(route));
     } else {
       context.go(route);
@@ -157,7 +161,7 @@ class _TodayScreenState extends State<TodayScreen>
       switch (action) {
         case DailyQuestOpenRoute(:final route):
           _open(route);
-        case DailyQuestCompleted(:final undo):
+        case DailyQuestCompleted(:final undo, :final message):
           final gained = xp.totalXp.value - before;
           JustDi.getOrNull<HapticsService>()?.light();
           unawaited(JustDi.getOrNull<SfxService>()?.play(Sfx.questDone));
@@ -167,9 +171,11 @@ class _TodayScreenState extends State<TodayScreen>
           }
           showUndoSnackBar(
             context,
-            message: gained > 0
-                ? l10n.todayQuestDoneXpSnack(title, gained)
-                : l10n.todayQuestDoneSnack(title),
+            message:
+                message ??
+                (gained > 0
+                    ? l10n.todayQuestDoneXpSnack(title, gained)
+                    : l10n.todayQuestDoneSnack(title)),
             onUndo: undo,
           );
         case DailyQuestNoop():
@@ -335,12 +341,15 @@ class _QuestSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final health = JustDi.get<HealthController>();
+    final plan = JustDi.getOrNull<MealPlanController>();
     return SignalConsumer(
       signals: [
         quests.quests,
         health.todayFood,
         health.calorieTarget,
         health.activityLevel,
+        // The next planned meal's foods, under the meal quest.
+        ?plan?.todayPlan,
       ],
       builder: (context, _) {
         final t = context.tokens;
@@ -397,7 +406,11 @@ class _QuestSection extends StatelessWidget {
       );
     }
     final inPlace = DailyQuestsController.completesInPlace(quest);
-    final reward = quests.rewardXp(quest);
+    // On a planned day the tick logs the next planned meal as planned; the
+    // quest itself pays nothing extra (each meal earns what any meal does).
+    final planned = quest.kind == DailyQuestKind.meal && quest.goal != null;
+    final reward = planned ? null : quests.rewardXp(quest);
+    final next = planned ? quest.refUid : null;
     return DailyQuestTile(
       key: ValueKey(quest.id),
       area: area,
@@ -405,8 +418,12 @@ class _QuestSection extends StatelessWidget {
       subtitle: subtitle,
       done: quest.done,
       active: active,
+      progress: quest.progress,
+      goal: quest.goal,
       checkLabel: quest.done
           ? l10n.todayDoneStatus(title)
+          : next != null
+          ? l10n.todayQuestPlanLog(MealType.fromName(next).title)
           : l10n.todayCompleteAction(title),
       // A done habit or milestone can be taken back.
       checkTooltip: quest.done && inPlace ? l10n.todayUndoAction(title) : null,
@@ -434,7 +451,10 @@ String questTitle(
   AppLocalizations l10n,
 ) => switch (quest.kind) {
   DailyQuestKind.habit || DailyQuestKind.milestone => quest.title ?? '',
-  DailyQuestKind.meal => l10n.todayQuestMeal,
+  DailyQuestKind.meal => switch (quest.goal) {
+    final goal? => l10n.todayQuestPlanTitle(quest.progress ?? 0, goal),
+    null => l10n.todayQuestMeal,
+  },
   DailyQuestKind.move => l10n.todayQuestMove(
     ActivityRules.minQualifyingMinutes,
   ),
@@ -455,11 +475,23 @@ String questSubtitle(
     case DailyQuestKind.habit:
       final habit = quests.habitFor(quest);
       return habit == null ? '' : l10n.commonMinutes(habit.targetMinutes);
+    case DailyQuestKind.meal when quest.goal != null:
+      // A planned day: the next planned meal and its foods.
+      if (quest.done) return l10n.todayQuestPlanDone;
+      final next = quest.refUid;
+      final plan = JustDi.getOrNull<MealPlanController>();
+      final planned = next == null
+          ? null
+          : plan?.todayPlan.value.meals[MealType.fromName(next)];
+      if (planned != null) {
+        return l10n.todayQuestPlanNext(
+          planned.mealType.title,
+          l10n.planItemsSummary(planned.items),
+        );
+      }
+      return _kcalLeft(l10n);
     case DailyQuestKind.meal:
-      final health = JustDi.get<HealthController>();
-      final left = health.calorieTarget.value - health.caloriesToday;
-      if (left <= 0) return l10n.todayQuestMealHint;
-      return l10n.healthKcalLeft(left);
+      return _kcalLeft(l10n);
     case DailyQuestKind.move:
       return l10n.todayQuestMoveHint;
     case DailyQuestKind.spend:
@@ -473,4 +505,12 @@ String questSubtitle(
     case DailyQuestKind.setupMoney:
       return l10n.todayQuestSetupMoneySubtitle;
   }
+}
+
+/// "N kcal left" today, or a hint once the target is reached.
+String _kcalLeft(AppLocalizations l10n) {
+  final health = JustDi.get<HealthController>();
+  final left = health.calorieTarget.value - health.caloriesToday;
+  if (left <= 0) return l10n.todayQuestMealHint;
+  return l10n.healthKcalLeft(left);
 }

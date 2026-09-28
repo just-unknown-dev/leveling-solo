@@ -21,7 +21,7 @@ What the app actually collects, for filling in the Data safety form. Keep this i
 | Personal info | Name | Google Sign-In profile name (Firebase Auth) | Optional | Account management |
 | Personal info | User IDs | Firebase user id (also for anonymous guests), owner of every synced record | Required when cloud backup is available | App functionality, Account management |
 | Financial info | Other financial info | Transactions, budgets, savings goals, onboarding income and balance | Optional (finance feature) | App functionality |
-| Health and fitness | Health info | Food entries: name, amount, calories, protein, carbs, fat, fibre, meal; custom foods (name, values per 100 g, portion sizes); saved meals (name, items); daily targets | Optional (health feature) | App functionality |
+| Health and fitness | Health info | Food entries: name, amount, calories, protein, carbs, fat, fibre, meal; custom foods (name, values per 100 g, portion sizes); saved meals (name, items); meal plan (planned foods per meal), saved week plans, grocery list (ticked lines, own items); diet preference; daily targets | Optional (health feature) | App functionality |
 | Health and fitness | Fitness info | Activity logs: type and duration | Optional (health feature) | App functionality |
 | App activity | Other user-generated content | Habits, habit completions, quests, milestones, XP entries; companion name, the name Pip uses, focus areas, chosen title | Optional | App functionality |
 | App activity | App interactions | Mini-game results (game, date, score), motes earned, achievements, cosmetic items unlocked (in-app motes only, no real money) | Optional | App functionality |

@@ -813,9 +813,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get healthTitle => 'Santé';
 
   @override
-  String get healthDailyTargets => 'Objectifs quotidiens';
-
-  @override
   String get healthTodaysNutrition => 'Nutrition du jour';
 
   @override
@@ -4291,4 +4288,564 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get foodEnterNumber => 'Saisis un nombre';
+
+  @override
+  String get notifyChannelMealsName => 'Rappels de repas';
+
+  @override
+  String get notifyChannelMealsDescription =>
+      'Un petit rappel à l’heure du repas, quand ce qui est prévu n’est pas encore enregistré';
+
+  @override
+  String get mealReminderTitleBreakfast => 'C’est l’heure du petit-déjeuner';
+
+  @override
+  String get mealReminderTitleLunch => 'C’est l’heure du déjeuner';
+
+  @override
+  String get mealReminderTitleDinner => 'C’est l’heure du dîner';
+
+  @override
+  String get mealReminderTitleSnack => 'C’est l’heure de la collation';
+
+  @override
+  String mealReminderBody(String foods) {
+    return 'Au menu : $foods';
+  }
+
+  @override
+  String planQuestMealLogged(String meal, int kcal) {
+    return '$meal · $kcal kcal enregistrées';
+  }
+
+  @override
+  String get dietVeg => 'Végétarien';
+
+  @override
+  String get dietEgg => 'Contient de l’œuf';
+
+  @override
+  String get dietNonVeg => 'Non végétarien';
+
+  @override
+  String dietHidden(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString masqués par ton régime',
+      one: '$countString masqué par ton régime',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dietShowAll => 'Tout afficher';
+
+  @override
+  String get dietShowingAll => 'Tous les aliments sont affichés';
+
+  @override
+  String get dietHideAgain => 'Masquer à nouveau';
+
+  @override
+  String get dietNoMatchesTitle => 'Rien ici ne correspond à ton régime';
+
+  @override
+  String dietNoMatchesBody(int count, String query) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countString aliments correspondent à « $query », mais pas à ton régime.',
+      one:
+          '$countString aliment correspond à « $query », mais pas à ton régime.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanTitle(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Prévoir le petit-déjeuner',
+      'lunch': 'Prévoir le déjeuner',
+      'dinner': 'Prévoir le dîner',
+      'other': 'Prévoir une collation',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanHud(String meal, String date) {
+    return '$meal · $date';
+  }
+
+  @override
+  String get foodPlanForDay => 'Prévu sur la journée';
+
+  @override
+  String get foodPlanRepeat => 'Prévoir pour';
+
+  @override
+  String foodPlanEveryWeekday(String weekday) {
+    return 'Chaque $weekday';
+  }
+
+  @override
+  String foodPlanOnlyDate(String date) {
+    return 'Seulement le $date';
+  }
+
+  @override
+  String foodPlanSave(String kcal) {
+    return 'Ajouter au planning · $kcal kcal';
+  }
+
+  @override
+  String get foodPlanTooBig =>
+      'Trop d’aliments dans cette assiette pour le planning. Retires-en quelques-uns.';
+
+  @override
+  String get foodPlanPastDay =>
+      'Les jours passés ne peuvent plus être modifiés.';
+
+  @override
+  String get foodPlanDiscardTitle => 'Abandonner ces modifications ?';
+
+  @override
+  String get foodPlanDiscardBody => 'Le planning reste tel quel.';
+
+  @override
+  String get planTitle => 'Planning des repas';
+
+  @override
+  String planWeekLabel(int week, String range) {
+    return 'Semaine $week · $range';
+  }
+
+  @override
+  String planDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get planPreviousWeek => 'Semaine précédente';
+
+  @override
+  String get planNextWeek => 'Semaine suivante';
+
+  @override
+  String get planMoreOptions => 'Plus d’options';
+
+  @override
+  String get planCopyDay => 'Copier la journée';
+
+  @override
+  String get planTemplates => 'Modèles';
+
+  @override
+  String get planClearDay => 'Vider la journée';
+
+  @override
+  String get planUseWeekly => 'Revenir à la semaine type';
+
+  @override
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  ) {
+    return '$kcal / $kcalTarget kcal · $fibre / $fibreTarget g de fibres';
+  }
+
+  @override
+  String get planChangedToday => 'Modifié pour aujourd’hui';
+
+  @override
+  String get planChangedThisDay => 'Modifié pour ce jour';
+
+  @override
+  String planAddMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Prévoir le petit-déjeuner',
+      'lunch': 'Prévoir le déjeuner',
+      'dinner': 'Prévoir le dîner',
+      'other': 'Prévoir une collation',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planNothingPlanned => 'Rien de prévu';
+
+  @override
+  String get planCopyToDays => 'Copier vers d’autres jours';
+
+  @override
+  String get planClearThisDay => 'Retirer pour ce jour';
+
+  @override
+  String planClearEveryWeek(String weekday) {
+    return 'Retirer chaque $weekday';
+  }
+
+  @override
+  String planMealCleared(String meal) {
+    return 'Repas retiré : $meal';
+  }
+
+  @override
+  String planDayCleared(String day) {
+    return 'Journée vidée : $day';
+  }
+
+  @override
+  String planBackToWeekly(String day) {
+    return 'Retour à la semaine type pour $day';
+  }
+
+  @override
+  String get planRepeatsNote =>
+      'Ton planning se répète chaque semaine. Touche un repas pour le modifier.';
+
+  @override
+  String planItemCounted(String qty, String food) {
+    return '$qty $food';
+  }
+
+  @override
+  String get planEmptyTitle => 'Prévois tes repas une seule fois';
+
+  @override
+  String get planEmptyBody =>
+      'Le planning se répète chaque semaine, et chaque jour peut être ajusté à part.';
+
+  @override
+  String get planEmptyStart => 'Prévoir les repas du jour';
+
+  @override
+  String get planEmptyTemplate => 'Partir d’un modèle';
+
+  @override
+  String get planEmptyMyMeals =>
+      'Tu peux piocher dans tes repas sauvegardés (Mes repas).';
+
+  @override
+  String planClearDayTitle(String day) {
+    return 'Vider la journée de $day ?';
+  }
+
+  @override
+  String planClearDayBody(String weekday) {
+    return 'Vider cette date uniquement, ou chaque $weekday de ta semaine type ?';
+  }
+
+  @override
+  String get planClearOnlyThisDate => 'Cette date uniquement';
+
+  @override
+  String planCopyDayTitle(String day) {
+    return 'Copier la journée de $day';
+  }
+
+  @override
+  String planCopyMealTitle(String meal, String day) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Copier le petit-déjeuner du $day',
+      'lunch': 'Copier le déjeuner du $day',
+      'dinner': 'Copier le dîner du $day',
+      'other': 'Copier la collation du $day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyTo => 'Copier vers';
+
+  @override
+  String get planCopyRepeat => 'Répéter';
+
+  @override
+  String get planCopyEveryWeek => 'Chaque semaine';
+
+  @override
+  String get planCopyOnlyDates => 'Ces dates uniquement';
+
+  @override
+  String get planCopyReplaces => 'Cela remplace ce qui est prévu ces jours-là.';
+
+  @override
+  String planCopyConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copier vers $count jours',
+      one: 'Copier vers 1 jour',
+      zero: 'Copier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copié vers $count jours',
+      one: 'Copié vers $count jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyNothing => 'Rien n’est encore prévu ce jour-là.';
+
+  @override
+  String planDayPast(String day) {
+    return '$day, passé';
+  }
+
+  @override
+  String get planTemplatesEmpty =>
+      'Sauvegarde une semaine qui te plaît, puis réapplique-la quand tu veux.';
+
+  @override
+  String planTemplateMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repas',
+      one: '$count repas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTemplateApply => 'Appliquer';
+
+  @override
+  String get planTemplateRename => 'Renommer';
+
+  @override
+  String get planTemplateSaveWeek => 'Sauvegarder cette semaine comme modèle';
+
+  @override
+  String planTemplateDefaultName(String date) {
+    return 'Semaine du $date';
+  }
+
+  @override
+  String get planTemplateName => 'Nom du modèle';
+
+  @override
+  String get planTemplateNameRequired => 'Donne-lui un nom';
+
+  @override
+  String planTemplateLimit(int count) {
+    return 'Tu peux garder jusqu’à $count modèles. Supprimes-en un pour en sauvegarder un autre.';
+  }
+
+  @override
+  String get planTemplateEmptyWeek =>
+      'Prévois quelques repas cette semaine pour pouvoir la sauvegarder.';
+
+  @override
+  String planTemplateApplyTitle(String name) {
+    return 'Appliquer « $name » ?';
+  }
+
+  @override
+  String get planTemplateApplyBody =>
+      'Ce modèle remplace ta semaine type. Les jours passés ne changent pas.';
+
+  @override
+  String get planTemplateResetChanged =>
+      'Réinitialiser aussi les jours modifiés';
+
+  @override
+  String planTemplateApplied(String name) {
+    return 'Modèle « $name » appliqué';
+  }
+
+  @override
+  String planTemplateDeleted(String name) {
+    return 'Modèle « $name » supprimé';
+  }
+
+  @override
+  String get planPlannedTag => 'Prévu';
+
+  @override
+  String get planAteThis => 'Je l’ai mangé';
+
+  @override
+  String get planChange => 'Modifier';
+
+  @override
+  String planLogMeal(String meal) {
+    return 'Enregistrer comme prévu : $meal';
+  }
+
+  @override
+  String get planInvite =>
+      'Prévois tes repas une fois : ils se répètent chaque semaine';
+
+  @override
+  String get planInviteAction => 'Ouvrir le planning';
+
+  @override
+  String todayQuestPlanTitle(int done, int total) {
+    return 'Manger comme prévu · $done sur $total';
+  }
+
+  @override
+  String todayQuestPlanNext(String meal, String foods) {
+    return '$meal à suivre : $foods';
+  }
+
+  @override
+  String get todayQuestPlanDone => 'Tous les repas prévus sont enregistrés';
+
+  @override
+  String todayQuestPlanLog(String meal) {
+    return 'Enregistrer comme prévu : $meal';
+  }
+
+  @override
+  String get groceryTitle => 'Liste de courses';
+
+  @override
+  String get groceryThisWeek => 'Cette semaine';
+
+  @override
+  String get groceryNextWeek => 'Semaine prochaine';
+
+  @override
+  String get groceryToBuy => 'À acheter';
+
+  @override
+  String get groceryToCook => 'À cuisiner';
+
+  @override
+  String get groceryMine => 'Mes articles';
+
+  @override
+  String groceryTicked(int done, int total) {
+    return '$done sur $total cochés';
+  }
+
+  @override
+  String groceryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repas',
+      one: '$count repas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryTimes(String count) {
+    return '× $count';
+  }
+
+  @override
+  String groceryKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String groceryLitres(String value) {
+    return '$value L';
+  }
+
+  @override
+  String get groceryAddHint => 'Ajouter un article';
+
+  @override
+  String get groceryAmountHint => 'Quantité';
+
+  @override
+  String get groceryAdd => 'Ajouter à la liste';
+
+  @override
+  String groceryRemove(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get groceryEmpty => 'Rien n’est encore prévu pour cette semaine.';
+
+  @override
+  String groceryNoteToday(String sunday) {
+    return 'D’après ton planning des repas, d’aujourd’hui à $sunday. Les quantités sont arrondies à la hausse.';
+  }
+
+  @override
+  String groceryNoteWeek(String monday, String sunday) {
+    return 'D’après ton planning des repas, de $monday à $sunday. Les quantités sont arrondies à la hausse.';
+  }
+
+  @override
+  String get groceryCopy => 'Copier';
+
+  @override
+  String get groceryCopied => 'Liste de courses copiée';
+
+  @override
+  String get groceryLoading => 'Préparation de ta liste';
+
+  @override
+  String get healthDietTitle => 'Régime alimentaire';
+
+  @override
+  String get healthDietEverything => 'Tout';
+
+  @override
+  String get healthDietEgg => 'Ovo-végétarien';
+
+  @override
+  String get healthDietVeg => 'Végétarien';
+
+  @override
+  String get healthDietNote =>
+      'Masque les aliments de la bibliothèque qui ne conviennent pas. Tu peux toujours tout afficher pendant une recherche.';
+
+  @override
+  String get healthDietAppliesNow => 'S’applique tout de suite';
+
+  @override
+  String get healthReminderTitle => 'Rappels de repas';
+
+  @override
+  String get healthReminderSwitch => 'Me rappeler à l’heure des repas';
+
+  @override
+  String get healthReminderNote =>
+      'Uniquement si ce repas est prévu et pas encore enregistré.';
+
+  @override
+  String get healthReminderOff => 'Désactivé';
+
+  @override
+  String healthReminderTimeFor(String meal) {
+    return 'Heure du rappel : $meal';
+  }
+
+  @override
+  String healthReminderFor(String meal) {
+    return 'Rappel : $meal';
+  }
+
+  @override
+  String get healthSettingsTitle => 'Réglages santé';
 }

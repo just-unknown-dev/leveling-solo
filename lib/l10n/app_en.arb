@@ -1007,10 +1007,6 @@
   "@healthTitle": {
     "description": "Title of the Health screen (nutrition and physical activity)."
   },
-  "healthDailyTargets": "Daily targets",
-  "@healthDailyTargets": {
-    "description": "Tooltip of the button that opens the daily calorie/protein target settings, and the title of that settings screen."
-  },
   "healthTodaysNutrition": "Today's nutrition",
   "@healthTodaysNutrition": {
     "description": "Heading of the card summarizing today's calories and macros."
@@ -5840,5 +5836,834 @@
   "foodEnterNumber": "Enter a number",
   "@foodEnterNumber": {
     "description": "Error under a number field holding something that is not a number."
+  },
+  "notifyChannelMealsName": "Meal reminders",
+  "@notifyChannelMealsName": {
+    "description": "Android notification channel name (system settings) for meal-plan reminders."
+  },
+  "notifyChannelMealsDescription": "A nudge at meal time when a planned meal is not logged yet",
+  "@notifyChannelMealsDescription": {
+    "description": "Android notification channel description for meal-plan reminders."
+  },
+  "mealReminderTitleBreakfast": "Breakfast time",
+  "@mealReminderTitleBreakfast": {
+    "description": "Title of the meal-plan reminder notification at breakfast time, when a planned breakfast is not logged yet."
+  },
+  "mealReminderTitleLunch": "Lunch time",
+  "@mealReminderTitleLunch": {
+    "description": "Title of the meal-plan reminder notification at lunch time, when a planned lunch is not logged yet."
+  },
+  "mealReminderTitleDinner": "Dinner time",
+  "@mealReminderTitleDinner": {
+    "description": "Title of the meal-plan reminder notification at dinner time, when a planned dinner is not logged yet."
+  },
+  "mealReminderTitleSnack": "Snack time",
+  "@mealReminderTitleSnack": {
+    "description": "Title of the meal-plan reminder notification at snack time, when a planned snack is not logged yet."
+  },
+  "mealReminderBody": "Planned: {foods}",
+  "@mealReminderBody": {
+    "description": "Body of a meal-plan reminder notification: the foods planned for that meal, as a comma-separated list of food names (never translated).",
+    "placeholders": {
+      "foods": {
+        "type": "String",
+        "example": "Rajma, Jeera rice, Cucumber"
+      }
+    }
+  },
+  "planQuestMealLogged": "{meal} logged · {kcal} kcal",
+  "@planQuestMealLogged": {
+    "description": "Snack bar after ticking the 'Eat as planned' quest on Today, which logs the next planned meal as planned. {meal} is the meal name (Breakfast, Lunch, Dinner or Snack).",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Dinner"
+      },
+      "kcal": {
+        "type": "int",
+        "example": "540"
+      }
+    }
+  },
+  "dietVeg": "Vegetarian",
+  "@dietVeg": {
+    "description": "Screen-reader label of the green veg mark (a square with a circle) shown before a library food's name."
+  },
+  "dietEgg": "Contains egg",
+  "@dietEgg": {
+    "description": "Screen-reader label of the yellow-brown egg mark (a square with an oval) shown before a library food's name."
+  },
+  "dietNonVeg": "Non-vegetarian",
+  "@dietNonVeg": {
+    "description": "Screen-reader label of the red non-veg mark (a square with a triangle) shown before a library food's name."
+  },
+  "dietHidden": "{count, plural, =1{1 hidden by your diet} other{{count} hidden by your diet}}",
+  "@dietHidden": {
+    "description": "Quiet row in the food search: how many library foods matching the search were hidden by the user's diet preference (veg / egg / non-veg). Followed by a 'Show all' button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dietShowAll": "Show all",
+  "@dietShowAll": {
+    "description": "Button: show the foods hidden by the diet preference on this screen (not saved)."
+  },
+  "dietShowingAll": "Showing all foods",
+  "@dietShowingAll": {
+    "description": "Quiet row in the food search after 'Show all': foods outside the user's diet are shown too. Followed by a 'Hide again' button."
+  },
+  "dietHideAgain": "Hide again",
+  "@dietHideAgain": {
+    "description": "Button: hide the foods outside the user's diet again."
+  },
+  "dietNoMatchesTitle": "Nothing here fits your diet",
+  "@dietNoMatchesTitle": {
+    "description": "Title of the food search empty state when every match was hidden by the diet preference."
+  },
+  "dietNoMatchesBody": "{count, plural, =1{1 food matches “{query}” but not your diet.} other{{count} foods match “{query}” but not your diet.}}",
+  "@dietNoMatchesBody": {
+    "description": "Body of the food search empty state when every match was hidden by the diet preference. query is what the user typed.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "query": {
+        "type": "String",
+        "example": "chicken"
+      }
+    }
+  },
+  "foodPlanTitle": "{meal, select, breakfast{Plan breakfast} lunch{Plan lunch} dinner{Plan dinner} other{Plan a snack}}",
+  "@foodPlanTitle": {
+    "description": "Title of the add-food screen and the plate review when planning a meal for the weekly meal plan (nothing is logged).",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "foodPlanHud": "{meal} · {date}",
+  "@foodPlanHud": {
+    "description": "Small uppercase line above the title when planning a meal, e.g. 'LUNCH · MON, 28 SEP'. meal is the meal name, date a short date with the weekday.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      },
+      "date": {
+        "type": "String",
+        "example": "Mon, 28 Sep"
+      }
+    }
+  },
+  "foodPlanForDay": "Planned for the day",
+  "@foodPlanForDay": {
+    "description": "Label of the progress bar on the plan review: calories of everything planned that day (with this plate) against the daily target."
+  },
+  "foodPlanRepeat": "Plan it for",
+  "@foodPlanRepeat": {
+    "description": "Label above the choice between the weekly plan ('Every Monday') and one date only ('Only Mon, 28 Sep')."
+  },
+  "foodPlanEveryWeekday": "Every {weekday}",
+  "@foodPlanEveryWeekday": {
+    "description": "Choice: save the planned meal in the repeating weekly plan, on this weekday of every week.",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "foodPlanOnlyDate": "Only {date}",
+  "@foodPlanOnlyDate": {
+    "description": "Choice: save the planned meal for this one date only (a one-day change to the weekly plan).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Mon, 28 Sep"
+      }
+    }
+  },
+  "foodPlanSave": "Save to plan · {kcal} kcal",
+  "@foodPlanSave": {
+    "description": "Main button of the plan review: saves the plate to the meal plan (does not log it).",
+    "placeholders": {
+      "kcal": {
+        "type": "String",
+        "example": "514"
+      }
+    }
+  },
+  "foodPlanTooBig": "This plate is too big to plan. Take a few foods off.",
+  "@foodPlanTooBig": {
+    "description": "Snack bar when a planned meal has too many foods to store."
+  },
+  "foodPlanPastDay": "Past days can't be changed.",
+  "@foodPlanPastDay": {
+    "description": "Snack bar when trying to save a plan for a date that has passed."
+  },
+  "foodPlanDiscardTitle": "Discard these changes?",
+  "@foodPlanDiscardTitle": {
+    "description": "Dialog title when leaving the plan editor with unsaved changes to a planned meal."
+  },
+  "foodPlanDiscardBody": "The plan stays as it was.",
+  "@foodPlanDiscardBody": {
+    "description": "Dialog body when leaving the plan editor with unsaved changes; the meal plan is not changed."
+  },
+  "planTitle": "Meal plan",
+  "@planTitle": {
+    "description": "Title of the weekly meal plan screen; also the tooltip of the calendar button on Health and the 'Meal plan' link above today's meals."
+  },
+  "planWeekLabel": "Week {week} · {range}",
+  "@planWeekLabel": {
+    "description": "Small uppercase line on the meal plan: the ISO week number and its dates, e.g. 'WEEK 40 · 28 SEP – 4 OCT'.",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String",
+        "example": "28 Sep – 4 Oct"
+      }
+    }
+  },
+  "planDateRange": "{from} – {to}",
+  "@planDateRange": {
+    "description": "A range of two already formatted dates, e.g. '28 Sep – 4 Oct'.",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "28 Sep"
+      },
+      "to": {
+        "type": "String",
+        "example": "4 Oct"
+      }
+    }
+  },
+  "planPreviousWeek": "Previous week",
+  "@planPreviousWeek": {
+    "description": "Tooltip of the button that shows the week before on the meal plan."
+  },
+  "planNextWeek": "Next week",
+  "@planNextWeek": {
+    "description": "Tooltip of the button that shows the week after on the meal plan."
+  },
+  "planMoreOptions": "More options",
+  "@planMoreOptions": {
+    "description": "Tooltip of the meal plan's overflow menu (copy day, templates, clear day)."
+  },
+  "planCopyDay": "Copy day",
+  "@planCopyDay": {
+    "description": "Button and menu item: copy the selected day's planned meals to other days."
+  },
+  "planTemplates": "Templates",
+  "@planTemplates": {
+    "description": "Button and menu item, and title of the sheet: saved week templates of the meal plan."
+  },
+  "planClearDay": "Clear day",
+  "@planClearDay": {
+    "description": "Menu item: remove every planned meal of the selected day (asks this day only or every week)."
+  },
+  "planUseWeekly": "Use weekly plan",
+  "@planUseWeekly": {
+    "description": "Menu item: drop the one-day changes of a day (or a meal) so it follows the repeating weekly plan again."
+  },
+  "planDayTotals": "{kcal} / {kcalTarget} kcal · {fibre} / {fibreTarget} g fibre",
+  "@planDayTotals": {
+    "description": "Everything planned on a day against the daily targets, e.g. '1,484 / 2,000 kcal · 24 / 30 g fibre'. Numbers are already formatted.",
+    "placeholders": {
+      "kcal": {
+        "type": "String",
+        "example": "1,484"
+      },
+      "kcalTarget": {
+        "type": "String",
+        "example": "2,000"
+      },
+      "fibre": {
+        "type": "String",
+        "example": "24"
+      },
+      "fibreTarget": {
+        "type": "String",
+        "example": "30"
+      }
+    }
+  },
+  "planChangedToday": "Changed for today",
+  "@planChangedToday": {
+    "description": "Small tag on a planned meal of today that differs from the weekly plan (a one-day change)."
+  },
+  "planChangedThisDay": "Changed for this day",
+  "@planChangedThisDay": {
+    "description": "Small tag on a planned meal of another date that differs from the weekly plan (a one-day change)."
+  },
+  "planAddMeal": "{meal, select, breakfast{Plan breakfast} lunch{Plan lunch} dinner{Plan dinner} other{Plan a snack}}",
+  "@planAddMeal": {
+    "description": "Dashed tile on the meal plan for a meal with nothing planned; tapping it opens the food search to plan that meal.",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "planNothingPlanned": "Nothing planned",
+  "@planNothingPlanned": {
+    "description": "Quiet line on a past day's meal that had nothing planned (past days can't be changed)."
+  },
+  "planCopyToDays": "Copy to other days",
+  "@planCopyToDays": {
+    "description": "Menu item of a planned meal: copy this one meal to other days of the week."
+  },
+  "planClearThisDay": "Clear for this day",
+  "@planClearThisDay": {
+    "description": "Menu item of a planned meal: remove it for this date only; the weekly plan stays."
+  },
+  "planClearEveryWeek": "Clear every {weekday}",
+  "@planClearEveryWeek": {
+    "description": "Menu item of a planned meal: remove it from the weekly plan, so it is gone on this weekday of every week.",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planMealCleared": "{meal} cleared",
+  "@planMealCleared": {
+    "description": "Snack bar (with Undo) after clearing a planned meal. meal is the meal name (Breakfast, Lunch, Dinner or Snack).",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      }
+    }
+  },
+  "planDayCleared": "{day} cleared",
+  "@planDayCleared": {
+    "description": "Snack bar (with Undo) after clearing every planned meal of a day. day is a weekday name.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planBackToWeekly": "{day} follows your weekly plan again",
+  "@planBackToWeekly": {
+    "description": "Snack bar (with Undo) after 'Use weekly plan' dropped a day's one-day changes. day is a weekday name.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planRepeatsNote": "Your plan repeats every week. Tap a meal to change it.",
+  "@planRepeatsNote": {
+    "description": "Quiet note under the planned meals of a day."
+  },
+  "planItemCounted": "{qty} {food}",
+  "@planItemCounted": {
+    "description": "A planned food eaten in pieces, with how many, in a list of food names, e.g. '2 Roti'. food is a food name (never translated).",
+    "placeholders": {
+      "qty": {
+        "type": "String",
+        "example": "2"
+      },
+      "food": {
+        "type": "String",
+        "example": "Roti"
+      }
+    }
+  },
+  "planEmptyTitle": "Plan your meals once",
+  "@planEmptyTitle": {
+    "description": "Title of the meal plan's empty state (nothing planned at all yet)."
+  },
+  "planEmptyBody": "The plan repeats every week, and any day can be changed on its own.",
+  "@planEmptyBody": {
+    "description": "One line under the meal plan's empty-state title, explaining how the weekly plan works."
+  },
+  "planEmptyStart": "Plan today's meals",
+  "@planEmptyStart": {
+    "description": "Main button of the meal plan's empty state: plan the next meal of today."
+  },
+  "planEmptyTemplate": "Start from a template",
+  "@planEmptyTemplate": {
+    "description": "Button of the meal plan's empty state when saved week templates exist: opens them."
+  },
+  "planEmptyMyMeals": "Your saved meals (My meals) are there to pick from.",
+  "@planEmptyMyMeals": {
+    "description": "Hint in the meal plan's empty state: meals saved earlier can be added when planning."
+  },
+  "planClearDayTitle": "Clear {day}?",
+  "@planClearDayTitle": {
+    "description": "Title of the dialog that clears every planned meal of a day. day is a weekday name.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planClearDayBody": "Clear this date only, or every {weekday} in your weekly plan?",
+  "@planClearDayBody": {
+    "description": "Body of the dialog that clears a day's planned meals.",
+    "placeholders": {
+      "weekday": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planClearOnlyThisDate": "This date only",
+  "@planClearOnlyThisDate": {
+    "description": "Dialog button: clear the day's planned meals for this date only."
+  },
+  "planCopyDayTitle": "Copy {day}",
+  "@planCopyDayTitle": {
+    "description": "Title of the sheet that copies a day's planned meals to other days. day is a weekday name.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planCopyMealTitle": "{meal, select, breakfast{Copy breakfast from {day}} lunch{Copy lunch from {day}} dinner{Copy dinner from {day}} other{Copy the snack from {day}}}",
+  "@planCopyMealTitle": {
+    "description": "Title of the sheet that copies one planned meal to other days. day is a weekday name.",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planCopyTo": "Copy to",
+  "@planCopyTo": {
+    "description": "Label above the weekday chips of the copy sheet."
+  },
+  "planCopyRepeat": "Repeat",
+  "@planCopyRepeat": {
+    "description": "Label above the choice between copying into the weekly plan or only onto these dates."
+  },
+  "planCopyEveryWeek": "Every week",
+  "@planCopyEveryWeek": {
+    "description": "Choice in the copy sheet: copy into the repeating weekly plan."
+  },
+  "planCopyOnlyDates": "Only these dates",
+  "@planCopyOnlyDates": {
+    "description": "Choice in the copy sheet: copy onto the chosen dates only (one-day changes)."
+  },
+  "planCopyReplaces": "This replaces what's planned on those days.",
+  "@planCopyReplaces": {
+    "description": "Note in the copy sheet: copying overwrites the chosen days' plans."
+  },
+  "planCopyConfirm": "{count, plural, =0{Copy} =1{Copy to 1 day} other{Copy to {count} days}}",
+  "@planCopyConfirm": {
+    "description": "Main button of the copy sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planCopied": "{count, plural, =1{Copied to 1 day} other{Copied to {count} days}}",
+  "@planCopied": {
+    "description": "Snack bar after copying a day or a meal.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planCopyNothing": "Nothing is planned on this day yet.",
+  "@planCopyNothing": {
+    "description": "Snack bar when copying a day that has nothing planned."
+  },
+  "planDayPast": "{day}, past",
+  "@planDayPast": {
+    "description": "Screen-reader label of a weekday chip in the copy sheet that can't be chosen because the date has passed.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Monday"
+      }
+    }
+  },
+  "planTemplatesEmpty": "Save a week you like, then apply it again any time.",
+  "@planTemplatesEmpty": {
+    "description": "Templates sheet with no saved templates."
+  },
+  "planTemplateMeals": "{count, plural, =1{1 meal} other{{count} meals}}",
+  "@planTemplateMeals": {
+    "description": "How many planned meals a saved week template holds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planTemplateApply": "Apply",
+  "@planTemplateApply": {
+    "description": "Button: apply a saved week template to the weekly plan (asks first)."
+  },
+  "planTemplateRename": "Rename",
+  "@planTemplateRename": {
+    "description": "Menu item: rename a saved week template."
+  },
+  "planTemplateSaveWeek": "Save this week as a template",
+  "@planTemplateSaveWeek": {
+    "description": "Button in the templates sheet: keep the viewed week's plan as a named template."
+  },
+  "planTemplateDefaultName": "Week of {date}",
+  "@planTemplateDefaultName": {
+    "description": "Suggested name of a new week template; date is the week's Monday, e.g. 'Week of 28 Sep'.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "28 Sep"
+      }
+    }
+  },
+  "planTemplateName": "Template name",
+  "@planTemplateName": {
+    "description": "Label of the name field when saving or renaming a week template."
+  },
+  "planTemplateNameRequired": "Give it a name",
+  "@planTemplateNameRequired": {
+    "description": "Error under the template name field when it is empty."
+  },
+  "planTemplateLimit": "You can keep up to {count} templates. Delete one to save another.",
+  "@planTemplateLimit": {
+    "description": "Calm note when the most templates are already saved.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planTemplateEmptyWeek": "Plan a few meals this week to save it.",
+  "@planTemplateEmptyWeek": {
+    "description": "Note in the templates sheet when the viewed week has nothing planned (nothing to save)."
+  },
+  "planTemplateApplyTitle": "Apply “{name}”?",
+  "@planTemplateApplyTitle": {
+    "description": "Title of the dialog before applying a week template.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Busy week"
+      }
+    }
+  },
+  "planTemplateApplyBody": "It replaces your weekly plan. Past days stay as they were.",
+  "@planTemplateApplyBody": {
+    "description": "Body of the dialog before applying a week template."
+  },
+  "planTemplateResetChanged": "Also reset days you changed",
+  "@planTemplateResetChanged": {
+    "description": "Switch in the apply dialog: also drop one-day changes from today on, so every day follows the template."
+  },
+  "planTemplateApplied": "Applied “{name}”",
+  "@planTemplateApplied": {
+    "description": "Snack bar after applying a week template.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Busy week"
+      }
+    }
+  },
+  "planTemplateDeleted": "Deleted “{name}”",
+  "@planTemplateDeleted": {
+    "description": "Quiet row in the templates sheet after deleting a template, followed by an Undo button.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Busy week"
+      }
+    }
+  },
+  "planPlannedTag": "Planned",
+  "@planPlannedTag": {
+    "description": "Small uppercase tag on Health's card for a meal that is planned today but not logged yet."
+  },
+  "planAteThis": "Ate this",
+  "@planAteThis": {
+    "description": "Button on a planned meal card: log the planned meal as planned, in one tap."
+  },
+  "planChange": "Change",
+  "@planChange": {
+    "description": "Button on a planned meal card: open Add food with the planned meal on the plate, to adjust it before logging."
+  },
+  "planLogMeal": "Log {meal} as planned",
+  "@planLogMeal": {
+    "description": "Screen-reader label of the 'Ate this' button. meal is the meal name.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      }
+    }
+  },
+  "planInvite": "Plan meals once, they repeat every week",
+  "@planInvite": {
+    "description": "Subtle invitation under today's meals on Health when nothing is planned yet."
+  },
+  "planInviteAction": "Open meal plan",
+  "@planInviteAction": {
+    "description": "Action line of the meal plan invitation (and the grocery list's empty state)."
+  },
+  "todayQuestPlanTitle": "Eat as planned · {done} of {total}",
+  "@todayQuestPlanTitle": {
+    "description": "Title of Today's meal quest on a day with a meal plan: planned meals logged out of planned meals. The spaces from 'planned' on are non-breaking, so '· 1 of 3' never starts a line on its own.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayQuestPlanNext": "{meal} next: {foods}",
+  "@todayQuestPlanNext": {
+    "description": "Line under Today's 'Eat as planned' quest: the next planned meal and its foods (names never translated), e.g. 'Lunch next: Rajma · Jeera rice'.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      },
+      "foods": {
+        "type": "String",
+        "example": "Rajma · Jeera rice"
+      }
+    }
+  },
+  "todayQuestPlanDone": "All planned meals logged",
+  "@todayQuestPlanDone": {
+    "description": "Line under Today's 'Eat as planned' quest once every planned meal is logged."
+  },
+  "todayQuestPlanLog": "Log {meal} as planned",
+  "@todayQuestPlanLog": {
+    "description": "Screen-reader label and tooltip of the tick on Today's 'Eat as planned' quest: it logs the next planned meal as planned.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Lunch"
+      }
+    }
+  },
+  "groceryTitle": "Grocery list",
+  "@groceryTitle": {
+    "description": "Title of the grocery list screen and tooltip of its button on the meal plan."
+  },
+  "groceryThisWeek": "This week",
+  "@groceryThisWeek": {
+    "description": "Segment of the grocery list: the current week."
+  },
+  "groceryNextWeek": "Next week",
+  "@groceryNextWeek": {
+    "description": "Segment of the grocery list: the week after."
+  },
+  "groceryToBuy": "To buy",
+  "@groceryToBuy": {
+    "description": "Section of the grocery list: foods bought as they are (fruit, milk, bread), with amounts."
+  },
+  "groceryToCook": "To cook",
+  "@groceryToCook": {
+    "description": "Section of the grocery list: dishes to cook, with how many planned meals include them."
+  },
+  "groceryMine": "My items",
+  "@groceryMine": {
+    "description": "Section of the grocery list: items the user added."
+  },
+  "groceryTicked": "{done} of {total} ticked",
+  "@groceryTicked": {
+    "description": "Count next to a grocery list section heading.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryMeals": "{count, plural, =1{1 meal} other{{count} meals}}",
+  "@groceryMeals": {
+    "description": "How many planned meals include a dish on the 'To cook' list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groceryTimes": "× {count}",
+  "@groceryTimes": {
+    "description": "How many pieces of a food to buy, e.g. '× 6' bananas.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "6"
+      }
+    }
+  },
+  "groceryKg": "{value} kg",
+  "@groceryKg": {
+    "description": "A weight in kilograms on the grocery list, e.g. '1.5 kg'.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "1.5"
+      }
+    }
+  },
+  "groceryLitres": "{value} L",
+  "@groceryLitres": {
+    "description": "A volume in litres on the grocery list, e.g. '1.5 L'.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "1.5"
+      }
+    }
+  },
+  "groceryAddHint": "Add an item",
+  "@groceryAddHint": {
+    "description": "Hint of the field that adds the user's own item to the grocery list."
+  },
+  "groceryAmountHint": "Amount",
+  "@groceryAmountHint": {
+    "description": "Hint of the optional amount field next to a new grocery item (e.g. '5 kg')."
+  },
+  "groceryAdd": "Add to list",
+  "@groceryAdd": {
+    "description": "Tooltip of the button that adds the typed item to the grocery list."
+  },
+  "groceryRemove": "Remove {name}",
+  "@groceryRemove": {
+    "description": "Tooltip of the button that removes one of the user's own grocery items.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Atta"
+      }
+    }
+  },
+  "groceryEmpty": "Nothing planned for this week yet.",
+  "@groceryEmpty": {
+    "description": "Grocery list when the chosen week has no planned meals."
+  },
+  "groceryNoteToday": "From your meal plan, today to {sunday}. Amounts are rounded up.",
+  "@groceryNoteToday": {
+    "description": "Quiet note under the grocery list of the current week. sunday is the weekday name of the week's last day.",
+    "placeholders": {
+      "sunday": {
+        "type": "String",
+        "example": "Sunday"
+      }
+    }
+  },
+  "groceryNoteWeek": "From your meal plan, {monday} to {sunday}. Amounts are rounded up.",
+  "@groceryNoteWeek": {
+    "description": "Quiet note under the grocery list of a later week. monday and sunday are weekday names.",
+    "placeholders": {
+      "monday": {
+        "type": "String",
+        "example": "Monday"
+      },
+      "sunday": {
+        "type": "String",
+        "example": "Sunday"
+      }
+    }
+  },
+  "groceryCopy": "Copy",
+  "@groceryCopy": {
+    "description": "Button: copy the grocery list as plain text."
+  },
+  "groceryCopied": "Grocery list copied",
+  "@groceryCopied": {
+    "description": "Snack bar after copying the grocery list."
+  },
+  "groceryLoading": "Getting your list ready",
+  "@groceryLoading": {
+    "description": "Screen-reader label of the spinner while the grocery list is built."
+  },
+  "healthDietTitle": "Diet",
+  "@healthDietTitle": {
+    "description": "Section of the health settings: which library foods to show (everything, eggetarian or vegetarian)."
+  },
+  "healthDietEverything": "Everything",
+  "@healthDietEverything": {
+    "description": "Diet choice: show every food (non-vegetarian included)."
+  },
+  "healthDietEgg": "Eggetarian",
+  "@healthDietEgg": {
+    "description": "Diet choice: vegetarian foods plus eggs."
+  },
+  "healthDietVeg": "Vegetarian",
+  "@healthDietVeg": {
+    "description": "Diet choice: vegetarian foods only (no egg, meat or fish)."
+  },
+  "healthDietNote": "Hides library foods that don't fit. You can still show all while searching.",
+  "@healthDietNote": {
+    "description": "One line under the diet choice in the health settings."
+  },
+  "healthDietAppliesNow": "Applies right away",
+  "@healthDietAppliesNow": {
+    "description": "Small note next to a health settings section that is saved as soon as it changes (unlike the daily targets, saved with the button)."
+  },
+  "healthReminderTitle": "Meal reminders",
+  "@healthReminderTitle": {
+    "description": "Section of the health settings: reminders at meal times for planned meals."
+  },
+  "healthReminderSwitch": "Remind me at meal times",
+  "@healthReminderSwitch": {
+    "description": "Switch that turns meal reminders on (asks for notification permission first)."
+  },
+  "healthReminderNote": "Only when that meal is planned and not logged yet.",
+  "@healthReminderNote": {
+    "description": "Note under the meal reminder switch."
+  },
+  "healthReminderOff": "Off",
+  "@healthReminderOff": {
+    "description": "A meal's reminder is switched off (shown instead of its time)."
+  },
+  "healthReminderTimeFor": "{meal} reminder time",
+  "@healthReminderTimeFor": {
+    "description": "Screen-reader label of the button that changes a meal's reminder time.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Breakfast"
+      }
+    }
+  },
+  "healthReminderFor": "{meal} reminder",
+  "@healthReminderFor": {
+    "description": "Screen-reader label of the switch that turns one meal's reminder on or off.",
+    "placeholders": {
+      "meal": {
+        "type": "String",
+        "example": "Breakfast"
+      }
+    }
+  },
+  "healthSettingsTitle": "Health settings",
+  "@healthSettingsTitle": {
+    "description": "Title of the Health settings screen (daily targets, diet preference, meal reminders) and tooltip of the button that opens it."
   }
 }

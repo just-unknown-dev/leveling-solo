@@ -1,3 +1,5 @@
+import 'package:leveling_core/leveling_core.dart';
+
 /// Route paths. Use these instead of string literals.
 abstract final class Routes {
   // --- Tabs (the app shell's branches) ---
@@ -19,9 +21,30 @@ abstract final class Routes {
   static const String foodNew = '/health/food/new';
 
   /// Add food, logging as [meal] (a `MealType` name) instead of the meal
-  /// for the time of day.
-  static String foodNewFor(String meal) =>
-      Uri(path: foodNew, queryParameters: {'meal': meal}).toString();
+  /// for the time of day. With [fromPlan] the plate starts with today's
+  /// planned [meal], ready to adjust and log.
+  static String foodNewFor(String meal, {bool fromPlan = false}) => Uri(
+    path: foodNew,
+    queryParameters: {'meal': meal, if (fromPlan) 'plan': '1'},
+  ).toString();
+
+  /// The meal plan, open at the week of [day] (today when null).
+  static const String mealPlan = '/health/plan';
+  static String mealPlanAt(LocalDate day) =>
+      Uri(path: mealPlan, queryParameters: {'day': day.key}).toString();
+
+  /// Plan [meal] (a `MealType` name) on [day]: Add food in plan mode.
+  static String planMeal(LocalDate day, String meal) =>
+      '$mealPlan/${day.key}/$meal';
+
+  /// The grocery list for the ISO [week] (a key like `2026-W40`); the
+  /// current shopping week when null.
+  static String grocery({String? week}) => week == null
+      ? '$mealPlan/grocery'
+      : Uri(
+          path: '$mealPlan/grocery',
+          queryParameters: {'week': week},
+        ).toString();
 
   /// The editor for a new food of the user's own, its name preset to [name].
   static String customFoodNew({String? name}) => name == null || name.isEmpty

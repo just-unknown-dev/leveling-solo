@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../core/settings/app_settings.dart';
 import '../../features/auth/auth_controller.dart';
@@ -31,6 +32,8 @@ import '../../features/health/ui/food/add_food_screen.dart';
 import '../../features/health/ui/food/custom_food_editor_screen.dart';
 import '../../features/health/ui/health_screen.dart';
 import '../../features/health/ui/health_settings_screen.dart';
+import '../../features/health/ui/plan/grocery_screen.dart';
+import '../../features/health/ui/plan/meal_plan_screen.dart';
 import '../../features/onboarding/welcome_screen.dart';
 import '../../features/profile/account_screen.dart';
 import '../../features/profile/achievements_screen.dart';
@@ -205,12 +208,44 @@ GoRoute _health() => GoRoute(
   path: Routes.health,
   builder: (_, _) => const HealthScreen(),
   routes: [
-    // Reads `?meal=` (a MealType name) itself.
+    // `?meal=` is a MealType name; `?plan=1` starts with today's planned
+    // meal on the plate.
     GoRoute(
       path: 'food/new',
       parentNavigatorKey: rootNavigatorKey,
-      builder: (_, state) =>
-          AddFoodScreen(meal: _mealType(state.uri.queryParameters['meal'])),
+      builder: (_, state) => AddFoodScreen(
+        meal: _mealType(state.uri.queryParameters['meal']),
+        fromPlan: state.uri.queryParameters['plan'] == '1',
+      ),
+    ),
+    // The meal plan, open at `?day=` (yyyy-mm-dd; today when missing).
+    GoRoute(
+      path: 'plan',
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, state) => MealPlanScreen(
+        initialDay: LocalDate.tryParse(state.uri.queryParameters['day']),
+      ),
+      routes: [
+        // Before `:date/:meal`; one segment never matches that anyway.
+        GoRoute(
+          path: 'grocery',
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, state) => GroceryScreen(
+            initialWeek: IsoWeek.tryParse(state.uri.queryParameters['week']),
+          ),
+        ),
+        // Plans one meal of one date: Add food in plan mode.
+        GoRoute(
+          path: ':date/:meal',
+          parentNavigatorKey: rootNavigatorKey,
+          redirect: (_, state) =>
+              _plannedMeal(state) == null ? Routes.mealPlan : null,
+          builder: (_, state) {
+            final (date, meal) = _plannedMeal(state)!;
+            return AddFoodScreen.plan(date: date, meal: meal);
+          },
+        ),
+      ],
     ),
     GoRoute(
       path: 'food/custom/new',
@@ -303,6 +338,14 @@ MealType? _mealType(String? name) {
     if (meal.name == name) return meal;
   }
   return null;
+}
+
+/// The date and meal of a `/health/plan/:date/:meal` link, or null when
+/// either is not valid.
+(LocalDate, MealType)? _plannedMeal(GoRouterState state) {
+  final date = LocalDate.tryParse(state.pathParameters['date']);
+  final meal = _mealType(state.pathParameters['meal']);
+  return date == null || meal == null ? null : (date, meal);
 }
 
 /// The `:uid` path parameter (a record's cross-device id).

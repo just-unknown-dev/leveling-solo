@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/app/router/app_router.dart';
 import 'package:leveling_solo/app/router/routes.dart';
 import 'package:leveling_solo/app/shell/app_shell.dart';
 import 'package:leveling_solo/features/custom/ui/quest_detail_screen.dart';
 import 'package:leveling_solo/features/habits/ui/habit_detail_screen.dart';
 import 'package:leveling_solo/features/habits/ui/habits_screen.dart';
+import 'package:leveling_solo/features/health/domain/health_framework.dart';
+import 'package:leveling_solo/features/health/ui/food/add_food_screen.dart';
+import 'package:leveling_solo/features/health/ui/food/food_widgets.dart';
+import 'package:leveling_solo/features/health/ui/plan/grocery_screen.dart';
+import 'package:leveling_solo/features/health/ui/plan/meal_plan_screen.dart';
 import 'package:leveling_solo/features/onboarding/welcome_screen.dart';
 import 'package:leveling_solo/features/profile/account_screen.dart';
 import 'package:leveling_solo/features/today/today_screen.dart';
@@ -150,6 +156,106 @@ void main() {
 
       expect(location(tester), Routes.accountDelete);
       expect(find.byType(AccountScreen), findsOneWidget);
+    });
+  });
+
+  group('meal plan routes', () {
+    setUp(() => AppHarness.create());
+    tearDown(AppHarness.reset);
+
+    testWidgets('/health/plan opens the plan at today', (tester) async {
+      await pumpApp(tester, location: Routes.mealPlan);
+      expect(find.byType(MealPlanScreen), findsOneWidget);
+      // Friday 25 September 2026 in the harness.
+      expect(find.text('Friday, September 25'), findsOneWidget);
+    });
+
+    testWidgets('/health/plan?day= opens the plan at that day', (tester) async {
+      await pumpApp(
+        tester,
+        location: Routes.mealPlanAt(LocalDate(2026, 10, 7)),
+      );
+      expect(find.byType(MealPlanScreen), findsOneWidget);
+      expect(find.text('Wednesday, October 7'), findsOneWidget);
+    });
+
+    testWidgets('/health/plan/grocery is the grocery list, not a meal', (
+      tester,
+    ) async {
+      await pumpApp(tester, location: Routes.grocery());
+      expect(location(tester), '/health/plan/grocery');
+      expect(find.byType(GroceryScreen), findsOneWidget);
+      expect(find.byType(AddFoodScreen), findsNothing);
+    });
+
+    testWidgets('/health/plan/grocery?week= shows that week', (tester) async {
+      await pumpApp(tester, location: Routes.grocery(week: '2026-W41'));
+      expect(find.byType(GroceryScreen), findsOneWidget);
+      expect(find.text('OCT 5 – OCT 11'), findsOneWidget);
+    });
+
+    testWidgets('/health/plan/<date>/<meal> plans that meal', (tester) async {
+      await pumpApp(
+        tester,
+        location: Routes.planMeal(LocalDate(2026, 9, 26), 'dinner'),
+      );
+      final screen = tester.widget<AddFoodScreen>(find.byType(AddFoodScreen));
+      expect(screen.purpose, FoodPurpose.plan);
+      expect(screen.date, LocalDate(2026, 9, 26));
+      expect(find.text('Plan dinner'), findsOneWidget);
+    });
+
+    for (final bad in [
+      '/health/plan/2026-13-01/dinner',
+      '/health/plan/tomorrow/lunch',
+      '/health/plan/2026-09-26/brunch',
+    ]) {
+      testWidgets('$bad goes back to the plan', (tester) async {
+        await pumpApp(tester, location: bad);
+        expect(location(tester), Routes.mealPlan);
+        expect(find.byType(MealPlanScreen), findsOneWidget);
+        expect(find.byType(AddFoodScreen), findsNothing);
+      });
+    }
+
+    testWidgets('?plan=1 opens Add food from the plan, for that meal', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        location: Routes.foodNewFor('lunch', fromPlan: true),
+      );
+      final screen = tester.widget<AddFoodScreen>(find.byType(AddFoodScreen));
+      expect(screen.fromPlan, isTrue);
+      expect(screen.purpose, FoodPurpose.log);
+      expect(find.text('LUNCH · TODAY'), findsOneWidget);
+    });
+
+    testWidgets('without ?plan=1 Add food starts empty', (tester) async {
+      await pumpApp(tester, location: Routes.foodNewFor('dinner'));
+      final screen = tester.widget<AddFoodScreen>(find.byType(AddFoodScreen));
+      expect(screen.fromPlan, isFalse);
+      expect(screen.meal, MealType.dinner);
+    });
+
+    testWidgets('the plan pages open above the tabs, back to Health', (
+      tester,
+    ) async {
+      await pumpApp(tester, location: Routes.health);
+      await tester.tap(find.byTooltip('Meal plan'));
+      await settle(tester);
+      expect(find.byType(MealPlanScreen), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+
+      await tester.tap(find.byTooltip('Grocery list'));
+      await settle(tester);
+      expect(find.byType(GroceryScreen), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
+      await tester.tap(find.byTooltip('Back'));
+      await settle(tester);
+      expect(location(tester), Routes.health);
     });
   });
 }

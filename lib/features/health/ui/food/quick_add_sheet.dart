@@ -10,21 +10,29 @@ import 'food_format.dart';
 import 'food_widgets.dart';
 
 /// Opens the quick add sheet: a name and typed-in values, no library food.
-/// [item] (a quick item) fills the fields when changing one.
+/// [item] (a quick item) fills the fields when changing one; [purpose] plan
+/// drops "Log just this".
 Future<FoodSheetResult?> showQuickAddSheet(
   BuildContext context, {
   PlateItem? item,
   FoodSheetMode mode = FoodSheetMode.add,
+  FoodPurpose purpose = FoodPurpose.log,
 }) => showFoodSheet<FoodSheetResult>(
   context,
-  builder: (_) => QuickAddSheet(item: item, mode: mode),
+  builder: (_) => QuickAddSheet(item: item, mode: mode, purpose: purpose),
 );
 
 class QuickAddSheet extends StatefulWidget {
-  const QuickAddSheet({super.key, this.item, required this.mode});
+  const QuickAddSheet({
+    super.key,
+    this.item,
+    required this.mode,
+    this.purpose = FoodPurpose.log,
+  });
 
   final PlateItem? item;
   final FoodSheetMode mode;
+  final FoodPurpose purpose;
 
   @override
   State<QuickAddSheet> createState() => _QuickAddSheetState();
@@ -168,6 +176,7 @@ class _QuickAddSheetState extends State<QuickAddSheet> {
           const SizedBox(height: AppSpacing.xl),
           FoodSheetButtons(
             mode: widget.mode,
+            purpose: widget.purpose,
             onPrimary: () => _done(
               adding ? FoodSheetAction.addToPlate : FoodSheetAction.save,
             ),

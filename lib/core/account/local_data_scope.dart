@@ -32,6 +32,9 @@ class LocalDataScope {
     'activity_logs',
     'custom_foods',
     'saved_meals',
+    'meal_plan_slots',
+    'meal_plan_templates',
+    'grocery_items',
     'transactions',
     'level_events',
     'xp_ledger',
@@ -61,7 +64,10 @@ class LocalDataScope {
     epoch.value++;
     await _db.wipe(syncedTables);
     await _kv.clearSyncedSettings();
-    for (final key in StorageKeys.deviceGameState) {
+    for (final key in [
+      ...StorageKeys.deviceGameState,
+      ...StorageKeys.deviceAccountState,
+    ]) {
       await _kv.delete(key);
     }
   }

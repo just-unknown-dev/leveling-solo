@@ -244,4 +244,82 @@ void main() {
       expect(DailyQuests.completedCount([setup]), 0);
     });
   });
+
+  group('meal plan', () {
+    DailyQuest meal(DailyQuestInputs inputs) => DailyQuests.build(
+      inputs,
+    ).firstWhere((q) => q.kind == DailyQuestKind.meal);
+
+    test('without a plan the meal item is the classic one', () {
+      final q = meal(DailyQuestInputs(date: day, foodLogsToday: 1));
+      expect(q.done, isTrue);
+      expect(q.progress, isNull);
+      expect(q.goal, isNull);
+      expect(q.refUid, isNull);
+    });
+
+    test('with a plan it counts planned meals and names the next one', () {
+      final q = meal(
+        DailyQuestInputs(
+          date: day,
+          foodLogsToday: 2,
+          plannedMeals: 3,
+          plannedMealsLogged: 2,
+          nextPlannedMeal: 'dinner',
+        ),
+      );
+      expect(q.id, 'dq:${day.key}:meal');
+      expect(q.kind, DailyQuestKind.meal);
+      expect(q.done, isFalse, reason: 'two logs are not the whole plan');
+      expect(q.progress, 2);
+      expect(q.goal, 3);
+      expect(q.refUid, 'dinner');
+    });
+
+    test('it is done once every planned meal is logged', () {
+      final q = meal(
+        DailyQuestInputs(
+          date: day,
+          foodLogsToday: 3,
+          plannedMeals: 3,
+          plannedMealsLogged: 3,
+          nextPlannedMeal: 'dinner',
+        ),
+      );
+      expect(q.done, isTrue);
+      expect(q.progress, 3);
+      expect(q.refUid, isNull, reason: 'nothing left to log');
+    });
+
+    test('progress never exceeds the plan', () {
+      final q = meal(
+        DailyQuestInputs(date: day, plannedMeals: 2, plannedMealsLogged: 5),
+      );
+      expect(q.progress, 2);
+      expect(q.done, isTrue);
+    });
+
+    test('progress is part of equality so the list repaints', () {
+      DailyQuest at(int logged) => meal(
+        DailyQuestInputs(
+          date: day,
+          plannedMeals: 3,
+          plannedMealsLogged: logged,
+        ),
+      );
+      expect(at(1), isNot(at(2)));
+      expect(at(2), at(2));
+    });
+
+    test('focus areas still hide it', () {
+      final quests = DailyQuests.build(
+        DailyQuestInputs(
+          date: day,
+          plannedMeals: 3,
+          focusAreas: const {XpCategory.finances},
+        ),
+      );
+      expect(kinds(quests), isNot(contains(DailyQuestKind.meal)));
+    });
+  });
 }

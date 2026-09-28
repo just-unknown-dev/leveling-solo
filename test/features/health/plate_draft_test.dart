@@ -79,6 +79,76 @@ void main() {
       plate.clear();
       expect(plate.isEmpty, isTrue);
     });
+
+    group('pristine', () {
+      PlateDraft prefilled() => PlateDraft(mealType: MealType.lunch)
+        ..prefill([PlateItem.of(roti), PlateItem.of(roti), PlateItem.of(dal)]);
+
+      test('only after a prefill, which keeps the items as they are', () {
+        final plate = PlateDraft(mealType: MealType.lunch);
+        expect(plate.pristine, isFalse);
+        plate.add(PlateItem.of(roti));
+        expect(plate.pristine, isFalse);
+
+        final start = prefilled();
+        expect(start.pristine, isTrue);
+        expect(start.length, 3, reason: 'a prefill never merges');
+        expect(start.items.value.map((i) => i.food!.id), [
+          'roti',
+          'roti',
+          'dal',
+        ]);
+      });
+
+      test('any change clears it', () {
+        final changes = <String, void Function(PlateDraft plate)>{
+          'add': (p) => p.add(PlateItem.of(dal)),
+          'addAll': (p) => p.addAll([PlateItem.of(roti)]),
+          'replace': (p) => p.replace(
+            p.items.value.first,
+            p.items.value.first.withAmount(roti.unit(FoodUnitKind.large)!, 1),
+          ),
+          'remove': (p) => p.remove(p.items.value.last),
+          'clear': (p) => p.clear(),
+          'meal': (p) => p.mealType.value = MealType.dinner,
+          'items': (p) => p.items.value = [...p.items.value],
+        };
+        for (final MapEntry(key: name, value: change) in changes.entries) {
+          final plate = prefilled();
+          change(plate);
+          expect(plate.pristine, isFalse, reason: name);
+        }
+
+        // Changing back by hand still counts as a change.
+        final plate = prefilled()..mealType.value = MealType.dinner;
+        plate.mealType.value = MealType.lunch;
+        expect(plate.pristine, isFalse, reason: 'meal changed and back');
+        final other = prefilled();
+        final item = other.items.value.last;
+        other
+          ..remove(item)
+          ..add(item);
+        expect(other.pristine, isFalse, reason: 'item removed and back');
+
+        // Setting the same meal is no change.
+        final same = prefilled()..mealType.value = MealType.lunch;
+        expect(same.pristine, isTrue);
+      });
+
+      test('a replace of an item not on the plate changes nothing', () {
+        final plate = prefilled()
+          ..replace(PlateItem.of(dal), PlateItem.of(roti));
+        expect(plate.pristine, isTrue);
+      });
+
+      test('a new prefill starts over', () {
+        final plate = prefilled()..add(PlateItem.of(dal));
+        expect(plate.pristine, isFalse);
+        plate.prefill([PlateItem.of(lassi)]);
+        expect(plate.pristine, isTrue);
+        expect(plate.items.value.single.food!.id, 'lassi');
+      });
+    });
   });
 
   group('FoodAmounts', () {

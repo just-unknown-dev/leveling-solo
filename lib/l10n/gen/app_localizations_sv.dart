@@ -803,9 +803,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get healthTitle => 'Hälsa';
 
   @override
-  String get healthDailyTargets => 'Dagliga mål';
-
-  @override
   String get healthTodaysNutrition => 'Dagens näring';
 
   @override
@@ -4254,4 +4251,561 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get foodEnterNumber => 'Ange ett tal';
+
+  @override
+  String get notifyChannelMealsName => 'Måltidspåminnelser';
+
+  @override
+  String get notifyChannelMealsDescription =>
+      'En liten knuff vid måltidsdags när en planerad måltid inte är loggad än';
+
+  @override
+  String get mealReminderTitleBreakfast => 'Dags för frukost';
+
+  @override
+  String get mealReminderTitleLunch => 'Dags för lunch';
+
+  @override
+  String get mealReminderTitleDinner => 'Dags för middag';
+
+  @override
+  String get mealReminderTitleSnack => 'Dags för mellanmål';
+
+  @override
+  String mealReminderBody(String foods) {
+    return 'Planerat: $foods';
+  }
+
+  @override
+  String planQuestMealLogged(String meal, int kcal) {
+    return '$meal loggades · $kcal kcal';
+  }
+
+  @override
+  String get dietVeg => 'Vegetariskt';
+
+  @override
+  String get dietEgg => 'Innehåller ägg';
+
+  @override
+  String get dietNonVeg => 'Icke-vegetariskt';
+
+  @override
+  String dietHidden(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString dolda utifrån din kost',
+      one: '1 dold utifrån din kost',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dietShowAll => 'Visa alla';
+
+  @override
+  String get dietShowingAll => 'Visar all mat';
+
+  @override
+  String get dietHideAgain => 'Dölj igen';
+
+  @override
+  String get dietNoMatchesTitle => 'Inget här passar din kost';
+
+  @override
+  String dietNoMatchesBody(int count, String query) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString livsmedel matchar ”$query” men inte din kost.',
+      one: '1 livsmedel matchar ”$query” men inte din kost.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanTitle(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Planera frukost',
+      'lunch': 'Planera lunch',
+      'dinner': 'Planera middag',
+      'other': 'Planera ett mellanmål',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanHud(String meal, String date) {
+    return '$meal · $date';
+  }
+
+  @override
+  String get foodPlanForDay => 'Planerat för dagen';
+
+  @override
+  String get foodPlanRepeat => 'Planera för';
+
+  @override
+  String foodPlanEveryWeekday(String weekday) {
+    return 'Varje $weekday';
+  }
+
+  @override
+  String foodPlanOnlyDate(String date) {
+    return 'Bara $date';
+  }
+
+  @override
+  String foodPlanSave(String kcal) {
+    return 'Spara i planen · $kcal kcal';
+  }
+
+  @override
+  String get foodPlanTooBig =>
+      'Tallriken är för stor för planen. Ta bort några livsmedel.';
+
+  @override
+  String get foodPlanPastDay => 'Dagar som har passerat går inte att ändra.';
+
+  @override
+  String get foodPlanDiscardTitle => 'Släng ändringarna?';
+
+  @override
+  String get foodPlanDiscardBody => 'Planen förblir som den var.';
+
+  @override
+  String get planTitle => 'Måltidsplan';
+
+  @override
+  String planWeekLabel(int week, String range) {
+    return 'Vecka $week · $range';
+  }
+
+  @override
+  String planDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get planPreviousWeek => 'Föregående vecka';
+
+  @override
+  String get planNextWeek => 'Nästa vecka';
+
+  @override
+  String get planMoreOptions => 'Fler alternativ';
+
+  @override
+  String get planCopyDay => 'Kopiera dag';
+
+  @override
+  String get planTemplates => 'Mallar';
+
+  @override
+  String get planClearDay => 'Rensa dag';
+
+  @override
+  String get planUseWeekly => 'Följ veckoplanen';
+
+  @override
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  ) {
+    return '$kcal / $kcalTarget kcal · $fibre / $fibreTarget g fiber';
+  }
+
+  @override
+  String get planChangedToday => 'Ändrad för idag';
+
+  @override
+  String get planChangedThisDay => 'Ändrad för den här dagen';
+
+  @override
+  String planAddMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Planera frukost',
+      'lunch': 'Planera lunch',
+      'dinner': 'Planera middag',
+      'other': 'Planera ett mellanmål',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planNothingPlanned => 'Inget planerat';
+
+  @override
+  String get planCopyToDays => 'Kopiera till andra dagar';
+
+  @override
+  String get planClearThisDay => 'Rensa för den här dagen';
+
+  @override
+  String planClearEveryWeek(String weekday) {
+    return 'Rensa varje $weekday';
+  }
+
+  @override
+  String planMealCleared(String meal) {
+    return '$meal togs bort';
+  }
+
+  @override
+  String planDayCleared(String day) {
+    return 'Planen för $day rensades';
+  }
+
+  @override
+  String planBackToWeekly(String day) {
+    return 'Veckoplanen gäller igen för $day';
+  }
+
+  @override
+  String get planRepeatsNote =>
+      'Planen upprepas varje vecka. Tryck på en måltid för att ändra den.';
+
+  @override
+  String planItemCounted(String qty, String food) {
+    return '$qty $food';
+  }
+
+  @override
+  String get planEmptyTitle => 'Planera dina måltider en gång';
+
+  @override
+  String get planEmptyBody =>
+      'Planen upprepas varje vecka, och varje dag kan ändras för sig.';
+
+  @override
+  String get planEmptyStart => 'Planera dagens måltider';
+
+  @override
+  String get planEmptyTemplate => 'Utgå från en mall';
+
+  @override
+  String get planEmptyMyMeals =>
+      'Dina sparade måltider (Mina måltider) finns att välja bland.';
+
+  @override
+  String planClearDayTitle(String day) {
+    return 'Rensa $day?';
+  }
+
+  @override
+  String planClearDayBody(String weekday) {
+    return 'Rensa bara det här datumet, eller varje $weekday i veckoplanen?';
+  }
+
+  @override
+  String get planClearOnlyThisDate => 'Bara det här datumet';
+
+  @override
+  String planCopyDayTitle(String day) {
+    return 'Kopiera $day';
+  }
+
+  @override
+  String planCopyMealTitle(String meal, String day) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Kopiera frukost från $day',
+      'lunch': 'Kopiera lunch från $day',
+      'dinner': 'Kopiera middag från $day',
+      'other': 'Kopiera mellanmålet från $day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyTo => 'Kopiera till';
+
+  @override
+  String get planCopyRepeat => 'Upprepa';
+
+  @override
+  String get planCopyEveryWeek => 'Varje vecka';
+
+  @override
+  String get planCopyOnlyDates => 'Bara de här datumen';
+
+  @override
+  String get planCopyReplaces =>
+      'Det ersätter det som redan är planerat de dagarna.';
+
+  @override
+  String planCopyConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kopiera till $count dagar',
+      one: 'Kopiera till 1 dag',
+      zero: 'Kopiera',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kopierat till $count dagar',
+      one: 'Kopierat till 1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyNothing => 'Inget är planerat den här dagen än.';
+
+  @override
+  String planDayPast(String day) {
+    return '$day, har passerat';
+  }
+
+  @override
+  String get planTemplatesEmpty =>
+      'Spara en vecka du gillar och använd den igen när du vill.';
+
+  @override
+  String planTemplateMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count måltider',
+      one: '1 måltid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTemplateApply => 'Använd';
+
+  @override
+  String get planTemplateRename => 'Byt namn';
+
+  @override
+  String get planTemplateSaveWeek => 'Spara den här veckan som mall';
+
+  @override
+  String planTemplateDefaultName(String date) {
+    return 'Veckan från $date';
+  }
+
+  @override
+  String get planTemplateName => 'Mallens namn';
+
+  @override
+  String get planTemplateNameRequired => 'Ge den ett namn';
+
+  @override
+  String planTemplateLimit(int count) {
+    return 'Du kan ha upp till $count mallar. Radera en för att spara en ny.';
+  }
+
+  @override
+  String get planTemplateEmptyWeek =>
+      'Planera några måltider den här veckan för att kunna spara den.';
+
+  @override
+  String planTemplateApplyTitle(String name) {
+    return 'Använda ”$name”?';
+  }
+
+  @override
+  String get planTemplateApplyBody =>
+      'Den ersätter din veckoplan. Dagar som har passerat förblir som de var.';
+
+  @override
+  String get planTemplateResetChanged => 'Återställ även dagar du har ändrat';
+
+  @override
+  String planTemplateApplied(String name) {
+    return '”$name” används nu';
+  }
+
+  @override
+  String planTemplateDeleted(String name) {
+    return '”$name” raderades';
+  }
+
+  @override
+  String get planPlannedTag => 'Planerad';
+
+  @override
+  String get planAteThis => 'Jag åt det';
+
+  @override
+  String get planChange => 'Ändra';
+
+  @override
+  String planLogMeal(String meal) {
+    return 'Logga enligt plan: $meal';
+  }
+
+  @override
+  String get planInvite =>
+      'Planera måltiderna en gång, sedan upprepas de varje vecka';
+
+  @override
+  String get planInviteAction => 'Öppna måltidsplanen';
+
+  @override
+  String todayQuestPlanTitle(int done, int total) {
+    return 'Ät enligt plan · $done av $total';
+  }
+
+  @override
+  String todayQuestPlanNext(String meal, String foods) {
+    return '$meal härnäst: $foods';
+  }
+
+  @override
+  String get todayQuestPlanDone => 'Alla planerade måltider är loggade';
+
+  @override
+  String todayQuestPlanLog(String meal) {
+    return 'Logga enligt plan: $meal';
+  }
+
+  @override
+  String get groceryTitle => 'Inköpslista';
+
+  @override
+  String get groceryThisWeek => 'Denna vecka';
+
+  @override
+  String get groceryNextWeek => 'Nästa vecka';
+
+  @override
+  String get groceryToBuy => 'Att köpa';
+
+  @override
+  String get groceryToCook => 'Att laga';
+
+  @override
+  String get groceryMine => 'Mina varor';
+
+  @override
+  String groceryTicked(int done, int total) {
+    return '$done av $total avbockade';
+  }
+
+  @override
+  String groceryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count måltider',
+      one: '1 måltid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryTimes(String count) {
+    return '× $count';
+  }
+
+  @override
+  String groceryKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String groceryLitres(String value) {
+    return '$value l';
+  }
+
+  @override
+  String get groceryAddHint => 'Lägg till en vara';
+
+  @override
+  String get groceryAmountHint => 'Mängd';
+
+  @override
+  String get groceryAdd => 'Lägg till i listan';
+
+  @override
+  String groceryRemove(String name) {
+    return 'Ta bort $name';
+  }
+
+  @override
+  String get groceryEmpty => 'Inget planerat för veckan än.';
+
+  @override
+  String groceryNoteToday(String sunday) {
+    return 'Från din måltidsplan, idag till $sunday. Mängderna är avrundade uppåt.';
+  }
+
+  @override
+  String groceryNoteWeek(String monday, String sunday) {
+    return 'Från din måltidsplan, $monday till $sunday. Mängderna är avrundade uppåt.';
+  }
+
+  @override
+  String get groceryCopy => 'Kopiera';
+
+  @override
+  String get groceryCopied => 'Inköpslistan kopierades';
+
+  @override
+  String get groceryLoading => 'Förbereder din lista';
+
+  @override
+  String get healthDietTitle => 'Kost';
+
+  @override
+  String get healthDietEverything => 'Allt';
+
+  @override
+  String get healthDietEgg => 'Vegetarisk + ägg';
+
+  @override
+  String get healthDietVeg => 'Vegetarisk';
+
+  @override
+  String get healthDietNote =>
+      'Döljer livsmedel i biblioteket som inte passar. Du kan ändå visa alla när du söker.';
+
+  @override
+  String get healthDietAppliesNow => 'Gäller direkt';
+
+  @override
+  String get healthReminderTitle => 'Måltidspåminnelser';
+
+  @override
+  String get healthReminderSwitch => 'Påminn mig vid måltiderna';
+
+  @override
+  String get healthReminderNote =>
+      'Bara när måltiden är planerad och inte loggad än.';
+
+  @override
+  String get healthReminderOff => 'Av';
+
+  @override
+  String healthReminderTimeFor(String meal) {
+    return 'Påminnelsetid för $meal';
+  }
+
+  @override
+  String healthReminderFor(String meal) {
+    return 'Påminnelse för $meal';
+  }
+
+  @override
+  String get healthSettingsTitle => 'Hälsoinställningar';
 }

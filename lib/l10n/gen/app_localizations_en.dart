@@ -798,9 +798,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthTitle => 'Health';
 
   @override
-  String get healthDailyTargets => 'Daily targets';
-
-  @override
   String get healthTodaysNutrition => 'Today\'s nutrition';
 
   @override
@@ -4235,4 +4232,558 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodEnterNumber => 'Enter a number';
+
+  @override
+  String get notifyChannelMealsName => 'Meal reminders';
+
+  @override
+  String get notifyChannelMealsDescription =>
+      'A nudge at meal time when a planned meal is not logged yet';
+
+  @override
+  String get mealReminderTitleBreakfast => 'Breakfast time';
+
+  @override
+  String get mealReminderTitleLunch => 'Lunch time';
+
+  @override
+  String get mealReminderTitleDinner => 'Dinner time';
+
+  @override
+  String get mealReminderTitleSnack => 'Snack time';
+
+  @override
+  String mealReminderBody(String foods) {
+    return 'Planned: $foods';
+  }
+
+  @override
+  String planQuestMealLogged(String meal, int kcal) {
+    return '$meal logged · $kcal kcal';
+  }
+
+  @override
+  String get dietVeg => 'Vegetarian';
+
+  @override
+  String get dietEgg => 'Contains egg';
+
+  @override
+  String get dietNonVeg => 'Non-vegetarian';
+
+  @override
+  String dietHidden(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hidden by your diet',
+      one: '1 hidden by your diet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dietShowAll => 'Show all';
+
+  @override
+  String get dietShowingAll => 'Showing all foods';
+
+  @override
+  String get dietHideAgain => 'Hide again';
+
+  @override
+  String get dietNoMatchesTitle => 'Nothing here fits your diet';
+
+  @override
+  String dietNoMatchesBody(int count, String query) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString foods match “$query” but not your diet.',
+      one: '1 food matches “$query” but not your diet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanTitle(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Plan breakfast',
+      'lunch': 'Plan lunch',
+      'dinner': 'Plan dinner',
+      'other': 'Plan a snack',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanHud(String meal, String date) {
+    return '$meal · $date';
+  }
+
+  @override
+  String get foodPlanForDay => 'Planned for the day';
+
+  @override
+  String get foodPlanRepeat => 'Plan it for';
+
+  @override
+  String foodPlanEveryWeekday(String weekday) {
+    return 'Every $weekday';
+  }
+
+  @override
+  String foodPlanOnlyDate(String date) {
+    return 'Only $date';
+  }
+
+  @override
+  String foodPlanSave(String kcal) {
+    return 'Save to plan · $kcal kcal';
+  }
+
+  @override
+  String get foodPlanTooBig =>
+      'This plate is too big to plan. Take a few foods off.';
+
+  @override
+  String get foodPlanPastDay => 'Past days can\'t be changed.';
+
+  @override
+  String get foodPlanDiscardTitle => 'Discard these changes?';
+
+  @override
+  String get foodPlanDiscardBody => 'The plan stays as it was.';
+
+  @override
+  String get planTitle => 'Meal plan';
+
+  @override
+  String planWeekLabel(int week, String range) {
+    return 'Week $week · $range';
+  }
+
+  @override
+  String planDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get planPreviousWeek => 'Previous week';
+
+  @override
+  String get planNextWeek => 'Next week';
+
+  @override
+  String get planMoreOptions => 'More options';
+
+  @override
+  String get planCopyDay => 'Copy day';
+
+  @override
+  String get planTemplates => 'Templates';
+
+  @override
+  String get planClearDay => 'Clear day';
+
+  @override
+  String get planUseWeekly => 'Use weekly plan';
+
+  @override
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  ) {
+    return '$kcal / $kcalTarget kcal · $fibre / $fibreTarget g fibre';
+  }
+
+  @override
+  String get planChangedToday => 'Changed for today';
+
+  @override
+  String get planChangedThisDay => 'Changed for this day';
+
+  @override
+  String planAddMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Plan breakfast',
+      'lunch': 'Plan lunch',
+      'dinner': 'Plan dinner',
+      'other': 'Plan a snack',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planNothingPlanned => 'Nothing planned';
+
+  @override
+  String get planCopyToDays => 'Copy to other days';
+
+  @override
+  String get planClearThisDay => 'Clear for this day';
+
+  @override
+  String planClearEveryWeek(String weekday) {
+    return 'Clear every $weekday';
+  }
+
+  @override
+  String planMealCleared(String meal) {
+    return '$meal cleared';
+  }
+
+  @override
+  String planDayCleared(String day) {
+    return '$day cleared';
+  }
+
+  @override
+  String planBackToWeekly(String day) {
+    return '$day follows your weekly plan again';
+  }
+
+  @override
+  String get planRepeatsNote =>
+      'Your plan repeats every week. Tap a meal to change it.';
+
+  @override
+  String planItemCounted(String qty, String food) {
+    return '$qty $food';
+  }
+
+  @override
+  String get planEmptyTitle => 'Plan your meals once';
+
+  @override
+  String get planEmptyBody =>
+      'The plan repeats every week, and any day can be changed on its own.';
+
+  @override
+  String get planEmptyStart => 'Plan today\'s meals';
+
+  @override
+  String get planEmptyTemplate => 'Start from a template';
+
+  @override
+  String get planEmptyMyMeals =>
+      'Your saved meals (My meals) are there to pick from.';
+
+  @override
+  String planClearDayTitle(String day) {
+    return 'Clear $day?';
+  }
+
+  @override
+  String planClearDayBody(String weekday) {
+    return 'Clear this date only, or every $weekday in your weekly plan?';
+  }
+
+  @override
+  String get planClearOnlyThisDate => 'This date only';
+
+  @override
+  String planCopyDayTitle(String day) {
+    return 'Copy $day';
+  }
+
+  @override
+  String planCopyMealTitle(String meal, String day) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'Copy breakfast from $day',
+      'lunch': 'Copy lunch from $day',
+      'dinner': 'Copy dinner from $day',
+      'other': 'Copy the snack from $day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyTo => 'Copy to';
+
+  @override
+  String get planCopyRepeat => 'Repeat';
+
+  @override
+  String get planCopyEveryWeek => 'Every week';
+
+  @override
+  String get planCopyOnlyDates => 'Only these dates';
+
+  @override
+  String get planCopyReplaces => 'This replaces what\'s planned on those days.';
+
+  @override
+  String planCopyConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copy to $count days',
+      one: 'Copy to 1 day',
+      zero: 'Copy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copied to $count days',
+      one: 'Copied to 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyNothing => 'Nothing is planned on this day yet.';
+
+  @override
+  String planDayPast(String day) {
+    return '$day, past';
+  }
+
+  @override
+  String get planTemplatesEmpty =>
+      'Save a week you like, then apply it again any time.';
+
+  @override
+  String planTemplateMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTemplateApply => 'Apply';
+
+  @override
+  String get planTemplateRename => 'Rename';
+
+  @override
+  String get planTemplateSaveWeek => 'Save this week as a template';
+
+  @override
+  String planTemplateDefaultName(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get planTemplateName => 'Template name';
+
+  @override
+  String get planTemplateNameRequired => 'Give it a name';
+
+  @override
+  String planTemplateLimit(int count) {
+    return 'You can keep up to $count templates. Delete one to save another.';
+  }
+
+  @override
+  String get planTemplateEmptyWeek => 'Plan a few meals this week to save it.';
+
+  @override
+  String planTemplateApplyTitle(String name) {
+    return 'Apply “$name”?';
+  }
+
+  @override
+  String get planTemplateApplyBody =>
+      'It replaces your weekly plan. Past days stay as they were.';
+
+  @override
+  String get planTemplateResetChanged => 'Also reset days you changed';
+
+  @override
+  String planTemplateApplied(String name) {
+    return 'Applied “$name”';
+  }
+
+  @override
+  String planTemplateDeleted(String name) {
+    return 'Deleted “$name”';
+  }
+
+  @override
+  String get planPlannedTag => 'Planned';
+
+  @override
+  String get planAteThis => 'Ate this';
+
+  @override
+  String get planChange => 'Change';
+
+  @override
+  String planLogMeal(String meal) {
+    return 'Log $meal as planned';
+  }
+
+  @override
+  String get planInvite => 'Plan meals once, they repeat every week';
+
+  @override
+  String get planInviteAction => 'Open meal plan';
+
+  @override
+  String todayQuestPlanTitle(int done, int total) {
+    return 'Eat as planned · $done of $total';
+  }
+
+  @override
+  String todayQuestPlanNext(String meal, String foods) {
+    return '$meal next: $foods';
+  }
+
+  @override
+  String get todayQuestPlanDone => 'All planned meals logged';
+
+  @override
+  String todayQuestPlanLog(String meal) {
+    return 'Log $meal as planned';
+  }
+
+  @override
+  String get groceryTitle => 'Grocery list';
+
+  @override
+  String get groceryThisWeek => 'This week';
+
+  @override
+  String get groceryNextWeek => 'Next week';
+
+  @override
+  String get groceryToBuy => 'To buy';
+
+  @override
+  String get groceryToCook => 'To cook';
+
+  @override
+  String get groceryMine => 'My items';
+
+  @override
+  String groceryTicked(int done, int total) {
+    return '$done of $total ticked';
+  }
+
+  @override
+  String groceryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryTimes(String count) {
+    return '× $count';
+  }
+
+  @override
+  String groceryKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String groceryLitres(String value) {
+    return '$value L';
+  }
+
+  @override
+  String get groceryAddHint => 'Add an item';
+
+  @override
+  String get groceryAmountHint => 'Amount';
+
+  @override
+  String get groceryAdd => 'Add to list';
+
+  @override
+  String groceryRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get groceryEmpty => 'Nothing planned for this week yet.';
+
+  @override
+  String groceryNoteToday(String sunday) {
+    return 'From your meal plan, today to $sunday. Amounts are rounded up.';
+  }
+
+  @override
+  String groceryNoteWeek(String monday, String sunday) {
+    return 'From your meal plan, $monday to $sunday. Amounts are rounded up.';
+  }
+
+  @override
+  String get groceryCopy => 'Copy';
+
+  @override
+  String get groceryCopied => 'Grocery list copied';
+
+  @override
+  String get groceryLoading => 'Getting your list ready';
+
+  @override
+  String get healthDietTitle => 'Diet';
+
+  @override
+  String get healthDietEverything => 'Everything';
+
+  @override
+  String get healthDietEgg => 'Eggetarian';
+
+  @override
+  String get healthDietVeg => 'Vegetarian';
+
+  @override
+  String get healthDietNote =>
+      'Hides library foods that don\'t fit. You can still show all while searching.';
+
+  @override
+  String get healthDietAppliesNow => 'Applies right away';
+
+  @override
+  String get healthReminderTitle => 'Meal reminders';
+
+  @override
+  String get healthReminderSwitch => 'Remind me at meal times';
+
+  @override
+  String get healthReminderNote =>
+      'Only when that meal is planned and not logged yet.';
+
+  @override
+  String get healthReminderOff => 'Off';
+
+  @override
+  String healthReminderTimeFor(String meal) {
+    return '$meal reminder time';
+  }
+
+  @override
+  String healthReminderFor(String meal) {
+    return '$meal reminder';
+  }
+
+  @override
+  String get healthSettingsTitle => 'Health settings';
 }

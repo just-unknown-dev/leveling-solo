@@ -21,6 +21,15 @@ Color healthTint(AppTokens t) => Color.alphaBlend(
 Color healthNumberColor(AppTokens t) =>
     t.isNight ? Color.lerp(t.areaHealth, t.text, 0.2)! : t.areaHealth;
 
+/// What the add-food flow puts a plate together for.
+enum FoodPurpose {
+  /// Logging what was eaten (and "Log just this").
+  log,
+
+  /// Planning a meal of the meal plan: nothing is logged.
+  plan,
+}
+
 /// What an amount or quick add sheet is for.
 enum FoodSheetMode {
   /// Picking a food: "Add to plate" or "Log just this".
@@ -69,16 +78,19 @@ Future<T?> showFoodSheet<T>(
 }
 
 /// The two buttons at the foot of a food sheet, by [mode]: a filled main
-/// action over a quieter second one.
+/// action over a quieter second one. When planning ([FoodPurpose.plan])
+/// adding has no second action: nothing is logged.
 class FoodSheetButtons extends StatelessWidget {
   const FoodSheetButtons({
     super.key,
     required this.mode,
     required this.onPrimary,
     required this.onSecondary,
+    this.purpose = FoodPurpose.log,
   });
 
   final FoodSheetMode mode;
+  final FoodPurpose purpose;
 
   /// Null disables the main action (e.g. no amount yet).
   final VoidCallback? onPrimary;
@@ -93,7 +105,7 @@ class FoodSheetButtons extends StatelessWidget {
       FoodSheetMode.editPlate => (l10n.foodUpdate, l10n.foodRemove),
       FoodSheetMode.editLogged => (l10n.commonSave, l10n.commonDelete),
     };
-    final removing = mode != FoodSheetMode.add;
+    final adding = mode == FoodSheetMode.add;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -102,14 +114,174 @@ class FoodSheetButtons extends StatelessWidget {
           onPressed: onPrimary,
           child: Text(primary),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        TextButton(
-          style: TextButton.styleFrom(
-            foregroundColor: removing ? t.danger : healthNumberColor(t),
+        if (!adding || purpose == FoodPurpose.log) ...[
+          const SizedBox(height: AppSpacing.sm),
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: adding ? healthNumberColor(t) : t.danger,
+            ),
+            onPressed: onSecondary,
+            child: Text(secondary),
           ),
-          onPressed: onSecondary,
-          child: Text(secondary),
+        ],
+      ],
+    );
+  }
+}
+
+/// The Indian food mark of a library food: a square outline in the diet's
+/// colour around a filled circle (veg), an egg (egg) or a triangle
+/// (non-veg). The shapes differ as well as the colours, so the marks read
+/// without colour too.
+class DietDot extends StatelessWidget {
+  const DietDot({super.key, required this.diet, this.size = 12});
+
+  final FoodDiet diet;
+
+  /// Width and height of the square.
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final (color, label) = switch (diet) {
+      FoodDiet.veg => (t.dietVeg, l10n.dietVeg),
+      FoodDiet.egg => (t.dietEgg, l10n.dietEgg),
+      FoodDiet.nonveg => (t.dietNonVeg, l10n.dietNonVeg),
+    };
+    return Semantics(
+      label: label,
+      child: CustomPaint(
+        size: Size.square(size),
+        painter: _DietMarkPainter(diet, color),
+      ),
+    );
+  }
+}
+
+class _DietMarkPainter extends CustomPainter {
+  _DietMarkPainter(this.diet, this.color);
+
+  final FoodDiet diet;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    final stroke = (s * 0.1).clamp(1.0, 2.0);
+    final box = Rect.fromLTWH(stroke / 2, stroke / 2, s - stroke, s - stroke);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(box, Radius.circular(s * 0.14)),
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke,
+    );
+    final fill = Paint()
+      ..color = color
+      ..isAntiAlias = true;
+    final c = Offset(s / 2, s / 2);
+    switch (diet) {
+      case FoodDiet.veg:
+        canvas.drawCircle(c, s * 0.23, fill);
+      case FoodDiet.egg:
+        // An upright egg: two half-ellipses meeting at its widest point, the
+        // top one taller (so narrower-looking) than the round bottom.
+        final a = s * 0.21;
+        final top = c.dy - s * 0.3;
+        final bottom = c.dy + s * 0.28;
+        final waist = c.dy + s * 0.06;
+        const k = 0.55; // Bezier handle of a quarter ellipse.
+        final up = (waist - top) * k;
+        final down = (bottom - waist) * k;
+        canvas.drawPath(
+          Path()
+            ..moveTo(c.dx, top)
+            ..cubicTo(c.dx + a * k, top, c.dx + a, waist - up, c.dx + a, waist)
+            ..cubicTo(
+              c.dx + a,
+              waist + down,
+              c.dx + a * k,
+              bottom,
+              c.dx,
+              bottom,
+            )
+            ..cubicTo(
+              c.dx - a * k,
+              bottom,
+              c.dx - a,
+              waist + down,
+              c.dx - a,
+              waist,
+            )
+            ..cubicTo(c.dx - a, waist - up, c.dx - a * k, top, c.dx, top)
+            ..close(),
+          fill,
+        );
+      case FoodDiet.nonveg:
+        final half = s * 0.27;
+        canvas.drawPath(
+          Path()
+            ..moveTo(c.dx, c.dy - half)
+            ..lineTo(c.dx + half * 1.1, c.dy + half * 0.8)
+            ..lineTo(c.dx - half * 1.1, c.dy + half * 0.8)
+            ..close(),
+          fill,
+        );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DietMarkPainter old) =>
+      old.diet != diet || old.color != color;
+}
+
+/// A food's name, after its [DietDot] when [food] is a library food (the
+/// mark centred on the first line). The user's own foods and quick items
+/// have no mark.
+class FoodName extends StatelessWidget {
+  const FoodName({
+    super.key,
+    required this.name,
+    required this.food,
+    required this.style,
+    this.maxLines = 2,
+    this.dotSize = 12,
+  });
+
+  final String name;
+  final FoodDef? food;
+  final TextStyle style;
+  final int? maxLines;
+  final double dotSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Text(
+      name,
+      maxLines: maxLines,
+      overflow: maxLines == null ? null : TextOverflow.ellipsis,
+      style: style,
+    );
+    final f = food;
+    final diet = f?.source == FoodSource.library ? f?.diet : null;
+    if (diet == null) return text;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        // In a line of the name's style, so its baseline lines up with the
+        // name's first line and the mark sits in the middle of it.
+        Text.rich(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: DietDot(diet: diet, size: dotSize),
+          ),
+          style: style,
         ),
+        SizedBox(width: dotSize / 2),
+        Flexible(child: text),
       ],
     );
   }

@@ -9,25 +9,32 @@ import '../../../app/router/routes.dart';
 import '../../../core/data/storage/kv_service.dart';
 import '../../../core/data/storage/storage_keys.dart';
 import '../../../core/services/app_lifecycle_watcher.dart';
+import '../../../l10n/l10n.dart';
 import '../../custom/data/quest.dart';
 import '../../custom/data/quest_milestone.dart';
 import '../../custom/state/custom_controller.dart';
 import '../../finances/state/finances_controller.dart';
 import '../../habits/data/habit.dart';
 import '../../habits/state/habits_controller.dart';
+import '../../health/domain/health_framework.dart';
 import '../../health/state/health_controller.dart';
+import '../../health/state/meal_plan_controller.dart';
 
 /// What tapping a daily quest did.
 sealed class DailyQuestAction {
   const DailyQuestAction();
 }
 
-/// The quest was completed in place (a habit or milestone). [undo] takes it
-/// back, XP included.
+/// The quest was completed in place (a habit, a milestone, or the next
+/// planned meal logged as planned). [undo] takes it back, XP included.
 final class DailyQuestCompleted extends DailyQuestAction {
-  const DailyQuestCompleted({required this.undo});
+  const DailyQuestCompleted({required this.undo, this.message});
 
   final Future<void> Function() undo;
+
+  /// What was done, when the quest's title alone does not say it (e.g.
+  /// "Dinner logged · 540 kcal"); localized.
+  final String? message;
 }
 
 /// The quest is done by logging something: open [route].
@@ -56,13 +63,15 @@ class DailyQuestsController {
     required KvService kv,
     required Clock clock,
     ValueListenable<LocalDate>? today,
+    MealPlanController? mealPlan,
   }) : _habits = habits,
        _health = health,
        _finances = finances,
        _custom = custom,
        _kv = kv,
        _clock = clock,
-       _today = today {
+       _today = today,
+       _mealPlan = mealPlan {
     _sources = [
       habits.habits,
       habits.stats,
@@ -74,6 +83,8 @@ class DailyQuestsController {
       custom.activeQuests,
       custom.milestonesByQuest,
       focusAreas,
+      // Today's plan against today's log (the plan, the day and the food).
+      ?mealPlan?.todayProgress,
     ];
     for (final source in _sources) {
       source.addListener(_rebuild);
@@ -100,6 +111,7 @@ class DailyQuestsController {
       kv: JustDi.get<KvService>(),
       clock: JustDi.get<Clock>(),
       today: JustDi.getOrNull<AppLifecycleWatcher>()?.today,
+      mealPlan: JustDi.getOrNull<MealPlanController>(),
     );
     JustDi.registerSingleton<DailyQuestsController>(created);
     unawaited(created.load());
@@ -113,6 +125,7 @@ class DailyQuestsController {
   final KvService _kv;
   final Clock _clock;
   final ValueListenable<LocalDate>? _today;
+  final MealPlanController? _mealPlan;
   late final List<ValueListenable<Object?>> _sources;
   late final List<StreamSubscription<String?>> _watches;
 
@@ -217,7 +230,14 @@ class DailyQuestsController {
       final owner? => Routes.quest(owner.uid),
       null => Routes.quests,
     },
-    DailyQuestKind.meal => Routes.foodNew,
+    // On a planned day: Add food with the next planned meal on the plate.
+    DailyQuestKind.meal => switch (quest.refUid) {
+      final next? when quest.goal != null => Routes.foodNewFor(
+        next,
+        fromPlan: true,
+      ),
+      _ => Routes.foodNew,
+    },
     DailyQuestKind.move => Routes.activityNew,
     DailyQuestKind.spend => Routes.transactionNew(kind: 'expense'),
     DailyQuestKind.setupHabit => Routes.habitNew,
@@ -225,16 +245,25 @@ class DailyQuestsController {
     DailyQuestKind.setupMoney => Routes.finances,
   };
 
-  /// Whether the item is completed in place (a tick) rather than by logging.
+  /// Whether the item is completed in place (a tick) rather than by logging:
+  /// habits, milestones, and the meal item on a planned day while a planned
+  /// meal is still to log (the tick logs it as planned; a done meal item is
+  /// not taken back).
   static bool completesInPlace(DailyQuest quest) =>
       quest.kind == DailyQuestKind.habit ||
-      quest.kind == DailyQuestKind.milestone;
+      quest.kind == DailyQuestKind.milestone ||
+      (quest.kind == DailyQuestKind.meal && quest.goal != null && !quest.done);
 
   // --- Actions ---
 
-  /// Completes [quest]: habits and milestones in place (with an undo),
-  /// everything else by opening the editor that logs it.
+  /// Completes [quest]: habits and milestones in place (with an undo), the
+  /// meal item on a planned day by logging the next planned meal as planned
+  /// (with an undo and a message), everything else by opening the editor
+  /// that logs it.
   Future<DailyQuestAction> complete(DailyQuest quest) async {
+    if (quest.kind == DailyQuestKind.meal && quest.goal != null) {
+      return _logNextPlanned(quest);
+    }
     switch (quest.kind) {
       case DailyQuestKind.habit:
         final habit = habitFor(quest);
@@ -274,6 +303,34 @@ class DailyQuestsController {
       case _:
         break;
     }
+  }
+
+  /// Logs the next planned meal still to log today, as planned. It earns
+  /// what any meal earns, through the ledger; the undo deletes it.
+  Future<DailyQuestAction> _logNextPlanned(DailyQuest quest) async {
+    final plan = _mealPlan;
+    if (plan == null || quest.done) return const DailyQuestNoop();
+    final refUid = quest.refUid;
+    final next =
+        plan.todayProgress.value.next ??
+        (refUid == null ? null : MealType.fromName(refUid));
+    if (next == null) return const DailyQuestNoop();
+    final String mealId;
+    try {
+      mealId = await plan.logPlanned(next);
+    } on StateError {
+      // The plan changed meanwhile (nothing planned for that meal now).
+      return const DailyQuestNoop();
+    }
+    final kcal = _health.todayFood.value
+        .where((e) => e.mealId == mealId)
+        .fold(0, (sum, e) => sum + e.calories);
+    return DailyQuestCompleted(
+      undo: () async {
+        await _health.deleteMeal(mealId);
+      },
+      message: L10n.current.planQuestMealLogged(next.title, kcal),
+    );
   }
 
   Future<void> _reopenMilestone(String uid) async {
@@ -336,6 +393,8 @@ class DailyQuestsController {
         .where((q) => !q.isCompleted && !q.archived)
         .toList();
 
+    final plan = _mealPlan?.todayProgress.value ?? PlanProgress.none;
+
     return DailyQuestInputs(
       date: today,
       habitsDue: habitsDue,
@@ -344,6 +403,10 @@ class DailyQuestsController {
       foodLogsToday: _health.todayMeals.value
           .where((m) => m.date == today)
           .length,
+      // On a planned day the meal item counts planned meals logged.
+      plannedMeals: plan.planned.length,
+      plannedMealsLogged: plan.logged.length,
+      nextPlannedMeal: plan.next?.name,
       longestActivityMinutesToday: longest,
       transactionsToday: transactionsToday,
       moneyStarted: moneyStarted,

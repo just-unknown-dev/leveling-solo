@@ -31,6 +31,8 @@ class DailyQuest {
     this.refUid,
     this.title,
     this.done = false,
+    this.progress,
+    this.goal,
   });
 
   /// Deterministic: `dq:<date>:<kind>[:<uid>]`, e.g.
@@ -38,13 +40,20 @@ class DailyQuest {
   final String id;
   final DailyQuestKind kind;
 
-  /// Habit or milestone uid, when the item is about one.
+  /// Habit or milestone uid, when the item is about one. For the meal item
+  /// on a planned day: the next planned meal still to log (a meal type name
+  /// such as `dinner`), or `null` once all are logged.
   final String? refUid;
 
   /// Habit name or milestone title; `null` for generic items (the UI names
   /// them by [kind]).
   final String? title;
   final bool done;
+
+  /// Steps done out of [goal], for items made of several steps (the meal item
+  /// on a day with a meal plan: planned meals logged). Both `null` otherwise.
+  final int? progress;
+  final int? goal;
 
   bool get isSetup => kind.isSetup;
 
@@ -55,13 +64,18 @@ class DailyQuest {
       other.kind == kind &&
       other.refUid == refUid &&
       other.title == title &&
-      other.done == done;
+      other.done == done &&
+      other.progress == progress &&
+      other.goal == goal;
 
   @override
-  int get hashCode => Object.hash(id, kind, refUid, title, done);
+  int get hashCode =>
+      Object.hash(id, kind, refUid, title, done, progress, goal);
 
   @override
-  String toString() => 'DailyQuest($id${done ? ', done' : ''})';
+  String toString() =>
+      'DailyQuest($id${goal == null ? '' : ', $progress/$goal'}'
+      '${done ? ', done' : ''})';
 }
 
 /// Today's real data, as far as the checklist needs it.
@@ -71,6 +85,9 @@ class DailyQuestInputs {
     this.habitsDue = const [],
     this.hasHabits = false,
     this.foodLogsToday = 0,
+    this.plannedMeals = 0,
+    this.plannedMealsLogged = 0,
+    this.nextPlannedMeal,
     this.longestActivityMinutesToday = 0,
     this.transactionsToday = 0,
     this.moneyStarted = false,
@@ -88,6 +105,16 @@ class DailyQuestInputs {
   /// Whether the user has any habit at all (due today or not).
   final bool hasHabits;
   final int foodLogsToday;
+
+  /// Meal types with something planned on [date] (0 = no meal plan today).
+  final int plannedMeals;
+
+  /// How many of those planned meal types have a logged meal on [date].
+  final int plannedMealsLogged;
+
+  /// The next planned meal type still to log, in eating order (a meal type
+  /// name such as `dinner`); `null` when all are logged.
+  final String? nextPlannedMeal;
   final int longestActivityMinutesToday;
   final int transactionsToday;
 
@@ -112,6 +139,9 @@ abstract final class DailyQuests {
   /// * Habits due are always listed.
   /// * Meal and move are health items; spend appears once money tracking has
   ///   started; the milestone is the next open one of an active quest.
+  /// * On a day with a meal plan the meal item counts planned meals ("2 of
+  ///   3") and is done once every planned meal is logged; otherwise one logged
+  ///   meal of any kind is enough.
   /// * A setup prompt replaces an area the user has not started (no habits,
   ///   no active quests, money not started).
   /// * With a non-empty [DailyQuestInputs.focusAreas], every item except
@@ -138,13 +168,28 @@ abstract final class DailyQuests {
     }
 
     if (inFocus(DailyQuestKind.meal)) {
-      quests.add(
-        DailyQuest(
-          id: '$prefix:meal',
-          kind: DailyQuestKind.meal,
-          done: inputs.foodLogsToday >= 1,
-        ),
-      );
+      final planned = inputs.plannedMeals;
+      if (planned > 0) {
+        final logged = inputs.plannedMealsLogged.clamp(0, planned);
+        quests.add(
+          DailyQuest(
+            id: '$prefix:meal',
+            kind: DailyQuestKind.meal,
+            refUid: logged < planned ? inputs.nextPlannedMeal : null,
+            done: logged >= planned,
+            progress: logged,
+            goal: planned,
+          ),
+        );
+      } else {
+        quests.add(
+          DailyQuest(
+            id: '$prefix:meal',
+            kind: DailyQuestKind.meal,
+            done: inputs.foodLogsToday >= 1,
+          ),
+        );
+      }
     }
     if (inFocus(DailyQuestKind.move)) {
       quests.add(

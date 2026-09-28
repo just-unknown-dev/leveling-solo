@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
@@ -22,6 +23,7 @@ import '../../domain/food/food_model.dart';
 import '../../domain/health_framework.dart';
 import '../../state/food_catalog_store.dart';
 import '../../state/health_controller.dart';
+import '../../state/meal_plan_controller.dart';
 import '../../state/plate_draft.dart';
 import 'food_amount_sheet.dart';
 import 'food_format.dart';
@@ -34,12 +36,36 @@ import 'quick_add_sheet.dart';
 /// meal. A single food can also be logged on its own ("Log just this").
 ///
 /// The plate stays in a bar at the bottom while there is something on it;
-/// leaving with a full plate asks first.
+/// leaving with a changed plate asks first. Library foods outside the diet
+/// preference are hidden (with a "Show all" for this visit).
+///
+/// The same screen plans a meal of the meal plan ([AddFoodScreen.plan]):
+/// the plate starts as planned and is saved to the plan instead of logged.
 class AddFoodScreen extends StatefulWidget {
-  const AddFoodScreen({super.key, this.meal});
+  /// Logs food. With [fromPlan] the plate starts with today's planned
+  /// [meal], ready to adjust and log as that meal.
+  const AddFoodScreen({super.key, this.meal, this.fromPlan = false})
+    : purpose = FoodPurpose.log,
+      date = null;
 
-  /// The meal to log as; defaults to the one for the time of day.
+  /// Plans [meal] on [date]: the plate starts with what is planned and is
+  /// saved to the meal plan. Pops with `true` once saved.
+  const AddFoodScreen.plan({
+    super.key,
+    required LocalDate this.date,
+    required MealType this.meal,
+  }) : purpose = FoodPurpose.plan,
+       fromPlan = false;
+
+  /// The meal to log as (or plan); defaults to the one for the time of day.
   final MealType? meal;
+
+  /// Start with today's planned [meal] (logging only).
+  final bool fromPlan;
+  final FoodPurpose purpose;
+
+  /// The date being planned ([FoodPurpose.plan] only).
+  final LocalDate? date;
 
   @override
   State<AddFoodScreen> createState() => _AddFoodScreenState();
@@ -51,6 +77,7 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
 
   final HealthController _health = JustDi.get<HealthController>();
   final FoodCatalogStore _store = JustDi.get<FoodCatalogStore>();
+  final MealPlanController _mealPlan = JustDi.get<MealPlanController>();
   late final PlateDraft _plate = PlateDraft(
     mealType: widget.meal ?? MealType.forTime(JustDi.get<Clock>().now()),
   );
@@ -62,18 +89,47 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
   bool _mine = false;
   FoodCategory? _category;
 
+  /// Library foods outside the diet preference are shown too, for this
+  /// visit only.
+  bool _showAll = false;
+
   List<FoodEntry> _recent = const [];
   bool _logging = false;
 
   /// The last search, reused while only the plate changes.
   Object? _resultsKey;
-  List<FoodDef> _results = const [];
+  FoodSearchResult _results = const FoodSearchResult([]);
+
+  bool get _planning => widget.purpose == FoodPurpose.plan;
+
+  /// The plate starts with a planned meal, whose type then stays fixed.
+  bool get _fromPlan => _planning || widget.fromPlan;
 
   @override
   void initState() {
     super.initState();
     unawaited(_store.ensureLoaded());
     unawaited(_loadRecent());
+    if (_fromPlan) unawaited(_prefill());
+  }
+
+  /// Puts the planned meal on the plate, rebuilt from the food library.
+  Future<void> _prefill() async {
+    await _store.ensureLoaded();
+    final meal = _plate.mealType.value;
+    final day = _planning
+        ? _mealPlan.dayPlan(widget.date!)
+        : _mealPlan.todayPlan.value;
+    final planned = day.meals[meal];
+    if (planned == null) return;
+    final items = await _mealPlan.platesFor(planned);
+    if (!mounted || items.isEmpty) return;
+    // Anything added while the plan loaded stays, after the planned foods.
+    if (_plate.isEmpty) {
+      _plate.prefill(items);
+    } else {
+      _plate.items.value = [...items, ..._plate.items.value];
+    }
   }
 
   Future<void> _loadRecent() async {
@@ -90,26 +146,33 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
   FoodDef? _lookup(String id) =>
       _store.catalog.value.byId(id) ?? _health.customFood(id);
 
-  List<FoodDef> _foods({
+  /// The diet library foods are filtered by: the preference, unless "Show
+  /// all" was chosen.
+  FoodDiet? get _diet => _showAll ? null : _mealPlan.diet.value;
+
+  FoodSearchResult _foods({
     required FoodCatalog catalog,
     required List<FoodDef> custom,
     required bool mine,
   }) {
     final query = _query.trim();
-    final key = (catalog, custom, query, mine, _category);
+    final diet = _diet;
+    final key = (catalog, custom, query, mine, _category, diet);
     if (key == _resultsKey) return _results;
-    final List<FoodDef> found;
+    final FoodSearchResult found;
     if (mine) {
-      found = [
+      // The user's own foods are never filtered by the diet.
+      found = FoodSearchResult([
         for (final f in catalog.search(query, extra: custom, limit: 0))
           if (f.source == FoodSource.custom) f,
-      ];
+      ]);
     } else {
-      found = catalog.search(
+      found = catalog.find(
         query,
         category: _category,
         extra: custom,
         limit: query.isEmpty ? 0 : 60,
+        where: FoodCatalog.dietFilter(diet),
       );
     }
     _resultsKey = key;
@@ -122,6 +185,8 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
     _mine = mine;
     _category = category;
   });
+
+  void _setShowAll(bool showAll) => setState(() => _showAll = showAll);
 
   void _clearSearch() {
     _search.clear();
@@ -140,6 +205,7 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
       item: start ?? PlateItem.of(food),
       mode: FoodSheetMode.add,
       canEditFood: food.source == FoodSource.custom,
+      purpose: widget.purpose,
     );
     if (!mounted || result == null) return;
     switch (result.action) {
@@ -160,7 +226,11 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
 
   Future<void> _quickAdd({PlateItem? start}) async {
     FocusScope.of(context).unfocus();
-    final result = await showQuickAddSheet(context, item: start);
+    final result = await showQuickAddSheet(
+      context,
+      item: start,
+      purpose: widget.purpose,
+    );
     if (!mounted || result == null) return;
     switch (result.action) {
       case FoodSheetAction.addToPlate:
@@ -201,11 +271,25 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
 
   Future<void> _review() async {
     FocusScope.of(context).unfocus();
-    final logged = await Navigator.of(context).push<LoggedMeal>(
-      MaterialPageRoute(builder: (_) => PlateReviewScreen(draft: _plate)),
+    final result = await Navigator.of(context).push<Object>(
+      MaterialPageRoute(
+        builder: (_) => _planning
+            ? PlateReviewScreen.plan(draft: _plate, date: widget.date!)
+            : PlateReviewScreen(draft: _plate, fixedMeal: _fromPlan),
+      ),
     );
-    if (logged != null && mounted) _logged(logged, leave: true);
+    if (!mounted) return;
+    switch (result) {
+      case final LoggedMeal logged:
+        _logged(logged, leave: true);
+      case true:
+        // Saved to the plan: back to the plan, which shows the change.
+        _leave(true);
+    }
   }
+
+  /// Leaves the screen, with [result] for whoever opened it.
+  void _leave([Object? result]) => Navigator.of(context).pop(result);
 
   void _logged(LoggedMeal meal, {required bool leave}) {
     final l10n = context.l10n;
@@ -223,7 +307,7 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
     );
     if (!leave) return;
     _plate.clear();
-    context.pop();
+    _leave();
   }
 
   Future<void> _deleteSavedMeal(SavedMeal meal) async {
@@ -240,14 +324,14 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
     final l10n = context.l10n;
     final discard = await confirmDialog(
       context,
-      title: l10n.foodDiscardTitle,
-      body: l10n.foodDiscardBody,
+      title: _planning ? l10n.foodPlanDiscardTitle : l10n.foodDiscardTitle,
+      body: _planning ? l10n.foodPlanDiscardBody : l10n.foodDiscardBody,
       confirmLabel: l10n.foodDiscard,
       destructive: true,
     );
     if (!discard || !mounted) return;
     _plate.clear();
-    context.pop();
+    _leave();
   }
 
   // --- Layout ---
@@ -261,9 +345,11 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
         _health.savedMeals,
         _plate.items,
         _plate.mealType,
+        _mealPlan.diet,
       ],
       builder: (context, _) => PopScope(
-        canPop: _plate.isEmpty,
+        // An untouched planned plate loses nothing when left.
+        canPop: _plate.isEmpty || _plate.pristine,
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) unawaited(_confirmDiscard());
         },
@@ -291,12 +377,60 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
   }
 
   /// Back, the meal being logged (tap to change it) over "Add food", and
-  /// Quick add.
+  /// Quick add. A plate from the plan keeps its meal: no picker. Planning
+  /// shows the date and "Plan lunch".
   Widget _header(BuildContext context) {
     final l10n = context.l10n;
     final t = context.tokens;
     final meal = _plate.mealType.value;
     final accent = healthNumberColor(t);
+    final hud = _planning
+        ? l10n.foodPlanHud(
+            meal.title,
+            DateFormat.MMMEd().format(widget.date!.toDateTime()),
+          )
+        : l10n.foodMealToday(meal.title);
+    final title = _planning
+        ? l10n.foodPlanTitle(meal.name)
+        : l10n.healthAddFood;
+    final heading = Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xs,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Long words shrink to fit rather than lose their ends.
+          Row(
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: HudLabel(hud, color: accent),
+                ),
+              ),
+              if (!_fromPlan)
+                Icon(Icons.expand_more_rounded, size: 16, color: accent),
+            ],
+          ),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              title,
+              maxLines: 1,
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge!.copyWith(color: t.text),
+            ),
+          ),
+        ],
+      ),
+    );
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 16, 8),
       child: Row(
@@ -312,68 +446,27 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
           ),
           const SizedBox(width: AppSpacing.xs),
           Expanded(
-            child: PopupMenuButton<MealType>(
-              tooltip: l10n.foodChangeMeal,
-              initialValue: meal,
-              onSelected: (m) => _plate.mealType.value = m,
-              itemBuilder: (context) => [
-                for (final m in MealType.values)
-                  PopupMenuItem(
-                    value: m,
-                    child: Row(
-                      children: [
-                        Icon(m.icon, size: 20, color: t.text2),
-                        const SizedBox(width: AppSpacing.md),
-                        Text(m.title),
-                      ],
-                    ),
-                  ),
-              ],
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xs,
-                  vertical: AppSpacing.xs,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Long words shrink to fit rather than lose their ends.
-                    Row(
-                      children: [
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: AlignmentDirectional.centerStart,
-                            child: HudLabel(
-                              l10n.foodMealToday(meal.title),
-                              color: accent,
-                            ),
+            child: _fromPlan
+                ? Semantics(header: true, child: heading)
+                : PopupMenuButton<MealType>(
+                    tooltip: l10n.foodChangeMeal,
+                    initialValue: meal,
+                    onSelected: (m) => _plate.mealType.value = m,
+                    itemBuilder: (context) => [
+                      for (final m in MealType.values)
+                        PopupMenuItem(
+                          value: m,
+                          child: Row(
+                            children: [
+                              Icon(m.icon, size: 20, color: t.text2),
+                              const SizedBox(width: AppSpacing.md),
+                              Text(m.title),
+                            ],
                           ),
                         ),
-                        Icon(
-                          Icons.expand_more_rounded,
-                          size: 16,
-                          color: accent,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(
-                        l10n.healthAddFood,
-                        maxLines: 1,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleLarge!.copyWith(color: t.text),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                    ],
+                    child: heading,
+                  ),
           ),
           const SizedBox(width: AppSpacing.sm),
           // Capped so a long label ("Schnelleintrag") shrinks instead of
@@ -491,17 +584,22 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
     final loaded = _store.isLoaded;
     final rows = <Widget>[];
 
-    if (start) {
+    // While planning, the note on saving a plate (a logging feature) stays
+    // out of the way; saved meals themselves are still there to add.
+    final savedMeals = _health.savedMeals.value;
+    if (start && !(_planning && savedMeals.isEmpty)) {
       rows
         ..add(_SectionLabel(l10n.foodMyMeals, first: true))
         ..add(
           _SavedMeals(
-            meals: _health.savedMeals.value,
+            meals: savedMeals,
             platesOf: (meal) => _health.platesFor(meal, _lookup),
             onAddAll: (meal) => _plate.addAll(_health.platesFor(meal, _lookup)),
             onDelete: _deleteSavedMeal,
           ),
         );
+    }
+    if (start) {
       final recent = loaded
           ? [for (final e in _recent) _health.plateFor(e, _lookup)]
           : const <PlateItem>[];
@@ -525,14 +623,26 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
       rows.add(const _Loading());
       return rows;
     }
-    final foods = _foods(
+    final found = _foods(
       catalog: _store.catalog.value,
       custom: custom,
       mine: mine,
     );
+    final foods = found.foods;
     if (foods.isEmpty && !browsing) {
       rows.add(
-        _NoMatches(query: query, onCreate: _createFood, onQuickAdd: _quickAdd),
+        found.hidden > 0
+            ? _NoMatches.hidden(
+                query: query,
+                hidden: found.hidden,
+                onShowAll: () => _setShowAll(true),
+                onCreate: _createFood,
+              )
+            : _NoMatches(
+                query: query,
+                onCreate: _createFood,
+                onQuickAdd: _quickAdd,
+              ),
       );
       return rows;
     }
@@ -546,6 +656,23 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
         first: !start,
       ),
     );
+    if (found.hidden > 0) {
+      rows.add(
+        _DietNote(
+          text: l10n.dietHidden(found.hidden),
+          action: l10n.dietShowAll,
+          onPressed: () => _setShowAll(true),
+        ),
+      );
+    } else if (_showAll && !mine && _mealPlan.diet.value != null) {
+      rows.add(
+        _DietNote(
+          text: l10n.dietShowingAll,
+          action: l10n.dietHideAgain,
+          onPressed: () => _setShowAll(false),
+        ),
+      );
+    }
     for (final food in foods) {
       rows.add(
         _FoodTile(
@@ -616,10 +743,9 @@ class _FoodTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  shown.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                FoodName(
+                  name: shown.name,
+                  food: shown.food,
                   style: text.bodyMedium!.copyWith(
                     color: t.text,
                     fontWeight: FontWeight.w600,
@@ -838,37 +964,69 @@ class _CreateFooter extends StatelessWidget {
   }
 }
 
-/// No search results: create the food, or quick add its values.
+/// No search results: create the food, or quick add its values. When the
+/// diet preference hid every match ([_NoMatches.hidden]), showing them comes
+/// first.
 class _NoMatches extends StatelessWidget {
   const _NoMatches({
     required this.query,
     required this.onCreate,
-    required this.onQuickAdd,
-  });
+    required VoidCallback this.onQuickAdd,
+  }) : hidden = 0,
+       onShowAll = null;
+
+  const _NoMatches.hidden({
+    required this.query,
+    required this.hidden,
+    required VoidCallback this.onShowAll,
+    required this.onCreate,
+  }) : onQuickAdd = null;
 
   final String query;
+
+  /// Library matches the diet preference hid.
+  final int hidden;
   final VoidCallback onCreate;
-  final VoidCallback onQuickAdd;
+  final VoidCallback? onQuickAdd;
+  final VoidCallback? onShowAll;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    final filled = FilledButton.styleFrom(
+      backgroundColor: t.areaHealth,
+      foregroundColor: t.onMana,
+      minimumSize: const Size(0, 44),
+    );
+    final outlined = OutlinedButton.styleFrom(minimumSize: const Size(0, 44));
+    final showAll = onShowAll;
+    final quickAdd = onQuickAdd;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
       child: Column(
         children: [
-          Icon(Icons.search_off_rounded, size: 32, color: t.muted),
+          Icon(
+            showAll != null
+                ? Icons.filter_alt_off_outlined
+                : Icons.search_off_rounded,
+            size: 32,
+            color: t.muted,
+          ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            l10n.foodNoMatches(query),
+            showAll != null
+                ? l10n.dietNoMatchesTitle
+                : l10n.foodNoMatches(query),
             textAlign: TextAlign.center,
             style: text.titleSmall!.copyWith(color: t.text),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            l10n.foodNoMatchesBody,
+            showAll != null
+                ? l10n.dietNoMatchesBody(hidden, query)
+                : l10n.foodNoMatchesBody,
             textAlign: TextAlign.center,
             style: text.bodySmall!.copyWith(color: t.text2),
           ),
@@ -878,25 +1036,78 @@ class _NoMatches extends StatelessWidget {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: t.areaHealth,
-                  foregroundColor: t.onMana,
-                  minimumSize: const Size(0, 44),
+              if (showAll != null) ...[
+                FilledButton(
+                  style: filled,
+                  onPressed: showAll,
+                  child: Text(l10n.dietShowAll),
                 ),
-                onPressed: onCreate,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l10n.foodCreateFood),
-              ),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                onPressed: onQuickAdd,
-                child: Text(l10n.foodQuickAdd),
-              ),
+                OutlinedButton(
+                  style: outlined,
+                  onPressed: onCreate,
+                  child: Text(l10n.foodCreateFood),
+                ),
+              ] else ...[
+                FilledButton.icon(
+                  style: filled,
+                  onPressed: onCreate,
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(l10n.foodCreateFood),
+                ),
+                if (quickAdd != null)
+                  OutlinedButton(
+                    style: outlined,
+                    onPressed: quickAdd,
+                    child: Text(l10n.foodQuickAdd),
+                  ),
+              ],
             ],
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A quiet line about the diet filter with its one action: "3 hidden by
+/// your diet · Show all", or "Showing all foods · Hide again".
+class _DietNote extends StatelessWidget {
+  const _DietNote({
+    required this.text,
+    required this.action,
+    required this.onPressed,
+  });
+
+  final String text;
+  final String action;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Row(
+      children: [
+        Icon(Icons.filter_list_rounded, size: 16, color: t.muted),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall!.copyWith(color: t.text2),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.xs),
+        TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+            foregroundColor: healthNumberColor(t),
+            minimumSize: const Size(0, 44),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+          ),
+          child: Text(action),
+        ),
+      ],
     );
   }
 }

@@ -13,6 +13,10 @@ abstract final class StorageKeys {
   static const String dailyProteinTarget = 'health.target.protein';
   static const String dailyFiberTarget = 'health.target.fiber';
 
+  /// Diet preference (`veg`, `egg` or `nonveg`, a `FoodDiet` id); unset shows
+  /// every food.
+  static const String healthDiet = 'health.diet';
+
   // Finances — targets (display currency) and currency.
   static const String monthlySpendingBudget = 'finance.budget.spending';
   static const String monthlySavingsGoal = 'finance.goal.savings';
@@ -69,6 +73,23 @@ abstract final class StorageKeys {
   /// Best Lantern Echo score (rounds) on this device.
   static const String lanternBest = 'game.lantern.best';
 
+  // Device-only meal-plan reminders (a phone and a tablet should not both
+  // ring), cleared on sign-out so the next account starts with them off.
+  static const String mealRemindersOn = 'health.reminders.on';
+
+  /// Reminder time for a meal type (a `MealType` name), in minutes after
+  /// midnight; negative means no reminder for that meal. Unset uses the
+  /// default (breakfast 8:30, lunch 13:00, dinner 20:00, snack off).
+  static String mealReminderTime(String mealType) =>
+      'health.reminders.time.$mealType';
+
+  /// Device-only settings of the signed-in account, cleared on sign-out.
+  static final List<String> deviceAccountState = [
+    mealRemindersOn,
+    for (final meal in const ['breakfast', 'lunch', 'dinner', 'snack'])
+      mealReminderTime(meal),
+  ];
+
   /// Device-only game state cleared on sign-out.
   static const List<String> deviceGameState = [
     bossSeen,
@@ -83,6 +104,7 @@ abstract final class StorageKeys {
     dailyCalorieTarget,
     dailyProteinTarget,
     dailyFiberTarget,
+    healthDiet,
     monthlySpendingBudget,
     monthlySavingsGoal,
     currencyCode,

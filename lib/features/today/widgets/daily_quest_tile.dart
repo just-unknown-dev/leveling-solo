@@ -24,6 +24,8 @@ class DailyQuestTile extends StatelessWidget {
     this.checkTooltip,
     this.onTick,
     this.rewardLabel,
+    this.progress,
+    this.goal,
   });
 
   final LifeCategory area;
@@ -32,6 +34,11 @@ class DailyQuestTile extends StatelessWidget {
   /// The line under the title; empty hides it.
   final String subtitle;
   final bool done;
+
+  /// Steps done out of [goal] (e.g. planned meals logged), shown as small
+  /// bars before the [subtitle]; both null for one-step quests.
+  final int? progress;
+  final int? goal;
 
   /// The next quest to do: lifted, with an edge in the area's colour.
   final bool active;
@@ -78,6 +85,14 @@ class DailyQuestTile extends StatelessWidget {
                 fontWeight: active ? FontWeight.w600 : FontWeight.w400,
                 color: done ? t.text2 : t.text,
               ),
+              steps: goal == null
+                  ? null
+                  : _Steps(
+                      done: progress ?? 0,
+                      total: goal!,
+                      color: color,
+                      dim: done,
+                    ),
             ),
           ),
           if (rewardLabel != null) ...[
@@ -209,15 +224,31 @@ class _TitleBlock extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.titleStyle,
+    this.steps,
   });
 
   final String title;
   final String subtitle;
   final TextStyle titleStyle;
 
+  /// Progress bars shown before the subtitle.
+  final Widget? steps;
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final steps = this.steps;
+    final line = subtitle.isEmpty
+        ? null
+        : Text(
+            subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
+              fontWeight: FontWeight.w400,
+              color: t.muted,
+            ),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -227,19 +258,68 @@ class _TitleBlock extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: titleStyle,
         ),
-        if (subtitle.isNotEmpty) ...[
-          const SizedBox(height: 2),
-          Text(
-            subtitle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelMedium!.copyWith(
-              fontWeight: FontWeight.w400,
-              color: t.muted,
-            ),
+        if (steps != null) ...[
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              steps,
+              if (line != null) ...[
+                const SizedBox(width: 6),
+                Flexible(child: line),
+              ],
+            ],
           ),
+        ] else if (line != null) ...[
+          const SizedBox(height: 2),
+          line,
         ],
       ],
+    );
+  }
+}
+
+/// Small bars for the steps of a quest, filled as they are done.
+class _Steps extends StatelessWidget {
+  const _Steps({
+    required this.done,
+    required this.total,
+    required this.color,
+    required this.dim,
+  });
+
+  final int done;
+  final int total;
+  final Color color;
+  final bool dim;
+
+  /// Longer quests scale onto this many bars.
+  static const int maxSteps = 6;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final bars = total > maxSteps ? maxSteps : total;
+    final filled = done >= total ? bars : (done * bars / total).floor();
+    // Day's hairline colour is too faint for an empty bar on a tile.
+    final empty = t.isNight ? t.line : Color.lerp(t.line, t.muted, 0.2)!;
+    final fill = dim ? color.withValues(alpha: 0.7) : color;
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < bars; i++) ...[
+            if (i > 0) const SizedBox(width: 3),
+            Container(
+              width: 14,
+              height: 4,
+              decoration: BoxDecoration(
+                color: i < filled ? fill : empty,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

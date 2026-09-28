@@ -774,9 +774,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthTitle => '건강';
 
   @override
-  String get healthDailyTargets => '일일 목표';
-
-  @override
   String get healthTodaysNutrition => '오늘의 영양';
 
   @override
@@ -4120,4 +4117,544 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get foodEnterNumber => '숫자를 입력하세요';
+
+  @override
+  String get notifyChannelMealsName => '식사 알림';
+
+  @override
+  String get notifyChannelMealsDescription =>
+      '계획한 식사를 아직 기록하지 않았을 때 식사 시간에 보내는 가벼운 알림';
+
+  @override
+  String get mealReminderTitleBreakfast => '아침 먹을 시간이에요';
+
+  @override
+  String get mealReminderTitleLunch => '점심 먹을 시간이에요';
+
+  @override
+  String get mealReminderTitleDinner => '저녁 먹을 시간이에요';
+
+  @override
+  String get mealReminderTitleSnack => '간식 먹을 시간이에요';
+
+  @override
+  String mealReminderBody(String foods) {
+    return '계획한 메뉴: $foods';
+  }
+
+  @override
+  String planQuestMealLogged(String meal, int kcal) {
+    return '$meal 기록됨 · ${kcal}kcal';
+  }
+
+  @override
+  String get dietVeg => '채식';
+
+  @override
+  String get dietEgg => '달걀 포함';
+
+  @override
+  String get dietNonVeg => '비채식';
+
+  @override
+  String dietHidden(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '식단 설정으로 $countString개 숨김',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dietShowAll => '모두 보기';
+
+  @override
+  String get dietShowingAll => '모든 음식 표시 중';
+
+  @override
+  String get dietHideAgain => '다시 숨기기';
+
+  @override
+  String get dietNoMatchesTitle => '식단에 맞는 음식이 없어요';
+
+  @override
+  String dietNoMatchesBody(int count, String query) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '“$query” 검색 결과 $countString개는 식단에 맞지 않아요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanTitle(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '아침 계획하기',
+      'lunch': '점심 계획하기',
+      'dinner': '저녁 계획하기',
+      'other': '간식 계획하기',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanHud(String meal, String date) {
+    return '$meal · $date';
+  }
+
+  @override
+  String get foodPlanForDay => '이날 계획 합계';
+
+  @override
+  String get foodPlanRepeat => '적용할 날';
+
+  @override
+  String foodPlanEveryWeekday(String weekday) {
+    return '매주 $weekday';
+  }
+
+  @override
+  String foodPlanOnlyDate(String date) {
+    return '$date만';
+  }
+
+  @override
+  String foodPlanSave(String kcal) {
+    return '계획에 저장 · ${kcal}kcal';
+  }
+
+  @override
+  String get foodPlanTooBig => '이 접시는 계획하기엔 너무 많아요. 음식을 몇 가지 빼 주세요.';
+
+  @override
+  String get foodPlanPastDay => '지난 날은 바꿀 수 없어요.';
+
+  @override
+  String get foodPlanDiscardTitle => '접시를 비우고 나갈까요?';
+
+  @override
+  String get foodPlanDiscardBody => '계획은 그대로 남아요.';
+
+  @override
+  String get planTitle => '식사 계획';
+
+  @override
+  String planWeekLabel(int week, String range) {
+    return '$week주차 · $range';
+  }
+
+  @override
+  String planDateRange(String from, String to) {
+    return '$from ~ $to';
+  }
+
+  @override
+  String get planPreviousWeek => '이전 주';
+
+  @override
+  String get planNextWeek => '다음 주';
+
+  @override
+  String get planMoreOptions => '옵션 더보기';
+
+  @override
+  String get planCopyDay => '이날 복사';
+
+  @override
+  String get planTemplates => '템플릿';
+
+  @override
+  String get planClearDay => '이날 비우기';
+
+  @override
+  String get planUseWeekly => '주간 계획으로 되돌리기';
+
+  @override
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  ) {
+    return '$kcal / ${kcalTarget}kcal · 식이섬유 $fibre / ${fibreTarget}g';
+  }
+
+  @override
+  String get planChangedToday => '오늘만 변경';
+
+  @override
+  String get planChangedThisDay => '이날만 변경';
+
+  @override
+  String planAddMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '아침 계획하기',
+      'lunch': '점심 계획하기',
+      'dinner': '저녁 계획하기',
+      'other': '간식 계획하기',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planNothingPlanned => '계획 없음';
+
+  @override
+  String get planCopyToDays => '다른 날에 복사';
+
+  @override
+  String get planClearThisDay => '이날만 비우기';
+
+  @override
+  String planClearEveryWeek(String weekday) {
+    return '매주 $weekday 비우기';
+  }
+
+  @override
+  String planMealCleared(String meal) {
+    return '$meal 계획을 비웠어요';
+  }
+
+  @override
+  String planDayCleared(String day) {
+    return '$day 계획을 비웠어요';
+  }
+
+  @override
+  String planBackToWeekly(String day) {
+    return '$day 계획을 주간 계획으로 되돌렸어요';
+  }
+
+  @override
+  String get planRepeatsNote => '계획은 매주 반복돼요. 식사를 탭하면 바꿀 수 있어요.';
+
+  @override
+  String planItemCounted(String qty, String food) {
+    return '$food $qty개';
+  }
+
+  @override
+  String get planEmptyTitle => '식사 계획, 한 번이면 충분해요';
+
+  @override
+  String get planEmptyBody => '계획은 매주 반복되고, 원하는 날만 따로 바꿀 수도 있어요.';
+
+  @override
+  String get planEmptyStart => '오늘 식사 계획하기';
+
+  @override
+  String get planEmptyTemplate => '템플릿으로 시작하기';
+
+  @override
+  String get planEmptyMyMeals => '저장해 둔 ‘내 식사’에서 골라도 돼요.';
+
+  @override
+  String planClearDayTitle(String day) {
+    return '$day 계획을 비울까요?';
+  }
+
+  @override
+  String planClearDayBody(String weekday) {
+    return '이 날짜만 비울까요, 아니면 주간 계획에서 매주 $weekday 계획을 비울까요?';
+  }
+
+  @override
+  String get planClearOnlyThisDate => '이 날짜만';
+
+  @override
+  String planCopyDayTitle(String day) {
+    return '$day 계획 복사';
+  }
+
+  @override
+  String planCopyMealTitle(String meal, String day) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '$day 아침 복사',
+      'lunch': '$day 점심 복사',
+      'dinner': '$day 저녁 복사',
+      'other': '$day 간식 복사',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyTo => '복사할 날';
+
+  @override
+  String get planCopyRepeat => '반복';
+
+  @override
+  String get planCopyEveryWeek => '매주';
+
+  @override
+  String get planCopyOnlyDates => '선택한 날짜만';
+
+  @override
+  String get planCopyReplaces => '선택한 날의 기존 계획을 덮어써요.';
+
+  @override
+  String planCopyConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '선택한 $count일에 복사',
+      zero: '복사',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '선택한 $count일에 복사했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyNothing => '이날은 아직 계획한 식사가 없어요.';
+
+  @override
+  String planDayPast(String day) {
+    return '$day, 지난 날';
+  }
+
+  @override
+  String get planTemplatesEmpty => '마음에 드는 한 주를 저장해 두면 언제든 다시 적용할 수 있어요.';
+
+  @override
+  String planTemplateMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '식사 $count끼',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTemplateApply => '적용';
+
+  @override
+  String get planTemplateRename => '이름 변경';
+
+  @override
+  String get planTemplateSaveWeek => '이 주를 템플릿으로 저장';
+
+  @override
+  String planTemplateDefaultName(String date) {
+    return '$date 주간';
+  }
+
+  @override
+  String get planTemplateName => '템플릿 이름';
+
+  @override
+  String get planTemplateNameRequired => '이름을 입력하세요';
+
+  @override
+  String planTemplateLimit(int count) {
+    return '템플릿은 최대 $count개까지 저장할 수 있어요. 하나를 삭제하면 새로 저장할 수 있어요.';
+  }
+
+  @override
+  String get planTemplateEmptyWeek => '이 주에 식사를 몇 끼 계획하면 저장할 수 있어요.';
+
+  @override
+  String planTemplateApplyTitle(String name) {
+    return '‘$name’ 템플릿을 적용할까요?';
+  }
+
+  @override
+  String get planTemplateApplyBody => '주간 계획이 이 템플릿으로 바뀌어요. 지난 날은 그대로예요.';
+
+  @override
+  String get planTemplateResetChanged => '따로 바꾼 날도 되돌리기';
+
+  @override
+  String planTemplateApplied(String name) {
+    return '‘$name’ 적용됨';
+  }
+
+  @override
+  String planTemplateDeleted(String name) {
+    return '‘$name’ 삭제됨';
+  }
+
+  @override
+  String get planPlannedTag => '계획됨';
+
+  @override
+  String get planAteThis => '먹었어요';
+
+  @override
+  String get planChange => '변경';
+
+  @override
+  String planLogMeal(String meal) {
+    return '계획대로 $meal 기록';
+  }
+
+  @override
+  String get planInvite => '식사를 한 번 계획하면 매주 반복돼요';
+
+  @override
+  String get planInviteAction => '식사 계획 열기';
+
+  @override
+  String todayQuestPlanTitle(int done, int total) {
+    return '계획대로 식사하기 · $done/$total';
+  }
+
+  @override
+  String todayQuestPlanNext(String meal, String foods) {
+    return '다음은 $meal: $foods';
+  }
+
+  @override
+  String get todayQuestPlanDone => '계획한 식사를 모두 기록했어요';
+
+  @override
+  String todayQuestPlanLog(String meal) {
+    return '계획대로 $meal 기록';
+  }
+
+  @override
+  String get groceryTitle => '장보기 목록';
+
+  @override
+  String get groceryThisWeek => '이번 주';
+
+  @override
+  String get groceryNextWeek => '다음 주';
+
+  @override
+  String get groceryToBuy => '살 것';
+
+  @override
+  String get groceryToCook => '요리할 것';
+
+  @override
+  String get groceryMine => '내 항목';
+
+  @override
+  String groceryTicked(int done, int total) {
+    return '$total개 중 $done개 완료';
+  }
+
+  @override
+  String groceryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count끼',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryTimes(String count) {
+    return '$count개';
+  }
+
+  @override
+  String groceryKg(String value) {
+    return '${value}kg';
+  }
+
+  @override
+  String groceryLitres(String value) {
+    return '${value}L';
+  }
+
+  @override
+  String get groceryAddHint => '항목 추가';
+
+  @override
+  String get groceryAmountHint => '수량';
+
+  @override
+  String get groceryAdd => '목록에 추가';
+
+  @override
+  String groceryRemove(String name) {
+    return '$name 삭제';
+  }
+
+  @override
+  String get groceryEmpty => '이 주에는 아직 계획한 식사가 없어요.';
+
+  @override
+  String groceryNoteToday(String sunday) {
+    return '오늘부터 $sunday까지의 식사 계획에서 가져왔어요. 양은 올림한 값이에요.';
+  }
+
+  @override
+  String groceryNoteWeek(String monday, String sunday) {
+    return '$monday부터 $sunday까지의 식사 계획에서 가져왔어요. 양은 올림한 값이에요.';
+  }
+
+  @override
+  String get groceryCopy => '복사';
+
+  @override
+  String get groceryCopied => '장보기 목록을 복사했어요';
+
+  @override
+  String get groceryLoading => '목록을 준비하는 중';
+
+  @override
+  String get healthDietTitle => '식단';
+
+  @override
+  String get healthDietEverything => '모든 음식';
+
+  @override
+  String get healthDietEgg => '채식 + 달걀';
+
+  @override
+  String get healthDietVeg => '채식';
+
+  @override
+  String get healthDietNote => '식단에 맞지 않는 라이브러리 음식은 숨겨요. 검색할 때 모두 볼 수도 있어요.';
+
+  @override
+  String get healthDietAppliesNow => '바로 적용돼요';
+
+  @override
+  String get healthReminderTitle => '식사 알림';
+
+  @override
+  String get healthReminderSwitch => '식사 시간에 알려 주기';
+
+  @override
+  String get healthReminderNote => '그 식사를 계획했는데 아직 기록하지 않았을 때만 알려요.';
+
+  @override
+  String get healthReminderOff => '끔';
+
+  @override
+  String healthReminderTimeFor(String meal) {
+    return '$meal 알림 시간';
+  }
+
+  @override
+  String healthReminderFor(String meal) {
+    return '$meal 알림';
+  }
+
+  @override
+  String get healthSettingsTitle => '건강 설정';
 }

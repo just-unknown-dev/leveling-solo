@@ -35,7 +35,14 @@ PipLine todayPipLine(DailyQuestsController quests, AppLocalizations l10n) {
     habitsDue: habitsDue,
     streakHabitsLeft: streakLeft,
     missedYesterday: missed,
-    mealOpen: list.any((q) => q.kind == DailyQuestKind.meal && !q.done),
+    // "No meal logged yet" only while nothing is logged: on a planned day
+    // with some planned meals logged, the meal item is open but on its way.
+    mealOpen: list.any(
+      (q) =>
+          q.kind == DailyQuestKind.meal &&
+          !q.done &&
+          (q.progress == null || q.progress == 0),
+    ),
     xpToNextLevel: progress.xpRemaining,
     xpForLevel: progress.xpForNextLevel,
     nextLevel: progress.level + 1,

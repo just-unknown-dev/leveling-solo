@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
+import 'package:leveling_core/leveling_core.dart';
 
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_tokens.dart';
@@ -13,6 +15,7 @@ import '../../data/user_foods_repository.dart';
 import '../../domain/food/food_model.dart';
 import '../../domain/health_framework.dart';
 import '../../state/health_controller.dart';
+import '../../state/meal_plan_controller.dart';
 import '../../state/plate_draft.dart';
 import '../widgets/health_widgets.dart';
 import 'food_amount_sheet.dart';
@@ -38,11 +41,35 @@ class LoggedMeal {
 /// The plate before logging: its meal, each food with its amount, the
 /// totals and where the day stands after it. Pops with a [LoggedMeal] once
 /// logged, or with nothing to add more food.
+///
+/// [PlateReviewScreen.plan] reviews a meal being planned instead: where the
+/// planned day stands with it, whether it repeats every week, and "Save to
+/// plan", which pops with `true`.
 class PlateReviewScreen extends StatefulWidget {
-  const PlateReviewScreen({super.key, required this.draft});
+  /// Logging. With [fixedMeal] (a plate from the plan) the meal can't be
+  /// changed here.
+  const PlateReviewScreen({
+    super.key,
+    required this.draft,
+    this.fixedMeal = false,
+  }) : purpose = FoodPurpose.log,
+       date = null;
+
+  /// Planning the draft's meal on [date].
+  const PlateReviewScreen.plan({
+    super.key,
+    required this.draft,
+    required LocalDate this.date,
+  }) : purpose = FoodPurpose.plan,
+       fixedMeal = true;
 
   /// The plate, shared with the search screen that pushed this page.
   final PlateDraft draft;
+  final FoodPurpose purpose;
+  final bool fixedMeal;
+
+  /// The date being planned ([FoodPurpose.plan] only).
+  final LocalDate? date;
 
   @override
   State<PlateReviewScreen> createState() => _PlateReviewScreenState();
@@ -50,6 +77,7 @@ class PlateReviewScreen extends StatefulWidget {
 
 class _PlateReviewScreenState extends State<PlateReviewScreen> {
   final HealthController _health = JustDi.get<HealthController>();
+  late final MealPlanController _mealPlan = JustDi.get<MealPlanController>();
   final _form = GlobalKey<FormState>();
   late final TextEditingController _name = TextEditingController(
     text: _defaultName,
@@ -59,7 +87,15 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
   bool _nameEdited = false;
   bool _busy = false;
 
+  /// Where a planned meal goes: a meal already changed for just this day
+  /// stays a change of that day; otherwise the weekly plan.
+  late MealPlanScope _scope =
+      _mealPlan.dayPlan(widget.date!).changed.contains(_draft.mealType.value)
+      ? MealPlanScope.thisDay
+      : MealPlanScope.everyWeek;
+
   PlateDraft get _draft => widget.draft;
+  bool get _planning => widget.purpose == FoodPurpose.plan;
 
   String get _defaultName =>
       L10n.current.foodDefaultMealName(_draft.mealType.value.name);
@@ -124,6 +160,48 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
     }
   }
 
+  /// Saves the plate as the planned meal and pops with `true`. Nothing is
+  /// logged and nothing earns XP.
+  Future<void> _saveToPlan() async {
+    if (_busy || _draft.isEmpty) return;
+    setState(() => _busy = true);
+    final l10n = context.l10n;
+    try {
+      await _mealPlan.setMeal(
+        widget.date!,
+        _draft.mealType.value,
+        _draft.items.value,
+        _scope,
+      );
+      if (!mounted) return;
+      Navigator.of(context).pop(true);
+    } on ArgumentError {
+      _tell(l10n.foodPlanTooBig);
+    } on StateError {
+      _tell(l10n.foodPlanPastDay);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _tell(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// Everything planned on the day with this plate as the meal.
+  Nutrients _plannedDayWith(Nutrients plate) {
+    final day = _mealPlan.dayPlan(widget.date!);
+    final meal = _draft.mealType.value;
+    return Nutrients.sum([
+          for (final MapEntry(:key, :value) in day.meals.entries)
+            if (key != meal) value.totals,
+        ]) +
+        plate;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -134,10 +212,18 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
         _health.todayFood,
         _health.calorieTarget,
         _health.fiberTarget,
+        if (_planning) _mealPlan.revision,
       ],
       builder: (context, _) {
         final items = _draft.items.value;
         final totals = _draft.totals;
+        final meal = _draft.mealType.value;
+        final day = _planning
+            ? _plannedDayWith(totals)
+            : Nutrients(
+                kcal: _health.caloriesToday + totals.kcal,
+                fiber: _health.fiberToday + totals.fiber,
+              );
         return Scaffold(
           appBar: AppBar(
             leading: IconButton(
@@ -145,7 +231,9 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
               onPressed: () => Navigator.of(context).pop(),
               icon: const Icon(Icons.arrow_back_rounded),
             ),
-            title: Text(l10n.foodYourPlate),
+            title: Text(
+              _planning ? l10n.foodPlanTitle(meal.name) : l10n.foodYourPlate,
+            ),
           ),
           body: Form(
             key: _form,
@@ -160,20 +248,22 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
                       AppSpacing.xl,
                     ),
                     children: [
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.sm,
-                        children: [
-                          for (final meal in MealType.values)
-                            HealthChoiceChip(
-                              label: meal.title,
-                              icon: meal.icon,
-                              selected: _draft.mealType.value == meal,
-                              onSelected: () => _pickMeal(meal),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.md),
+                      if (!widget.fixedMeal) ...[
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.sm,
+                          children: [
+                            for (final m in MealType.values)
+                              HealthChoiceChip(
+                                label: m.title,
+                                icon: m.icon,
+                                selected: meal == m,
+                                onSelected: () => _pickMeal(m),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
                       if (items.isEmpty)
                         MutedHint(l10n.foodPlateEmpty)
                       else
@@ -194,20 +284,38 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      _TotalsCard(health: _health, totals: totals),
+                      _TotalsCard(
+                        totals: totals,
+                        dayLabel: _planning
+                            ? l10n.foodPlanForDay
+                            : l10n.foodAfterThisMeal,
+                        day: day,
+                        kcalTarget: _health.calorieTarget.value,
+                        fiberTarget: _health.fiberTarget.value,
+                      ),
                       const SizedBox(height: AppSpacing.md),
-                      _saveTile(context),
+                      if (_planning)
+                        _scopeChoice(context)
+                      else
+                        _saveTile(context),
                     ],
                   ),
                 ),
+                // An empty plate can be neither logged nor planned.
                 HealthBottomBar(
                   child: FilledButton(
                     style: AreaButtons.filled(
                       context,
                       context.tokens.areaHealth,
                     ),
-                    onPressed: items.isEmpty || _busy ? null : _log,
-                    child: Text(l10n.foodLogMeal(l10n.foodCount(totals.kcal))),
+                    onPressed: items.isEmpty || _busy
+                        ? null
+                        : (_planning ? _saveToPlan : _log),
+                    child: Text(
+                      _planning
+                          ? l10n.foodPlanSave(l10n.foodCount(totals.kcal))
+                          : l10n.foodLogMeal(l10n.foodCount(totals.kcal)),
+                    ),
                   ),
                 ),
               ],
@@ -215,6 +323,44 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
           ),
         );
       },
+    );
+  }
+
+  /// Planning: the weekly plan ("Every Monday") or this date only.
+  Widget _scopeChoice(BuildContext context) {
+    final l10n = context.l10n;
+    final date = widget.date!.toDateTime();
+    void pick(MealPlanScope scope) => setState(() => _scope = scope);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.foodPlanRepeat,
+          style: Theme.of(context).textTheme.labelLarge!.copyWith(
+            fontSize: 13,
+            color: context.tokens.text2,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            HealthChoiceChip(
+              label: l10n.foodPlanEveryWeekday(DateFormat.EEEE().format(date)),
+              icon: Icons.repeat_rounded,
+              selected: _scope == MealPlanScope.everyWeek,
+              onSelected: () => pick(MealPlanScope.everyWeek),
+            ),
+            HealthChoiceChip(
+              label: l10n.foodPlanOnlyDate(DateFormat.MMMEd().format(date)),
+              icon: Icons.event_rounded,
+              selected: _scope == MealPlanScope.thisDay,
+              onSelected: () => pick(MealPlanScope.thisDay),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -362,10 +508,9 @@ class _ItemRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                FoodName(
+                  name: item.name,
+                  food: item.food,
                   style: text.bodyMedium!.copyWith(
                     color: t.text,
                     fontWeight: FontWeight.w600,
@@ -413,22 +558,30 @@ class _ItemRow extends StatelessWidget {
   }
 }
 
-/// The plate's energy and nutrients, and where today stands after it
-/// against the calorie and fibre targets (never in alarm colours).
+/// The plate's energy and nutrients, and where the day stands with it
+/// ([day]: today's log after it, or everything planned that day) against
+/// the calorie and fibre targets (never in alarm colours).
 class _TotalsCard extends StatelessWidget {
-  const _TotalsCard({required this.health, required this.totals});
+  const _TotalsCard({
+    required this.totals,
+    required this.dayLabel,
+    required this.day,
+    required this.kcalTarget,
+    required this.fiberTarget,
+  });
 
-  final HealthController health;
   final Nutrients totals;
+  final String dayLabel;
+  final Nutrients day;
+  final int kcalTarget;
+  final int fiberTarget;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final l10n = context.l10n;
-    final kcalAfter = health.caloriesToday + totals.kcal;
-    final kcalTarget = health.calorieTarget.value;
-    final fiberAfter = health.fiberToday + totals.fiber;
-    final fiberTarget = health.fiberTarget.value;
+    final kcalAfter = day.kcal;
+    final fiberAfter = day.fiber;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -448,7 +601,7 @@ class _TotalsCard extends StatelessWidget {
             Divider(height: 1, thickness: 1, color: t.line),
             const SizedBox(height: AppSpacing.md),
             LabeledProgressBar(
-              label: l10n.foodAfterThisMeal,
+              label: dayLabel,
               value: l10n.foodCount(kcalAfter),
               target: l10n.commonKcal(kcalTarget),
               fraction: kcalTarget <= 0 ? 0 : kcalAfter / kcalTarget,

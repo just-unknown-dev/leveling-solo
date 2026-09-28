@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +11,8 @@ import 'package:leveling_core/leveling_core.dart';
 import '../../../app/router/routes.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/game/haptics_service.dart';
+import '../../../core/game/sfx_service.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/area_buttons.dart';
 import '../../../shared/widgets/game_tile.dart';
@@ -25,10 +29,12 @@ import '../domain/food/food_model.dart';
 import '../domain/health_framework.dart';
 import '../state/food_catalog_store.dart';
 import '../state/health_controller.dart';
+import '../state/meal_plan_controller.dart';
 import 'food/food_amount_sheet.dart';
 import 'food/food_format.dart';
 import 'food/food_widgets.dart';
 import 'food/quick_add_sheet.dart';
+import 'plan/planned_meal_card.dart';
 import 'widgets/health_widgets.dart';
 
 /// Health home: nutrition tracking against daily targets plus the 4-level
@@ -45,6 +51,10 @@ class HealthScreen extends StatefulWidget {
 
 class _HealthScreenState extends State<HealthScreen> {
   final HealthController _controller = JustDi.get<HealthController>();
+  final MealPlanController _plan = JustDi.get<MealPlanController>();
+
+  /// Planned meals being logged by "Ate this" (a second tap does nothing).
+  final Set<MealType> _logging = {};
 
   /// Looks up the food behind a logged entry: the library (read on first
   /// need) or the user's own foods.
@@ -118,6 +128,35 @@ class _HealthScreenState extends State<HealthScreen> {
     );
   }
 
+  /// Logs today's planned [meal] as planned, with an Undo that deletes it.
+  Future<void> _atePlanned(PlannedMeal meal) async {
+    final type = meal.mealType;
+    if (!_logging.add(type)) return;
+    setState(() {});
+    final l10n = context.l10n;
+    try {
+      final mealId = await _plan.logPlanned(type);
+      if (!mounted) return;
+      JustDi.getOrNull<HapticsService>()?.light();
+      unawaited(JustDi.getOrNull<SfxService>()?.play(Sfx.questDone));
+      final kcal = _controller.todayFood.value
+          .where((e) => e.mealId == mealId)
+          .fold(0, (sum, e) => sum + e.calories);
+      showUndoSnackBar(
+        context,
+        message: l10n.foodMealLogged(type.title, l10n.foodCount(kcal)),
+        onUndo: () async {
+          await _controller.deleteMeal(mealId);
+        },
+      );
+    } on StateError {
+      // The plan changed meanwhile: nothing planned for that meal now.
+    } finally {
+      _logging.remove(type);
+      if (mounted) setState(() {});
+    }
+  }
+
   Future<void> _deleteActivity(ActivityLog log) async {
     await _controller.deleteActivity(log);
     if (!mounted) return;
@@ -144,6 +183,9 @@ class _HealthScreenState extends State<HealthScreen> {
             _controller.fiberTarget,
             _controller.activityLevel,
             _controller.activityProgressDays,
+            _plan.revision,
+            _plan.todayPlan,
+            _plan.todayProgress,
           ],
           builder: (context, _) => ListView(
             padding: const EdgeInsets.fromLTRB(
@@ -159,6 +201,12 @@ class _HealthScreenState extends State<HealthScreen> {
               const SizedBox(height: AppSpacing.xl),
               _TodayMeals(
                 controller: _controller,
+                plan: _plan,
+                logging: _logging,
+                onAtePlanned: _atePlanned,
+                onChangePlanned: (meal) => context.push(
+                  Routes.foodNewFor(meal.mealType.name, fromPlan: true),
+                ),
                 onEdit: _editFood,
                 onDelete: _deleteFood,
                 onMove: (meal, type) =>
@@ -190,6 +238,12 @@ class _Header extends StatelessWidget {
     final t = context.tokens;
     final l10n = context.l10n;
     final today = JustDi.get<Clock>().today().toDateTime();
+    final style = IconButton.styleFrom(
+      minimumSize: const Size.square(44),
+      foregroundColor: t.text2,
+      backgroundColor: t.surface,
+      side: BorderSide(color: t.line),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Row(
@@ -215,14 +269,16 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.md),
           IconButton.outlined(
-            tooltip: l10n.healthDailyTargets,
+            tooltip: l10n.planTitle,
+            onPressed: () => context.push(Routes.mealPlan),
+            style: style,
+            icon: const Icon(Icons.calendar_month_rounded, size: 20),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          IconButton.outlined(
+            tooltip: l10n.healthSettingsTitle,
             onPressed: () => context.push(Routes.healthSettings),
-            style: IconButton.styleFrom(
-              minimumSize: const Size.square(44),
-              foregroundColor: t.text2,
-              backgroundColor: t.surface,
-              side: BorderSide(color: t.line),
-            ),
+            style: style,
             icon: const Icon(Icons.tune_rounded, size: 20),
           ),
         ],
@@ -454,10 +510,17 @@ class _SectionHeader extends StatelessWidget {
   );
 }
 
-/// Today's food, one card per meal in the order they were logged.
+/// Today's food, one card per meal in the order they were logged, with
+/// today's planned meals that are not logged yet among them (in eating
+/// order): the next one offers "Ate this" and "Change", later ones open Add
+/// food. Without any plan, a quiet invitation to plan meals.
 class _TodayMeals extends StatelessWidget {
   const _TodayMeals({
     required this.controller,
+    required this.plan,
+    required this.logging,
+    required this.onAtePlanned,
+    required this.onChangePlanned,
     required this.onEdit,
     required this.onDelete,
     required this.onMove,
@@ -466,42 +529,167 @@ class _TodayMeals extends StatelessWidget {
   });
 
   final HealthController controller;
+  final MealPlanController plan;
+  final Set<MealType> logging;
+  final ValueChanged<PlannedMeal> onAtePlanned;
+  final ValueChanged<PlannedMeal> onChangePlanned;
   final ValueChanged<FoodEntry> onEdit;
   final ValueChanged<FoodEntry> onDelete;
   final void Function(MealGroup meal, MealType type) onMove;
   final ValueChanged<MealGroup> onSave;
   final ValueChanged<MealGroup> onDeleteMeal;
 
+  static int _rank(MealType type) => mealsInEatingOrder.indexOf(type);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final meals = controller.todayMeals.value;
+    final today = plan.todayPlan.value;
+    final progress = plan.todayProgress.value;
+    final pending = [
+      for (final meal in today.ordered)
+        if (!progress.logged.contains(meal.mealType)) meal,
+    ];
+
+    Widget planned(PlannedMeal meal) => PlannedMealCard(
+      key: ValueKey('planned-${meal.mealType.name}'),
+      meal: meal,
+      expanded: meal.mealType == progress.next,
+      busy: logging.contains(meal.mealType),
+      onAte: () => onAtePlanned(meal),
+      onChange: () => onChangePlanned(meal),
+    );
+
+    // Logged meals keep their order; each planned one goes before the
+    // first logged meal eaten after it.
+    final cards = <Widget>[];
+    var next = 0;
+    for (final meal in meals) {
+      while (next < pending.length &&
+          _rank(pending[next].mealType) < _rank(meal.mealType)) {
+        cards.add(planned(pending[next++]));
+      }
+      cards.add(
+        _MealCard(
+          key: ValueKey(meal.mealId),
+          meal: meal,
+          onEdit: onEdit,
+          onDelete: onDelete,
+          onMove: (type) => onMove(meal, type),
+          onSave: () => onSave(meal),
+          onDeleteMeal: () => onDeleteMeal(meal),
+        ),
+      );
+    }
+    while (next < pending.length) {
+      cards.add(planned(pending[next++]));
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionHeader(l10n.healthMealsToday),
-        if (meals.isEmpty)
+        _MealsHeader(title: l10n.healthMealsToday),
+        if (cards.isEmpty)
           HealthInviteTile(
             message: l10n.healthNoFoodToday,
             action: l10n.healthAddFood,
             onTap: () => context.push(Routes.foodNew),
           )
         else
-          TileList(
-            children: [
-              for (final meal in meals)
-                _MealCard(
-                  key: ValueKey(meal.mealId),
-                  meal: meal,
-                  onEdit: onEdit,
-                  onDelete: onDelete,
-                  onMove: (type) => onMove(meal, type),
-                  onSave: () => onSave(meal),
-                  onDeleteMeal: () => onDeleteMeal(meal),
+          TileList(children: cards),
+        if (!plan.hasPlan) ...[
+          const SizedBox(height: TileList.gap),
+          const _PlanInvite(),
+        ],
+      ],
+    );
+  }
+}
+
+/// "TODAY'S MEALS" with a "Meal plan ›" link.
+class _MealsHeader extends StatelessWidget {
+  const _MealsHeader({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Row(
+        children: [
+          Expanded(child: HudLabel(title, color: t.areaHealth)),
+          const SizedBox(width: AppSpacing.sm),
+          // Long names ("Planning des repas") shrink rather than push the
+          // section title off the row.
+          Flexible(
+            child: TextButton(
+              onPressed: () => context.push(Routes.mealPlan),
+              style: TextButton.styleFrom(
+                foregroundColor: healthNumberColor(t),
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsetsDirectional.only(start: 8, end: 2),
+                textStyle: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.copyWith(fontSize: 13),
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l10n.planTitle, maxLines: 1),
+                    const Icon(Icons.chevron_right_rounded, size: 18),
+                  ],
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Nothing planned yet: one quiet line inviting to plan meals.
+class _PlanInvite extends StatelessWidget {
+  const _PlanInvite();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final l10n = context.l10n;
+    final accent = healthNumberColor(t);
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        hint: l10n.planInviteAction,
+        child: GameTile(
+          state: GameTileState.invite,
+          accent: t.areaHealth,
+          onTap: () => context.push(Routes.mealPlan),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
+          child: Row(
+            children: [
+              Icon(Icons.calendar_month_rounded, size: 18, color: accent),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l10n.planInvite,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall!.copyWith(color: t.text2),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Icon(Icons.chevron_right_rounded, size: 20, color: accent),
             ],
           ),
-      ],
+        ),
+      ),
     );
   }
 }

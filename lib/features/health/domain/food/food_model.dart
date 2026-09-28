@@ -145,6 +145,51 @@ enum FoodCategory {
   }
 }
 
+/// What a food is, for the Indian veg / egg / non-veg marks and the diet
+/// preference. Ordered from strictest to broadest.
+enum FoodDiet {
+  veg,
+  egg,
+  nonveg;
+
+  /// Stable id used in data files and settings.
+  String get id => name;
+
+  static FoodDiet? fromId(String? id) {
+    for (final d in values) {
+      if (d.name == id) return d;
+    }
+    return null;
+  }
+
+  /// Whether someone who eats [preference] eats this food (veg is fine for
+  /// everyone; egg for egg and non-veg eaters; non-veg only for non-veg).
+  bool allowedFor(FoodDiet preference) => index <= preference.index;
+}
+
+/// How a food bought as it is (fruit, milk, bread, paneer) appears on the
+/// grocery list. Cooked dishes have none and go on the "To cook" list.
+@immutable
+class FoodBuy {
+  const FoodBuy({this.as, this.each = 1});
+
+  /// Buy it as another item: boiled eggs are bought as "Eggs". `null` means
+  /// the food itself.
+  final String? as;
+
+  /// How many of [as] one of the food's own measure needs: its default
+  /// measure, or its first household one when the default is a weight (an
+  /// omelette takes 2 eggs; a katori of egg bhurji 2).
+  final double each;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FoodBuy && other.as == as && other.each == each;
+
+  @override
+  int get hashCode => Object.hash(as, each);
+}
+
 /// Where a food comes from.
 enum FoodSource {
   /// The built-in library (assets/data/health/foods.json).
@@ -167,6 +212,8 @@ class FoodDef {
     this.defaultUnit = FoodUnitKind.gram,
     this.defaultQty = 100,
     this.source = FoodSource.library,
+    this.diet,
+    this.buy,
   });
 
   /// Library ids are stable slugs (`poha`, `aloo_paratha`); custom foods
@@ -188,6 +235,13 @@ class FoodDef {
   final FoodUnitKind defaultUnit;
   final double defaultQty;
   final FoodSource source;
+
+  /// Veg, egg or non-veg; every library food has one. `null` for the user's
+  /// own foods, which are never filtered by the diet preference.
+  final FoodDiet? diet;
+
+  /// Set when the food is bought as it is (grocery "To buy" list).
+  final FoodBuy? buy;
 
   /// The measure for [kind], if this food offers it.
   FoodUnit? unit(FoodUnitKind kind) {

@@ -210,6 +210,70 @@ void main() {
         closeTo(catalog.byId('apple')!.per100.kcal * 1.8, 1e-9),
       );
     });
+
+    test('every food is veg, egg or non-veg', () {
+      expect(offenders((f) => f.diet != null), isEmpty);
+      int count(FoodDiet diet) =>
+          catalog.all.where((f) => f.diet == diet).length;
+      expect(count(FoodDiet.veg), greaterThan(300));
+      expect(count(FoodDiet.egg), greaterThanOrEqualTo(15));
+      expect(count(FoodDiet.nonveg), greaterThanOrEqualTo(40));
+
+      // Meat and fish by name are never marked veg or egg; "egg" dishes
+      // are egg.
+      final meat = RegExp(
+        r'chicken|mutton|fish|prawn|keema|pork|salmon|tuna|steak|pepperoni',
+      );
+      expect(
+        offenders((f) => !meat.hasMatch(f.id) || f.diet == FoodDiet.nonveg),
+        isEmpty,
+      );
+      final egg = RegExp(r'(^|_)eggs?(_|$)|omelette');
+      expect(
+        offenders((f) => !egg.hasMatch(f.id) || f.diet == FoodDiet.egg),
+        isEmpty,
+      );
+    });
+
+    test('pinned diets and grocery kinds', () {
+      void expectFood(String id, FoodDiet diet, [FoodBuy? buy]) {
+        final f = catalog.byId(id)!;
+        expect(f.diet, diet, reason: id);
+        expect(f.buy, buy, reason: '$id buy');
+      }
+
+      expectFood('rajma', FoodDiet.veg);
+      expectFood('jeera_rice', FoodDiet.veg);
+      expectFood('paneer_tikka', FoodDiet.veg);
+      expectFood('pizza', FoodDiet.veg);
+      expectFood('chai', FoodDiet.veg); // made in a kitchen: to cook
+      expectFood('chicken_curry', FoodDiet.nonveg);
+      expectFood('fish_curry', FoodDiet.nonveg);
+      expectFood('pepperoni_pizza', FoodDiet.nonveg);
+      expectFood('egg_curry', FoodDiet.egg);
+      expectFood('cake', FoodDiet.egg, const FoodBuy());
+      expectFood('mayonnaise', FoodDiet.egg, const FoodBuy());
+      expectFood('banana', FoodDiet.veg, const FoodBuy());
+      expectFood('milk', FoodDiet.veg, const FoodBuy());
+      expectFood('paneer', FoodDiet.veg, const FoodBuy());
+      expectFood('boiled_egg', FoodDiet.egg, const FoodBuy(as: 'Eggs'));
+      expectFood('omelette', FoodDiet.egg, const FoodBuy(as: 'Eggs', each: 2));
+    });
+
+    test('only egg dishes are bought as another item: eggs', () {
+      final asOther = [
+        for (final f in catalog.all)
+          if (f.buy?.as != null) f,
+      ];
+      expect(asOther, isNotEmpty);
+      for (final f in asOther) {
+        expect(f.diet, FoodDiet.egg, reason: f.id);
+        expect(f.buy!.as, 'Eggs', reason: f.id);
+        expect(f.buy!.each, inInclusiveRange(1, 3), reason: f.id);
+      }
+      final bought = catalog.all.where((f) => f.buy != null).length;
+      expect(bought, inInclusiveRange(100, 200));
+    });
   });
 
   group('loader', () {
@@ -218,6 +282,7 @@ void main() {
       'name': 'Test food',
       'aliases': ['tf'],
       'category': 'snacks',
+      'diet': 'veg',
       'per100': {'kcal': 250, 'protein': 5, 'carbs': 30, 'fat': 12, 'fiber': 2},
       ...changes,
     };
@@ -271,6 +336,74 @@ void main() {
       expect(d.units, [const FoodUnit(FoodUnitKind.glass, 250), FoodUnit.ml]);
       expect(d.defaultMeasure, FoodUnit.ml);
       expect(c.inCategory(FoodCategory.drinks), [d]);
+    });
+
+    test('reads the diet and how a food is bought', () {
+      final c = FoodCatalog.fromJson(
+        doc([
+          food(),
+          food({
+            'id': 'test_egg',
+            'name': 'Test egg',
+            'diet': 'egg',
+            'buy': {'as': ' Eggs ', 'each': 2},
+          }),
+          food({
+            'id': 'test_fruit',
+            'name': 'Test fruit',
+            'diet': 'nonveg',
+            'buy': true,
+          }),
+        ]),
+      );
+      expect(c.byId('test_food')!.diet, FoodDiet.veg);
+      expect(c.byId('test_food')!.buy, isNull);
+      expect(c.byId('test_egg')!.diet, FoodDiet.egg);
+      expect(c.byId('test_egg')!.buy, const FoodBuy(as: 'Eggs', each: 2));
+      expect(c.byId('test_fruit')!.diet, FoodDiet.nonveg);
+      expect(c.byId('test_fruit')!.buy, const FoodBuy());
+    });
+
+    test('rejects a missing or unknown diet and a bad "buy"', () {
+      void rejects(Map<String, Object?> f, String mentions) => expect(
+        () => FoodCatalog.fromJson(doc([f])),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('"test_food"'), contains(mentions)),
+          ),
+        ),
+      );
+
+      rejects(food()..remove('diet'), '"diet"');
+      rejects(food({'diet': 'vegan'}), '"diet"');
+      rejects(food({'diet': 1}), '"diet"');
+      for (final buy in <Object?>[
+        false,
+        'yes',
+        1,
+        <String, Object?>{},
+        {'as': '', 'each': 1},
+        {'as': 'x' * 41, 'each': 1},
+        {'as': 'Eggs'},
+        {'as': 'Eggs', 'each': 0},
+        {'as': 'Eggs', 'each': -1},
+        {'as': 'Eggs', 'each': 13},
+        {'as': 'Eggs', 'each': '2'},
+        {'as': 'Eggs', 'each': 2, 'unit': 'piece'},
+      ]) {
+        rejects(food({'buy': buy}), '"buy"');
+      }
+      // The limits themselves are fine.
+      final edge = FoodCatalog.fromJson(
+        doc([
+          food({
+            'buy': {'as': 'x' * 40, 'each': 12},
+          }),
+        ]),
+      );
+      expect(edge.byId('test_food')!.buy!.each, 12);
     });
 
     test('rejects bad data with a FormatException that says what', () {
@@ -563,6 +696,80 @@ void main() {
             .first,
         snack,
       );
+    });
+
+    group('diet filter', () {
+      final veg = FoodCatalog.dietFilter(FoodDiet.veg);
+      final egg = FoodCatalog.dietFilter(FoodDiet.egg);
+
+      test('hides library foods and counts what it hid', () {
+        final everything = catalog.find('curry', limit: 0);
+        expect(everything.hidden, 0);
+        expect(ids(everything.foods), contains('chicken_curry'));
+
+        final kept = catalog.find('curry', where: veg, limit: 0);
+        expect(kept.foods, isNotEmpty);
+        expect(kept.foods.every((f) => f.diet == FoodDiet.veg), isTrue);
+        expect(ids(kept.foods), isNot(contains('chicken_curry')));
+        expect(kept.hidden, everything.foods.length - kept.foods.length);
+        expect(kept.hidden, greaterThan(3));
+
+        // The count ignores the limit; search() gives the same foods.
+        expect(catalog.find('curry', where: veg, limit: 1).hidden, kept.hidden);
+        expect(catalog.search('curry', where: veg, limit: 0), kept.foods);
+
+        // Egg eaters see egg dishes but not meat or fish.
+        final eggs = ids(catalog.find('curry', where: egg, limit: 0).foods);
+        expect(eggs, contains('egg_curry'));
+        expect(eggs, isNot(contains('fish_curry')));
+      });
+
+      test('an empty query hides them too, on every shelf', () {
+        bool isVeg(FoodDef f) => f.diet == FoodDiet.veg;
+        final all = catalog.find('', where: veg, limit: 0);
+        expect(all.foods, catalog.all.where(isVeg).toList());
+        expect(all.hidden, catalog.all.length - all.foods.length);
+
+        final curries = catalog.inCategory(FoodCategory.curries);
+        final shelf = catalog.find(
+          '',
+          category: FoodCategory.curries,
+          where: veg,
+          limit: 0,
+        );
+        expect(shelf.foods, curries.where(isVeg).toList());
+        expect(shelf.hidden, curries.length - shelf.foods.length);
+        expect(shelf.hidden, greaterThan(10));
+      });
+
+      test("the user's own foods are never filtered", () {
+        final mine = custom('Chicken curry special');
+        final found = catalog.find(
+          'chicken',
+          extra: [mine],
+          where: (_) => false,
+        );
+        expect(found.foods, [mine]);
+        expect(found.hidden, greaterThan(5));
+        expect(
+          catalog.find('', extra: [mine], where: (_) => false, limit: 0).foods,
+          [mine],
+        );
+        // Foods without a diet pass the diet filter.
+        expect(veg!(mine), isTrue);
+      });
+
+      test('follows the preference', () {
+        expect(FoodCatalog.dietFilter(null), isNull);
+        final nonveg = FoodCatalog.dietFilter(FoodDiet.nonveg)!;
+        final chicken = catalog.byId('chicken_curry')!;
+        final omelette = catalog.byId('omelette')!;
+        expect(nonveg(chicken), isTrue);
+        expect(egg!(chicken), isFalse);
+        expect(egg(omelette), isTrue);
+        expect(veg!(omelette), isFalse);
+        expect(veg(catalog.byId('rajma')!), isTrue);
+      });
     });
 
     test('normalize folds text for comparison', () {

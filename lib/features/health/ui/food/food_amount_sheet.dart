@@ -15,19 +15,25 @@ import 'food_widgets.dart';
 /// Opens the amount sheet for [item] (a library or custom food): pick a size
 /// or measure, step the amount or type the grams, and see the values live.
 ///
-/// [mode] sets the buttons; [canEditFood] adds an edit button for a food the
-/// user created. Returns what was chosen, or null when dismissed.
+/// [mode] sets the buttons ([purpose] plan drops "Log just this");
+/// [canEditFood] adds an edit button for a food the user created. Returns
+/// what was chosen, or null when dismissed.
 Future<FoodSheetResult?> showFoodAmountSheet(
   BuildContext context, {
   required PlateItem item,
   required FoodSheetMode mode,
   bool canEditFood = false,
+  FoodPurpose purpose = FoodPurpose.log,
 }) {
   assert(item.food != null, 'quick items use the quick add sheet');
   return showFoodSheet<FoodSheetResult>(
     context,
-    builder: (_) =>
-        FoodAmountSheet(item: item, mode: mode, canEditFood: canEditFood),
+    builder: (_) => FoodAmountSheet(
+      item: item,
+      mode: mode,
+      canEditFood: canEditFood,
+      purpose: purpose,
+    ),
   );
 }
 
@@ -37,12 +43,14 @@ class FoodAmountSheet extends StatefulWidget {
     required this.item,
     required this.mode,
     this.canEditFood = false,
+    this.purpose = FoodPurpose.log,
   });
 
   /// The starting food and amount.
   final PlateItem item;
   final FoodSheetMode mode;
   final bool canEditFood;
+  final FoodPurpose purpose;
 
   @override
   State<FoodAmountSheet> createState() => _FoodAmountSheetState();
@@ -164,8 +172,11 @@ class _FoodAmountSheetState extends State<FoodAmountSheet> {
                 children: [
                   HudLabel(l10n.foodShelf(_food), color: healthNumberColor(t)),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    _food.name,
+                  FoodName(
+                    name: _food.name,
+                    food: _food,
+                    maxLines: null,
+                    dotSize: 14,
                     style: text.headlineSmall!.copyWith(color: t.text),
                   ),
                   const SizedBox(height: AppSpacing.xs),
@@ -235,6 +246,7 @@ class _FoodAmountSheetState extends State<FoodAmountSheet> {
         const SizedBox(height: AppSpacing.lg),
         FoodSheetButtons(
           mode: widget.mode,
+          purpose: widget.purpose,
           onPrimary: _valid
               ? () => _done(
                   adding ? FoodSheetAction.addToPlate : FoodSheetAction.save,

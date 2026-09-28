@@ -33,9 +33,12 @@ import '../../features/finances/state/finances_controller.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/state/habits_controller.dart';
 import '../../features/health/data/health_repository.dart';
+import '../../features/health/data/meal_plan_repository.dart';
 import '../../features/health/data/user_foods_repository.dart';
 import '../../features/health/state/food_catalog_store.dart';
 import '../../features/health/state/health_controller.dart';
+import '../../features/health/state/meal_plan_controller.dart';
+import '../../features/health/state/meal_reminder_scheduler.dart';
 import '../../features/onboarding/onboarding_gate.dart';
 import '../../features/pip/art/pip_image_cache.dart';
 import '../../features/rewards/data/rewards_repository.dart';
@@ -85,7 +88,8 @@ Future<void> setupServiceLocator() async {
 
   // --- Static JSON config ---
   // The food library is read on first need (Add food, editing a meal).
-  JustDi.registerSingleton<FoodCatalogStore>(FoodCatalogStore());
+  final foodCatalog = FoodCatalogStore();
+  JustDi.registerSingleton<FoodCatalogStore>(foodCatalog);
 
   final configRegistry = ConfigRegistry();
   JustDi.registerSingleton<ConfigRegistry>(configRegistry);
@@ -134,6 +138,11 @@ Future<void> setupServiceLocator() async {
   await userFoodsRepo.ensureSchema();
   JustDi.registerSingleton<UserFoodsRepository>(userFoodsRepo);
 
+  // The meal plan, week templates and grocery list (never XP).
+  final mealPlanRepo = MealPlanRepository(appDb);
+  await mealPlanRepo.ensureSchema();
+  JustDi.registerSingleton<MealPlanRepository>(mealPlanRepo);
+
   final financeRepo = FinanceRepository(appDb);
   await financeRepo.ensureSchema();
   JustDi.registerSingleton<FinanceRepository>(financeRepo);
@@ -167,6 +176,8 @@ Future<void> setupServiceLocator() async {
   final scope = LocalDataScope(appDb, kv);
   late final HabitsController habitsController;
   late final HealthController healthController;
+  late final MealPlanController mealPlanController;
+  late final MealReminderScheduler mealReminders;
   late final FinancesController financesController;
   late final CustomController customController;
   late final DailyQuestsController dailyQuests;
@@ -178,12 +189,16 @@ Future<void> setupServiceLocator() async {
     await settings.load();
     await habitsController.load();
     await healthController.load();
+    await mealPlanController.load();
     await financesController.load();
     await customController.load();
     await dailyQuests.load();
     await rewardsController.load();
     await bossController.load();
     await achievementsController.load();
+    // Last: re-reads this device's reminder settings (cleared on sign-out)
+    // and rebuilds the reminders from the reloaded plan and food log.
+    await mealReminders.load();
   }
 
   final sync = SyncService(
@@ -191,6 +206,7 @@ Future<void> setupServiceLocator() async {
       habitRepo,
       healthRepo,
       userFoodsRepo,
+      mealPlanRepo,
       financeRepo,
       customRepo,
       levels,
@@ -220,8 +236,13 @@ Future<void> setupServiceLocator() async {
   // that follow its `today`; started once everything exists.
   final lifecycle = AppLifecycleWatcher(
     clock: clock,
+    // reloadAll ends with rebuilding the meal reminders for the new day.
     onDayChanged: (_) => reloadAll(),
-    onResumed: sync.pushAll,
+    onResumed: () async {
+      // Meals logged or times passed while away.
+      await mealReminders.reschedule();
+      await sync.pushAll();
+    },
     onPaused: appDb.flush,
   );
   JustDi.registerSingleton<AppLifecycleWatcher>(lifecycle);
@@ -254,6 +275,22 @@ Future<void> setupServiceLocator() async {
   );
   await healthController.load();
   JustDi.registerSingleton<HealthController>(healthController);
+
+  // The meal plan: planned meals show on Health and Today; logging one
+  // earns what any meal earns (never extra XP).
+  mealPlanController = MealPlanController(
+    repository: mealPlanRepo,
+    health: healthController,
+    foods: foodCatalog,
+    kv: kv,
+    clock: clock,
+    uuid: uuid,
+    ownerUid: ownerUid,
+    sync: sync,
+    today: lifecycle.today,
+  );
+  await mealPlanController.load();
+  JustDi.registerSingleton<MealPlanController>(mealPlanController);
 
   financesController = FinancesController(
     repository: financeRepo,
@@ -292,9 +329,24 @@ Future<void> setupServiceLocator() async {
     kv: kv,
     clock: clock,
     today: lifecycle.today,
+    mealPlan: mealPlanController,
   );
   await dailyQuests.load();
   JustDi.registerSingleton<DailyQuestsController>(dailyQuests);
+
+  // Meal-time nudges for planned meals not logged yet (this device only).
+  mealReminders = MealReminderScheduler(
+    plan: mealPlanController,
+    health: healthController,
+    notifications: notifications,
+    kv: kv,
+    clock: clock,
+    today: lifecycle.today,
+    language: L10n.language,
+    dataEpoch: scope.epoch,
+  );
+  await mealReminders.load();
+  JustDi.registerSingleton<MealReminderScheduler>(mealReminders);
 
   // --- Motes, the weekly boss and achievements (cosmetic; never XP) ---
   rewardsController = RewardsController(

@@ -11,6 +11,7 @@ import 'package:leveling_solo/core/data/storage/kv_service.dart';
 import 'package:leveling_solo/core/data/sync/sync_remote.dart';
 import 'package:leveling_solo/core/data/sync/sync_service.dart';
 import 'package:leveling_solo/core/leveling/xp_engine.dart';
+import 'package:leveling_solo/core/services/app_lifecycle_watcher.dart';
 import 'package:leveling_solo/core/services/locale_currency_service.dart';
 import 'package:leveling_solo/core/services/notification_service.dart';
 import 'package:leveling_solo/features/custom/data/custom_repository.dart';
@@ -23,10 +24,13 @@ import 'package:leveling_solo/features/finances/state/finances_controller.dart';
 import 'package:leveling_solo/features/habits/data/habit_repository.dart';
 import 'package:leveling_solo/features/habits/state/habits_controller.dart';
 import 'package:leveling_solo/features/health/data/health_repository.dart';
+import 'package:leveling_solo/features/health/data/meal_plan_repository.dart';
 import 'package:leveling_solo/features/health/data/user_foods_repository.dart';
 import 'package:leveling_solo/features/health/domain/food/food_catalog.dart';
 import 'package:leveling_solo/features/health/state/food_catalog_store.dart';
 import 'package:leveling_solo/features/health/state/health_controller.dart';
+import 'package:leveling_solo/features/health/state/meal_plan_controller.dart';
+import 'package:leveling_solo/features/health/state/meal_reminder_scheduler.dart';
 import 'package:leveling_solo/features/rewards/data/rewards_repository.dart';
 import 'package:leveling_solo/features/rewards/state/achievements_controller.dart';
 import 'package:leveling_solo/features/rewards/state/boss_controller.dart';
@@ -76,11 +80,34 @@ class FakeNotifications implements NotificationService {
     required int minute,
   }) async => scheduled[id] = 'weekday $weekday $hour:$minute';
 
-  @override
-  Future<void> cancel(int id) async => scheduled.remove(id);
+  /// Title and body of each scheduled meal reminder, by id.
+  final Map<int, ({String title, String body})> mealTexts = {};
 
   @override
-  Future<void> cancelAll() async => scheduled.clear();
+  Future<bool> scheduleMealReminder({
+    required int id,
+    required String title,
+    required String body,
+    required LocalDate date,
+    required int hour,
+    required int minute,
+  }) async {
+    scheduled[id] = 'meal ${date.key} $hour:${'$minute'.padLeft(2, '0')}';
+    mealTexts[id] = (title: title, body: body);
+    return true;
+  }
+
+  @override
+  Future<void> cancel(int id) async {
+    scheduled.remove(id);
+    mealTexts.remove(id);
+  }
+
+  @override
+  Future<void> cancelAll() async {
+    scheduled.clear();
+    mealTexts.clear();
+  }
 }
 
 class FakeFinanceConfig implements FinanceConfigService {
@@ -164,6 +191,7 @@ class Harness {
   late final HabitRepository habitRepo;
   late final HealthRepository healthRepo;
   late final UserFoodsRepository userFoodsRepo;
+  late final MealPlanRepository mealPlanRepo;
   late final CustomRepository customRepo;
   late final FinanceRepository financeRepo;
   late final RewardsRepository rewardsRepo;
@@ -173,11 +201,21 @@ class Harness {
 
   late final HabitsController habits;
   late final HealthController health;
+  late final MealPlanController mealPlan;
+  late final MealReminderScheduler mealReminders;
   late final CustomController custom;
   late final FinancesController finances;
   late final RewardsController rewards;
   late final AchievementsController achievements;
   late final BossController boss;
+
+  /// The app's day (not started: no midnight timer or lifecycle observer).
+  /// After moving the clock past midnight, [AppLifecycleWatcher.checkDay]
+  /// rolls it over and reloads, as the app does at midnight.
+  late final AppLifecycleWatcher lifecycle = AppLifecycleWatcher(
+    clock: clock,
+    onDayChanged: (_) => reloadAll(),
+  );
 
   /// Owner of new rows: the cloud uid, or a local guest id.
   String ownerUid() => cloudUid.value ?? 'local-guest';
@@ -185,11 +223,13 @@ class Harness {
   Future<void> reloadAll() async {
     await habits.load();
     await health.load();
+    await mealPlan.load();
     await custom.load();
     await finances.load();
     await rewards.load();
     await boss.load();
     await achievements.load();
+    await mealReminders.load();
   }
 
   Future<void> _init() async {
@@ -197,6 +237,7 @@ class Harness {
     habitRepo = HabitRepository(db);
     healthRepo = HealthRepository(db);
     userFoodsRepo = UserFoodsRepository(db);
+    mealPlanRepo = MealPlanRepository(db);
     customRepo = CustomRepository(db);
     financeRepo = FinanceRepository(db);
     rewardsRepo = RewardsRepository(db);
@@ -205,6 +246,7 @@ class Harness {
       habitRepo.ensureSchema,
       healthRepo.ensureSchema,
       userFoodsRepo.ensureSchema,
+      mealPlanRepo.ensureSchema,
       customRepo.ensureSchema,
       financeRepo.ensureSchema,
       rewardsRepo.ensureSchema,
@@ -229,6 +271,7 @@ class Harness {
         habitRepo,
         healthRepo,
         userFoodsRepo,
+        mealPlanRepo,
         financeRepo,
         customRepo,
         levels,
@@ -268,6 +311,17 @@ class Harness {
       clock: clock,
       uuid: uuid,
       ownerUid: ownerUid,
+    );
+    mealPlan = MealPlanController(
+      repository: mealPlanRepo,
+      health: health,
+      foods: foods,
+      kv: kv,
+      clock: clock,
+      uuid: uuid,
+      ownerUid: ownerUid,
+      sync: sync,
+      today: lifecycle.today,
     );
     custom = CustomController(
       repository: customRepo,
@@ -321,6 +375,16 @@ class Harness {
       sync: sync,
       dataEpoch: scope.epoch,
       // Evaluate as soon as the event loop is free (tests settle, not wait).
+      debounce: Duration.zero,
+    );
+    mealReminders = MealReminderScheduler(
+      plan: mealPlan,
+      health: health,
+      notifications: notifications,
+      kv: kv,
+      clock: clock,
+      today: lifecycle.today,
+      dataEpoch: scope.epoch,
       debounce: Duration.zero,
     );
     kvValues.values['finance.currency.code'] = 'INR';

@@ -765,9 +765,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthTitle => '健康';
 
   @override
-  String get healthDailyTargets => '每日目标';
-
-  @override
   String get healthTodaysNutrition => '今日营养';
 
   @override
@@ -4098,4 +4095,543 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodEnterNumber => '请输入数字';
+
+  @override
+  String get notifyChannelMealsName => '用餐提醒';
+
+  @override
+  String get notifyChannelMealsDescription => '计划的餐食还没记录时，在用餐时间提醒你';
+
+  @override
+  String get mealReminderTitleBreakfast => '早餐时间';
+
+  @override
+  String get mealReminderTitleLunch => '午餐时间';
+
+  @override
+  String get mealReminderTitleDinner => '晚餐时间';
+
+  @override
+  String get mealReminderTitleSnack => '加餐时间';
+
+  @override
+  String mealReminderBody(String foods) {
+    return '计划吃：$foods';
+  }
+
+  @override
+  String planQuestMealLogged(String meal, int kcal) {
+    return '已记录$meal · $kcal 千卡';
+  }
+
+  @override
+  String get dietVeg => '素食';
+
+  @override
+  String get dietEgg => '含蛋';
+
+  @override
+  String get dietNonVeg => '非素食';
+
+  @override
+  String dietHidden(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已按饮食偏好隐藏 $countString 种',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dietShowAll => '显示全部';
+
+  @override
+  String get dietShowingAll => '正在显示全部食物';
+
+  @override
+  String get dietHideAgain => '重新隐藏';
+
+  @override
+  String get dietNoMatchesTitle => '没有符合你饮食偏好的食物';
+
+  @override
+  String dietNoMatchesBody(int count, String query) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $countString 种食物匹配“$query”，但不符合你的饮食偏好。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanTitle(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '安排早餐',
+      'lunch': '安排午餐',
+      'dinner': '安排晚餐',
+      'other': '安排加餐',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanHud(String meal, String date) {
+    return '$meal · $date';
+  }
+
+  @override
+  String get foodPlanForDay => '当天已计划';
+
+  @override
+  String get foodPlanRepeat => '安排在';
+
+  @override
+  String foodPlanEveryWeekday(String weekday) {
+    return '每个$weekday';
+  }
+
+  @override
+  String foodPlanOnlyDate(String date) {
+    return '仅 $date';
+  }
+
+  @override
+  String foodPlanSave(String kcal) {
+    return '保存到计划 · $kcal 千卡';
+  }
+
+  @override
+  String get foodPlanTooBig => '餐盘里的食物太多，无法加入计划。拿掉几样吧。';
+
+  @override
+  String get foodPlanPastDay => '过去的日期无法更改。';
+
+  @override
+  String get foodPlanDiscardTitle => '放弃这些更改？';
+
+  @override
+  String get foodPlanDiscardBody => '计划将保持不变。';
+
+  @override
+  String get planTitle => '饮食计划';
+
+  @override
+  String planWeekLabel(int week, String range) {
+    return '第 $week 周 · $range';
+  }
+
+  @override
+  String planDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get planPreviousWeek => '上一周';
+
+  @override
+  String get planNextWeek => '下一周';
+
+  @override
+  String get planMoreOptions => '更多选项';
+
+  @override
+  String get planCopyDay => '复制当天';
+
+  @override
+  String get planTemplates => '模板';
+
+  @override
+  String get planClearDay => '清空当天';
+
+  @override
+  String get planUseWeekly => '恢复每周计划';
+
+  @override
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  ) {
+    return '$kcal / $kcalTarget 千卡 · 纤维 $fibre / $fibreTarget 克';
+  }
+
+  @override
+  String get planChangedToday => '今天已调整';
+
+  @override
+  String get planChangedThisDay => '当天已调整';
+
+  @override
+  String planAddMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '安排早餐',
+      'lunch': '安排午餐',
+      'dinner': '安排晚餐',
+      'other': '安排加餐',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planNothingPlanned => '没有安排';
+
+  @override
+  String get planCopyToDays => '复制到其他日子';
+
+  @override
+  String get planClearThisDay => '只清除这一天';
+
+  @override
+  String planClearEveryWeek(String weekday) {
+    return '清除每个$weekday';
+  }
+
+  @override
+  String planMealCleared(String meal) {
+    return '已清除$meal';
+  }
+
+  @override
+  String planDayCleared(String day) {
+    return '已清空$day的计划';
+  }
+
+  @override
+  String planBackToWeekly(String day) {
+    return '$day已恢复为每周计划';
+  }
+
+  @override
+  String get planRepeatsNote => '你的计划每周重复。点按某一餐即可更改。';
+
+  @override
+  String planItemCounted(String qty, String food) {
+    return '$food × $qty';
+  }
+
+  @override
+  String get planEmptyTitle => '餐食只需安排一次';
+
+  @override
+  String get planEmptyBody => '计划每周重复，每一天也都可以单独调整。';
+
+  @override
+  String get planEmptyStart => '安排今天的餐食';
+
+  @override
+  String get planEmptyTemplate => '从模板开始';
+
+  @override
+  String get planEmptyMyMeals => '安排时可以直接选用你保存的餐食（我的餐食）。';
+
+  @override
+  String planClearDayTitle(String day) {
+    return '清空$day的计划？';
+  }
+
+  @override
+  String planClearDayBody(String weekday) {
+    return '只清空这一天，还是清空每周计划里的每个$weekday？';
+  }
+
+  @override
+  String get planClearOnlyThisDate => '仅这一天';
+
+  @override
+  String planCopyDayTitle(String day) {
+    return '复制$day的计划';
+  }
+
+  @override
+  String planCopyMealTitle(String meal, String day) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '复制$day的早餐',
+      'lunch': '复制$day的午餐',
+      'dinner': '复制$day的晚餐',
+      'other': '复制$day的加餐',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyTo => '复制到';
+
+  @override
+  String get planCopyRepeat => '重复';
+
+  @override
+  String get planCopyEveryWeek => '每周';
+
+  @override
+  String get planCopyOnlyDates => '仅这些日期';
+
+  @override
+  String get planCopyReplaces => '这会替换那些日子已有的安排。';
+
+  @override
+  String planCopyConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '复制到 $count 天',
+      zero: '复制',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已复制到 $count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyNothing => '这一天还没有安排餐食。';
+
+  @override
+  String planDayPast(String day) {
+    return '$day，已过去';
+  }
+
+  @override
+  String get planTemplatesEmpty => '把喜欢的一周存下来，随时可以再次套用。';
+
+  @override
+  String planTemplateMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 餐',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTemplateApply => '套用';
+
+  @override
+  String get planTemplateRename => '重命名';
+
+  @override
+  String get planTemplateSaveWeek => '将这一周存为模板';
+
+  @override
+  String planTemplateDefaultName(String date) {
+    return '$date 起的一周';
+  }
+
+  @override
+  String get planTemplateName => '模板名称';
+
+  @override
+  String get planTemplateNameRequired => '给它起个名字';
+
+  @override
+  String planTemplateLimit(int count) {
+    return '最多可保存 $count 个模板。删除一个即可保存新的。';
+  }
+
+  @override
+  String get planTemplateEmptyWeek => '这周先安排几餐，就可以保存了。';
+
+  @override
+  String planTemplateApplyTitle(String name) {
+    return '套用“$name”？';
+  }
+
+  @override
+  String get planTemplateApplyBody => '它会替换你的每周计划，过去的日子保持不变。';
+
+  @override
+  String get planTemplateResetChanged => '同时重置你单独调整过的日子';
+
+  @override
+  String planTemplateApplied(String name) {
+    return '已套用“$name”';
+  }
+
+  @override
+  String planTemplateDeleted(String name) {
+    return '已删除“$name”';
+  }
+
+  @override
+  String get planPlannedTag => '已计划';
+
+  @override
+  String get planAteThis => '吃过了';
+
+  @override
+  String get planChange => '调整';
+
+  @override
+  String planLogMeal(String meal) {
+    return '按计划记录$meal';
+  }
+
+  @override
+  String get planInvite => '餐食安排一次，每周自动重复';
+
+  @override
+  String get planInviteAction => '打开饮食计划';
+
+  @override
+  String todayQuestPlanTitle(int done, int total) {
+    return '按计划用餐 · $done/$total';
+  }
+
+  @override
+  String todayQuestPlanNext(String meal, String foods) {
+    return '接下来是$meal：$foods';
+  }
+
+  @override
+  String get todayQuestPlanDone => '计划的餐食都已记录';
+
+  @override
+  String todayQuestPlanLog(String meal) {
+    return '按计划记录$meal';
+  }
+
+  @override
+  String get groceryTitle => '购物清单';
+
+  @override
+  String get groceryThisWeek => '本周';
+
+  @override
+  String get groceryNextWeek => '下周';
+
+  @override
+  String get groceryToBuy => '待购买';
+
+  @override
+  String get groceryToCook => '待烹饪';
+
+  @override
+  String get groceryMine => '我添加的';
+
+  @override
+  String groceryTicked(int done, int total) {
+    return '已勾选 $done/$total';
+  }
+
+  @override
+  String groceryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 餐',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryTimes(String count) {
+    return '$count 个';
+  }
+
+  @override
+  String groceryKg(String value) {
+    return '$value 千克';
+  }
+
+  @override
+  String groceryLitres(String value) {
+    return '$value 升';
+  }
+
+  @override
+  String get groceryAddHint => '添加一项';
+
+  @override
+  String get groceryAmountHint => '数量';
+
+  @override
+  String get groceryAdd => '加入清单';
+
+  @override
+  String groceryRemove(String name) {
+    return '移除“$name”';
+  }
+
+  @override
+  String get groceryEmpty => '这周还没有安排餐食。';
+
+  @override
+  String groceryNoteToday(String sunday) {
+    return '来自你的饮食计划，今天至$sunday。数量已向上取整。';
+  }
+
+  @override
+  String groceryNoteWeek(String monday, String sunday) {
+    return '来自你的饮食计划，$monday至$sunday。数量已向上取整。';
+  }
+
+  @override
+  String get groceryCopy => '复制';
+
+  @override
+  String get groceryCopied => '已复制购物清单';
+
+  @override
+  String get groceryLoading => '正在准备你的清单';
+
+  @override
+  String get healthDietTitle => '饮食偏好';
+
+  @override
+  String get healthDietEverything => '不限';
+
+  @override
+  String get healthDietEgg => '蛋奶素';
+
+  @override
+  String get healthDietVeg => '素食';
+
+  @override
+  String get healthDietNote => '隐藏食物库中不符合的食物。搜索时仍可显示全部。';
+
+  @override
+  String get healthDietAppliesNow => '立即生效';
+
+  @override
+  String get healthReminderTitle => '用餐提醒';
+
+  @override
+  String get healthReminderSwitch => '在用餐时间提醒我';
+
+  @override
+  String get healthReminderNote => '仅在该餐已计划、但还没记录时提醒。';
+
+  @override
+  String get healthReminderOff => '已关闭';
+
+  @override
+  String healthReminderTimeFor(String meal) {
+    return '$meal提醒时间';
+  }
+
+  @override
+  String healthReminderFor(String meal) {
+    return '$meal提醒';
+  }
+
+  @override
+  String get healthSettingsTitle => '健康设置';
 }

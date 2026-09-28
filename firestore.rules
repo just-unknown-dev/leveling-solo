@@ -106,6 +106,36 @@ service cloud.firestore {
           || data().meal_type in ['breakfast', 'lunch', 'dinner', 'snack']);
     }
 
+    // The meal plan: one meal of the repeating weekly plan (key w1..w7, the
+    // ISO weekday) or a one-day change for a date (key d<date>), under a
+    // deterministic id. Items are JSON; an empty list clears the meal for
+    // that day. Tombstones keep their fields and validate the same.
+    function validMealPlanSlot() {
+      return data().key is string
+        && data().key.matches('^(w[1-7]|d[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+        && data().meal_type in ['breakfast', 'lunch', 'dinner', 'snack']
+        && data().uid == 'plan:' + data().key + ':' + data().meal_type
+        && shortText('items', 8000);
+    }
+
+    // A week of meals saved under a name (JSON by weekday and meal).
+    function validMealPlanTemplate() {
+      return shortText('name', 80) && data().name.size() > 0
+        && shortText('slots', 60000);
+    }
+
+    // A tick on a grocery line derived from the plan, or the user's own
+    // line, for one ISO week; one document per line and week.
+    function validGroceryItem() {
+      return data().week is string
+        && data().week.matches('^[0-9]{4}-W[0-9]{2}$')
+        && shortText('line_key', 80) && data().line_key.size() > 0
+        && data().uid == 'groc:' + data().week + ':' + data().line_key
+        && data().checked is bool
+        && optionalShortText('name', 80)
+        && optionalShortText('amount', 40);
+    }
+
     // Reward records (motes only; they can never write XP). Their ids are
     // deterministic so a play slot, unlock or purchase exists at most once.
     function validGameSession() {
@@ -160,6 +190,9 @@ service cloud.firestore {
           && validFoodAmounts())
         || (collection == 'custom_foods' && validCustomFood())
         || (collection == 'saved_meals' && validSavedMeal())
+        || (collection == 'meal_plan_slots' && validMealPlanSlot())
+        || (collection == 'meal_plan_templates' && validMealPlanTemplate())
+        || (collection == 'grocery_items' && validGroceryItem())
         || (collection == 'activity_logs'
           && nonNegativeInt('duration_minutes')
           && data().duration_minutes <= 1440
@@ -188,7 +221,8 @@ service cloud.firestore {
             'habits', 'habit_completions', 'quests', 'quest_milestones',
             'food_entries', 'activity_logs', 'transactions', 'level_events',
             'game_sessions', 'unlocks', 'purchases', 'custom_foods',
-            'saved_meals'
+            'saved_meals', 'meal_plan_slots', 'meal_plan_templates',
+            'grocery_items'
           ]
           && validRecord(uid, docId)
           && validFields(collection);

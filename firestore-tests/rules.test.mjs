@@ -515,6 +515,174 @@ describe('food', () => {
   });
 });
 
+describe('meal plan', () => {
+  const put = (path, data) => setDoc(doc(db('alice'), path), data);
+  const items = '[{"food_id":"rajma","name":"Rajma","unit":"katori","qty":1}]';
+  const slot = (key, meal, extra = {}) =>
+    record('alice', `plan:${key}:${meal}`, {
+      key,
+      meal_type: meal,
+      items,
+      ...extra,
+    });
+  const template = (id, extra = {}) =>
+    record('alice', id, {
+      name: 'Exam week',
+      slots: `{"1":{"lunch":${items}}}`,
+      ...extra,
+    });
+  const tick = (week, lineKey, extra = {}) =>
+    record('alice', `groc:${week}:${lineKey}`, {
+      week,
+      line_key: lineKey,
+      name: null,
+      amount: 'n:6.0:medium',
+      checked: true,
+      ...extra,
+    });
+  const tombstone = {
+    updated_at: '2026-09-26T09:00:00.000Z',
+    deleted_at: '2026-09-26T09:00:00.000Z',
+  };
+
+  it('accepts weekly meals, one-day changes and their tombstones', async () => {
+    await assertSucceeds(
+      put('users/alice/meal_plan_slots/plan:w1:lunch', slot('w1', 'lunch')),
+    );
+    await assertSucceeds(
+      put('users/alice/meal_plan_slots/plan:w7:snack', slot('w7', 'snack')),
+    );
+    // A one-day change, and one that clears the meal for that day.
+    await assertSucceeds(
+      put(
+        'users/alice/meal_plan_slots/plan:d2026-09-28:dinner',
+        slot('d2026-09-28', 'dinner'),
+      ),
+    );
+    await assertSucceeds(
+      put(
+        'users/alice/meal_plan_slots/plan:d2026-09-29:breakfast',
+        slot('d2026-09-29', 'breakfast', { items: '[]' }),
+      ),
+    );
+    // Clearing a weekly meal tombstones it; planning it again revives it.
+    await assertSucceeds(
+      put('users/alice/meal_plan_slots/plan:w1:lunch', slot('w1', 'lunch', tombstone)),
+    );
+    await assertSucceeds(
+      put(
+        'users/alice/meal_plan_slots/plan:w1:lunch',
+        slot('w1', 'lunch', { updated_at: '2026-09-27T09:00:00.000Z' }),
+      ),
+    );
+  });
+
+  it('rejects implausible plan slots', async () => {
+    const bad = [
+      ['plan:w8:lunch', slot('w8', 'lunch')],
+      ['plan:w0:lunch', slot('w0', 'lunch')],
+      ['plan:x1:lunch', slot('x1', 'lunch')],
+      ['plan:d2026-9-28:lunch', slot('d2026-9-28', 'lunch')],
+      ['plan:w1:brunch', slot('w1', 'brunch')],
+      // The id must be plan:<key>:<meal>.
+      ['plan:w2:lunch', { ...slot('w1', 'lunch'), uid: 'plan:w2:lunch' }],
+      ['p-1', { ...slot('w1', 'lunch'), uid: 'p-1' }],
+      ['plan:w1:lunch', slot('w1', 'lunch', { items: 'x'.repeat(8001) })],
+      ['plan:w1:lunch', slot('w1', 'lunch', { items: [] })],
+      ['plan:w1:lunch', slot('w1', 'lunch', { key: 1 })],
+    ];
+    for (const [id, data] of bad) {
+      await assertFails(put(`users/alice/meal_plan_slots/${id}`, data));
+    }
+  });
+
+  it('accepts week templates and their tombstones', async () => {
+    const path = 'users/alice/meal_plan_templates/t-1';
+    await assertSucceeds(put(path, template('t-1')));
+    await assertSucceeds(put(path, template('t-1', { slots: '{}' })));
+    await assertSucceeds(put(path, template('t-1', tombstone)));
+  });
+
+  it('rejects implausible templates', async () => {
+    const bad = [
+      { name: '' },
+      { name: 'x'.repeat(81) },
+      { name: null },
+      { slots: 'x'.repeat(60001) },
+      { slots: {} },
+    ];
+    for (const extra of bad) {
+      await assertFails(
+        put('users/alice/meal_plan_templates/t-1', template('t-1', extra)),
+      );
+    }
+  });
+
+  it('accepts grocery ticks, own lines and their tombstones', async () => {
+    const week = '2026-W40';
+    await assertSucceeds(
+      put(`users/alice/grocery_items/groc:${week}:f:banana`, tick(week, 'f:banana')),
+    );
+    await assertSucceeds(
+      put(
+        `users/alice/grocery_items/groc:${week}:q:masala chai`,
+        tick(week, 'q:masala chai', { amount: null, checked: false }),
+      ),
+    );
+    const own = `c:0192f0c4-7d4e-7a51-9d6b-2f1c3e5a7b90`;
+    await assertSucceeds(
+      put(
+        `users/alice/grocery_items/groc:${week}:${own}`,
+        tick(week, own, { name: 'Dish soap', amount: '2 packs', checked: false }),
+      ),
+    );
+    await assertSucceeds(
+      put(
+        `users/alice/grocery_items/groc:${week}:${own}`,
+        tick(week, own, { name: 'Dish soap', amount: null, ...tombstone }),
+      ),
+    );
+  });
+
+  it('rejects implausible grocery items', async () => {
+    const week = '2026-W40';
+    const id = `groc:${week}:f:banana`;
+    const bad = [
+      { week: '2026-40' },
+      { week: '2026-W4' },
+      { checked: 'yes' },
+      { checked: null },
+      { line_key: 'f:milk' },
+      { line_key: '' },
+      { name: 'x'.repeat(81) },
+      { amount: 'x'.repeat(41) },
+      { amount: 6 },
+    ];
+    for (const extra of bad) {
+      await assertFails(
+        put(`users/alice/grocery_items/${id}`, tick(week, 'f:banana', extra)),
+      );
+    }
+    // The id must be groc:<week>:<line key>.
+    await assertFails(
+      put('users/alice/grocery_items/g-1', {
+        ...tick(week, 'f:banana'),
+        uid: 'g-1',
+      }),
+    );
+    await assertFails(
+      put('users/alice/grocery_items/groc:2026-W41:f:banana', {
+        ...tick(week, 'f:banana'),
+        uid: 'groc:2026-W41:f:banana',
+      }),
+    );
+    const longKey = 'q:' + 'x'.repeat(79);
+    await assertFails(
+      put(`users/alice/grocery_items/groc:${week}:${longKey}`, tick(week, longKey)),
+    );
+  });
+});
+
 describe('profile', () => {
   it('allows the main profile document only', async () => {
     const alice = db('alice');

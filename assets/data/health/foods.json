@@ -20,6 +20,7 @@
         "पोहे"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 160,
         "protein": 3,
@@ -51,6 +52,7 @@
         "उपमा"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 130,
         "protein": 3,
@@ -80,6 +82,7 @@
         "semiya"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 134,
         "protein": 3,
@@ -114,6 +117,7 @@
         "चीला"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 178,
         "protein": 8.5,
@@ -143,6 +147,7 @@
         "मूंग दाल चीला"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 152,
         "protein": 9,
@@ -173,6 +178,7 @@
         "आलू का पराठा"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 249,
         "protein": 5.5,
@@ -209,6 +215,7 @@
         "गोभी पराठा"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 236,
         "protein": 5.5,
@@ -244,6 +251,7 @@
         "पनीर पराठा"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 266,
         "protein": 9,
@@ -279,6 +287,7 @@
         "मेथी पराठा"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 267,
         "protein": 6.5,
@@ -314,6 +323,7 @@
         "मूली पराठा"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 229,
         "protein": 5,
@@ -348,6 +358,7 @@
         "sattu parantha"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 266,
         "protein": 9,
@@ -384,6 +395,7 @@
         "mughlai paratha"
       ],
       "category": "breakfast",
+      "diet": "egg",
       "per100": {
         "kcal": 259,
         "protein": 9,
@@ -411,6 +423,7 @@
         "थेपला"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 294,
         "protein": 7,
@@ -446,6 +459,7 @@
         "थालीपीठ"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 241,
         "protein": 7,
@@ -475,6 +489,7 @@
         "साबूदाना खिचड़ी"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 228,
         "protein": 3.5,
@@ -503,6 +518,7 @@
         "ढोकला"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 168,
         "protein": 7,
@@ -531,6 +547,7 @@
         "bread omlet"
       ],
       "category": "breakfast",
+      "diet": "egg",
       "per100": {
         "kcal": 208,
         "protein": 10,
@@ -560,6 +577,7 @@
         "bread with butter"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 310,
         "protein": 7.5,
@@ -587,6 +605,7 @@
         "bread with jam"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 270,
         "protein": 7,
@@ -617,6 +636,7 @@
         "पूरी भाजी"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 259,
         "protein": 5,
@@ -641,6 +661,7 @@
         "मिसल पाव"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 178,
         "protein": 7,
@@ -665,6 +686,7 @@
         "oats khichdi"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 84,
         "protein": 3.5,
@@ -692,6 +714,7 @@
         "oats in milk"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 99,
         "protein": 4.5,
@@ -722,6 +745,8 @@
         "ओट्स"
       ],
       "category": "breakfast",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 362,
         "protein": 13,
@@ -749,6 +774,8 @@
         "fruit and nut muesli"
       ],
       "category": "breakfast",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 354,
         "protein": 9.5,
@@ -776,6 +803,8 @@
         "cereal"
       ],
       "category": "breakfast",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 368,
         "protein": 7.5,
@@ -803,6 +832,7 @@
         "cornflakes and milk"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 101,
         "protein": 3.8,
@@ -830,6 +860,7 @@
         "दलिया"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 104,
         "protein": 3.5,
@@ -860,6 +891,7 @@
         "finger millet porridge"
       ],
       "category": "breakfast",
+      "diet": "veg",
       "per100": {
         "kcal": 84,
         "protein": 2.5,
@@ -894,6 +926,7 @@
         "चपाती"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 258,
         "protein": 9,
@@ -930,6 +963,7 @@
         "फुलका"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 240,
         "protein": 10,
@@ -968,6 +1002,7 @@
         "घी रोटी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 291,
         "protein": 8.5,
@@ -1003,6 +1038,7 @@
         "तंदूरी रोटी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 253,
         "protein": 9,
@@ -1030,6 +1066,7 @@
         "नान"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 288,
         "protein": 9.6,
@@ -1057,6 +1094,7 @@
         "बटर नान"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 313,
         "protein": 8.5,
@@ -1083,6 +1121,7 @@
         "lahsuni naan"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 304,
         "protein": 8.5,
@@ -1112,6 +1151,7 @@
         "कुलचा"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 292,
         "protein": 8,
@@ -1139,6 +1179,7 @@
         "handkerchief roti"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 258,
         "protein": 9,
@@ -1169,6 +1210,7 @@
         "परांठा"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 293,
         "protein": 6.5,
@@ -1204,6 +1246,7 @@
         "layered paratha"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 313,
         "protein": 6.5,
@@ -1231,6 +1274,7 @@
         "पूरी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 362,
         "protein": 7,
@@ -1259,6 +1303,7 @@
         "भटूरे"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 350,
         "protein": 7.5,
@@ -1285,6 +1330,7 @@
         "bengali puri"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 378,
         "protein": 7,
@@ -1316,6 +1362,7 @@
         "बाजरा रोटी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 261,
         "protein": 8,
@@ -1355,6 +1402,7 @@
         "भाकरी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 252,
         "protein": 7.5,
@@ -1392,6 +1440,7 @@
         "मक्की की रोटी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 277,
         "protein": 6.5,
@@ -1429,6 +1478,7 @@
         "रागी रोटी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 235,
         "protein": 6,
@@ -1455,6 +1505,7 @@
         "missi"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 273,
         "protein": 11,
@@ -1483,6 +1534,7 @@
         "लिट्टी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 280,
         "protein": 8,
@@ -1512,6 +1564,8 @@
         "ब्रेड"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 256,
         "protein": 8.9,
@@ -1539,6 +1593,8 @@
         "wheat bread"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 238,
         "protein": 9.5,
@@ -1565,6 +1621,8 @@
         "seeded bread"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 244,
         "protein": 12,
@@ -1595,6 +1653,8 @@
         "पाव"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 270,
         "protein": 8.5,
@@ -1634,6 +1694,7 @@
         "भात"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 126,
         "protein": 2.7,
@@ -1665,6 +1726,7 @@
         "cooked brown rice"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 119,
         "protein": 2.7,
@@ -1698,6 +1760,7 @@
         "जीरा चावल"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 154,
         "protein": 2.8,
@@ -1732,6 +1795,7 @@
         "पुलाव"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 145,
         "protein": 3,
@@ -1761,6 +1825,7 @@
         "वेज बिरयानी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 168,
         "protein": 3.5,
@@ -1794,6 +1859,7 @@
         "चिकन बिरयानी"
       ],
       "category": "breadsRice",
+      "diet": "nonveg",
       "per100": {
         "kcal": 181,
         "protein": 9,
@@ -1822,6 +1888,7 @@
         "मटन बिरयानी"
       ],
       "category": "breadsRice",
+      "diet": "nonveg",
       "per100": {
         "kcal": 197,
         "protein": 9.5,
@@ -1848,6 +1915,7 @@
         "egg biriyani"
       ],
       "category": "breadsRice",
+      "diet": "egg",
       "per100": {
         "kcal": 179,
         "protein": 6.5,
@@ -1878,6 +1946,7 @@
         "खिचड़ी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 116,
         "protein": 4.2,
@@ -1914,6 +1983,7 @@
         "दाल भात"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 124,
         "protein": 4.5,
@@ -1941,6 +2011,7 @@
         "राजमा चावल"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 128,
         "protein": 5,
@@ -1968,6 +2039,7 @@
         "कढ़ी चावल"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 128,
         "protein": 3.5,
@@ -1997,6 +2069,7 @@
         "फ्राइड राइस"
       ],
       "category": "breadsRice",
+      "diet": "veg",
       "per100": {
         "kcal": 160,
         "protein": 3.5,
@@ -2022,6 +2095,7 @@
         "anda fried rice"
       ],
       "category": "breadsRice",
+      "diet": "egg",
       "per100": {
         "kcal": 170,
         "protein": 5.5,
@@ -2048,6 +2122,7 @@
         "chicken rice"
       ],
       "category": "breadsRice",
+      "diet": "nonveg",
       "per100": {
         "kcal": 174,
         "protein": 7.5,
@@ -2077,6 +2152,8 @@
         "आटा"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 329,
         "protein": 12,
@@ -2109,6 +2186,8 @@
         "मैदा"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 348,
         "protein": 10,
@@ -2138,6 +2217,8 @@
         "बेसन"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 358,
         "protein": 22,
@@ -2169,6 +2250,8 @@
         "रवा"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 344,
         "protein": 12.7,
@@ -2197,6 +2280,8 @@
         "rice grains"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 348,
         "protein": 7,
@@ -2232,6 +2317,8 @@
         "नाचनी"
       ],
       "category": "breadsRice",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 312,
         "protein": 7.3,
@@ -2265,6 +2352,7 @@
         "दाल तड़का"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 111,
         "protein": 5.5,
@@ -2292,6 +2380,7 @@
         "दाल फ्राई"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 122,
         "protein": 6,
@@ -2323,6 +2412,7 @@
         "दाल मखनी"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 156,
         "protein": 6,
@@ -2352,6 +2442,7 @@
         "राजमा"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 119,
         "protein": 6.5,
@@ -2385,6 +2476,7 @@
         "छोले"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 150,
         "protein": 7,
@@ -2417,6 +2509,7 @@
         "कढ़ी"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 94,
         "protein": 3.5,
@@ -2448,6 +2541,7 @@
         "मूंग दाल"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 106,
         "protein": 6.5,
@@ -2478,6 +2572,7 @@
         "मसूर दाल"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 111,
         "protein": 7,
@@ -2514,6 +2609,7 @@
         "तूर दाल"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 107,
         "protein": 6,
@@ -2544,6 +2640,7 @@
         "चना दाल"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 127,
         "protein": 7.5,
@@ -2573,6 +2670,7 @@
         "उड़द दाल"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 116,
         "protein": 7,
@@ -2603,6 +2701,7 @@
         "साबुत मूंग"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 108,
         "protein": 7,
@@ -2631,6 +2730,7 @@
         "five lentil dal"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 124,
         "protein": 7,
@@ -2658,6 +2758,7 @@
         "पालक दाल"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 102,
         "protein": 5.5,
@@ -2684,6 +2785,7 @@
         "dal with vegetables"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 91,
         "protein": 5,
@@ -2716,6 +2818,7 @@
         "लोबिया"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 116,
         "protein": 6.5,
@@ -2746,6 +2849,7 @@
         "काला चना"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 141,
         "protein": 7.5,
@@ -2776,6 +2880,7 @@
         "chana sundal"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 153,
         "protein": 8.9,
@@ -2807,6 +2912,7 @@
         "अंकुरित मूंग"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 80,
         "protein": 5.5,
@@ -2835,6 +2941,7 @@
         "दाल बाटी"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 248,
         "protein": 7.5,
@@ -2860,6 +2967,7 @@
         "रगड़ा"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 115,
         "protein": 6.5,
@@ -2889,6 +2997,7 @@
         "मटकी उसळ"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 122,
         "protein": 7,
@@ -2916,6 +3025,7 @@
         "yellow peas curry"
       ],
       "category": "dals",
+      "diet": "veg",
       "per100": {
         "kcal": 120,
         "protein": 6.5,
@@ -2946,6 +3056,7 @@
         "इडली"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 126,
         "protein": 4.3,
@@ -2974,6 +3085,7 @@
         "semolina idli"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 165,
         "protein": 4.5,
@@ -3006,6 +3118,7 @@
         "डोसा"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 163,
         "protein": 3.9,
@@ -3035,6 +3148,7 @@
         "मसाला डोसा"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 170,
         "protein": 4,
@@ -3061,6 +3175,7 @@
         "mysore masala dose"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 188,
         "protein": 4,
@@ -3089,6 +3204,7 @@
         "rava dose"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 206,
         "protein": 4,
@@ -3117,6 +3233,7 @@
         "ghee roast dose"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 224,
         "protein": 4,
@@ -3143,6 +3260,7 @@
         "sponge dosa"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 178,
         "protein": 4,
@@ -3169,6 +3287,7 @@
         "neerdosa"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 144,
         "protein": 2.5,
@@ -3197,6 +3316,7 @@
         "green gram dosa"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 157,
         "protein": 8,
@@ -3224,6 +3344,7 @@
         "mixed dal dosa"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 165,
         "protein": 7,
@@ -3253,6 +3374,7 @@
         "उत्तपम"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 157,
         "protein": 4,
@@ -3287,6 +3409,7 @@
         "मेदू वड़ा"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 273,
         "protein": 8,
@@ -3317,6 +3440,7 @@
         "parippu vada"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 271,
         "protein": 9,
@@ -3345,6 +3469,7 @@
         "ghee pongal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 139,
         "protein": 4,
@@ -3373,6 +3498,7 @@
         "appams"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 158,
         "protein": 2.5,
@@ -3399,6 +3525,7 @@
         "kerala puttu"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 163,
         "protein": 3,
@@ -3429,6 +3556,7 @@
         "shavige"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 141,
         "protein": 2.5,
@@ -3457,6 +3585,7 @@
         "barotta"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 321,
         "protein": 7,
@@ -3488,6 +3617,7 @@
         "सांबर"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 75,
         "protein": 3.2,
@@ -3518,6 +3648,7 @@
         "रसम"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 42,
         "protein": 1.5,
@@ -3544,6 +3675,7 @@
         "avail"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 99,
         "protein": 2.5,
@@ -3567,6 +3699,7 @@
         "upperi"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 89,
         "protein": 2.5,
@@ -3592,6 +3725,7 @@
         "vepudu"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 88,
         "protein": 2.5,
@@ -3614,6 +3748,7 @@
         "kootu curry"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 85,
         "protein": 4,
@@ -3641,6 +3776,7 @@
         "curd chawal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 115,
         "protein": 3,
@@ -3670,6 +3806,7 @@
         "lemon chawal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 167,
         "protein": 3,
@@ -3699,6 +3836,7 @@
         "imli chawal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 183,
         "protein": 3,
@@ -3726,6 +3864,7 @@
         "tomato chawal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 153,
         "protein": 2.8,
@@ -3753,6 +3892,7 @@
         "nariyal chawal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 188,
         "protein": 3,
@@ -3782,6 +3922,7 @@
         "sambar chawal"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 132,
         "protein": 4,
@@ -3810,6 +3951,7 @@
         "nei sadam"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 186,
         "protein": 3,
@@ -3839,6 +3981,7 @@
         "gunta ponganalu"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 167,
         "protein": 4,
@@ -3866,6 +4009,7 @@
         "rice flour roti"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 216,
         "protein": 3.5,
@@ -3895,6 +4039,7 @@
         "नारियल चटनी"
       ],
       "category": "southIndian",
+      "diet": "veg",
       "per100": {
         "kcal": 179,
         "protein": 3,
@@ -3924,6 +4069,7 @@
         "आलू गोभी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 102,
         "protein": 2.5,
@@ -3955,6 +4101,7 @@
         "भिंडी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 102,
         "protein": 2.5,
@@ -3984,6 +4131,7 @@
         "बैंगन भर्ता"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 82,
         "protein": 2,
@@ -4008,6 +4156,7 @@
         "पालक पनीर"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 158,
         "protein": 7.5,
@@ -4034,6 +4183,7 @@
         "पनीर बटर मसाला"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 194,
         "protein": 7.5,
@@ -4057,6 +4207,7 @@
         "कड़ाही पनीर"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 173,
         "protein": 8,
@@ -4080,6 +4231,7 @@
         "मटर पनीर"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 147,
         "protein": 6.5,
@@ -4102,6 +4254,7 @@
         "शाही पनीर"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 202,
         "protein": 7,
@@ -4125,6 +4278,7 @@
         "पनीर भुर्जी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 214,
         "protein": 13,
@@ -4148,6 +4302,7 @@
         "chili paneer"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 211,
         "protein": 10,
@@ -4175,6 +4330,7 @@
         "मलाई कोफ्ता"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 227,
         "protein": 5,
@@ -4204,6 +4360,7 @@
         "सब्जी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 94,
         "protein": 2.5,
@@ -4228,6 +4385,7 @@
         "आलू मटर"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 102,
         "protein": 2.8,
@@ -4256,6 +4414,7 @@
         "आलू की सब्जी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 126,
         "protein": 2,
@@ -4279,6 +4438,7 @@
         "दम आलू"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 138,
         "protein": 2.5,
@@ -4302,6 +4462,7 @@
         "आलू पालक"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 94,
         "protein": 2.5,
@@ -4329,6 +4490,7 @@
         "पत्ता गोभी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 71,
         "protein": 1.8,
@@ -4354,6 +4516,7 @@
         "green beans sabzi"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 74,
         "protein": 2,
@@ -4383,6 +4546,7 @@
         "लौकी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 48,
         "protein": 1,
@@ -4410,6 +4574,7 @@
         "करेला"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 88,
         "protein": 2,
@@ -4436,6 +4601,7 @@
         "कद्दू"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 69,
         "protein": 1.2,
@@ -4460,6 +4626,7 @@
         "सरसों का साग"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 87,
         "protein": 3,
@@ -4485,6 +4652,7 @@
         "veg kurma"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 153,
         "protein": 3.5,
@@ -4509,6 +4677,7 @@
         "khumb"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 99,
         "protein": 3,
@@ -4534,6 +4703,7 @@
         "soya badi curry"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 126,
         "protein": 12,
@@ -4558,6 +4728,7 @@
         "गट्टे की सब्जी"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 159,
         "protein": 7,
@@ -4580,6 +4751,7 @@
         "oondhiya"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 148,
         "protein": 4,
@@ -4603,6 +4775,7 @@
         "poppy seed potato"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 146,
         "protein": 3.5,
@@ -4627,6 +4800,7 @@
         "besan curry"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 153,
         "protein": 7,
@@ -4651,6 +4825,7 @@
         "vegetable manchurian"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 145,
         "protein": 3,
@@ -4681,6 +4856,7 @@
         "baingan masala"
       ],
       "category": "curries",
+      "diet": "veg",
       "per100": {
         "kcal": 123,
         "protein": 2.5,
@@ -4705,6 +4881,7 @@
         "बटर चिकन"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 191,
         "protein": 13.5,
@@ -4732,6 +4909,7 @@
         "चिकन करी"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 142,
         "protein": 14,
@@ -4758,6 +4936,7 @@
         "chicken tikka curry"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 156,
         "protein": 12,
@@ -4781,6 +4960,7 @@
         "chicken karahi"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 164,
         "protein": 14,
@@ -4803,6 +4983,7 @@
         "chicken kurma"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 178,
         "protein": 13,
@@ -4825,6 +5006,7 @@
         "chettinad kozhi"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 167,
         "protein": 15,
@@ -4848,6 +5030,7 @@
         "chili chicken"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 206,
         "protein": 15,
@@ -4876,6 +5059,7 @@
         "तंदूरी चिकन"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 183,
         "protein": 25,
@@ -4908,6 +5092,7 @@
         "मटन करी"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 187,
         "protein": 14,
@@ -4935,6 +5120,7 @@
         "lamb rogan josh"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 196,
         "protein": 14,
@@ -4962,6 +5148,7 @@
         "कीमा"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 203,
         "protein": 15,
@@ -4991,6 +5178,7 @@
         "मछली करी"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 125,
         "protein": 12,
@@ -5022,6 +5210,7 @@
         "fish tawa fry"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 202,
         "protein": 20,
@@ -5052,6 +5241,7 @@
         "royyala kura"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 142,
         "protein": 13,
@@ -5078,6 +5268,7 @@
         "अंडा करी"
       ],
       "category": "curries",
+      "diet": "egg",
       "per100": {
         "kcal": 131,
         "protein": 8,
@@ -5101,6 +5292,7 @@
         "pork curry"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 218,
         "protein": 14,
@@ -5124,6 +5316,7 @@
         "daleem"
       ],
       "category": "curries",
+      "diet": "nonveg",
       "per100": {
         "kcal": 152,
         "protein": 9,
@@ -5154,6 +5347,7 @@
         "समोसा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 295,
         "protein": 5,
@@ -5192,6 +5386,7 @@
         "कचौरी"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 354,
         "protein": 6,
@@ -5229,6 +5424,7 @@
         "पकौड़े"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 270,
         "protein": 6,
@@ -5260,6 +5456,7 @@
         "पनीर पकोड़ा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 275,
         "protein": 11,
@@ -5287,6 +5484,7 @@
         "ब्रेड पकोड़ा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 275,
         "protein": 6,
@@ -5316,6 +5514,7 @@
         "बटाटा वड़ा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 231,
         "protein": 4,
@@ -5344,6 +5543,7 @@
         "वड़ा पाव"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 218,
         "protein": 5.5,
@@ -5371,6 +5571,7 @@
         "पाव भाजी"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 170,
         "protein": 4,
@@ -5401,6 +5602,7 @@
         "गोलगप्पे"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 166,
         "protein": 3.5,
@@ -5435,6 +5637,7 @@
         "भेल"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 195,
         "protein": 4.5,
@@ -5458,6 +5661,7 @@
         "muri"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 226,
         "protein": 5,
@@ -5481,6 +5685,7 @@
         "सेव पूरी"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 250,
         "protein": 5,
@@ -5512,6 +5717,7 @@
         "दही पूरी"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 177,
         "protein": 4.5,
@@ -5545,6 +5751,7 @@
         "चाट"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 208,
         "protein": 5,
@@ -5570,6 +5777,7 @@
         "आलू टिक्की"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 188,
         "protein": 3,
@@ -5596,6 +5804,7 @@
         "samosa ragda"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 226,
         "protein": 5.5,
@@ -5619,6 +5828,7 @@
         "kabuli chana chaat"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 124,
         "protein": 7,
@@ -5646,6 +5856,7 @@
         "दही वड़ा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 143,
         "protein": 6,
@@ -5676,6 +5887,7 @@
         "मोमोज"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 148,
         "protein": 5,
@@ -5706,6 +5918,7 @@
         "chicken dumplings"
       ],
       "category": "snacks",
+      "diet": "nonveg",
       "per100": {
         "kcal": 171,
         "protein": 10,
@@ -5741,6 +5954,7 @@
         "egg chicken roll"
       ],
       "category": "snacks",
+      "diet": "nonveg",
       "per100": {
         "kcal": 230,
         "protein": 11,
@@ -5770,6 +5984,7 @@
         "veg kathi roll"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 225,
         "protein": 8,
@@ -5797,6 +6012,7 @@
         "dabeli pav"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 235,
         "protein": 5,
@@ -5825,6 +6041,7 @@
         "छोले भटूरे"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 248,
         "protein": 7,
@@ -5848,6 +6065,7 @@
         "kulche chole"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 202,
         "protein": 6.5,
@@ -5871,6 +6089,7 @@
         "साबूदाना वड़ा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 274,
         "protein": 3,
@@ -5899,6 +6118,7 @@
         "खांडवी"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 150,
         "protein": 7,
@@ -5925,6 +6145,7 @@
         "gujarati handvo"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 178,
         "protein": 6,
@@ -5948,6 +6169,7 @@
         "muthiya"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 200,
         "protein": 6,
@@ -5974,6 +6196,8 @@
         "methi khakhra"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 376,
         "protein": 11,
@@ -6002,6 +6226,8 @@
         "thenkuzhal"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 465,
         "protein": 7,
@@ -6028,6 +6254,8 @@
         "gathiya"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 474,
         "protein": 12,
@@ -6055,6 +6283,8 @@
         "मठरी"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 493,
         "protein": 7,
@@ -6083,6 +6313,8 @@
         "namkeen sev"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 576,
         "protein": 11,
@@ -6116,6 +6348,8 @@
         "नमकीन"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 512,
         "protein": 11,
@@ -6144,6 +6378,8 @@
         "ethakka upperi"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 528,
         "protein": 2.3,
@@ -6171,6 +6407,7 @@
         "मैगी"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 127,
         "protein": 2.8,
@@ -6197,6 +6434,8 @@
         "मखाना"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 365,
         "protein": 9.5,
@@ -6221,6 +6460,7 @@
         "gobhi manchurian"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 207,
         "protein": 4,
@@ -6243,6 +6483,7 @@
         "chicken 65 dry"
       ],
       "category": "snacks",
+      "diet": "nonveg",
       "per100": {
         "kcal": 233,
         "protein": 18,
@@ -6267,6 +6508,7 @@
         "chicken kebab"
       ],
       "category": "snacks",
+      "diet": "nonveg",
       "per100": {
         "kcal": 174,
         "protein": 24,
@@ -6294,6 +6536,7 @@
         "पनीर टिक्का"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 240,
         "protein": 14,
@@ -6324,6 +6567,7 @@
         "kabab"
       ],
       "category": "snacks",
+      "diet": "nonveg",
       "per100": {
         "kcal": 208,
         "protein": 16,
@@ -6350,6 +6594,7 @@
         "mutton shami"
       ],
       "category": "snacks",
+      "diet": "nonveg",
       "per100": {
         "kcal": 200,
         "protein": 14,
@@ -6377,6 +6622,7 @@
         "spinach kebab"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 173,
         "protein": 5,
@@ -6404,6 +6650,7 @@
         "veg tikki"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 196,
         "protein": 4,
@@ -6434,6 +6681,8 @@
         "curry puff"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 324,
         "protein": 5,
@@ -6463,6 +6712,7 @@
         "chilli bajji"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 216,
         "protein": 4,
@@ -6493,6 +6743,7 @@
         "सैंडविच"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 190,
         "protein": 5,
@@ -6525,6 +6776,7 @@
         "भुट्टा"
       ],
       "category": "snacks",
+      "diet": "veg",
       "per100": {
         "kcal": 106,
         "protein": 3.4,
@@ -6555,6 +6807,8 @@
         "बिस्किट"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 444,
         "protein": 7,
@@ -6584,6 +6838,8 @@
         "टोस्ट"
       ],
       "category": "snacks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 398,
         "protein": 11,
@@ -6613,6 +6869,8 @@
         "गुलाब जामुन"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 336,
         "protein": 5,
@@ -6643,6 +6901,8 @@
         "रसगुल्ला"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 200,
         "protein": 6,
@@ -6670,6 +6930,8 @@
         "रसमलाई"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 209,
         "protein": 7,
@@ -6701,6 +6963,8 @@
         "जलेबी"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 401,
         "protein": 2.5,
@@ -6729,6 +6993,7 @@
         "खीर"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 148,
         "protein": 4,
@@ -6757,6 +7022,7 @@
         "पायसम"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 163,
         "protein": 3.5,
@@ -6779,6 +7045,7 @@
         "फिरनी"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 141,
         "protein": 4,
@@ -6801,6 +7068,7 @@
         "shir khurma"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 199,
         "protein": 5,
@@ -6825,6 +7093,7 @@
         "गाजर का हलवा"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 214,
         "protein": 4,
@@ -6857,6 +7126,7 @@
         "सूजी का हलवा"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 281,
         "protein": 3.5,
@@ -6885,6 +7155,7 @@
         "sooji kesari"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 286,
         "protein": 3,
@@ -6908,6 +7179,7 @@
         "मूंग दाल हलवा"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 372,
         "protein": 7,
@@ -6937,6 +7209,7 @@
         "prasad"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 346,
         "protein": 5,
@@ -6965,6 +7238,8 @@
         "बेसन लड्डू"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 478,
         "protein": 9,
@@ -6996,6 +7271,8 @@
         "लड्डू"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 417,
         "protein": 5,
@@ -7023,6 +7300,7 @@
         "suji laddu"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 419,
         "protein": 5,
@@ -7051,6 +7329,7 @@
         "thengai laddu"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 402,
         "protein": 4,
@@ -7080,6 +7359,7 @@
         "til laddu"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 482,
         "protein": 12,
@@ -7108,6 +7388,8 @@
         "काजू कतली"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 462,
         "protein": 10,
@@ -7137,6 +7419,8 @@
         "बर्फी"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 375,
         "protein": 10,
@@ -7166,6 +7450,8 @@
         "पेड़ा"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 373,
         "protein": 9,
@@ -7192,6 +7478,8 @@
         "कलाकंद"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 352,
         "protein": 12,
@@ -7219,6 +7507,8 @@
         "सन्देश"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 298,
         "protein": 12,
@@ -7245,6 +7535,8 @@
         "mysore paak"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 536,
         "protein": 5,
@@ -7273,6 +7565,8 @@
         "sohan papdi"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 485,
         "protein": 6,
@@ -7302,6 +7596,7 @@
         "मोदक"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 267,
         "protein": 3,
@@ -7329,6 +7624,8 @@
         "श्रीखंड"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 252,
         "protein": 7,
@@ -7356,6 +7653,7 @@
         "मालपुआ"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 360,
         "protein": 5,
@@ -7383,6 +7681,8 @@
         "बालूशाही"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 432,
         "protein": 4,
@@ -7411,6 +7711,8 @@
         "meethi dahi"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 140,
         "protein": 4,
@@ -7436,6 +7738,7 @@
         "पूरन पोळी"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 290,
         "protein": 7,
@@ -7466,6 +7769,8 @@
         "चिक्की"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 493,
         "protein": 14,
@@ -7494,6 +7799,8 @@
         "कुल्फी"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 207,
         "protein": 5,
@@ -7521,6 +7828,7 @@
         "रबड़ी"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 228,
         "protein": 8,
@@ -7546,6 +7854,7 @@
         "गुजिया"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 425,
         "protein": 6,
@@ -7574,6 +7883,7 @@
         "chakkarai pongal"
       ],
       "category": "sweets",
+      "diet": "veg",
       "per100": {
         "kcal": 241,
         "protein": 3,
@@ -7601,6 +7911,8 @@
         "गुड़"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 394,
         "protein": 0.4,
@@ -7634,6 +7946,8 @@
         "चीनी"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 400,
         "protein": 0,
@@ -7662,6 +7976,8 @@
         "शहद"
       ],
       "category": "sweets",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 329,
         "protein": 0.3,
@@ -7696,6 +8012,7 @@
         "चाय"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 60,
         "protein": 2,
@@ -7720,6 +8037,7 @@
         "फीकी चाय"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 40,
         "protein": 2,
@@ -7745,6 +8063,7 @@
         "black chai"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 1,
         "protein": 0,
@@ -7768,6 +8087,7 @@
         "tulsi tea"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 1,
         "protein": 0,
@@ -7794,6 +8114,7 @@
         "कॉफी"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 64,
         "protein": 2.5,
@@ -7819,6 +8140,7 @@
         "degree coffee"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 58,
         "protein": 2,
@@ -7843,6 +8165,7 @@
         "plain coffee"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 1,
         "protein": 0.1,
@@ -7868,6 +8191,7 @@
         "कोल्ड कॉफी"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 87,
         "protein": 3,
@@ -7892,6 +8216,7 @@
         "flat white"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 50,
         "protein": 2.8,
@@ -7915,6 +8240,7 @@
         "hot cocoa"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 88,
         "protein": 3.5,
@@ -7939,6 +8265,7 @@
         "लस्सी"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 95,
         "protein": 3,
@@ -7962,6 +8289,7 @@
         "masala lassi"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 52,
         "protein": 3,
@@ -7983,6 +8311,7 @@
         "aam lassi"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 101,
         "protein": 2.8,
@@ -8013,6 +8342,7 @@
         "छाछ"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 23,
         "protein": 1.5,
@@ -8042,6 +8372,7 @@
         "नींबू पानी"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 32,
         "protein": 0.1,
@@ -8069,6 +8400,8 @@
         "नारियल पानी"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 17,
         "protein": 0.7,
@@ -8099,6 +8432,8 @@
         "गन्ने का रस"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 74,
         "protein": 0.2,
@@ -8127,6 +8462,8 @@
         "दूध"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 58,
         "protein": 3.1,
@@ -8155,6 +8492,8 @@
         "bhains ka doodh"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 86,
         "protein": 3.2,
@@ -8182,6 +8521,8 @@
         "double tonned milk"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 45,
         "protein": 3.1,
@@ -8209,6 +8550,8 @@
         "nonfat milk"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 35,
         "protein": 3.4,
@@ -8238,6 +8581,7 @@
         "हल्दी दूध"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 73,
         "protein": 3.3,
@@ -8262,6 +8606,7 @@
         "बादाम दूध"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 107,
         "protein": 3.8,
@@ -8284,6 +8629,7 @@
         "ठंडाई"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 118,
         "protein": 3.5,
@@ -8307,6 +8653,7 @@
         "जलजीरा"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 24,
         "protein": 0.2,
@@ -8332,6 +8679,7 @@
         "आम पन्ना"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 57,
         "protein": 0.2,
@@ -8357,6 +8705,7 @@
         "शरबत"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 64,
         "protein": 0,
@@ -8381,6 +8730,7 @@
         "सत्तू शरबत"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 68,
         "protein": 4,
@@ -8404,6 +8754,7 @@
         "kokum drink"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 50,
         "protein": 0.6,
@@ -8426,6 +8777,7 @@
         "aam shake"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 102,
         "protein": 3,
@@ -8448,6 +8800,7 @@
         "kela shake"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 103,
         "protein": 3.3,
@@ -8472,6 +8825,7 @@
         "संतरे का जूस"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 46,
         "protein": 0.7,
@@ -8496,6 +8850,7 @@
         "मौसंबी जूस"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 40,
         "protein": 0.5,
@@ -8518,6 +8873,7 @@
         "tarbuj juice"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 34,
         "protein": 0.6,
@@ -8541,6 +8897,7 @@
         "अनार जूस"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 55,
         "protein": 0.2,
@@ -8564,6 +8921,8 @@
         "seb juice"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 46,
         "protein": 0.1,
@@ -8593,6 +8952,8 @@
         "कोल्ड ड्रिंक"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 42,
         "protein": 0,
@@ -8617,6 +8978,8 @@
         "pepsi zero"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 1,
         "protein": 0.1,
@@ -8644,6 +9007,8 @@
         "nimbu soda"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 40,
         "protein": 0,
@@ -8667,6 +9032,7 @@
         "whey protein shake"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 44,
         "protein": 8.5,
@@ -8689,6 +9055,7 @@
         "protein milkshake"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 93,
         "protein": 10.5,
@@ -8712,6 +9079,7 @@
         "banana smoothie"
       ],
       "category": "drinks",
+      "diet": "veg",
       "per100": {
         "kcal": 65,
         "protein": 1.5,
@@ -8734,6 +9102,8 @@
         "nut milk"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 15,
         "protein": 0.6,
@@ -8756,6 +9126,8 @@
         "soymilk"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 33,
         "protein": 3,
@@ -8779,6 +9151,8 @@
         "sting"
       ],
       "category": "drinks",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 44,
         "protein": 0,
@@ -8802,6 +9176,8 @@
         "सेब"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 53,
         "protein": 0.3,
@@ -8840,6 +9216,8 @@
         "केला"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 93,
         "protein": 1.1,
@@ -8881,6 +9259,8 @@
         "आम"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 64,
         "protein": 0.8,
@@ -8924,6 +9304,8 @@
         "अमरूद"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 66,
         "protein": 2.6,
@@ -8961,6 +9343,8 @@
         "पपीता"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 45,
         "protein": 0.5,
@@ -8989,6 +9373,8 @@
         "चीकू"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 81,
         "protein": 0.4,
@@ -9027,6 +9413,8 @@
         "संतरा"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 47,
         "protein": 0.9,
@@ -9063,6 +9451,8 @@
         "मौसंबी"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 40,
         "protein": 0.8,
@@ -9100,6 +9490,8 @@
         "अंगूर"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 75,
         "protein": 0.7,
@@ -9129,6 +9521,8 @@
         "तरबूज"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 34,
         "protein": 0.6,
@@ -9159,6 +9553,8 @@
         "अनार"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 84,
         "protein": 1.7,
@@ -9198,6 +9594,8 @@
         "अनानास"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 52,
         "protein": 0.5,
@@ -9227,6 +9625,8 @@
         "खरबूजा"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 36,
         "protein": 0.8,
@@ -9255,6 +9655,8 @@
         "नाशपाती"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 57,
         "protein": 0.4,
@@ -9293,6 +9695,8 @@
         "जामुन"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 66,
         "protein": 0.7,
@@ -9317,6 +9721,8 @@
         "लीची"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 70,
         "protein": 0.8,
@@ -9347,6 +9753,8 @@
         "सीताफल"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 97,
         "protein": 2.1,
@@ -9385,6 +9793,8 @@
         "कटहल"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 101,
         "protein": 1.7,
@@ -9406,6 +9816,8 @@
         "strawberry"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 32,
         "protein": 0.7,
@@ -9432,6 +9844,8 @@
         "kiwifruit"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 62,
         "protein": 1.1,
@@ -9467,6 +9881,8 @@
         "plums"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 48,
         "protein": 0.7,
@@ -9504,6 +9920,8 @@
         "खजूर"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 298,
         "protein": 2.5,
@@ -9533,6 +9951,8 @@
         "किशमिश"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 325,
         "protein": 3.1,
@@ -9562,6 +9982,7 @@
         "फ्रूट चाट"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
       "per100": {
         "kcal": 58,
         "protein": 0.8,
@@ -9591,6 +10012,8 @@
         "आंवला"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 40,
         "protein": 0.9,
@@ -9617,6 +10040,8 @@
         "avacado"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 161,
         "protein": 2,
@@ -9655,6 +10080,8 @@
         "नारियल"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 352,
         "protein": 3.3,
@@ -9690,6 +10117,8 @@
         "खीरा"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 17,
         "protein": 0.7,
@@ -9726,6 +10155,8 @@
         "गाजर"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 38,
         "protein": 0.9,
@@ -9763,6 +10194,8 @@
         "टमाटर"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 19,
         "protein": 0.9,
@@ -9802,6 +10235,8 @@
         "प्याज़"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 39,
         "protein": 1.1,
@@ -9837,6 +10272,8 @@
         "चुकंदर"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 41,
         "protein": 1.6,
@@ -9873,6 +10310,8 @@
         "मूली"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 14,
         "protein": 0.7,
@@ -9911,6 +10350,7 @@
         "सलाद"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
       "per100": {
         "kcal": 23,
         "protein": 1,
@@ -9941,6 +10381,7 @@
         "उबला आलू"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
       "per100": {
         "kcal": 85,
         "protein": 1.9,
@@ -9979,6 +10420,7 @@
         "शकरकंद"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
       "per100": {
         "kcal": 84,
         "protein": 1.6,
@@ -10016,6 +10458,7 @@
         "मटर"
       ],
       "category": "fruitsVeg",
+      "diet": "veg",
       "per100": {
         "kcal": 75,
         "protein": 5.4,
@@ -10041,6 +10484,8 @@
         "पनीर"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 264,
         "protein": 18,
@@ -10075,6 +10520,8 @@
         "दही"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 64,
         "protein": 3.5,
@@ -10107,6 +10554,8 @@
         "thick curd"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 90,
         "protein": 8,
@@ -10137,6 +10586,7 @@
         "रायता"
       ],
       "category": "protein",
+      "diet": "veg",
       "per100": {
         "kcal": 58,
         "protein": 3,
@@ -10163,6 +10613,8 @@
         "घी"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 896,
         "protein": 0,
@@ -10193,6 +10645,8 @@
         "मक्खन"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 733,
         "protein": 0.9,
@@ -10228,6 +10682,8 @@
         "तेल"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 900,
         "protein": 0,
@@ -10256,6 +10712,8 @@
         "मलाई"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 247,
         "protein": 2.2,
@@ -10285,6 +10743,8 @@
         "मावा"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 421,
         "protein": 14.6,
@@ -10314,6 +10774,8 @@
         "चीज़"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 325,
         "protein": 20,
@@ -10349,6 +10811,11 @@
         "उबला अंडा"
       ],
       "category": "protein",
+      "diet": "egg",
+      "buy": {
+        "as": "Eggs",
+        "each": 1
+      },
       "per100": {
         "kcal": 150,
         "protein": 12.6,
@@ -10384,6 +10851,11 @@
         "boiled egg white"
       ],
       "category": "protein",
+      "diet": "egg",
+      "buy": {
+        "as": "Eggs",
+        "each": 1
+      },
       "per100": {
         "kcal": 48,
         "protein": 10.9,
@@ -10415,6 +10887,11 @@
         "ऑमलेट"
       ],
       "category": "protein",
+      "diet": "egg",
+      "buy": {
+        "as": "Eggs",
+        "each": 2
+      },
       "per100": {
         "kcal": 161,
         "protein": 10.5,
@@ -10443,6 +10920,11 @@
         "अंडा भुर्जी"
       ],
       "category": "protein",
+      "diet": "egg",
+      "buy": {
+        "as": "Eggs",
+        "each": 2
+      },
       "per100": {
         "kcal": 174,
         "protein": 11,
@@ -10473,6 +10955,11 @@
         "full fry"
       ],
       "category": "protein",
+      "diet": "egg",
+      "buy": {
+        "as": "Eggs",
+        "each": 1
+      },
       "per100": {
         "kcal": 193,
         "protein": 13.6,
@@ -10504,6 +10991,7 @@
         "चिकन"
       ],
       "category": "protein",
+      "diet": "nonveg",
       "per100": {
         "kcal": 156,
         "protein": 31,
@@ -10534,6 +11022,7 @@
         "मछली"
       ],
       "category": "protein",
+      "diet": "nonveg",
       "per100": {
         "kcal": 107,
         "protein": 20,
@@ -10561,6 +11050,7 @@
         "झींगा"
       ],
       "category": "protein",
+      "diet": "nonveg",
       "per100": {
         "kcal": 100,
         "protein": 24,
@@ -10587,6 +11077,7 @@
         "मटन"
       ],
       "category": "protein",
+      "diet": "nonveg",
       "per100": {
         "kcal": 208,
         "protein": 25,
@@ -10611,6 +11102,8 @@
         "टोफू"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 154,
         "protein": 15.8,
@@ -10643,6 +11136,8 @@
         "सोया चंक्स"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 318,
         "protein": 52,
@@ -10673,6 +11168,8 @@
         "मूंगफली"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 610,
         "protein": 25,
@@ -10701,6 +11198,8 @@
         "बादाम"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 595,
         "protein": 21.2,
@@ -10729,6 +11228,8 @@
         "काजू"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 582,
         "protein": 18.2,
@@ -10756,6 +11257,8 @@
         "अखरोट"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 689,
         "protein": 15.2,
@@ -10783,6 +11286,8 @@
         "पिस्ता"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 574,
         "protein": 20,
@@ -10813,6 +11318,8 @@
         "अलसी"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 514,
         "protein": 18.3,
@@ -10838,6 +11345,8 @@
         "chia"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 442,
         "protein": 16.5,
@@ -10864,6 +11373,8 @@
         "kaddu ke beej"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 592,
         "protein": 30,
@@ -10892,6 +11403,8 @@
         "भुना चना"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 335,
         "protein": 22.5,
@@ -10921,6 +11434,8 @@
         "whey isolate"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 394,
         "protein": 75,
@@ -10950,6 +11465,8 @@
         "सत्तू"
       ],
       "category": "protein",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 358,
         "protein": 22,
@@ -10978,6 +11495,7 @@
         "cooked oats"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 68,
         "protein": 2.5,
@@ -11004,6 +11522,7 @@
         "oats jar"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 123,
         "protein": 5,
@@ -11026,6 +11545,8 @@
         "crunchy granola"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 444,
         "protein": 10,
@@ -11053,6 +11574,7 @@
         "hot cakes"
       ],
       "category": "global",
+      "diet": "egg",
       "per100": {
         "kcal": 215,
         "protein": 6,
@@ -11080,6 +11602,7 @@
         "sweet toast"
       ],
       "category": "global",
+      "diet": "egg",
       "per100": {
         "kcal": 229,
         "protein": 8,
@@ -11106,6 +11629,11 @@
         "eggs scrambled"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": {
+        "as": "Eggs",
+        "each": 2.5
+      },
       "per100": {
         "kcal": 147,
         "protein": 10,
@@ -11128,6 +11656,8 @@
         "croissants"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 400,
         "protein": 8.2,
@@ -11156,6 +11686,8 @@
         "cupcake"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 361,
         "protein": 5,
@@ -11183,6 +11715,8 @@
         "glazed donut"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 415,
         "protein": 5,
@@ -11213,6 +11747,8 @@
         "केक"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 369,
         "protein": 4,
@@ -11240,6 +11776,8 @@
         "choco chip cookie"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 479,
         "protein": 5,
@@ -11266,6 +11804,8 @@
         "brownies"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 433,
         "protein": 5,
@@ -11296,6 +11836,7 @@
         "पिज़्ज़ा"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 261,
         "protein": 11,
@@ -11323,6 +11864,7 @@
         "meat pizza"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 281,
         "protein": 12,
@@ -11352,6 +11894,7 @@
         "बर्गर"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 228,
         "protein": 6,
@@ -11378,6 +11921,7 @@
         "fried chicken burger"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 257,
         "protein": 13,
@@ -11405,6 +11949,7 @@
         "cheese burger"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 267,
         "protein": 14,
@@ -11433,6 +11978,7 @@
         "subway"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 212,
         "protein": 12,
@@ -11460,6 +12006,7 @@
         "cheese grilled sandwich"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 314,
         "protein": 11,
@@ -11487,6 +12034,7 @@
         "chicken tortilla wrap"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 200,
         "protein": 11,
@@ -11514,6 +12062,7 @@
         "burritos"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 189,
         "protein": 8,
@@ -11541,6 +12090,7 @@
         "veg taco"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 201,
         "protein": 9,
@@ -11568,6 +12118,7 @@
         "loaded nachos"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 340,
         "protein": 8,
@@ -11594,6 +12145,7 @@
         "pasta in tomato sauce"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 143,
         "protein": 5,
@@ -11618,6 +12170,7 @@
         "cheese pasta"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 193,
         "protein": 6.5,
@@ -11642,6 +12195,7 @@
         "meat sauce pasta"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 143,
         "protein": 7.5,
@@ -11665,6 +12219,7 @@
         "macaroni cheese"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 176,
         "protein": 6.5,
@@ -11690,6 +12245,7 @@
         "macaroni"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 151,
         "protein": 5.8,
@@ -11722,6 +12278,7 @@
         "नूडल्स"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 171,
         "protein": 4,
@@ -11745,6 +12302,7 @@
         "chicken chowmein"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 172,
         "protein": 8,
@@ -11769,6 +12327,7 @@
         "miso ramen"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 106,
         "protein": 5,
@@ -11791,6 +12350,7 @@
         "thai noodles"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 171,
         "protein": 7,
@@ -11815,6 +12375,7 @@
         "california roll"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 143,
         "protein": 6,
@@ -11847,6 +12408,7 @@
         "chicken teriyaki"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 142,
         "protein": 8,
@@ -11870,6 +12432,7 @@
         "tuna poke"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 150,
         "protein": 9,
@@ -11893,6 +12456,7 @@
         "chinese roll"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 211,
         "protein": 4,
@@ -11920,6 +12484,7 @@
         "thai red curry"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 152,
         "protein": 8,
@@ -11948,6 +12513,7 @@
         "टमाटर सूप"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 46,
         "protein": 1.5,
@@ -11971,6 +12537,7 @@
         "corn soup"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 55,
         "protein": 2,
@@ -11994,6 +12561,7 @@
         "hot and sour soup"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 52,
         "protein": 2,
@@ -12018,6 +12586,7 @@
         "chicken shorba"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 42,
         "protein": 3.5,
@@ -12040,6 +12609,7 @@
         "caesar"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 157,
         "protein": 7,
@@ -12064,6 +12634,7 @@
         "mixed greens"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 70,
         "protein": 1.3,
@@ -12085,6 +12656,7 @@
         "feta salad"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 123,
         "protein": 4,
@@ -12107,6 +12679,7 @@
         "protein salad"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 102,
         "protein": 11,
@@ -12130,6 +12703,7 @@
         "किनोआ"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 114,
         "protein": 4.4,
@@ -12157,6 +12731,8 @@
         "chickpea dip"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 163,
         "protein": 7.9,
@@ -12183,6 +12759,7 @@
         "felafel"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 332,
         "protein": 13,
@@ -12212,6 +12789,7 @@
         "shawarma wrap"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 215,
         "protein": 12,
@@ -12239,6 +12817,8 @@
         "khubz"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 262,
         "protein": 9,
@@ -12265,6 +12845,8 @@
         "wheat tortilla"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 297,
         "protein": 8,
@@ -12293,6 +12875,7 @@
         "potato fries"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 305,
         "protein": 3.4,
@@ -12332,6 +12915,8 @@
         "वेफर्स"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 536,
         "protein": 6.6,
@@ -12356,6 +12941,8 @@
         "पॉपकॉर्न"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 473,
         "protein": 9,
@@ -12383,6 +12970,7 @@
         "broasted chicken"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 275,
         "protein": 24,
@@ -12410,6 +12998,7 @@
         "chicken popcorn"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 284,
         "protein": 15,
@@ -12437,6 +13026,7 @@
         "hot wings"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 236,
         "protein": 18,
@@ -12464,6 +13054,7 @@
         "salmon fillet"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 196,
         "protein": 22,
@@ -12487,6 +13078,8 @@
         "tuna chunks"
       ],
       "category": "global",
+      "diet": "nonveg",
+      "buy": true,
       "per100": {
         "kcal": 111,
         "protein": 25.5,
@@ -12511,6 +13104,7 @@
         "beef"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 216,
         "protein": 27,
@@ -12534,6 +13128,7 @@
         "potato mash"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 105,
         "protein": 2,
@@ -12556,6 +13151,8 @@
         "heinz beans"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 83,
         "protein": 4.8,
@@ -12579,6 +13176,8 @@
         "high protein yogurt"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 58,
         "protein": 10,
@@ -12607,6 +13206,8 @@
         "yogurt cup"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 96,
         "protein": 3.5,
@@ -12633,6 +13234,8 @@
         "hard cheese"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 403,
         "protein": 24.9,
@@ -12656,6 +13259,8 @@
         "mozarella"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 299,
         "protein": 22.2,
@@ -12682,6 +13287,8 @@
         "peanut spread"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 618,
         "protein": 25,
@@ -12709,6 +13316,8 @@
         "choco spread"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 526,
         "protein": 6.3,
@@ -12737,6 +13346,8 @@
         "jelly"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 276,
         "protein": 0.4,
@@ -12764,6 +13375,8 @@
         "eggless mayonnaise"
       ],
       "category": "global",
+      "diet": "egg",
+      "buy": true,
       "per100": {
         "kcal": 681,
         "protein": 1,
@@ -12792,6 +13405,8 @@
         "केचप"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 112,
         "protein": 1,
@@ -12821,6 +13436,8 @@
         "चॉकलेट"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 528,
         "protein": 7.6,
@@ -12843,6 +13460,8 @@
         "bitter chocolate"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 577,
         "protein": 7.8,
@@ -12867,6 +13486,8 @@
         "आइसक्रीम"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 208,
         "protein": 3.5,
@@ -12897,6 +13518,8 @@
         "whey bar"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 372,
         "protein": 30,
@@ -12925,6 +13548,8 @@
         "energy bar"
       ],
       "category": "global",
+      "diet": "veg",
+      "buy": true,
       "per100": {
         "kcal": 440,
         "protein": 8,
@@ -12951,6 +13576,7 @@
         "avocado on toast"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 180,
         "protein": 5,
@@ -12977,6 +13603,7 @@
         "garlic toast"
       ],
       "category": "global",
+      "diet": "veg",
       "per100": {
         "kcal": 340,
         "protein": 8,
@@ -13003,6 +13630,7 @@
         "chicken with vegetables"
       ],
       "category": "global",
+      "diet": "nonveg",
       "per100": {
         "kcal": 114,
         "protein": 12,

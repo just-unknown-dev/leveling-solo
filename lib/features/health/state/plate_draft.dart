@@ -11,7 +11,10 @@ import '../domain/health_framework.dart';
 /// review; nothing is stored until the plate is logged.
 class PlateDraft {
   PlateDraft({required MealType mealType})
-    : mealType = Signal<MealType>(mealType);
+    : mealType = Signal<MealType>(mealType) {
+    // Another meal is a change to the plate, even if later changed back.
+    this.mealType.addListener(() => _prefilled = null);
+  }
 
   /// The foods on the plate, in the order they were added.
   final Signal<List<PlateItem>> items = Signal<List<PlateItem>>(const []);
@@ -19,6 +22,23 @@ class PlateDraft {
 
   bool get isEmpty => items.value.isEmpty;
   int get length => items.value.length;
+
+  /// The list [prefill] put on the plate, until the meal changes; null when
+  /// never prefilled. Every change to the items assigns a new list.
+  List<PlateItem>? _prefilled;
+
+  /// Prefilled (a planned meal) and not changed since: leaving it loses
+  /// nothing, so it needs no "Discard?". Any change to the items or the meal
+  /// clears it, even one that is later undone by hand.
+  bool get pristine => _prefilled != null && identical(items.value, _prefilled);
+
+  /// Starts the plate with [all] (in order, as they are: no merging),
+  /// replacing what was on it; the plate is [pristine] until changed.
+  void prefill(Iterable<PlateItem> all) {
+    final start = List<PlateItem>.unmodifiable(all);
+    items.value = start;
+    _prefilled = start;
+  }
 
   /// Summed values of everything on the plate.
   Nutrients get totals =>

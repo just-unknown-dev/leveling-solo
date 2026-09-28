@@ -66,6 +66,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.areaHealth,
     required this.areaMoney,
     required this.areaQuests,
+    required this.dietVeg,
+    required this.dietEgg,
+    required this.dietNonVeg,
     required this.glow,
     required this.shadow,
     required this.navBar,
@@ -111,6 +114,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color areaMoney;
   final Color areaQuests;
 
+  /// The Indian food marks: veg (green), egg (yellow-brown), non-veg (red).
+  final Color dietVeg;
+  final Color dietEgg;
+  final Color dietNonVeg;
+
   /// Soft glow behind progress and highlights; null in Day (no glows).
   final Color? glow;
   final Color shadow;
@@ -155,6 +163,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     areaHealth: Color(0xFF86C49B),
     areaMoney: Color(0xFFE0B46E),
     areaQuests: Color(0xFFD79CBA),
+    dietVeg: Color(0xFF4CB86A),
+    dietEgg: Color(0xFFD9A441),
+    dietNonVeg: Color(0xFFE0705A),
     glow: Color(0x737FC8C0),
     shadow: Color(0xFF000000),
     navBar: Color(0xFF11161B),
@@ -211,6 +222,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     areaHealth: Color(0xFF37704C),
     areaMoney: Color(0xFF8C6219),
     areaQuests: Color(0xFF9A4A73),
+    dietVeg: Color(0xFF1E7D3A),
+    dietEgg: Color(0xFFA86B00),
+    dietNonVeg: Color(0xFFA33A2A),
     glow: null,
     shadow: Color(0xFF56463C),
     navBar: Color(0xFFFBF8F2),
@@ -271,6 +285,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     Color? areaHealth,
     Color? areaMoney,
     Color? areaQuests,
+    Color? dietVeg,
+    Color? dietEgg,
+    Color? dietNonVeg,
     Color? glow,
     Color? shadow,
     Color? navBar,
@@ -293,6 +310,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     areaHealth: areaHealth ?? this.areaHealth,
     areaMoney: areaMoney ?? this.areaMoney,
     areaQuests: areaQuests ?? this.areaQuests,
+    dietVeg: dietVeg ?? this.dietVeg,
+    dietEgg: dietEgg ?? this.dietEgg,
+    dietNonVeg: dietNonVeg ?? this.dietNonVeg,
     glow: glow ?? this.glow,
     shadow: shadow ?? this.shadow,
     navBar: navBar ?? this.navBar,
@@ -321,6 +341,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
       areaHealth: c(areaHealth, other.areaHealth),
       areaMoney: c(areaMoney, other.areaMoney),
       areaQuests: c(areaQuests, other.areaQuests),
+      dietVeg: c(dietVeg, other.dietVeg),
+      dietEgg: c(dietEgg, other.dietEgg),
+      dietNonVeg: c(dietNonVeg, other.dietNonVeg),
       glow: Color.lerp(glow, other.glow, t),
       shadow: c(shadow, other.shadow),
       navBar: c(navBar, other.navBar),

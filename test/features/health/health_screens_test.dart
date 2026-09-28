@@ -187,7 +187,7 @@ void main() {
     ) async {
       await pumpApp(tester, location: Routes.health);
 
-      final button = find.byTooltip('Daily targets');
+      final button = find.byTooltip('Health settings');
       final size = tester.getSize(button);
       expect(size.width, greaterThanOrEqualTo(44));
       expect(size.height, greaterThanOrEqualTo(44));
@@ -224,6 +224,7 @@ void main() {
       await tester.scrollUntilVisible(activity, 200, scrollable: list);
       expect(tester.takeException(), isNull);
       await tester.scrollUntilVisible(food, -200, scrollable: list);
+      await settle(tester);
       expect(
         tester
             .widget<GameTile>(

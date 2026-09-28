@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:leveling_core/leveling_core.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../l10n/l10n.dart';
 
-/// Wraps [FlutterLocalNotificationsPlugin] for scheduling habit reminders.
+/// Wraps [FlutterLocalNotificationsPlugin] for scheduling habit reminders
+/// (repeating) and meal-plan reminders (one day at a time).
 ///
 /// Gracefully no-ops on web (where the plugin is unsupported) so the rest of
 /// the app can call it unconditionally.
@@ -87,6 +89,58 @@ class NotificationService {
     ),
     iOS: const DarwinNotificationDetails(),
   );
+
+  static NotificationDetails get _mealDetails => NotificationDetails(
+    android: AndroidNotificationDetails(
+      'meal_reminders',
+      L10n.current.notifyChannelMealsName,
+      channelDescription: L10n.current.notifyChannelMealsDescription,
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
+    iOS: const DarwinNotificationDetails(),
+  );
+
+  /// Schedules a single meal reminder at [hour]:[minute] local time on
+  /// [date]. Returns false (and schedules nothing) when that moment is less
+  /// than a minute away or past, or when reminders are unsupported.
+  Future<bool> scheduleMealReminder({
+    required int id,
+    required String title,
+    required String body,
+    required LocalDate date,
+    required int hour,
+    required int minute,
+  }) async {
+    if (!isSupported || !_ready) return false;
+    // Wall-clock time on that date, so daylight-saving changes keep it.
+    final when = tz.TZDateTime(
+      tz.local,
+      date.year,
+      date.month,
+      date.day,
+      hour,
+      minute,
+    );
+    final soonest = tz.TZDateTime.now(tz.local).add(const Duration(minutes: 1));
+    if (when.isBefore(soonest)) return false;
+    try {
+      await _plugin.zonedSchedule(
+        id,
+        title,
+        body,
+        when,
+        _mealDetails,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+      return true;
+    } catch (e) {
+      debugPrint('NotificationService: meal reminder $id not scheduled. $e');
+      return false;
+    }
+  }
 
   /// Schedules a daily reminder at [hour]:[minute] for the given [id].
   Future<void> scheduleDailyReminder({

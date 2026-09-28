@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'food_model.dart';
@@ -34,12 +35,16 @@ class FoodCatalog {
   /// ```json
   /// {"version": 1, "foods": [{"id": "idli", "name": "Idli",
   ///   "aliases": ["idly", "इडली"], "category": "southIndian",
+  ///   "diet": "veg",
   ///   "per100": {"kcal": 126, "protein": 4.3, "carbs": 27, "fat": 0.5,
   ///              "fiber": 1.6},
   ///   "units": [{"kind": "piece", "grams": 40}],
   ///   "default": {"unit": "piece", "qty": 1}}]}
   /// ```
   ///
+  /// Every food has a "diet" (veg, egg or nonveg). Foods bought as they are
+  /// have `"buy": true`, or `"buy": {"as": "Eggs", "each": 2}` when bought
+  /// as another item (this many per piece); cooked dishes have none.
   /// Grams (millilitres for drinks) are implied and appended to every food's
   /// units; a missing "default" means 100 of them. Throws a
   /// [FormatException] naming the food and field on bad data.
@@ -114,12 +119,31 @@ class FoodCatalog {
   /// Matching ignores case, accents, punctuation and extra spaces or
   /// hyphens, and works on Devanagari aliases (पोहा). An empty query lists
   /// the [extra] foods, then the library, in order. [category] filters
-  /// both.
+  /// both; [where] filters library foods only (the diet preference, see
+  /// [dietFilter]), never [extra] ones. [find] also says how many [where]
+  /// hid.
   List<FoodDef> search(
     String query, {
     FoodCategory? category,
     int limit = 60,
     Iterable<FoodDef> extra = const [],
+    bool Function(FoodDef food)? where,
+  }) => find(
+    query,
+    category: category,
+    limit: limit,
+    extra: extra,
+    where: where,
+  ).foods;
+
+  /// [search], with how many library foods matching [query] (and
+  /// [category]) were left out by [where], however many [limit] keeps.
+  FoodSearchResult find(
+    String query, {
+    FoodCategory? category,
+    int limit = 60,
+    Iterable<FoodDef> extra = const [],
+    bool Function(FoodDef food)? where,
   }) {
     final own = [
       for (final f in extra)
@@ -135,27 +159,49 @@ class FoodCatalog {
             for (final e in _entries)
               if (e.food.category == category) e,
           ];
+    bool hides(_Entry e) => where != null && !where(e.food);
+    var hidden = 0;
     final q = normalize(query);
     if (q.isEmpty) {
-      final foods = [
-        for (final e in extras) e.food,
-        for (final e in library) e.food,
-      ];
-      return limit < 1 || foods.length <= limit
-          ? foods
-          : foods.sublist(0, limit);
+      final foods = [for (final e in extras) e.food];
+      for (final e in library) {
+        if (hides(e)) {
+          hidden++;
+        } else {
+          foods.add(e.food);
+        }
+      }
+      return FoodSearchResult(
+        limit < 1 || foods.length <= limit ? foods : foods.sublist(0, limit),
+        hidden: hidden,
+      );
     }
 
     final match = _Query(q);
     final hits = <_Hit>[];
     for (final e in extras.followedBy(library)) {
       final rank = e.rank(match);
-      if (rank != null) hits.add(_Hit(e, rank, whole: e.wholeWords(match)));
+      if (rank == null) continue;
+      if (!e.custom && hides(e)) {
+        hidden++;
+        continue;
+      }
+      hits.add(_Hit(e, rank, whole: e.wholeWords(match)));
     }
     hits.sort(_Hit.compare);
     final take = limit < 1 || hits.length <= limit ? hits.length : limit;
-    return [for (var i = 0; i < take; i++) hits[i].entry.food];
+    return FoodSearchResult([
+      for (var i = 0; i < take; i++) hits[i].entry.food,
+    ], hidden: hidden);
   }
+
+  /// A [search] filter for the diet [preference]: library foods that fit it
+  /// ([FoodDiet.allowedFor]); foods without a diet always pass. Null (no
+  /// filter) when there is no preference.
+  static bool Function(FoodDef food)? dietFilter(FoodDiet? preference) =>
+      preference == null
+      ? null
+      : (food) => food.diet?.allowedFor(preference) ?? true;
 
   /// The form names and queries are compared in: lower case, accents and
   /// Devanagari nukta dropped, apostrophes removed, anything but letters and
@@ -344,6 +390,14 @@ class FoodCatalog {
       defaultQty = qty.toDouble();
     }
 
+    final dietId = raw['diet'];
+    final diet = FoodDiet.fromId(dietId is String ? dietId : null);
+    if (diet == null) {
+      throw FormatException(
+        '$where needs a "diet" of veg, egg or nonveg, got $dietId',
+      );
+    }
+
     return FoodDef(
       id: id,
       name: name.trim(),
@@ -359,6 +413,40 @@ class FoodCatalog {
       units: List.unmodifiable(units),
       defaultUnit: defaultUnit,
       defaultQty: defaultQty,
+      diet: diet,
+      buy: _parseBuy(raw['buy'], where),
+    );
+  }
+
+  /// Longest "as" name of a food bought as another item ("Eggs").
+  static const int maxBuyAsLength = 40;
+
+  /// Most of the other item one piece of a food needs.
+  static const double maxBuyEach = 12;
+
+  /// `true` (bought as it is) or `{"as": "Eggs", "each": 2}` (bought as
+  /// another item, this many per piece); absent for cooked dishes.
+  static FoodBuy? _parseBuy(Object? raw, String where) {
+    if (raw == null) return null;
+    if (raw == true) return const FoodBuy();
+    if (raw is Map<String, Object?>) {
+      final as = raw['as'];
+      final each = raw['each'];
+      final extra = raw.keys.where((k) => k != 'as' && k != 'each');
+      if (as is String &&
+          as.trim().isNotEmpty &&
+          as.trim().length <= maxBuyAsLength &&
+          each is num &&
+          each.isFinite &&
+          each > 0 &&
+          each <= maxBuyEach &&
+          extra.isEmpty) {
+        return FoodBuy(as: as.trim(), each: each.toDouble());
+      }
+    }
+    throw FormatException(
+      '$where: "buy" must be true or {"as": a name of 1–$maxBuyAsLength '
+      'letters, "each": a number > 0 and ≤ ${maxBuyEach.round()}}, got $raw',
     );
   }
 
@@ -412,6 +500,17 @@ class FoodCatalog {
     }
     return units;
   }
+}
+
+/// What [FoodCatalog.find] found: the [foods] to show, and how many library
+/// foods matching the query its filter [hidden] (for "3 hidden by your
+/// diet · Show all").
+@immutable
+class FoodSearchResult {
+  const FoodSearchResult(this.foods, {this.hidden = 0});
+
+  final List<FoodDef> foods;
+  final int hidden;
 }
 
 /// A query, prepared once per search.

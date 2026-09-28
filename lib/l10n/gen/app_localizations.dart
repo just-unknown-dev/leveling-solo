@@ -1246,12 +1246,6 @@ abstract class AppLocalizations {
   /// **'Health'**
   String get healthTitle;
 
-  /// Tooltip of the button that opens the daily calorie/protein target settings, and the title of that settings screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily targets'**
-  String get healthDailyTargets;
-
   /// Heading of the card summarizing today's calories and macros.
   ///
   /// In en, this message translates to:
@@ -6181,6 +6175,785 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a number'**
   String get foodEnterNumber;
+
+  /// Android notification channel name (system settings) for meal-plan reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal reminders'**
+  String get notifyChannelMealsName;
+
+  /// Android notification channel description for meal-plan reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge at meal time when a planned meal is not logged yet'**
+  String get notifyChannelMealsDescription;
+
+  /// Title of the meal-plan reminder notification at breakfast time, when a planned breakfast is not logged yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast time'**
+  String get mealReminderTitleBreakfast;
+
+  /// Title of the meal-plan reminder notification at lunch time, when a planned lunch is not logged yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch time'**
+  String get mealReminderTitleLunch;
+
+  /// Title of the meal-plan reminder notification at dinner time, when a planned dinner is not logged yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner time'**
+  String get mealReminderTitleDinner;
+
+  /// Title of the meal-plan reminder notification at snack time, when a planned snack is not logged yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack time'**
+  String get mealReminderTitleSnack;
+
+  /// Body of a meal-plan reminder notification: the foods planned for that meal, as a comma-separated list of food names (never translated).
+  ///
+  /// In en, this message translates to:
+  /// **'Planned: {foods}'**
+  String mealReminderBody(String foods);
+
+  /// Snack bar after ticking the 'Eat as planned' quest on Today, which logs the next planned meal as planned. {meal} is the meal name (Breakfast, Lunch, Dinner or Snack).
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} logged · {kcal} kcal'**
+  String planQuestMealLogged(String meal, int kcal);
+
+  /// Screen-reader label of the green veg mark (a square with a circle) shown before a library food's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get dietVeg;
+
+  /// Screen-reader label of the yellow-brown egg mark (a square with an oval) shown before a library food's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains egg'**
+  String get dietEgg;
+
+  /// Screen-reader label of the red non-veg mark (a square with a triangle) shown before a library food's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-vegetarian'**
+  String get dietNonVeg;
+
+  /// Quiet row in the food search: how many library foods matching the search were hidden by the user's diet preference (veg / egg / non-veg). Followed by a 'Show all' button.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hidden by your diet} other{{count} hidden by your diet}}'**
+  String dietHidden(int count);
+
+  /// Button: show the foods hidden by the diet preference on this screen (not saved).
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get dietShowAll;
+
+  /// Quiet row in the food search after 'Show all': foods outside the user's diet are shown too. Followed by a 'Hide again' button.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing all foods'**
+  String get dietShowingAll;
+
+  /// Button: hide the foods outside the user's diet again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide again'**
+  String get dietHideAgain;
+
+  /// Title of the food search empty state when every match was hidden by the diet preference.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here fits your diet'**
+  String get dietNoMatchesTitle;
+
+  /// Body of the food search empty state when every match was hidden by the diet preference. query is what the user typed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 food matches “{query}” but not your diet.} other{{count} foods match “{query}” but not your diet.}}'**
+  String dietNoMatchesBody(int count, String query);
+
+  /// Title of the add-food screen and the plate review when planning a meal for the weekly meal plan (nothing is logged).
+  ///
+  /// In en, this message translates to:
+  /// **'{meal, select, breakfast{Plan breakfast} lunch{Plan lunch} dinner{Plan dinner} other{Plan a snack}}'**
+  String foodPlanTitle(String meal);
+
+  /// Small uppercase line above the title when planning a meal, e.g. 'LUNCH · MON, 28 SEP'. meal is the meal name, date a short date with the weekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} · {date}'**
+  String foodPlanHud(String meal, String date);
+
+  /// Label of the progress bar on the plan review: calories of everything planned that day (with this plate) against the daily target.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for the day'**
+  String get foodPlanForDay;
+
+  /// Label above the choice between the weekly plan ('Every Monday') and one date only ('Only Mon, 28 Sep').
+  ///
+  /// In en, this message translates to:
+  /// **'Plan it for'**
+  String get foodPlanRepeat;
+
+  /// Choice: save the planned meal in the repeating weekly plan, on this weekday of every week.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {weekday}'**
+  String foodPlanEveryWeekday(String weekday);
+
+  /// Choice: save the planned meal for this one date only (a one-day change to the weekly plan).
+  ///
+  /// In en, this message translates to:
+  /// **'Only {date}'**
+  String foodPlanOnlyDate(String date);
+
+  /// Main button of the plan review: saves the plate to the meal plan (does not log it).
+  ///
+  /// In en, this message translates to:
+  /// **'Save to plan · {kcal} kcal'**
+  String foodPlanSave(String kcal);
+
+  /// Snack bar when a planned meal has too many foods to store.
+  ///
+  /// In en, this message translates to:
+  /// **'This plate is too big to plan. Take a few foods off.'**
+  String get foodPlanTooBig;
+
+  /// Snack bar when trying to save a plan for a date that has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Past days can\'t be changed.'**
+  String get foodPlanPastDay;
+
+  /// Dialog title when leaving the plan editor with unsaved changes to a planned meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard these changes?'**
+  String get foodPlanDiscardTitle;
+
+  /// Dialog body when leaving the plan editor with unsaved changes; the meal plan is not changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan stays as it was.'**
+  String get foodPlanDiscardBody;
+
+  /// Title of the weekly meal plan screen; also the tooltip of the calendar button on Health and the 'Meal plan' link above today's meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan'**
+  String get planTitle;
+
+  /// Small uppercase line on the meal plan: the ISO week number and its dates, e.g. 'WEEK 40 · 28 SEP – 4 OCT'.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} · {range}'**
+  String planWeekLabel(int week, String range);
+
+  /// A range of two already formatted dates, e.g. '28 Sep – 4 Oct'.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String planDateRange(String from, String to);
+
+  /// Tooltip of the button that shows the week before on the meal plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get planPreviousWeek;
+
+  /// Tooltip of the button that shows the week after on the meal plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get planNextWeek;
+
+  /// Tooltip of the meal plan's overflow menu (copy day, templates, clear day).
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get planMoreOptions;
+
+  /// Button and menu item: copy the selected day's planned meals to other days.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy day'**
+  String get planCopyDay;
+
+  /// Button and menu item, and title of the sheet: saved week templates of the meal plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get planTemplates;
+
+  /// Menu item: remove every planned meal of the selected day (asks this day only or every week).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear day'**
+  String get planClearDay;
+
+  /// Menu item: drop the one-day changes of a day (or a meal) so it follows the repeating weekly plan again.
+  ///
+  /// In en, this message translates to:
+  /// **'Use weekly plan'**
+  String get planUseWeekly;
+
+  /// Everything planned on a day against the daily targets, e.g. '1,484 / 2,000 kcal · 24 / 30 g fibre'. Numbers are already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} / {kcalTarget} kcal · {fibre} / {fibreTarget} g fibre'**
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  );
+
+  /// Small tag on a planned meal of today that differs from the weekly plan (a one-day change).
+  ///
+  /// In en, this message translates to:
+  /// **'Changed for today'**
+  String get planChangedToday;
+
+  /// Small tag on a planned meal of another date that differs from the weekly plan (a one-day change).
+  ///
+  /// In en, this message translates to:
+  /// **'Changed for this day'**
+  String get planChangedThisDay;
+
+  /// Dashed tile on the meal plan for a meal with nothing planned; tapping it opens the food search to plan that meal.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal, select, breakfast{Plan breakfast} lunch{Plan lunch} dinner{Plan dinner} other{Plan a snack}}'**
+  String planAddMeal(String meal);
+
+  /// Quiet line on a past day's meal that had nothing planned (past days can't be changed).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get planNothingPlanned;
+
+  /// Menu item of a planned meal: copy this one meal to other days of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to other days'**
+  String get planCopyToDays;
+
+  /// Menu item of a planned meal: remove it for this date only; the weekly plan stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear for this day'**
+  String get planClearThisDay;
+
+  /// Menu item of a planned meal: remove it from the weekly plan, so it is gone on this weekday of every week.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear every {weekday}'**
+  String planClearEveryWeek(String weekday);
+
+  /// Snack bar (with Undo) after clearing a planned meal. meal is the meal name (Breakfast, Lunch, Dinner or Snack).
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} cleared'**
+  String planMealCleared(String meal);
+
+  /// Snack bar (with Undo) after clearing every planned meal of a day. day is a weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} cleared'**
+  String planDayCleared(String day);
+
+  /// Snack bar (with Undo) after 'Use weekly plan' dropped a day's one-day changes. day is a weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} follows your weekly plan again'**
+  String planBackToWeekly(String day);
+
+  /// Quiet note under the planned meals of a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan repeats every week. Tap a meal to change it.'**
+  String get planRepeatsNote;
+
+  /// A planned food eaten in pieces, with how many, in a list of food names, e.g. '2 Roti'. food is a food name (never translated).
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} {food}'**
+  String planItemCounted(String qty, String food);
+
+  /// Title of the meal plan's empty state (nothing planned at all yet).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your meals once'**
+  String get planEmptyTitle;
+
+  /// One line under the meal plan's empty-state title, explaining how the weekly plan works.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan repeats every week, and any day can be changed on its own.'**
+  String get planEmptyBody;
+
+  /// Main button of the meal plan's empty state: plan the next meal of today.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan today\'s meals'**
+  String get planEmptyStart;
+
+  /// Button of the meal plan's empty state when saved week templates exist: opens them.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get planEmptyTemplate;
+
+  /// Hint in the meal plan's empty state: meals saved earlier can be added when planning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved meals (My meals) are there to pick from.'**
+  String get planEmptyMyMeals;
+
+  /// Title of the dialog that clears every planned meal of a day. day is a weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {day}?'**
+  String planClearDayTitle(String day);
+
+  /// Body of the dialog that clears a day's planned meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this date only, or every {weekday} in your weekly plan?'**
+  String planClearDayBody(String weekday);
+
+  /// Dialog button: clear the day's planned meals for this date only.
+  ///
+  /// In en, this message translates to:
+  /// **'This date only'**
+  String get planClearOnlyThisDate;
+
+  /// Title of the sheet that copies a day's planned meals to other days. day is a weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {day}'**
+  String planCopyDayTitle(String day);
+
+  /// Title of the sheet that copies one planned meal to other days. day is a weekday name.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal, select, breakfast{Copy breakfast from {day}} lunch{Copy lunch from {day}} dinner{Copy dinner from {day}} other{Copy the snack from {day}}}'**
+  String planCopyMealTitle(String meal, String day);
+
+  /// Label above the weekday chips of the copy sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to'**
+  String get planCopyTo;
+
+  /// Label above the choice between copying into the weekly plan or only onto these dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get planCopyRepeat;
+
+  /// Choice in the copy sheet: copy into the repeating weekly plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get planCopyEveryWeek;
+
+  /// Choice in the copy sheet: copy onto the chosen dates only (one-day changes).
+  ///
+  /// In en, this message translates to:
+  /// **'Only these dates'**
+  String get planCopyOnlyDates;
+
+  /// Note in the copy sheet: copying overwrites the chosen days' plans.
+  ///
+  /// In en, this message translates to:
+  /// **'This replaces what\'s planned on those days.'**
+  String get planCopyReplaces;
+
+  /// Main button of the copy sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Copy} =1{Copy to 1 day} other{Copy to {count} days}}'**
+  String planCopyConfirm(int count);
+
+  /// Snack bar after copying a day or a meal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Copied to 1 day} other{Copied to {count} days}}'**
+  String planCopied(int count);
+
+  /// Snack bar when copying a day that has nothing planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned on this day yet.'**
+  String get planCopyNothing;
+
+  /// Screen-reader label of a weekday chip in the copy sheet that can't be chosen because the date has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, past'**
+  String planDayPast(String day);
+
+  /// Templates sheet with no saved templates.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a week you like, then apply it again any time.'**
+  String get planTemplatesEmpty;
+
+  /// How many planned meals a saved week template holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal} other{{count} meals}}'**
+  String planTemplateMeals(int count);
+
+  /// Button: apply a saved week template to the weekly plan (asks first).
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get planTemplateApply;
+
+  /// Menu item: rename a saved week template.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get planTemplateRename;
+
+  /// Button in the templates sheet: keep the viewed week's plan as a named template.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this week as a template'**
+  String get planTemplateSaveWeek;
+
+  /// Suggested name of a new week template; date is the week's Monday, e.g. 'Week of 28 Sep'.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String planTemplateDefaultName(String date);
+
+  /// Label of the name field when saving or renaming a week template.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get planTemplateName;
+
+  /// Error under the template name field when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name'**
+  String get planTemplateNameRequired;
+
+  /// Calm note when the most templates are already saved.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {count} templates. Delete one to save another.'**
+  String planTemplateLimit(int count);
+
+  /// Note in the templates sheet when the viewed week has nothing planned (nothing to save).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a few meals this week to save it.'**
+  String get planTemplateEmptyWeek;
+
+  /// Title of the dialog before applying a week template.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply “{name}”?'**
+  String planTemplateApplyTitle(String name);
+
+  /// Body of the dialog before applying a week template.
+  ///
+  /// In en, this message translates to:
+  /// **'It replaces your weekly plan. Past days stay as they were.'**
+  String get planTemplateApplyBody;
+
+  /// Switch in the apply dialog: also drop one-day changes from today on, so every day follows the template.
+  ///
+  /// In en, this message translates to:
+  /// **'Also reset days you changed'**
+  String get planTemplateResetChanged;
+
+  /// Snack bar after applying a week template.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied “{name}”'**
+  String planTemplateApplied(String name);
+
+  /// Quiet row in the templates sheet after deleting a template, followed by an Undo button.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted “{name}”'**
+  String planTemplateDeleted(String name);
+
+  /// Small uppercase tag on Health's card for a meal that is planned today but not logged yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get planPlannedTag;
+
+  /// Button on a planned meal card: log the planned meal as planned, in one tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Ate this'**
+  String get planAteThis;
+
+  /// Button on a planned meal card: open Add food with the planned meal on the plate, to adjust it before logging.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get planChange;
+
+  /// Screen-reader label of the 'Ate this' button. meal is the meal name.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {meal} as planned'**
+  String planLogMeal(String meal);
+
+  /// Subtle invitation under today's meals on Health when nothing is planned yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan meals once, they repeat every week'**
+  String get planInvite;
+
+  /// Action line of the meal plan invitation (and the grocery list's empty state).
+  ///
+  /// In en, this message translates to:
+  /// **'Open meal plan'**
+  String get planInviteAction;
+
+  /// Title of Today's meal quest on a day with a meal plan: planned meals logged out of planned meals. The spaces from 'planned' on are non-breaking, so '· 1 of 3' never starts a line on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat as planned · {done} of {total}'**
+  String todayQuestPlanTitle(int done, int total);
+
+  /// Line under Today's 'Eat as planned' quest: the next planned meal and its foods (names never translated), e.g. 'Lunch next: Rajma · Jeera rice'.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} next: {foods}'**
+  String todayQuestPlanNext(String meal, String foods);
+
+  /// Line under Today's 'Eat as planned' quest once every planned meal is logged.
+  ///
+  /// In en, this message translates to:
+  /// **'All planned meals logged'**
+  String get todayQuestPlanDone;
+
+  /// Screen-reader label and tooltip of the tick on Today's 'Eat as planned' quest: it logs the next planned meal as planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {meal} as planned'**
+  String todayQuestPlanLog(String meal);
+
+  /// Title of the grocery list screen and tooltip of its button on the meal plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery list'**
+  String get groceryTitle;
+
+  /// Segment of the grocery list: the current week.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get groceryThisWeek;
+
+  /// Segment of the grocery list: the week after.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get groceryNextWeek;
+
+  /// Section of the grocery list: foods bought as they are (fruit, milk, bread), with amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get groceryToBuy;
+
+  /// Section of the grocery list: dishes to cook, with how many planned meals include them.
+  ///
+  /// In en, this message translates to:
+  /// **'To cook'**
+  String get groceryToCook;
+
+  /// Section of the grocery list: items the user added.
+  ///
+  /// In en, this message translates to:
+  /// **'My items'**
+  String get groceryMine;
+
+  /// Count next to a grocery list section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} ticked'**
+  String groceryTicked(int done, int total);
+
+  /// How many planned meals include a dish on the 'To cook' list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal} other{{count} meals}}'**
+  String groceryMeals(int count);
+
+  /// How many pieces of a food to buy, e.g. '× 6' bananas.
+  ///
+  /// In en, this message translates to:
+  /// **'× {count}'**
+  String groceryTimes(String count);
+
+  /// A weight in kilograms on the grocery list, e.g. '1.5 kg'.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kg'**
+  String groceryKg(String value);
+
+  /// A volume in litres on the grocery list, e.g. '1.5 L'.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} L'**
+  String groceryLitres(String value);
+
+  /// Hint of the field that adds the user's own item to the grocery list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get groceryAddHint;
+
+  /// Hint of the optional amount field next to a new grocery item (e.g. '5 kg').
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get groceryAmountHint;
+
+  /// Tooltip of the button that adds the typed item to the grocery list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to list'**
+  String get groceryAdd;
+
+  /// Tooltip of the button that removes one of the user's own grocery items.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String groceryRemove(String name);
+
+  /// Grocery list when the chosen week has no planned meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned for this week yet.'**
+  String get groceryEmpty;
+
+  /// Quiet note under the grocery list of the current week. sunday is the weekday name of the week's last day.
+  ///
+  /// In en, this message translates to:
+  /// **'From your meal plan, today to {sunday}. Amounts are rounded up.'**
+  String groceryNoteToday(String sunday);
+
+  /// Quiet note under the grocery list of a later week. monday and sunday are weekday names.
+  ///
+  /// In en, this message translates to:
+  /// **'From your meal plan, {monday} to {sunday}. Amounts are rounded up.'**
+  String groceryNoteWeek(String monday, String sunday);
+
+  /// Button: copy the grocery list as plain text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get groceryCopy;
+
+  /// Snack bar after copying the grocery list.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery list copied'**
+  String get groceryCopied;
+
+  /// Screen-reader label of the spinner while the grocery list is built.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your list ready'**
+  String get groceryLoading;
+
+  /// Section of the health settings: which library foods to show (everything, eggetarian or vegetarian).
+  ///
+  /// In en, this message translates to:
+  /// **'Diet'**
+  String get healthDietTitle;
+
+  /// Diet choice: show every food (non-vegetarian included).
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get healthDietEverything;
+
+  /// Diet choice: vegetarian foods plus eggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggetarian'**
+  String get healthDietEgg;
+
+  /// Diet choice: vegetarian foods only (no egg, meat or fish).
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get healthDietVeg;
+
+  /// One line under the diet choice in the health settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides library foods that don\'t fit. You can still show all while searching.'**
+  String get healthDietNote;
+
+  /// Small note next to a health settings section that is saved as soon as it changes (unlike the daily targets, saved with the button).
+  ///
+  /// In en, this message translates to:
+  /// **'Applies right away'**
+  String get healthDietAppliesNow;
+
+  /// Section of the health settings: reminders at meal times for planned meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal reminders'**
+  String get healthReminderTitle;
+
+  /// Switch that turns meal reminders on (asks for notification permission first).
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me at meal times'**
+  String get healthReminderSwitch;
+
+  /// Note under the meal reminder switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when that meal is planned and not logged yet.'**
+  String get healthReminderNote;
+
+  /// A meal's reminder is switched off (shown instead of its time).
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get healthReminderOff;
+
+  /// Screen-reader label of the button that changes a meal's reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} reminder time'**
+  String healthReminderTimeFor(String meal);
+
+  /// Screen-reader label of the switch that turns one meal's reminder on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'{meal} reminder'**
+  String healthReminderFor(String meal);
+
+  /// Title of the Health settings screen (daily targets, diet preference, meal reminders) and tooltip of the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Health settings'**
+  String get healthSettingsTitle;
 }
 
 class _AppLocalizationsDelegate

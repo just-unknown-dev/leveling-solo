@@ -30,9 +30,12 @@ import 'package:leveling_solo/features/finances/state/finances_controller.dart';
 import 'package:leveling_solo/features/habits/data/habit_repository.dart';
 import 'package:leveling_solo/features/habits/state/habits_controller.dart';
 import 'package:leveling_solo/features/health/data/health_repository.dart';
+import 'package:leveling_solo/features/health/data/meal_plan_repository.dart';
 import 'package:leveling_solo/features/health/data/user_foods_repository.dart';
 import 'package:leveling_solo/features/health/state/food_catalog_store.dart';
 import 'package:leveling_solo/features/health/state/health_controller.dart';
+import 'package:leveling_solo/features/health/state/meal_plan_controller.dart';
+import 'package:leveling_solo/features/health/state/meal_reminder_scheduler.dart';
 import 'package:leveling_solo/features/pip/art/pip_image_cache.dart';
 import 'package:leveling_solo/features/rewards/data/rewards_repository.dart';
 import 'package:leveling_solo/features/rewards/state/achievements_controller.dart';
@@ -77,7 +80,7 @@ class AppHarness {
     final auth = AuthController(core.kv);
     await auth.init();
     // Not started: no midnight timer or lifecycle observer in tests.
-    final lifecycle = AppLifecycleWatcher(clock: core.clock);
+    final lifecycle = core.lifecycle;
 
     // The food library, loaded up front so screens list it at once.
     await core.foods.ensureLoaded();
@@ -120,6 +123,7 @@ class AppHarness {
     add<HabitRepository>(h.habitRepo);
     add<HealthRepository>(h.healthRepo);
     add<UserFoodsRepository>(h.userFoodsRepo);
+    add<MealPlanRepository>(h.mealPlanRepo);
     add<FinanceRepository>(h.financeRepo);
     add<CustomRepository>(h.customRepo);
     add<XpEngine>(h.xp);
@@ -128,6 +132,8 @@ class AppHarness {
     add<HabitsController>(h.habits);
     add<HealthController>(h.health);
     add<FoodCatalogStore>(h.foods);
+    add<MealPlanController>(h.mealPlan);
+    add<MealReminderScheduler>(h.mealReminders);
     add<FinancesController>(h.finances);
     add<CustomController>(h.custom);
     add<RewardsRepository>(h.rewardsRepo);
@@ -166,6 +172,7 @@ class AppHarness {
         kv: h.kv,
         clock: h.clock,
         today: lifecycle.today,
+        mealPlan: h.mealPlan,
       ),
     );
   }

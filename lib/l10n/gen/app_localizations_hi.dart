@@ -801,9 +801,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get healthTitle => 'सेहत';
 
   @override
-  String get healthDailyTargets => 'रोज़ के लक्ष्य';
-
-  @override
   String get healthTodaysNutrition => 'आज का पोषण';
 
   @override
@@ -4245,4 +4242,560 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get foodEnterNumber => 'कोई संख्या डालें';
+
+  @override
+  String get notifyChannelMealsName => 'खाने के रिमाइंडर';
+
+  @override
+  String get notifyChannelMealsDescription =>
+      'खाने के समय हल्का-सा रिमाइंडर, जब प्लान किया खाना अभी दर्ज न हुआ हो';
+
+  @override
+  String get mealReminderTitleBreakfast => 'नाश्ते का समय';
+
+  @override
+  String get mealReminderTitleLunch => 'दोपहर के खाने का समय';
+
+  @override
+  String get mealReminderTitleDinner => 'रात के खाने का समय';
+
+  @override
+  String get mealReminderTitleSnack => 'स्नैक का समय';
+
+  @override
+  String mealReminderBody(String foods) {
+    return 'प्लान में: $foods';
+  }
+
+  @override
+  String planQuestMealLogged(String meal, int kcal) {
+    return '$meal दर्ज हुआ · $kcal kcal';
+  }
+
+  @override
+  String get dietVeg => 'शाकाहारी';
+
+  @override
+  String get dietEgg => 'इसमें अंडा है';
+
+  @override
+  String get dietNonVeg => 'मांसाहारी';
+
+  @override
+  String dietHidden(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आपके खान-पान के हिसाब से $countString छिपे हैं',
+      one: 'आपके खान-पान के हिसाब से 1 छिपा है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dietShowAll => 'सब दिखाएँ';
+
+  @override
+  String get dietShowingAll => 'सारे खाने दिख रहे हैं';
+
+  @override
+  String get dietHideAgain => 'फिर छिपाएँ';
+
+  @override
+  String get dietNoMatchesTitle => 'यहाँ कुछ भी आपके खान-पान से मेल नहीं खाता';
+
+  @override
+  String dietNoMatchesBody(int count, String query) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '“$query” के लिए $countString खाने मिले, पर वे आपके खान-पान में नहीं आते।',
+      one: '“$query” के लिए 1 खाना मिला, पर वह आपके खान-पान में नहीं आता।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanTitle(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'नाश्ता प्लान करें',
+      'lunch': 'दोपहर का खाना प्लान करें',
+      'dinner': 'रात का खाना प्लान करें',
+      'other': 'स्नैक प्लान करें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String foodPlanHud(String meal, String date) {
+    return '$meal · $date';
+  }
+
+  @override
+  String get foodPlanForDay => 'पूरे दिन का प्लान';
+
+  @override
+  String get foodPlanRepeat => 'कब के लिए प्लान करें';
+
+  @override
+  String foodPlanEveryWeekday(String weekday) {
+    return 'हर $weekday';
+  }
+
+  @override
+  String foodPlanOnlyDate(String date) {
+    return 'सिर्फ़ $date';
+  }
+
+  @override
+  String foodPlanSave(String kcal) {
+    return 'प्लान में सेव करें · $kcal kcal';
+  }
+
+  @override
+  String get foodPlanTooBig =>
+      'प्लान करने के लिए यह प्लेट बहुत बड़ी है। कुछ चीज़ें हटा दें।';
+
+  @override
+  String get foodPlanPastDay => 'बीते दिन बदले नहीं जा सकते।';
+
+  @override
+  String get foodPlanDiscardTitle => 'ये बदलाव छोड़ दें?';
+
+  @override
+  String get foodPlanDiscardBody => 'प्लान पहले जैसा ही रहेगा।';
+
+  @override
+  String get planTitle => 'खाने का प्लान';
+
+  @override
+  String planWeekLabel(int week, String range) {
+    return 'हफ़्ता $week · $range';
+  }
+
+  @override
+  String planDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get planPreviousWeek => 'पिछला हफ़्ता';
+
+  @override
+  String get planNextWeek => 'अगला हफ़्ता';
+
+  @override
+  String get planMoreOptions => 'और विकल्प';
+
+  @override
+  String get planCopyDay => 'दिन कॉपी करें';
+
+  @override
+  String get planTemplates => 'टेम्पलेट';
+
+  @override
+  String get planClearDay => 'दिन खाली करें';
+
+  @override
+  String get planUseWeekly => 'हफ़्ते के प्लान पर लौटें';
+
+  @override
+  String planDayTotals(
+    String kcal,
+    String kcalTarget,
+    String fibre,
+    String fibreTarget,
+  ) {
+    return '$kcal / $kcalTarget kcal · $fibre / $fibreTarget g फ़ाइबर';
+  }
+
+  @override
+  String get planChangedToday => 'आज के लिए बदला';
+
+  @override
+  String get planChangedThisDay => 'इस दिन के लिए बदला';
+
+  @override
+  String planAddMeal(String meal) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': 'नाश्ता प्लान करें',
+      'lunch': 'दोपहर का खाना प्लान करें',
+      'dinner': 'रात का खाना प्लान करें',
+      'other': 'स्नैक प्लान करें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planNothingPlanned => 'कोई प्लान नहीं';
+
+  @override
+  String get planCopyToDays => 'दूसरे दिनों में कॉपी करें';
+
+  @override
+  String get planClearThisDay => 'सिर्फ़ इस दिन से हटाएँ';
+
+  @override
+  String planClearEveryWeek(String weekday) {
+    return 'हर $weekday से हटाएँ';
+  }
+
+  @override
+  String planMealCleared(String meal) {
+    return '$meal हटाया गया';
+  }
+
+  @override
+  String planDayCleared(String day) {
+    return '$day का प्लान खाली किया गया';
+  }
+
+  @override
+  String planBackToWeekly(String day) {
+    return '$day फिर से हफ़्ते के प्लान पर लौट आया';
+  }
+
+  @override
+  String get planRepeatsNote =>
+      'आपका प्लान हर हफ़्ते दोहराया जाता है। बदलने के लिए किसी खाने पर टैप करें।';
+
+  @override
+  String planItemCounted(String qty, String food) {
+    return '$qty $food';
+  }
+
+  @override
+  String get planEmptyTitle => 'अपना खाना एक बार प्लान करें';
+
+  @override
+  String get planEmptyBody =>
+      'प्लान हर हफ़्ते दोहराया जाता है, और किसी भी दिन को अलग से बदला जा सकता है।';
+
+  @override
+  String get planEmptyStart => 'आज का खाना प्लान करें';
+
+  @override
+  String get planEmptyTemplate => 'किसी टेम्पलेट से शुरू करें';
+
+  @override
+  String get planEmptyMyMeals =>
+      'प्लान करते समय आप अपनी सेव की गई प्लेटें भी चुन सकते हैं।';
+
+  @override
+  String planClearDayTitle(String day) {
+    return '$day का प्लान खाली करें?';
+  }
+
+  @override
+  String planClearDayBody(String weekday) {
+    return 'सिर्फ़ यह तारीख़ खाली करें, या हफ़्ते के प्लान में हर $weekday?';
+  }
+
+  @override
+  String get planClearOnlyThisDate => 'सिर्फ़ यह तारीख़';
+
+  @override
+  String planCopyDayTitle(String day) {
+    return '$day का प्लान कॉपी करें';
+  }
+
+  @override
+  String planCopyMealTitle(String meal, String day) {
+    String _temp0 = intl.Intl.selectLogic(meal, {
+      'breakfast': '$day का नाश्ता कॉपी करें',
+      'lunch': '$day का दोपहर का खाना कॉपी करें',
+      'dinner': '$day का रात का खाना कॉपी करें',
+      'other': '$day का स्नैक कॉपी करें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyTo => 'किन दिनों में';
+
+  @override
+  String get planCopyRepeat => 'दोहराएँ';
+
+  @override
+  String get planCopyEveryWeek => 'हर हफ़्ते';
+
+  @override
+  String get planCopyOnlyDates => 'सिर्फ़ इन तारीख़ों पर';
+
+  @override
+  String get planCopyReplaces => 'इससे उन दिनों का मौजूदा प्लान बदल जाएगा।';
+
+  @override
+  String planCopyConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों में कॉपी करें',
+      one: '1 दिन में कॉपी करें',
+      zero: 'कॉपी करें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों में कॉपी हो गया',
+      one: '1 दिन में कॉपी हो गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planCopyNothing => 'इस दिन अभी कुछ प्लान नहीं है।';
+
+  @override
+  String planDayPast(String day) {
+    return '$day, बीत चुका';
+  }
+
+  @override
+  String get planTemplatesEmpty =>
+      'पसंद का हफ़्ता सेव करें, फिर कभी भी दोबारा लागू करें।';
+
+  @override
+  String planTemplateMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खाने',
+      one: '1 खाना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planTemplateApply => 'लागू करें';
+
+  @override
+  String get planTemplateRename => 'नाम बदलें';
+
+  @override
+  String get planTemplateSaveWeek => 'इस हफ़्ते को टेम्पलेट बनाएँ';
+
+  @override
+  String planTemplateDefaultName(String date) {
+    return '$date का हफ़्ता';
+  }
+
+  @override
+  String get planTemplateName => 'टेम्पलेट का नाम';
+
+  @override
+  String get planTemplateNameRequired => 'इसे एक नाम दें';
+
+  @override
+  String planTemplateLimit(int count) {
+    return 'आप ज़्यादा से ज़्यादा $count टेम्पलेट रख सकते हैं। नया सेव करने के लिए कोई एक हटा दें।';
+  }
+
+  @override
+  String get planTemplateEmptyWeek =>
+      'सेव करने के लिए इस हफ़्ते कुछ खाना प्लान करें।';
+
+  @override
+  String planTemplateApplyTitle(String name) {
+    return '“$name” लागू करें?';
+  }
+
+  @override
+  String get planTemplateApplyBody =>
+      'यह आपके हफ़्ते के प्लान की जगह ले लेगा। बीते दिन पहले जैसे ही रहेंगे।';
+
+  @override
+  String get planTemplateResetChanged => 'बदले हुए दिन भी रीसेट करें';
+
+  @override
+  String planTemplateApplied(String name) {
+    return '“$name” लागू किया गया';
+  }
+
+  @override
+  String planTemplateDeleted(String name) {
+    return '“$name” हटाया गया';
+  }
+
+  @override
+  String get planPlannedTag => 'प्लान में';
+
+  @override
+  String get planAteThis => 'यही खाया';
+
+  @override
+  String get planChange => 'बदलें';
+
+  @override
+  String planLogMeal(String meal) {
+    return 'प्लान के हिसाब से दर्ज करें: $meal';
+  }
+
+  @override
+  String get planInvite => 'एक बार खाना प्लान करें, हर हफ़्ते वही चलेगा';
+
+  @override
+  String get planInviteAction => 'खाने का प्लान खोलें';
+
+  @override
+  String todayQuestPlanTitle(int done, int total) {
+    return 'प्लान के हिसाब से खाएँ · $total में से $done';
+  }
+
+  @override
+  String todayQuestPlanNext(String meal, String foods) {
+    return 'अगला $meal: $foods';
+  }
+
+  @override
+  String get todayQuestPlanDone => 'प्लान किया सारा खाना दर्ज हो गया';
+
+  @override
+  String todayQuestPlanLog(String meal) {
+    return 'प्लान के हिसाब से दर्ज करें: $meal';
+  }
+
+  @override
+  String get groceryTitle => 'राशन की लिस्ट';
+
+  @override
+  String get groceryThisWeek => 'इस हफ़्ते';
+
+  @override
+  String get groceryNextWeek => 'अगले हफ़्ते';
+
+  @override
+  String get groceryToBuy => 'खरीदना है';
+
+  @override
+  String get groceryToCook => 'पकाना है';
+
+  @override
+  String get groceryMine => 'मेरी चीज़ें';
+
+  @override
+  String groceryTicked(int done, int total) {
+    return '$total में से $done पर टिक';
+  }
+
+  @override
+  String groceryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बार',
+      one: '1 बार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groceryTimes(String count) {
+    return '× $count';
+  }
+
+  @override
+  String groceryKg(String value) {
+    return '$value kg';
+  }
+
+  @override
+  String groceryLitres(String value) {
+    return '$value L';
+  }
+
+  @override
+  String get groceryAddHint => 'कोई चीज़ जोड़ें';
+
+  @override
+  String get groceryAmountHint => 'मात्रा';
+
+  @override
+  String get groceryAdd => 'लिस्ट में जोड़ें';
+
+  @override
+  String groceryRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get groceryEmpty => 'इस हफ़्ते के लिए अभी कुछ प्लान नहीं है।';
+
+  @override
+  String groceryNoteToday(String sunday) {
+    return 'आपके खाने के प्लान से, आज से $sunday तक। मात्रा थोड़ी बढ़ाकर लिखी गई है।';
+  }
+
+  @override
+  String groceryNoteWeek(String monday, String sunday) {
+    return 'आपके खाने के प्लान से, $monday से $sunday तक। मात्रा थोड़ी बढ़ाकर लिखी गई है।';
+  }
+
+  @override
+  String get groceryCopy => 'कॉपी करें';
+
+  @override
+  String get groceryCopied => 'राशन की लिस्ट कॉपी हो गई';
+
+  @override
+  String get groceryLoading => 'आपकी लिस्ट तैयार हो रही है';
+
+  @override
+  String get healthDietTitle => 'खान-पान';
+
+  @override
+  String get healthDietEverything => 'सब कुछ';
+
+  @override
+  String get healthDietEgg => 'शाकाहारी + अंडा';
+
+  @override
+  String get healthDietVeg => 'शाकाहारी';
+
+  @override
+  String get healthDietNote =>
+      'जो खाने आपके खान-पान से मेल नहीं खाते, वे खाने की सूची में नहीं दिखते। खोजते समय आप फिर भी सब दिखा सकते हैं।';
+
+  @override
+  String get healthDietAppliesNow => 'तुरंत लागू होता है';
+
+  @override
+  String get healthReminderTitle => 'खाने के रिमाइंडर';
+
+  @override
+  String get healthReminderSwitch => 'खाने के समय याद दिलाएँ';
+
+  @override
+  String get healthReminderNote =>
+      'सिर्फ़ तब, जब वह खाना प्लान में हो और अभी दर्ज न हुआ हो।';
+
+  @override
+  String get healthReminderOff => 'बंद';
+
+  @override
+  String healthReminderTimeFor(String meal) {
+    return 'रिमाइंडर का समय: $meal';
+  }
+
+  @override
+  String healthReminderFor(String meal) {
+    return 'रिमाइंडर: $meal';
+  }
+
+  @override
+  String get healthSettingsTitle => 'सेहत की सेटिंग्स';
 }
