@@ -165,9 +165,8 @@ class _Hero extends StatelessWidget {
           color: t.muted,
           fontFeatures: AppTypography.tabular,
         );
-        final current = NumberFormat.decimalPattern(
-          l10n.localeName,
-        ).format(progress.xpIntoLevel);
+        final current = NumberFormat.decimalPattern(l10n.localeName)
+            .format(progress.xpIntoLevel);
 
         return Row(
           children: [
@@ -268,9 +267,8 @@ class _RankLine extends StatelessWidget {
     final accent = t.isNight
         ? Color.lerp(gem.stroke, gem.letter, 0.4)!
         : gem.stroke;
-    final style = Theme.of(
-      context,
-    ).textTheme.bodySmall!.copyWith(color: t.text2);
+    final style = Theme.of(context).textTheme.bodySmall!
+        .copyWith(color: t.text2);
     return _highlighted(
       l10n.rankBadgeLabel(rank.letter, rank.title),
       l10n.appRankGemLabel(rank.letter),

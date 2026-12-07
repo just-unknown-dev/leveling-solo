@@ -9,9 +9,9 @@ import 'package:just_game_engine/just_game_engine.dart' as jge;
 ///
 /// The engine's own `Sprite` is batched and ignores size and flips, so pixel
 /// art uses this instead. [scaleX]/[scaleY] allow squash and stretch around
-/// the centre; they multiply the engine's uniform `scale` (so `ScaleTween`
-/// still works). Transparency comes from `opacity` (e.g. `OpacityTween`) and
-/// is applied through the paint, without an offscreen layer.
+/// the centre; they multiply the engine's uniform `scale` (which a scene can
+/// tween as a whole). Transparency comes from `opacity` and is applied
+/// through the paint, without an offscreen layer.
 class PixelRenderable extends jge.Renderable {
   PixelRenderable({
     required this.image,
@@ -89,8 +89,12 @@ class PixelRenderable extends jge.Renderable {
       ..restore();
   }
 
+  /// [bounds] is centred on [position] already.
   @override
-  ui.Rect? getBounds() {
+  bool get boundsAreWorldSpace => true;
+
+  @override
+  ui.Rect? get bounds {
     final w = (size * _scaleX).abs();
     final h = (height * _scaleY).abs();
     final centre = ui.Offset(position.x, position.y);

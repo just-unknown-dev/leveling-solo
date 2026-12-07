@@ -238,9 +238,8 @@ class _BubbleBody extends StatelessWidget {
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall!.copyWith(color: colors.text),
+            style: Theme.of(context).textTheme.bodySmall!
+                .copyWith(color: colors.text),
           ),
         ),
       ),

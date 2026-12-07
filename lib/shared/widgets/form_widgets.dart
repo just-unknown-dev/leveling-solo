@@ -15,9 +15,8 @@ class FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: Theme.of(
-        context,
-      ).textTheme.labelLarge!.copyWith(color: context.tokens.text2),
+      style: Theme.of(context).textTheme.labelLarge!
+          .copyWith(color: context.tokens.text2),
     );
   }
 }
@@ -34,9 +33,8 @@ class MutedHint extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Text(
         text,
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium!.copyWith(color: context.tokens.muted),
+        style: Theme.of(context).textTheme.bodyMedium!
+            .copyWith(color: context.tokens.muted),
       ),
     );
   }

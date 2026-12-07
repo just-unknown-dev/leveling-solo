@@ -7,6 +7,7 @@ import 'package:just_game_engine/just_game_engine.dart' as jge;
 import 'package:just_signals/just_signals.dart';
 
 import '../../features/pip/art/pip_image_cache.dart';
+import 'camera_shake.dart';
 import 'engine_reset.dart';
 import 'game_scene.dart';
 import 'haptics_service.dart';
@@ -87,11 +88,11 @@ class GameHost {
 
   Future<bool>? _warmUp;
   Timer? _warmUpTimer;
-  jge.Engine? _engine;
   SceneLease? _lease;
 
-  /// The engine instance (initialised once [status] is ready).
-  jge.Engine get engine => _engine ?? jge.Engine();
+  /// The host's engine (initialised once [status] is ready). Scenes draw on
+  /// it through its stage (`engine.stage`).
+  late final jge.Engine engine = jge.Engine();
 
   bool get isReady => status.value == GameHostStatus.ready;
 
@@ -115,19 +116,12 @@ class GameHost {
     status.value = GameHostStatus.warming;
     var ok = false;
     try {
-      final engine = jge.Engine();
-      if (engine.state == jge.EngineState.uninitialized) {
-        ok = await engine.initialize();
-      } else {
-        // Already initialised elsewhere (hot restart keeps the singleton).
-        ok =
-            engine.state != jge.EngineState.error &&
-            engine.state != jge.EngineState.initializing;
-      }
-      if (ok) {
-        engine.rendering.backgroundColor = EngineReset.transparent;
-        _engine = engine;
-      }
+      final engine = this.engine;
+      // Throws an EngineInitException (after undoing what it built) when a
+      // stage of the start fails.
+      if (!engine.isInitialized) await engine.initialize();
+      ok = engine.isInitialized;
+      if (ok) engine.rendering.backgroundColor = EngineReset.transparent;
     } catch (error, stack) {
       _report(error, stack, 'initialising the game engine');
       ok = false;
@@ -240,10 +234,14 @@ class GameHost {
 
   void _update(SceneLease lease, double dt) {
     if (!identical(_lease, lease)) return;
+    final step = math.min(dt, maxStep);
+    // Before the scene and while it is paused too, as the engine's own
+    // camera shake ran in 1.x.
+    engine.cameraShake.update(step);
     final scene = lease.scene;
     if (scene.paused) return;
     try {
-      scene.update(math.min(dt, maxStep));
+      scene.update(step);
     } catch (error, stack) {
       _report(error, stack, 'updating ${scene.runtimeType}');
     }

@@ -311,9 +311,8 @@ class TargetStepper extends StatelessWidget {
         SliderTheme(
           // Dozens of steps would read as a dotted line; the thumb and the
           // buttons carry the precision.
-          data: SliderTheme.of(
-            context,
-          ).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
+          data: SliderTheme.of(context)
+              .copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
           child: Slider(
             value: current.toDouble(),
             min: min.toDouble(),

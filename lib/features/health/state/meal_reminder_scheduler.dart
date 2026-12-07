@@ -36,24 +36,16 @@ import 'meal_plan_controller.dart';
 /// * [isSupported] is false where reminders cannot be shown (web).
 class MealReminderScheduler {
   MealReminderScheduler({
-    required MealPlanController plan,
-    required HealthController health,
-    required NotificationService notifications,
-    required KvService kv,
-    required Clock clock,
-    ValueListenable<LocalDate>? today,
-    ValueListenable<String>? language,
+    required this._plan,
+    required this._health,
+    required this._notifications,
+    required this._kv,
+    required this._clock,
+    this._today,
+    this._language,
     ValueListenable<int>? dataEpoch,
-    Duration debounce = const Duration(milliseconds: 300),
-  }) : _plan = plan,
-       _health = health,
-       _notifications = notifications,
-       _kv = kv,
-       _clock = clock,
-       _today = today,
-       _language = language,
-       _dataEpoch = dataEpoch,
-       _debounce = debounce,
+    this._debounce = const Duration(milliseconds: 300),
+  }) : _dataEpoch = dataEpoch,
        _loadedEpoch = dataEpoch?.value {
     for (final source in _sources) {
       source.addListener(_schedule);

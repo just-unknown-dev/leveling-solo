@@ -8,8 +8,11 @@ import 'package:just_game_engine/just_game_engine.dart' as jge;
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_typography.dart';
+import '../../../core/game/camera_shake.dart';
+import '../../../core/game/fill_rect_renderable.dart';
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
 import '../../../core/game/sfx_service.dart';
 import '../../pip/art/pip_image_cache.dart';
 import '../art/boss_art.dart';
@@ -183,7 +186,7 @@ class BossBattleScene extends GameScene {
   BossStageLayout? _layout;
   PixelRenderable? _pip;
   PixelRenderable? _boss;
-  jge.RectangleRenderable? _ground;
+  FillRectRenderable? _ground;
   final List<_Floater> _floaters = [];
   final List<jge.ParticleEmitter> _emitters = [];
 
@@ -249,12 +252,11 @@ class BossBattleScene extends GameScene {
     final bossImage = await BossImages.image(boss);
     _ctx = ctx;
     final layout = _layout = BossStageLayout(ctx.viewport);
-    final rendering = ctx.engine.rendering;
-    rendering.backgroundColor = colors.background;
+    ctx.engine.rendering.backgroundColor = colors.background;
 
-    final ground = _ground = jge.RectangleRenderable(
+    final ground = _ground = FillRectRenderable(
       size: Size(layout.viewport.width, 2),
-      fillColor: colors.ground,
+      color: colors.ground,
       position: jge.Vector3(0, layout.groundY + 1, 0),
       layer: 0,
     );
@@ -270,10 +272,10 @@ class BossBattleScene extends GameScene {
       position: jge.Vector3(layout.bossX, layout.bossY(boss), 0),
       layer: 1,
     );
-    rendering
-      ..addRenderable(ground)
-      ..addRenderable(pipSprite)
-      ..addRenderable(bossSprite);
+    ctx.engine.stage
+      ..add(ground)
+      ..add(pipSprite)
+      ..add(bossSprite);
     _clock = 0;
     _strikeTime = 0;
     _impactDone = false;
@@ -349,7 +351,7 @@ class BossBattleScene extends GameScene {
     );
     if (!ctx.reduceMotion) {
       // Trauma-based: 10 is a gentle ~5 px nudge, 14 a firmer one.
-      ctx.engine.rendering.camera.shake(strike.hits > 1 ? 14 : 10, 0.4);
+      ctx.engine.cameraShake.shake(strike.hits > 1 ? 14 : 10, 0.4);
     }
     if (_hp <= 0 && !_defeated) {
       _defeated = true;
@@ -384,7 +386,7 @@ class BossBattleScene extends GameScene {
     emitter
       ..burst(count)
       ..isEmitting = false;
-    ctx.engine.rendering.addManagedEmitter(emitter);
+    ctx.engine.stage.emit(emitter);
     _emitters.add(emitter);
   }
 
@@ -408,12 +410,12 @@ class BossBattleScene extends GameScene {
       position: jge.Vector3(at.dx, at.dy, 0),
       layer: 3,
     );
-    ctx.engine.rendering.addRenderable(renderable);
+    ctx.engine.stage.add(renderable);
     _floaters.add(_Floater(renderable, at, rise: ctx.reduceMotion ? 0 : 40));
   }
 
   void _updateFloaters(double dt) {
-    final rendering = _ctx?.engine.rendering;
+    final stage = _ctx?.engine.stage;
     for (final floater in [..._floaters]) {
       floater.age += dt;
       final p = (floater.age / floaterSeconds).clamp(0.0, 1.0);
@@ -424,7 +426,7 @@ class BossBattleScene extends GameScene {
             ? p / 0.15
             : 1 - math.pow((p - 0.15) / 0.85, 2).toDouble();
       if (p >= 1) {
-        rendering?.removeRenderable(floater.renderable);
+        stage?.remove(floater.renderable);
         _floaters.remove(floater);
       }
     }
@@ -479,18 +481,16 @@ class BossBattleScene extends GameScene {
 
   @override
   void exit() {
-    final rendering = _ctx?.engine.rendering;
-    if (rendering != null) {
+    final stage = _ctx?.engine.stage;
+    if (stage != null) {
       for (final renderable in [
         ?_ground,
         ?_pip,
         ?_boss,
         for (final f in _floaters) f.renderable,
+        ..._emitters,
       ]) {
-        rendering.removeRenderable(renderable);
-      }
-      for (final emitter in _emitters) {
-        rendering.removeManagedEmitter(emitter);
+        stage.remove(renderable);
       }
     }
     _floaters.clear();

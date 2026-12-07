@@ -247,9 +247,8 @@ class _ThemePicker extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         Text(
           l10n.settingsThemeHint,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall!.copyWith(color: t.muted),
+          style: Theme.of(context).textTheme.bodySmall!
+              .copyWith(color: t.muted),
         ),
       ],
     );

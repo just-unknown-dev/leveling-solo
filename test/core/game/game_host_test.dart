@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_game_engine/just_game_engine.dart' as jge;
+import 'package:leveling_solo/core/game/fill_rect_renderable.dart';
 import 'package:leveling_solo/core/game/game_host.dart';
 import 'package:leveling_solo/core/game/game_scene.dart';
 import 'package:leveling_solo/core/game/game_surface.dart';
+import 'package:leveling_solo/core/game/scene_stage.dart';
 
-/// A scene that adds a renderable, a still-emitting particle emitter and a
-/// long tween, and records what the host does with it.
+/// A scene that adds a renderable and a still-emitting particle emitter, and
+/// records what the host does with it.
 class _ProbeScene extends GameScene {
   _ProbeScene({this.see = false, this.world, this.failOnEnter = false});
 
@@ -23,7 +25,7 @@ class _ProbeScene extends GameScene {
   final List<Size> resizes = [];
   final List<ScenePointer> pointers = [];
   SceneContext? ctx;
-  late jge.RectangleRenderable box;
+  late FillRectRenderable box;
   late jge.ParticleEmitter emitter;
 
   @override
@@ -37,25 +39,16 @@ class _ProbeScene extends GameScene {
     if (failOnEnter) throw StateError('broken scene');
     this.ctx = ctx;
     entered++;
-    final engine = ctx.engine;
-    engine.rendering.addRenderable(
-      box = jge.RectangleRenderable(
-        size: const Size(10, 10),
-        fillColor: const Color(0xFFFFFFFF),
-      ),
-    );
-    engine.rendering.addManagedEmitter(
-      emitter = jge.ParticleEffects.sparkle(position: jge.Vector3.zero()),
-    );
-    engine.animation.addAnimation(
-      jge.TweenAnimation<double>(
-        start: 0,
-        end: 1,
-        lerp: (a, b, t) => a + (b - a) * t,
-        onUpdate: (_) {},
-        duration: 60,
-      ),
-    );
+    ctx.engine.stage
+      ..add(
+        box = FillRectRenderable(
+          size: const Size(10, 10),
+          color: const Color(0xFFFFFFFF),
+        ),
+      )
+      ..emit(
+        emitter = jge.ParticleEffects.sparkle(position: jge.Vector3.zero()),
+      );
   }
 
   @override
@@ -76,7 +69,6 @@ class _ProbeScene extends GameScene {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(jge.Engine.resetInstance);
 
   const viewport = Size(360, 640);
 
@@ -91,7 +83,7 @@ void main() {
       expect(await host.enter(_ProbeScene(), viewport: viewport), isNull);
       expect(host.status.value, GameHostStatus.disabled);
       expect(host.activeScene.value, isNull);
-      expect(jge.Engine().isInitialized, isFalse);
+      expect(host.engine.isInitialized, isFalse);
     });
 
     test('warm-up runs once and makes the host ready', () async {
@@ -110,7 +102,7 @@ void main() {
       final host = GameHost();
       final a = _ProbeScene();
       final b = _ProbeScene();
-      final engine = jge.Engine();
+      final engine = host.engine;
 
       final leaseA = await host.enter(a, viewport: viewport);
       expect(leaseA, isNotNull);
@@ -118,8 +110,7 @@ void main() {
       expect(host.holds(leaseA), isTrue);
       expect(host.activeScene.value, same(a));
       expect(engine.isRunning, isTrue);
-      expect(engine.rendering.renderables, containsAll([a.box, a.emitter]));
-      expect(engine.animation.animationCount, 1);
+      expect(engine.stage.renderables, containsAll([a.box, a.emitter]));
       step(host);
       expect(a.updates, 1);
 
@@ -128,12 +119,12 @@ void main() {
       expect(leaseA.isActive, isFalse);
       expect(a.exited, 1);
       expect(host.activeScene.value, same(b));
-      // A's renderable, emitter and tween are gone; B's are there.
-      expect(engine.rendering.renderables, isNot(contains(a.box)));
-      expect(engine.rendering.renderables, isNot(contains(a.emitter)));
-      expect(engine.rendering.renderables, containsAll([b.box, b.emitter]));
-      expect(engine.rendering.renderableCount, 2);
-      expect(engine.animation.animationCount, 1);
+      // A's renderable and emitter are gone; B's are there.
+      expect(engine.stage.renderables, isNot(contains(a.box)));
+      expect(engine.stage.renderables, isNot(contains(a.emitter)));
+      expect(engine.stage.renderables, containsAll([b.box, b.emitter]));
+      expect(engine.stage.count, 2);
+      expect(engine.world.entities, hasLength(2));
       step(host);
       expect(a.updates, 1);
       expect(b.updates, 1);
@@ -148,8 +139,8 @@ void main() {
       expect(leaseB.isActive, isFalse);
       expect(host.activeScene.value, isNull);
       expect(engine.isRunning, isFalse);
-      expect(engine.rendering.renderableCount, 0);
-      expect(engine.animation.animationCount, 0);
+      expect(engine.stage.count, 0);
+      expect(engine.world.entities, isEmpty);
       // The update task is gone too.
       step(host);
       expect(b.updates, 1);

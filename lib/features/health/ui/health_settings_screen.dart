@@ -180,10 +180,8 @@ class _InstantSection extends StatelessWidget {
                     Flexible(
                       child: Text(
                         l10n.healthDietAppliesNow,
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          fontSize: 12,
-                          color: t.muted,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall!
+                            .copyWith(fontSize: 12, color: t.muted),
                       ),
                     ),
                   ],
@@ -239,9 +237,8 @@ class _DietSection extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Text(
               l10n.healthDietNote,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall!.copyWith(color: t.text2),
+              style: Theme.of(context).textTheme.bodySmall!
+                  .copyWith(color: t.text2),
             ),
           ],
         );
@@ -407,9 +404,8 @@ class _ReminderRow extends StatelessWidget {
           Expanded(
             child: Text(
               meal.title,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium!.copyWith(color: on ? t.text : t.text2),
+              style: Theme.of(context).textTheme.bodyMedium!
+                  .copyWith(color: on ? t.text : t.text2),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),

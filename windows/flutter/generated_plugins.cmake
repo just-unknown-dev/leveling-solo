@@ -3,13 +3,15 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  cloud_firestore
   connectivity_plus
-  firebase_auth
   firebase_core
+  cloud_firestore
+  firebase_auth
   flutter_secure_storage_windows
   flutter_timezone
   just_audio_engine
+  just_gamepads
+  just_inputs
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

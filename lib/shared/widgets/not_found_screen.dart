@@ -30,9 +30,8 @@ class NotFoundScreen extends StatelessWidget {
               Text(
                 message ?? l10n.sharedPageNotFound,
                 textAlign: TextAlign.center,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge!.copyWith(color: t.text2),
+                style: Theme.of(context).textTheme.bodyLarge!
+                    .copyWith(color: t.text2),
               ),
               const SizedBox(height: AppSpacing.lg),
               FilledButton(

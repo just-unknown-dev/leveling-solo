@@ -423,9 +423,8 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
             child: Text(
               title,
               maxLines: 1,
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge!.copyWith(color: t.text),
+              style: Theme.of(context).textTheme.titleLarge!
+                  .copyWith(color: t.text),
             ),
           ),
         ],
@@ -478,9 +477,8 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
-                textStyle: Theme.of(
-                  context,
-                ).textTheme.labelLarge!.copyWith(fontSize: 13),
+                textStyle: Theme.of(context).textTheme.labelLarge!
+                    .copyWith(fontSize: 13),
               ),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -947,9 +945,8 @@ class _CreateFooter extends StatelessWidget {
       children: [
         Text(
           l10n.foodCantFind,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall!.copyWith(color: t.text2),
+          style: Theme.of(context).textTheme.bodySmall!
+              .copyWith(color: t.text2),
         ),
         TextButton(
           onPressed: onCreate,
@@ -1092,9 +1089,8 @@ class _DietNote extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall!.copyWith(color: t.text2),
+            style: Theme.of(context).textTheme.bodySmall!
+                .copyWith(color: t.text2),
           ),
         ),
         const SizedBox(width: AppSpacing.xs),
@@ -1185,9 +1181,8 @@ class _PlateBar extends StatelessWidget {
                     children: [
                       Text(
                         l10n.foodPlateItems(count),
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleSmall!.copyWith(color: ink),
+                        style: Theme.of(context).textTheme.titleSmall!
+                            .copyWith(color: ink),
                       ),
                       const SizedBox(height: 3),
                       Text(

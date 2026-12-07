@@ -251,9 +251,8 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
                 child: Text(
                   l10n.planTitle,
                   maxLines: 1,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge!.copyWith(color: t.text),
+                  style: Theme.of(context).textTheme.titleLarge!
+                      .copyWith(color: t.text),
                 ),
               ),
             ),
@@ -347,9 +346,8 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         Text(
           l10n.planRepeatsNote,
           textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall!.copyWith(fontSize: 12, color: t.muted),
+          style: Theme.of(context).textTheme.bodySmall!
+              .copyWith(fontSize: 12, color: t.muted),
         ),
       ],
     ];
@@ -626,10 +624,8 @@ class _DayHeader extends StatelessWidget {
                 header: true,
                 child: Text(
                   DateFormat.MMMMEEEEd().format(date.toDateTime()),
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    color: t.text,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium!
+                      .copyWith(color: t.text, fontWeight: FontWeight.w600),
                 ),
               ),
               if (isToday) PlanTag(l10n.commonToday),
@@ -670,9 +666,8 @@ class _PastNote extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall!.copyWith(color: t.text2),
+            style: Theme.of(context).textTheme.bodySmall!
+                .copyWith(color: t.text2),
           ),
         ),
       ],
@@ -716,9 +711,8 @@ class _DayTotals extends StatelessWidget {
             children: [
               Text(
                 l10n.foodPlanForDay,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(fontSize: 12, color: t.text2),
+                style: Theme.of(context).textTheme.bodySmall!
+                    .copyWith(fontSize: 12, color: t.text2),
               ),
               Text(
                 values,

@@ -179,9 +179,8 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
               const SizedBox(height: AppSpacing.xs),
               Text(
                 l10n.questsEditorMilestonesHelp,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(color: t.muted),
+                style: Theme.of(context).textTheme.bodySmall!
+                    .copyWith(color: t.muted),
               ),
               const SizedBox(height: AppSpacing.md),
               for (var i = 0; i < _milestones.length; i++)

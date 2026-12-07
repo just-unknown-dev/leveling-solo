@@ -264,9 +264,8 @@ class _Worn extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         child: Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.labelMedium?.copyWith(color: t.text),
+          style: Theme.of(context).textTheme.labelMedium
+              ?.copyWith(color: t.text),
         ),
       ),
     );

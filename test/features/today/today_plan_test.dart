@@ -129,9 +129,11 @@ void main() {
     await settle(tester);
     expect(find.byType(TodayScreen), findsOneWidget);
     expect(
-      GoRouter.of(
-        rootNavigatorKey.currentContext!,
-      ).routerDelegate.currentConfiguration.uri.path,
+      GoRouter.of(rootNavigatorKey.currentContext!)
+          .routerDelegate
+          .currentConfiguration
+          .uri
+          .path,
       Routes.today,
     );
   });

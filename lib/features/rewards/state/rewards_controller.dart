@@ -70,24 +70,16 @@ enum PurchaseResult {
 class RewardsController {
   RewardsController({
     required RewardsRepository repository,
-    required XpEngine xp,
-    required Clock clock,
-    required KvService kv,
-    required ValueListenable<int> dailyQuestsDone,
-    required String Function() ownerUid,
-    SyncService? sync,
-    MotePolicy policy = MotePolicy.v1,
-    ShopCatalog catalog = ShopCatalog.v1,
+    required this._xp,
+    required this._clock,
+    required this._kv,
+    required this._dailyQuestsDone,
+    required this._ownerUid,
+    this._sync,
+    this._policy = MotePolicy.v1,
+    this._catalog = ShopCatalog.v1,
     AchievementCatalog achievementCatalog = AchievementCatalog.v1,
   }) : _repo = repository,
-       _xp = xp,
-       _clock = clock,
-       _kv = kv,
-       _dailyQuestsDone = dailyQuestsDone,
-       _ownerUid = ownerUid,
-       _sync = sync,
-       _policy = policy,
-       _catalog = catalog,
        _achievements = achievementCatalog {
     _repo.revision.addListener(_onRecordsChanged);
     _dailyQuestsDone.addListener(_onDailyQuestsChanged);

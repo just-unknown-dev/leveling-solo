@@ -69,9 +69,8 @@ class FinanceBreakdownCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: AppSpacing.md),
               child: Text(
                 l10n.financeNoSpendingThisMonth,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium!.copyWith(color: t.muted),
+                style: Theme.of(context).textTheme.bodyMedium!
+                    .copyWith(color: t.muted),
               ),
             )
           else ...[
@@ -196,9 +195,8 @@ class FinanceTagInsightsCard extends StatelessWidget {
                       '#${row.tag}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelLarge!.copyWith(color: t.text2),
+                      style: Theme.of(context).textTheme.labelLarge!
+                          .copyWith(color: t.text2),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -244,9 +242,8 @@ class _IncomeExpenseBar extends StatelessWidget {
       children: [
         Text(
           context.l10n.financeIncomeVsSpending,
-          style: Theme.of(
-            context,
-          ).textTheme.labelMedium!.copyWith(color: t.text2),
+          style: Theme.of(context).textTheme.labelMedium!
+              .copyWith(color: t.text2),
         ),
         const SizedBox(height: AppSpacing.xs),
         ClipRRect(

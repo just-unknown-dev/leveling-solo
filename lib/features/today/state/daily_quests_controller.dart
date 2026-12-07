@@ -61,16 +61,14 @@ class DailyQuestsController {
     required FinancesController finances,
     required CustomController custom,
     required KvService kv,
-    required Clock clock,
-    ValueListenable<LocalDate>? today,
+    required this._clock,
+    this._today,
     MealPlanController? mealPlan,
   }) : _habits = habits,
        _health = health,
        _finances = finances,
        _custom = custom,
        _kv = kv,
-       _clock = clock,
-       _today = today,
        _mealPlan = mealPlan {
     _sources = [
       habits.habits,

@@ -246,9 +246,8 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 l10n.financeTransferExplainer,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(color: t.muted),
+                style: Theme.of(context).textTheme.bodySmall!
+                    .copyWith(color: t.muted),
               ),
             ],
             const SizedBox(height: AppSpacing.lg),

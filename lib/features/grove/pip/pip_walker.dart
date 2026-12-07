@@ -216,10 +216,9 @@ class PetStroke {
 ///
 /// All positions are grid units of the grove art (see [PipGround]).
 class PipWalker {
-  PipWalker({int seed = 0, bool reduceMotion = false})
+  PipWalker({int seed = 0, this._reduceMotion = false})
     : _rng = math.Random(seed),
-      _talk = GroveTalk(seed: seed ^ 0x5eed),
-      _reduceMotion = reduceMotion {
+      _talk = GroveTalk(seed: seed ^ 0x5eed) {
     _wanderIn = _between(4, 8);
   }
 

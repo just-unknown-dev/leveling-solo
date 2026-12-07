@@ -128,9 +128,8 @@ class _Bullet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final style = Theme.of(
-      context,
-    ).textTheme.bodySmall!.copyWith(color: t.text2);
+    final style = Theme.of(context).textTheme.bodySmall!
+        .copyWith(color: t.text2);
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Row(
@@ -307,9 +306,8 @@ class _LevelGuide extends StatelessWidget {
         collapsedIconColor: t.text2,
         title: Text(
           l10n.financeLevelGuideTitle,
-          style: Theme.of(
-            context,
-          ).textTheme.labelLarge!.copyWith(color: t.text2),
+          style: Theme.of(context).textTheme.labelLarge!
+              .copyWith(color: t.text2),
         ),
         children: [
           if (info.creditActions.isNotEmpty)

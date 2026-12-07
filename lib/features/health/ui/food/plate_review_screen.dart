@@ -152,9 +152,8 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
         }
       }
       if (!mounted) return;
-      Navigator.of(
-        context,
-      ).pop(LoggedMeal(mealId: mealId, mealType: meal, kcal: kcal));
+      Navigator.of(context)
+          .pop(LoggedMeal(mealId: mealId, mealType: meal, kcal: kcal));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -336,10 +335,8 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
       children: [
         Text(
           l10n.foodPlanRepeat,
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-            fontSize: 13,
-            color: context.tokens.text2,
-          ),
+          style: Theme.of(context).textTheme.labelLarge!
+              .copyWith(fontSize: 13, color: context.tokens.text2),
         ),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
@@ -623,9 +620,8 @@ class _TotalsCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.foodEstimates,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall!.copyWith(color: t.muted),
+                    style: Theme.of(context).textTheme.bodySmall!
+                        .copyWith(color: t.muted),
                   ),
                 ),
               ],

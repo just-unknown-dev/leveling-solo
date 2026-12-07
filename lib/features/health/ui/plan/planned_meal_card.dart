@@ -116,9 +116,8 @@ class PlannedMealCard extends StatelessWidget {
         PlanTag(l10n.planPlannedTag),
         Text(
           meal.mealType.title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleSmall!.copyWith(fontSize: 15, color: t.text),
+          style: Theme.of(context).textTheme.titleSmall!
+              .copyWith(fontSize: 15, color: t.text),
         ),
       ],
     );
@@ -213,10 +212,8 @@ class PlannedMealCard extends StatelessWidget {
                       line,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        fontSize: 12,
-                        color: t.text2,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall!
+                          .copyWith(fontSize: 12, color: t.text2),
                     ),
                   ],
                 ),

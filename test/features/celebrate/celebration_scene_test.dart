@@ -1,14 +1,14 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:just_game_engine/just_game_engine.dart' as jge;
 import 'package:leveling_core/leveling_core.dart';
+import 'package:leveling_solo/core/game/camera_shake.dart';
 import 'package:leveling_solo/core/game/game_host.dart';
+import 'package:leveling_solo/core/game/scene_stage.dart';
 import 'package:leveling_solo/features/celebrate/scene/celebration_scene.dart';
 import 'package:leveling_solo/features/pip/art/pip_image_cache.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(jge.Engine.resetInstance);
 
   const phone = Size(390, 844);
 
@@ -61,8 +61,8 @@ void main() {
     // Confetti settles and the engine is left clean on exit.
     run(host, scene, 4);
     host.exit(lease!);
-    expect(host.engine.rendering.renderableCount, 0);
-    expect(host.engine.animation.animationCount, 0);
+    expect(host.engine.stage.count, 0);
+    expect(scene.runningTweens, 0);
   });
 
   test('the level-up sparkle runs to completion', () async {
@@ -96,13 +96,12 @@ void main() {
 
   test('the flash and shake play only without reduced motion', () async {
     Future<(bool, double)> flashAt(bool reduceMotion) async {
-      jge.Engine.resetInstance();
       final host = GameHost();
       final scene = CelebrationScene.rankUp(fromLevel: 4, toLevel: 5);
       await host.enter(scene, viewport: phone, reduceMotion: reduceMotion);
       run(host, scene, 1.6);
       final camera = host.engine.rendering.camera;
-      return (camera.effectManager.hasEffects, camera.trauma);
+      return (camera.effectManager.hasEffects, host.engine.cameraShake.trauma);
     }
 
     final (flash, shake) = await flashAt(false);

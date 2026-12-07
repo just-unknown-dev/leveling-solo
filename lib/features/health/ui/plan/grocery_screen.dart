@@ -215,9 +215,8 @@ class _GroceryScreenState extends State<GroceryScreen> {
                     child: Text(
                       l10n.groceryTitle,
                       maxLines: 1,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleLarge!.copyWith(color: t.text),
+                      style: Theme.of(context).textTheme.titleLarge!
+                          .copyWith(color: t.text),
                     ),
                   ),
                 ),
@@ -479,9 +478,8 @@ class _SectionHeading extends StatelessWidget {
           if (lines.isNotEmpty)
             Text(
               l10n.groceryTicked(ticked, lines.length),
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall!.copyWith(fontSize: 12, color: t.muted),
+              style: Theme.of(context).textTheme.bodySmall!
+                  .copyWith(fontSize: 12, color: t.muted),
             ),
         ],
       ),
@@ -704,9 +702,8 @@ class _EmptyWeek extends StatelessWidget {
           Text(
             l10n.groceryEmpty,
             textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium!.copyWith(color: t.text2),
+            style: Theme.of(context).textTheme.bodyMedium!
+                .copyWith(color: t.text2),
           ),
           TextButton(
             onPressed: onOpenPlan,

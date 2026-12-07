@@ -67,9 +67,8 @@ void main() {
                     ),
                     const HudLabel('Daily quests'),
                     TextButton(
-                      onPressed: () => ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(const SnackBar(content: Text('Snack'))),
+                      onPressed: () => ScaffoldMessenger.of(context)
+                          .showSnackBar(const SnackBar(content: Text('Snack'))),
                       child: const Text('Show snack'),
                     ),
                     TextButton(
@@ -119,9 +118,8 @@ void main() {
         await tester.pumpAndSettle();
         expect(fontOf(tester, 'Snack'), sans);
 
-        ScaffoldMessenger.of(
-          tester.element(find.text('Show dialog')),
-        ).hideCurrentSnackBar();
+        ScaffoldMessenger.of(tester.element(find.text('Show dialog')))
+            .hideCurrentSnackBar();
         await tester.pumpAndSettle();
         await tester.ensureVisible(find.text('Show dialog'));
         await tester.tap(find.text('Show dialog'));

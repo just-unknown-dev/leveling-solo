@@ -229,9 +229,8 @@ class _BreatheScreenState extends State<BreatheScreen>
                     Text(
                       l10n.breatheHint,
                       textAlign: TextAlign.center,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium?.copyWith(color: t.text2),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: t.text2),
                     ),
                     if (habits != null)
                       SignalConsumer(
@@ -369,9 +368,8 @@ class _PhaseText extends StatelessWidget {
               Text(
                 phase,
                 textAlign: TextAlign.center,
-                style: Theme.of(
-                  context,
-                ).textTheme.headlineSmall?.copyWith(fontSize: 24),
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 4),
               Text(
@@ -610,9 +608,8 @@ class _HabitChip extends StatelessWidget {
               context.l10n.breatheCountsToward(name),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: t.text2),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: t.text2),
             ),
           ),
         ],

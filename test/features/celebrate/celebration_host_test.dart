@@ -22,7 +22,6 @@ void main() {
   final announcements = <String>[];
 
   setUp(() async {
-    jge.Engine.resetInstance();
     h = await Harness.create();
     coordinator = CelebrationCoordinator(
       xp: h.xp,

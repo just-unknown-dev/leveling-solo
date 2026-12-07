@@ -1,8 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:just_database/just_database.dart';
+import 'package:just_database/ui.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:just_storage/ui.dart';
@@ -407,9 +409,9 @@ class _Badges extends StatelessWidget {
             final byDate = b.date.key.compareTo(a.date.key);
             return byDate != 0 ? byDate : b.createdAt.compareTo(a.createdAt);
           });
-        final recent = [
-          for (final unlock in unlocks) ?catalog.byId(unlock.ref),
-        ].take(ProfileScreen.recentBadges).toList();
+        final recent = [for (final unlock in unlocks) ?catalog.byId(unlock.ref)]
+            .take(ProfileScreen.recentBadges)
+            .toList();
         void open() => context.push(Routes.achievements);
 
         return Column(
@@ -522,7 +524,7 @@ class _AdminTools extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appDb = JustDi.get<AppDatabase>();
+    final storage = JustDi.get<KvService>().storage;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -536,8 +538,18 @@ class _AdminTools extends StatelessWidget {
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => JUStorageAdminScreen(
-                        standard: JustDi.get<KvService>().storage,
+                      builder: (_) => JustStorageAdminScreen(
+                        title: 'leveling_solo Storage',
+                        // Null (in-memory settings): the default stores.
+                        stores: storage == null
+                            ? null
+                            : [
+                                StorageAdminStore(
+                                  'Settings',
+                                  storage,
+                                  description: 'KvService: the app settings',
+                                ),
+                              ],
                       ),
                     ),
                   );
@@ -550,9 +562,8 @@ class _AdminTools extends StatelessWidget {
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => JustDatabaseAdminWidget(
-                        initialDatabase: appDb.db,
-                        title: 'leveling_solo Database',
+                      builder: (_) => _DatabaseConsole(
+                        database: JustDi.get<AppDatabase>().db.name,
                       ),
                     ),
                   );
@@ -566,4 +577,38 @@ class _AdminTools extends StatelessWidget {
       ],
     );
   }
+}
+
+/// just_database's workbench opened on the app's [database] (the app's
+/// open instance is shared, not reopened).
+class _DatabaseConsole extends StatefulWidget {
+  const _DatabaseConsole({required this.database});
+
+  final String database;
+
+  @override
+  State<_DatabaseConsole> createState() => _DatabaseConsoleState();
+}
+
+class _DatabaseConsoleState extends State<_DatabaseConsole> {
+  final JustDatabaseAdminController _controller = JustDatabaseAdminController();
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_controller.selectDatabase(widget.database));
+  }
+
+  @override
+  void dispose() {
+    // Closes only what the workbench opened itself.
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => JustDatabaseAdminScreen(
+    controller: _controller,
+    title: 'leveling_solo Database',
+  );
 }

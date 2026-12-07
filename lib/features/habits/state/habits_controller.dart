@@ -18,21 +18,15 @@ import '../domain/habit_framework.dart';
 class HabitsController {
   HabitsController({
     required HabitRepository repository,
-    required LevelEventRepository levels,
+    required this._levels,
     required XpEngine xpEngine,
-    required NotificationService notifications,
-    required SyncService sync,
-    required Clock clock,
-    required UuidV7 uuid,
-    required String Function() ownerUid,
+    required this._notifications,
+    required this._sync,
+    required this._clock,
+    required this._uuid,
+    required this._ownerUid,
   }) : _repo = repository,
-       _levels = levels,
-       _xp = xpEngine,
-       _notifications = notifications,
-       _sync = sync,
-       _clock = clock,
-       _uuid = uuid,
-       _ownerUid = ownerUid;
+       _xp = xpEngine;
 
   final HabitRepository _repo;
   final LevelEventRepository _levels;

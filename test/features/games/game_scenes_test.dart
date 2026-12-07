@@ -7,6 +7,7 @@ import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/core/game/game_scene.dart';
 import 'package:leveling_solo/core/game/haptics_service.dart';
 import 'package:leveling_solo/core/game/pip_renderable.dart';
+import 'package:leveling_solo/core/game/scene_stage.dart';
 import 'package:leveling_solo/core/game/sfx_service.dart';
 import 'package:leveling_solo/features/games/breathe/breathe_scene.dart';
 import 'package:leveling_solo/features/games/breathe/breathe_session.dart';
@@ -42,14 +43,13 @@ class _Haptics implements HapticsService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(jge.Engine.resetInstance);
 
   const viewport = Size(360, 640);
   const pip = PipSpriteKey(level: 12, expression: PipExpression.happy);
 
   Future<(jge.Engine, SceneContext)> start({bool reduceMotion = false}) async {
     final engine = jge.Engine();
-    expect(await engine.initialize(), isTrue);
+    await engine.initialize();
     engine.start();
     return (
       engine,
@@ -76,12 +76,12 @@ void main() {
       final (engine, ctx) = await start();
       final game = PipHopGame(seed: 3);
       final scene = PipHopScene(game: game, pip: pip);
-      final before = engine.rendering.renderableCount;
+      final before = engine.stage.count;
 
       await scene.enter(ctx);
       expect(scene.isBuilt, isTrue);
       expect(scene.renderableCount, 3);
-      expect(engine.rendering.renderableCount, before + 3);
+      expect(engine.stage.count, before + 3);
 
       // Pointers hop; the game runs from the screen's ticker (here: us).
       scene.onPointer(
@@ -109,7 +109,7 @@ void main() {
       expect(game.sim.started, isTrue);
       expect(game.sim.hearts, lessThan(3), reason: 'walked off and splashed');
       expect(
-        engine.rendering.renderables.whereType<jge.ParticleEmitter>(),
+        engine.stage.renderables.whereType<jge.ParticleEmitter>(),
         isNotEmpty,
         reason: 'a splash burst is playing',
       );
@@ -121,7 +121,7 @@ void main() {
       scene.exit();
       expect(scene.isBuilt, isFalse);
       expect(game.eventListeners, isEmpty);
-      final left = engine.rendering.renderables
+      final left = engine.stage.renderables
           .where((r) => r is! jge.ParticleEmitter)
           .length;
       expect(left, before);
@@ -147,7 +147,7 @@ void main() {
       }
       render(engine, viewport);
       expect(
-        engine.rendering.renderables.whereType<jge.ParticleEmitter>(),
+        engine.stage.renderables.whereType<jge.ParticleEmitter>(),
         isEmpty,
       );
       scene.exit();
@@ -215,13 +215,13 @@ void main() {
       );
       expect(scene.transparent, isTrue);
       expect(scene.defersCelebrations, isTrue);
-      final before = engine.rendering.renderableCount;
+      final before = engine.stage.count;
 
       await scene.enter(ctx);
       expect(scene.isBuilt, isTrue);
-      expect(engine.rendering.renderableCount, before + 2);
+      expect(engine.stage.count, before + 2);
 
-      final pixel = engine.rendering.renderables
+      final pixel = engine.stage.renderables
           .whereType<PixelRenderable>()
           .single;
       expect(pixel.scaleX, 1, reason: 'empty lungs');
@@ -236,7 +236,7 @@ void main() {
       expect(pixel.scaleY, pixel.scaleX);
 
       scene.exit();
-      expect(engine.rendering.renderableCount, before);
+      expect(engine.stage.count, before);
       await scene.enter(ctx);
       expect(scene.isBuilt, isTrue);
       scene.exit();

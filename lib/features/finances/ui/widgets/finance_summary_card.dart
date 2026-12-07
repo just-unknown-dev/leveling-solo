@@ -269,9 +269,8 @@ class _MoneyStat extends StatelessWidget {
                   label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelMedium!.copyWith(color: t.muted),
+                  style: Theme.of(context).textTheme.labelMedium!
+                      .copyWith(color: t.muted),
                 ),
               ),
             ],
@@ -317,9 +316,8 @@ class _TargetBar extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge!.copyWith(color: t.text2),
+                style: Theme.of(context).textTheme.labelLarge!
+                    .copyWith(color: t.text2),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),

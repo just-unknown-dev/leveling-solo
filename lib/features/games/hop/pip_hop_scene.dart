@@ -5,6 +5,7 @@ import 'package:just_game_engine/just_game_engine.dart' as jge;
 
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
 import '../../pip/art/pip_image_cache.dart';
 import 'hop_painter.dart';
 import 'pip_hop_game.dart';
@@ -53,10 +54,10 @@ class PipHopScene extends GameScene {
     if (generation != _generation) return;
 
     _view = HopView(ctx.viewport, devicePixelRatio: devicePixelRatio);
-    final rendering = ctx.engine.rendering;
+    final stage = ctx.engine.stage;
     void add(jge.Renderable r) {
       _renderables.add(r);
-      rendering.addRenderable(r);
+      stage.add(r);
     }
 
     add(
@@ -151,7 +152,7 @@ class PipHopScene extends GameScene {
       forces: [jge.GravityForce(ui.Offset(0, 260 * s))],
       layer: 3,
     );
-    ctx.engine.rendering.addManagedEmitter(
+    ctx.engine.stage.emit(
       emitter
         ..burst(18)
         ..isEmitting = false,
@@ -201,7 +202,7 @@ class PipHopScene extends GameScene {
     final ctx = _ctx;
     if (ctx != null) {
       for (final r in _renderables) {
-        ctx.engine.rendering.removeRenderable(r);
+        ctx.engine.stage.remove(r);
       }
     }
     _renderables.clear();

@@ -5,6 +5,7 @@ import 'package:just_game_engine/just_game_engine.dart' as jge;
 
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
 import '../../grove/art/pixel_art.dart';
 import '../../pip/art/pip_image_cache.dart';
 import 'breathe_session.dart';
@@ -112,10 +113,10 @@ class BreatheScene extends GameScene {
     final image = await ctx.pipImages.image(_pipKey);
     if (generation != _generation) return;
     _viewport = ctx.viewport;
-    final rendering = ctx.engine.rendering;
+    final stage = ctx.engine.stage;
     void add(jge.Renderable r) {
       _renderables.add(r);
-      rendering.addRenderable(r);
+      stage.add(r);
     }
 
     add(
@@ -187,7 +188,7 @@ class BreatheScene extends GameScene {
     final ctx = _ctx;
     if (ctx != null) {
       for (final r in _renderables) {
-        ctx.engine.rendering.removeRenderable(r);
+        ctx.engine.stage.remove(r);
       }
     }
     _renderables.clear();

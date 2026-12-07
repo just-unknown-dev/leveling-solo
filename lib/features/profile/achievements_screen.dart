@@ -316,9 +316,8 @@ class _Footer extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final l10n = context.l10n;
-    final small = Theme.of(
-      context,
-    ).textTheme.labelSmall!.copyWith(color: t.muted);
+    final small = Theme.of(context).textTheme.labelSmall!
+        .copyWith(color: t.muted);
     if (view.isEarned(def.id)) {
       final date = view.earnedOn[def.id];
       return date == null

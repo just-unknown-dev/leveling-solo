@@ -94,9 +94,8 @@ class AccountScreen extends StatelessWidget {
     if (!confirmed) return;
     await JustDi.get<AccountService>().signOut();
     if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.accountSignedOut)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.accountSignedOut)));
     }
   }
 }
@@ -203,9 +202,8 @@ class _SyncCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium!.copyWith(color: t.text2),
+                  style: Theme.of(context).textTheme.bodyMedium!
+                      .copyWith(color: t.text2),
                 ),
               ),
               if (state == SyncState.error || state == SyncState.idle)

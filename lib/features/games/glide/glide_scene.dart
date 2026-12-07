@@ -4,8 +4,10 @@ import 'dart:ui' as ui;
 import 'package:just_game_engine/just_game_engine.dart' as jge;
 import 'package:leveling_core/leveling_core.dart' show PipExpression;
 
+import '../../../core/game/camera_shake.dart';
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
 import '../../pip/art/pip_image_cache.dart';
 import 'glide_game.dart';
 import 'glide_painter.dart';
@@ -26,11 +28,9 @@ class LeafGlideScene extends GameScene {
     required PipSpriteKey pip,
     this.devicePixelRatio = 1,
     this.pointsLabel = _plainPoints,
-    double topInset = 0,
-    double bottomInset = 0,
-  }) : _pipKey = pip,
-       _topInset = topInset,
-       _bottomInset = bottomInset;
+    this._topInset = 0,
+    this._bottomInset = 0,
+  }) : _pipKey = pip;
 
   final LeafGlideGame game;
   final double devicePixelRatio;
@@ -132,10 +132,10 @@ class LeafGlideScene extends GameScene {
       bottomInset: _bottomInset,
       config: game.config,
     );
-    final rendering = ctx.engine.rendering;
+    final stage = ctx.engine.stage;
     void add(jge.Renderable r) {
       _renderables.add(r);
-      rendering.addRenderable(r);
+      stage.add(r);
     }
 
     add(
@@ -238,7 +238,7 @@ class LeafGlideScene extends GameScene {
       case GlideEventType.dew:
         if (!_reduceMotion) _sparkle(ctx, event);
       case GlideEventType.hit:
-        if (!_reduceMotion) ctx.engine.rendering.camera.shake(6, 0.28);
+        if (!_reduceMotion) ctx.engine.cameraShake.shake(6, 0.28);
       case GlideEventType.start:
       case GlideEventType.gap:
       case GlideEventType.timeUp:
@@ -269,7 +269,7 @@ class LeafGlideScene extends GameScene {
       renderer: _StreakRenderer(thickness: u),
       layer: 3,
     );
-    ctx.engine.rendering.addManagedEmitter(
+    ctx.engine.stage.emit(
       emitter
         ..burst(3)
         ..isEmitting = false,
@@ -296,7 +296,7 @@ class LeafGlideScene extends GameScene {
       renderer: jge.SquareParticleRenderer(),
       layer: 3,
     );
-    ctx.engine.rendering.addManagedEmitter(
+    ctx.engine.stage.emit(
       emitter
         ..burst(8)
         ..isEmitting = false,
@@ -339,7 +339,7 @@ class LeafGlideScene extends GameScene {
     final ctx = _ctx;
     if (ctx != null) {
       for (final r in _renderables) {
-        ctx.engine.rendering.removeRenderable(r);
+        ctx.engine.stage.remove(r);
       }
     }
     _renderables.clear();

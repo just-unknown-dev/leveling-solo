@@ -40,7 +40,7 @@ class _LevelingSoloAppState extends State<LevelingSoloApp> {
   void initState() {
     super.initState();
     final appDb = JustDi.get<AppDatabase>();
-    _saveErrors = appDb.db.persistenceErrors.listen((_) => _onSaveError());
+    _saveErrors = appDb.saveErrors.listen((_) => _onSaveError());
     // Start the game engine shortly after launch, off the first frame.
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => JustDi.getOrNull<GameHost>()?.scheduleWarmUp(),

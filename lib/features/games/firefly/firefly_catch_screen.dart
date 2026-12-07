@@ -410,9 +410,8 @@ class _Hud extends StatelessWidget {
                       child: Text(
                         l10n.fireflyHint,
                         textAlign: TextAlign.center,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.bodySmall?.copyWith(color: t.text2),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: t.text2),
                       ),
                     ),
                   ),

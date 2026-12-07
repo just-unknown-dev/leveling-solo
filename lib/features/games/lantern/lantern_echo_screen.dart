@@ -467,9 +467,8 @@ class _Hint extends StatelessWidget {
           child: Text(
             context.l10n.lanternHint,
             textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: t.text2),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: t.text2),
           ),
         ),
       ),

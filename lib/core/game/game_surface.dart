@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:just_di/just_di.dart';
 import 'package:just_game_engine/just_game_engine.dart' as jge;
 
+import 'camera_shake.dart';
 import 'game_host.dart';
 import 'game_scene.dart';
 
@@ -193,13 +194,17 @@ class _GameSurfaceState extends State<GameSurface> {
   void _forward(PointerEvent event, ScenePointerPhase phase) {
     final lease = _lease;
     if (lease == null || !_host.holds(lease)) return;
-    final camera = _host.engine.rendering.camera;
+    final engine = _host.engine;
+    final camera = engine.camera.mainCamera;
     lease.scene.onPointer(
       ScenePointer(
         phase: phase,
         pointer: event.pointer,
         local: event.localPosition,
-        world: camera.screenToWorld(event.localPosition),
+        // A screen shake moves the picture, not where the player touched.
+        world: engine.cameraShake.steady(
+          () => camera.screenToWorld(event.localPosition),
+        ),
       ),
     );
   }

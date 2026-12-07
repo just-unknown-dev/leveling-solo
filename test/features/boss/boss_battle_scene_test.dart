@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_game_engine/just_game_engine.dart' as jge;
 import 'package:leveling_core/leveling_core.dart';
+import 'package:leveling_solo/core/game/camera_shake.dart';
 import 'package:leveling_solo/core/game/game_scene.dart';
 import 'package:leveling_solo/core/game/haptics_service.dart';
+import 'package:leveling_solo/core/game/scene_stage.dart';
 import 'package:leveling_solo/core/game/sfx_service.dart';
 import 'package:leveling_solo/features/boss/scene/boss_battle_scene.dart';
 import 'package:leveling_solo/features/pip/art/pip_image_cache.dart';
@@ -30,7 +32,6 @@ class _Haptics implements HapticsService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(jge.Engine.resetInstance);
 
   const colors = BossBattleColors(
     background: Color(0xFF131920),
@@ -48,7 +49,7 @@ void main() {
     bool reduceMotion = false,
   }) async {
     final engine = jge.Engine();
-    expect(await engine.initialize(), isTrue);
+    await engine.initialize();
     engine.start();
     final sfx = _Sfx();
     final haptics = _Haptics();
@@ -90,9 +91,9 @@ void main() {
       onDone: () => done++,
     )..replay(hits([10, 4, 8]), hpBefore: 60);
 
-    final baseline = engine.rendering.renderableCount;
+    final baseline = engine.stage.count;
     await scene.enter(ctx);
-    expect(engine.rendering.renderableCount, baseline + 3);
+    expect(engine.stage.count, baseline + 3);
     expect(scene.replaying, isTrue);
     expect(started, [60]);
 
@@ -100,7 +101,7 @@ void main() {
     expect(shownHp, [50], reason: 'the first strike landed');
     expect(scene.pendingStrikes, hasLength(3), reason: 'still on strike 1');
     expect(scene.liveEffects, greaterThan(0), reason: 'sparks and a number');
-    expect(engine.rendering.camera.trauma, greaterThan(0), reason: 'shake');
+    expect(engine.cameraShake.trauma, greaterThan(0), reason: 'shake');
 
     run(engine, scene, 3);
     expect(shownHp, [50, 46, 38]);
@@ -112,7 +113,7 @@ void main() {
     expect(scene.liveEffects, 0, reason: 'numbers and sparks cleaned up');
 
     scene.exit();
-    expect(engine.rendering.renderableCount, baseline);
+    expect(engine.stage.count, baseline);
     engine.stop();
   });
 
@@ -159,7 +160,7 @@ void main() {
     for (var i = 0; i < 180; i++) {
       engine.systemManager.runUpdateCycle(1 / 60);
       scene.update(1 / 60);
-      expect(engine.rendering.camera.trauma, 0);
+      expect(engine.cameraShake.trauma, 0);
     }
     expect(done, 1);
     scene.exit();
@@ -177,15 +178,15 @@ void main() {
       onHit: shownHp.add,
     )..replay(hits([10, 10, 10]), hpBefore: 100);
 
-    final baseline = engine.rendering.renderableCount;
+    final baseline = engine.stage.count;
     await scene.enter(ctx);
     run(engine, scene, BossBattleScene.startDelay + 0.3);
     expect(shownHp, [90]);
     scene.exit();
-    expect(engine.rendering.renderableCount, baseline);
+    expect(engine.stage.count, baseline);
 
     await scene.enter(ctx);
-    expect(engine.rendering.renderableCount, baseline + 3);
+    expect(engine.stage.count, baseline + 3);
     scene.onResize(const Size(400, 260));
     run(engine, scene, 4);
     expect(shownHp, [90, 80, 70]);

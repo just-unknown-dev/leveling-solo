@@ -28,29 +28,20 @@ import 'finance_month_view.dart';
 class FinancesController {
   FinancesController({
     required FinanceRepository repository,
-    required FinanceConfigService config,
-    required LevelEventRepository levels,
+    required this._config,
+    required this._levels,
     required XpEngine xpEngine,
-    required KvService kv,
-    required SyncService sync,
-    required LocaleCurrencyService localeCurrency,
+    required this._kv,
+    required this._sync,
+    required this._localeCurrency,
     required FinanceCurrencyService currencyService,
-    required Clock clock,
-    required UuidV7 uuid,
-    required String Function() ownerUid,
-    PppTable ppp = PppTable.standard,
+    required this._clock,
+    required this._uuid,
+    required this._ownerUid,
+    this._ppp = PppTable.standard,
   }) : _repo = repository,
-       _config = config,
-       _levels = levels,
        _xp = xpEngine,
-       _kv = kv,
-       _sync = sync,
-       _localeCurrency = localeCurrency,
-       _fx = currencyService,
-       _clock = clock,
-       _uuid = uuid,
-       _ownerUid = ownerUid,
-       _ppp = ppp;
+       _fx = currencyService;
 
   final FinanceRepository _repo;
   final FinanceConfigService _config;
@@ -278,9 +269,8 @@ class FinancesController {
   }.toList(growable: false);
 
   Future<String?> readExpenseTagFilter() async {
-    final tag = (await _kv.readString(
-      StorageKeys.financeExpenseTagFilter,
-    ))?.trim();
+    final tag = (await _kv.readString(StorageKeys.financeExpenseTagFilter))
+        ?.trim();
     return tag == null || tag.isEmpty ? null : tag;
   }
 

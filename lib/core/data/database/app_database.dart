@@ -1,20 +1,33 @@
+import 'dart:async';
+
 import 'package:just_database/just_database.dart';
+
+import 'database_quarantine.dart';
 
 /// Opens and holds the single [JustDatabase] instance for the app, and keeps
 /// its schema version up to date.
 ///
-/// Persistence works on every target: native uses path_provider files, web
-/// uses OPFS + a web worker (WAL) with an IndexedDB fallback. The rest of the
-/// app talks to this through repositories so the platform details stay hidden.
+/// Persistence works on every target: native saves a file in the app support
+/// directory, web uses IndexedDB. The rest of the app talks to this through
+/// repositories so the platform details stay hidden.
 class AppDatabase {
   AppDatabase._(
     this.db,
     this.previousSchemaVersion, {
     this.recoveredFromUnreadable = false,
-  });
+  }) {
+    db.onSaveError = (error, _) => _saveErrors.add(error);
+  }
 
   /// The underlying SQL engine instance.
   final JustDatabase db;
+
+  final StreamController<Object> _saveErrors =
+      StreamController<Object>.broadcast();
+
+  /// Background saves that failed. The next change saves again; [flush]
+  /// throws the last failure.
+  Stream<Object> get saveErrors => _saveErrors.stream;
 
   /// Schema version found before this launch (0 for a new or pre-versioning
   /// database).
@@ -55,37 +68,37 @@ class AppDatabase {
     bool persist = true,
     String? encryptionKey,
   }) async {
-    final mode = encryptionKey == null
-        ? DatabaseMode.standard
-        : DatabaseMode.secure;
     if (persist && encryptionKey != null) {
       final stored = await DatabaseManager.listDatabases();
       final plaintext = stored.any(
-        (d) =>
-            d.name.toLowerCase() == name.toLowerCase() &&
-            d.mode != DatabaseMode.secure,
+        (d) => d.name.toLowerCase() == name.toLowerCase() && !d.isEncrypted,
       );
       if (plaintext) await DatabaseManager.deleteDatabase(name);
     }
 
-    Future<JustDatabase> openDb() => JustDatabase.open(
-      name,
-      mode: mode,
-      persist: persist,
-      encryptionKey: encryptionKey,
-    );
+    Future<JustDatabase> openDb() =>
+        JustDatabase.open(name, persist: persist, encryptionKey: encryptionKey);
 
     var recovered = false;
     JustDatabase db;
     try {
       db = await openDb();
-    } on StateError {
-      await JustDatabase.quarantine(name);
+    } on StateError catch (error) {
+      // Unreadable (damaged, or the key is lost) — unless the file is fine
+      // and only held by another copy of the app, which must keep it.
+      if (!persist || _heldElsewhere(error)) rethrow;
+      await quarantineDatabase(name);
       recovered = true;
       db = await openDb();
     }
     return attach(db, recoveredFromUnreadable: recovered);
   }
+
+  /// just_database throws the same [StateError] type for a file it cannot
+  /// read and for one locked by another process or browser tab; only the
+  /// message tells them apart.
+  static bool _heldElsewhere(StateError error) =>
+      error.message.contains('open in another');
 
   /// Wraps an already-open database, applying schema upgrades.
   static Future<AppDatabase> attach(
@@ -179,5 +192,12 @@ class AppDatabase {
     }
   }
 
-  Future<void> close() => db.close();
+  /// Saves and closes the database (throws if that last save fails).
+  Future<void> close() async {
+    try {
+      await db.close();
+    } finally {
+      await _saveErrors.close();
+    }
+  }
 }

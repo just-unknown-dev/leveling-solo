@@ -6,6 +6,7 @@ import 'package:leveling_core/leveling_core.dart' show PipExpression;
 
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
 import '../../pip/art/pip_image_cache.dart';
 import 'firefly_game.dart';
 import 'firefly_painter.dart';
@@ -26,9 +27,8 @@ class FireflyScene extends GameScene {
     required PipSpriteKey pip,
     this.devicePixelRatio = 1,
     this.pointsLabel = _plainPoints,
-    double topInset = 0,
-  }) : _pipKey = pip,
-       _topInset = topInset;
+    this._topInset = 0,
+  }) : _pipKey = pip;
 
   final FireflyGame game;
   final double devicePixelRatio;
@@ -124,10 +124,10 @@ class FireflyScene extends GameScene {
       topInset: _topInset,
       config: game.config,
     );
-    final rendering = ctx.engine.rendering;
+    final stage = ctx.engine.stage;
     void add(jge.Renderable r) {
       _renderables.add(r);
-      rendering.addRenderable(r);
+      stage.add(r);
     }
 
     add(
@@ -222,7 +222,7 @@ class FireflyScene extends GameScene {
       renderer: jge.SquareParticleRenderer(),
       layer: 3,
     );
-    ctx.engine.rendering.addManagedEmitter(
+    ctx.engine.stage.emit(
       emitter
         ..burst(golden ? 12 : 8)
         ..isEmitting = false,
@@ -279,7 +279,7 @@ class FireflyScene extends GameScene {
     final ctx = _ctx;
     if (ctx != null) {
       for (final r in _renderables) {
-        ctx.engine.rendering.removeRenderable(r);
+        ctx.engine.stage.remove(r);
       }
     }
     _renderables.clear();

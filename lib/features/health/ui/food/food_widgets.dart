@@ -531,9 +531,8 @@ class BigKcal extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 3),
             child: Text(
               caption,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium!.copyWith(fontSize: 14, color: t.text2),
+              style: Theme.of(context).textTheme.bodyMedium!
+                  .copyWith(fontSize: 14, color: t.text2),
             ),
           ),
         ],
@@ -617,9 +616,8 @@ class _NutrientCell extends StatelessWidget {
             child: Text(
               label,
               maxLines: 1,
-              style: Theme.of(
-                context,
-              ).textTheme.labelSmall!.copyWith(color: t.text2),
+              style: Theme.of(context).textTheme.labelSmall!
+                  .copyWith(color: t.text2),
             ),
           ),
         ],

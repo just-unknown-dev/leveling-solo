@@ -92,9 +92,8 @@ class HabitDetailScreen extends StatelessWidget {
                     child: Text(
                       l10n.habitsNotFound,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: context.tokens.text2,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge!
+                          .copyWith(color: context.tokens.text2),
                     ),
                   ),
                 )
@@ -341,9 +340,8 @@ class _TodayAction extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.habitsCompletedToday,
-                    style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.titleSmall!
+                        .copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
                 TextButton(
@@ -398,9 +396,8 @@ class _StatTile extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               label,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall!.copyWith(fontSize: 12, color: t.muted),
+              style: Theme.of(context).textTheme.bodySmall!
+                  .copyWith(fontSize: 12, color: t.muted),
             ),
           ],
         ),

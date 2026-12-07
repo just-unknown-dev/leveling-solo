@@ -5,6 +5,7 @@ import 'package:leveling_core/leveling_core.dart';
 
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
 import '../../pip/art/pip_image_cache.dart';
 import '../art/decoration_art.dart';
 import '../art/grove_art.dart';
@@ -92,10 +93,10 @@ class GroveScene extends GameScene {
       ..clear()
       ..addAll(pipImages);
 
-    final rendering = ctx.engine.rendering;
+    final stage = ctx.engine.stage;
     void add(jge.Renderable r) {
       _renderables.add(r);
-      rendering.addRenderable(r);
+      stage.add(r);
     }
 
     add(_background = PixelRenderable(image: background, size: 1, layer: 0));
@@ -261,7 +262,7 @@ class GroveScene extends GameScene {
       if (wanted.contains(item)) continue;
       final sprite = _decor.remove(item)!;
       _renderables.remove(sprite);
-      ctx.engine.rendering.removeRenderable(sprite);
+      ctx.engine.stage.remove(sprite);
     }
     final missing = [
       for (final item in wanted)
@@ -278,7 +279,7 @@ class GroveScene extends GameScene {
       );
       _decor[entry.key] = sprite;
       _renderables.add(sprite);
-      ctx.engine.rendering.addRenderable(sprite);
+      ctx.engine.stage.add(sprite);
     }
     _placeDecorations();
   }
@@ -305,7 +306,7 @@ class GroveScene extends GameScene {
     final ctx = _ctx;
     if (ctx != null) {
       for (final r in _renderables) {
-        ctx.engine.rendering.removeRenderable(r);
+        ctx.engine.stage.remove(r);
       }
     }
     _renderables.clear();

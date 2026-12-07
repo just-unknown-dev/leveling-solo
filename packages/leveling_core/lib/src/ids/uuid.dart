@@ -8,9 +8,8 @@ import '../time/clock.dart';
 /// records by creation time. Ids created in the same millisecond stay ordered
 /// thanks to a 12-bit counter.
 class UuidV7 {
-  UuidV7({Clock clock = const SystemClock(), Random? random})
-    : _clock = clock,
-      _random = random ?? Random.secure();
+  UuidV7({this._clock = const SystemClock(), Random? random})
+    : _random = random ?? Random.secure();
 
   final Clock _clock;
   final Random _random;

@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 # Pub workspace: shared game rules live in packages/leveling_core so the app and
 # (later) server-side validators run the same code.
@@ -43,13 +44,10 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # State management, DI, storage and local SQL database (just_* suite)
-  just_signals: ^1.0.2
+  just_signals: ^2.0.0
   just_di: ^1.0.0
-  just_storage: ^1.2.1
-  # Local checkout (git submodule, branch feat/durable-persistence) until
-  # just_database 1.5.0 is published: crash-safe saves, flush(), quarantine().
-  just_database:
-    path: packages/just_database
+  just_storage: ^2.0.0
+  just_database: ^2.0.0
 
   # Shared pure-Dart game rules (workspace package)
   leveling_core: ^1.0.0
@@ -78,7 +76,7 @@ dependencies:
   path_provider: ^2.1.5
 
   # Game layer: celebrations, Pip's Grove and mini games
-  just_game_engine: ^1.6.1
+  just_game_engine: ^2.1.0
 
 dev_dependencies:
   flutter_test:

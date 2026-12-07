@@ -6,6 +6,7 @@ import 'package:just_game_engine/just_game_engine.dart' as jge;
 import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/core/game/game_scene.dart';
 import 'package:leveling_solo/core/game/haptics_service.dart';
+import 'package:leveling_solo/core/game/scene_stage.dart';
 import 'package:leveling_solo/core/game/sfx_service.dart';
 import 'package:leveling_solo/features/games/firefly/firefly_game.dart';
 import 'package:leveling_solo/features/games/firefly/firefly_painter.dart';
@@ -54,14 +55,13 @@ FallingThing _dropOnPip(FireflyGame game, FireflyKind kind) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(jge.Engine.resetInstance);
 
   const viewport = Size(360, 640);
   const pip = PipSpriteKey(level: 12, expression: PipExpression.happy);
 
   Future<(jge.Engine, SceneContext)> start({bool reduceMotion = false}) async {
     final engine = jge.Engine();
-    expect(await engine.initialize(), isTrue);
+    await engine.initialize();
     engine.start();
     return (
       engine,
@@ -94,12 +94,12 @@ void main() {
       final (engine, ctx) = await start();
       final game = FireflyGame(seed: 3);
       final scene = FireflyScene(game: game, pip: pip, topInset: 24);
-      final before = engine.rendering.renderableCount;
+      final before = engine.stage.count;
 
       await scene.enter(ctx);
       expect(scene.isBuilt, isTrue);
       expect(scene.renderableCount, 3);
-      expect(engine.rendering.renderableCount, before + 3);
+      expect(engine.stage.count, before + 3);
       expect(scene.face, PipExpression.happy);
       render(engine, viewport);
 
@@ -122,7 +122,7 @@ void main() {
       }
       expect(game.sim.caught, 1);
       expect(
-        engine.rendering.renderables.whereType<jge.ParticleEmitter>(),
+        engine.stage.renderables.whereType<jge.ParticleEmitter>(),
         isNotEmpty,
         reason: 'a sparkle burst is playing',
       );
@@ -148,7 +148,7 @@ void main() {
       scene.exit();
       expect(scene.isBuilt, isFalse);
       expect(game.eventListeners, isEmpty);
-      final left = engine.rendering.renderables
+      final left = engine.stage.renderables
           .where((r) => r is! jge.ParticleEmitter)
           .length;
       expect(left, before);
@@ -199,7 +199,7 @@ void main() {
       render(engine, viewport);
       expect(game.sim.goldenCaught, 1);
       expect(
-        engine.rendering.renderables.whereType<jge.ParticleEmitter>(),
+        engine.stage.renderables.whereType<jge.ParticleEmitter>(),
         isEmpty,
       );
       scene.exit();

@@ -7,6 +7,7 @@ import 'package:leveling_core/leveling_core.dart';
 import 'package:leveling_solo/core/game/game_scene.dart';
 import 'package:leveling_solo/core/game/haptics_service.dart';
 import 'package:leveling_solo/core/game/pip_renderable.dart';
+import 'package:leveling_solo/core/game/scene_stage.dart';
 import 'package:leveling_solo/core/game/sfx_service.dart';
 import 'package:leveling_solo/features/grove/art/decoration_art.dart';
 import 'package:leveling_solo/features/grove/art/decoration_sprite.dart';
@@ -221,11 +222,9 @@ void main() {
   });
 
   group('grove scene', () {
-    setUp(jge.Engine.resetInstance);
-
     test('enters with decorations, animates and exits cleanly', () async {
       final engine = jge.Engine();
-      expect(await engine.initialize(), isTrue);
+      await engine.initialize();
       engine.start();
       final ctx = SceneContext(
         engine: engine,
@@ -241,15 +240,15 @@ void main() {
         night: true,
       );
       expect(scene.worldSize, GroveArt.size);
-      final before = engine.rendering.renderableCount;
+      final before = engine.stage.count;
 
       await scene.enter(ctx);
       expect(scene.isBuilt, isTrue);
       // Background, sky layer, 2 decorations, Pip, fireflies.
       expect(scene.renderableCount, 6);
-      expect(engine.rendering.renderableCount, before + 6);
+      expect(engine.stage.count, before + 6);
 
-      final pip = engine.rendering.renderables
+      final pip = engine.stage.renderables
           .whereType<PixelRenderable>()
           .firstWhere((r) => r.layer == 3);
       final positions = <double>{};
@@ -271,7 +270,7 @@ void main() {
 
       scene.exit();
       expect(scene.isBuilt, isFalse);
-      expect(engine.rendering.renderableCount, before);
+      expect(engine.stage.count, before);
 
       await scene.enter(ctx);
       expect(scene.renderableCount, 5);
@@ -281,7 +280,7 @@ void main() {
 
     test('draws Pip where a shared walker says, without running it', () async {
       final engine = jge.Engine();
-      expect(await engine.initialize(), isTrue);
+      await engine.initialize();
       final ctx = SceneContext(
         engine: engine,
         viewport: const Size(350, 470),
@@ -302,7 +301,7 @@ void main() {
       // Background, sky layer, Pip, fireflies (hearts and Z's share their
       // layer).
       expect(scene.renderableCount, 4);
-      final pip = engine.rendering.renderables
+      final pip = engine.stage.renderables
           .whereType<PixelRenderable>()
           .firstWhere((r) => r.layer == 3);
       final happy = pip.image;
@@ -333,12 +332,12 @@ void main() {
       expect(scene.renderableCount, 4);
 
       scene.exit();
-      expect(engine.rendering.renderableCount, 0);
+      expect(engine.stage.count, 0);
     });
 
     test('exiting while entering leaves nothing behind', () async {
       final engine = jge.Engine();
-      expect(await engine.initialize(), isTrue);
+      await engine.initialize();
       final ctx = SceneContext(
         engine: engine,
         viewport: const Size(175, 235),
@@ -352,11 +351,11 @@ void main() {
         decorations: _decorations,
         night: false,
       );
-      final before = engine.rendering.renderableCount;
+      final before = engine.stage.count;
       final entering = scene.enter(ctx);
       scene.exit();
       await entering;
-      expect(engine.rendering.renderableCount, before);
+      expect(engine.stage.count, before);
       expect(scene.isBuilt, isFalse);
     });
   });

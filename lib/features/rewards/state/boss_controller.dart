@@ -22,26 +22,17 @@ import 'rewards_controller.dart';
 /// Fighting the boss never grants XP.
 class BossController {
   BossController({
-    required XpEngine xp,
+    required this._xp,
     required RewardsRepository repository,
-    required RewardsController rewards,
-    required Clock clock,
-    required KvService kv,
-    required String Function() ownerUid,
-    SyncService? sync,
-    ValueListenable<int>? dataEpoch,
-    BossPolicy policy = BossPolicy.v1,
-    MotePolicy motePolicy = MotePolicy.v1,
-  }) : _xp = xp,
-       _repo = repository,
-       _rewards = rewards,
-       _clock = clock,
-       _kv = kv,
-       _ownerUid = ownerUid,
-       _sync = sync,
-       _dataEpoch = dataEpoch,
-       _policy = policy,
-       _motePolicy = motePolicy {
+    required this._rewards,
+    required this._clock,
+    required this._kv,
+    required this._ownerUid,
+    this._sync,
+    this._dataEpoch,
+    this._policy = BossPolicy.v1,
+    this._motePolicy = MotePolicy.v1,
+  }) : _repo = repository {
     _xp.revision.addListener(refresh);
   }
 

@@ -35,23 +35,16 @@ export '../data/saved_meal.dart' show SavedMeal, SavedMealItem;
 class HealthController {
   HealthController({
     required HealthRepository repository,
-    required UserFoodsRepository userFoods,
-    required LevelEventRepository levels,
+    required this._userFoods,
+    required this._levels,
     required XpEngine xpEngine,
-    required KvService kv,
-    required SyncService sync,
-    required Clock clock,
-    required UuidV7 uuid,
-    required String Function() ownerUid,
+    required this._kv,
+    required this._sync,
+    required this._clock,
+    required this._uuid,
+    required this._ownerUid,
   }) : _repo = repository,
-       _userFoods = userFoods,
-       _levels = levels,
-       _xp = xpEngine,
-       _kv = kv,
-       _sync = sync,
-       _clock = clock,
-       _uuid = uuid,
-       _ownerUid = ownerUid;
+       _xp = xpEngine;
 
   final HealthRepository _repo;
   final UserFoodsRepository _userFoods;

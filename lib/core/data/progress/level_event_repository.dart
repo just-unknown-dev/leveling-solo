@@ -10,8 +10,7 @@ import 'level_event.dart';
 /// Stores level-up events for every progression (habits, quests, activity,
 /// finance) and exposes them as XP sources.
 class LevelEventRepository implements SyncableRepository, XpSourceProvider {
-  LevelEventRepository(this._appDb, {required String Function() ownerUid})
-    : _ownerUid = ownerUid;
+  LevelEventRepository(this._appDb, {required this._ownerUid});
 
   final AppDatabase _appDb;
   final String Function() _ownerUid;

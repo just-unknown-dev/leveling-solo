@@ -184,9 +184,8 @@ class HabitHeatmap extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           label,
-          style: Theme.of(
-            context,
-          ).textTheme.labelSmall!.copyWith(color: t.muted),
+          style: Theme.of(context).textTheme.labelSmall!
+              .copyWith(color: t.muted),
         ),
       ],
     );

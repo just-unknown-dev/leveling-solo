@@ -126,9 +126,8 @@ class _ShopScreenState extends State<ShopScreen> {
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   l10n.shopHint,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: t.muted),
+                  style: Theme.of(context).textTheme.bodySmall!
+                      .copyWith(color: t.muted),
                 ),
               ],
             );

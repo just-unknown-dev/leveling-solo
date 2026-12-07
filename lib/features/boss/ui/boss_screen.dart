@@ -177,9 +177,8 @@ class _BossScreenState extends State<BossScreen> {
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   bossFlavour(context.l10n, state.boss.id),
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: t.muted),
+                  style: Theme.of(context).textTheme.bodySmall!
+                      .copyWith(color: t.muted),
                 ),
                 const SizedBox(height: 14),
                 ValueListenableBuilder<int?>(
@@ -327,9 +326,8 @@ class _Pill extends StatelessWidget {
             maxLines: 2,
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(
-              context,
-            ).textTheme.labelMedium!.copyWith(color: color),
+            style: Theme.of(context).textTheme.labelMedium!
+                .copyWith(color: color),
           ),
         ),
       ),
@@ -661,9 +659,8 @@ class _HitRow extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium!.copyWith(fontSize: 14),
+                  style: Theme.of(context).textTheme.bodyMedium!
+                      .copyWith(fontSize: 14),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -713,9 +710,8 @@ class _LastWeek extends StatelessWidget {
                 state.defeated
                     ? l10n.bossLastWeekBeaten(name)
                     : l10n.bossLastWeekEscaped(name, state.hp),
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(color: t.text2),
+                style: Theme.of(context).textTheme.bodySmall!
+                    .copyWith(color: t.text2),
               ),
             ),
           ],

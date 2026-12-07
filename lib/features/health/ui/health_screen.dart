@@ -352,9 +352,8 @@ class _NutritionPanel extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.healthCalories,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: t.muted),
+                  style: Theme.of(context).textTheme.bodySmall!
+                      .copyWith(color: t.muted),
                 ),
               ),
               Text(
@@ -632,9 +631,8 @@ class _MealsHeader extends StatelessWidget {
                 foregroundColor: healthNumberColor(t),
                 minimumSize: const Size(0, 44),
                 padding: const EdgeInsetsDirectional.only(start: 8, end: 2),
-                textStyle: Theme.of(
-                  context,
-                ).textTheme.labelLarge!.copyWith(fontSize: 13),
+                textStyle: Theme.of(context).textTheme.labelLarge!
+                    .copyWith(fontSize: 13),
               ),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -679,9 +677,8 @@ class _PlanInvite extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.planInvite,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: t.text2),
+                  style: Theme.of(context).textTheme.bodySmall!
+                      .copyWith(color: t.text2),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),

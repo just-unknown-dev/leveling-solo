@@ -27,13 +27,10 @@ abstract interface class XpSourceProvider {
 class XpEngine implements SyncableRepository {
   XpEngine({
     required AppDatabase database,
-    required Clock clock,
-    required String Function() ownerUid,
-    XpPolicy policy = XpPolicy.current,
-  }) : _appDb = database,
-       _clock = clock,
-       _ownerUid = ownerUid,
-       _policy = policy;
+    required this._clock,
+    required this._ownerUid,
+    this._policy = XpPolicy.current,
+  }) : _appDb = database;
 
   final AppDatabase _appDb;
   final Clock _clock;

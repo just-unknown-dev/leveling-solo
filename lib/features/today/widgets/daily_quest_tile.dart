@@ -244,10 +244,8 @@ class _TitleBlock extends StatelessWidget {
             subtitle,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelMedium!.copyWith(
-              fontWeight: FontWeight.w400,
-              color: t.muted,
-            ),
+            style: Theme.of(context).textTheme.labelMedium!
+                .copyWith(fontWeight: FontWeight.w400, color: t.muted),
           );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -386,10 +384,8 @@ class DailyQuestsHeader extends StatelessWidget {
               Flexible(
                 child: Text(
                   progressLabel,
-                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                    color: t.text2,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: Theme.of(context).textTheme.labelMedium!
+                      .copyWith(color: t.text2, fontWeight: FontWeight.w400),
                 ),
               ),
             ],

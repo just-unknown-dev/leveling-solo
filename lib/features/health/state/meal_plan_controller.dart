@@ -35,22 +35,16 @@ export '../domain/meal_plan.dart';
 class MealPlanController {
   MealPlanController({
     required MealPlanRepository repository,
-    required HealthController health,
-    required FoodCatalogStore foods,
-    required KvService kv,
+    required this._health,
+    required this._foods,
+    required this._kv,
     required Clock clock,
-    required UuidV7 uuid,
-    required String Function() ownerUid,
-    SyncService? sync,
+    required this._uuid,
+    required this._ownerUid,
+    this._sync,
     Signal<LocalDate>? today,
   }) : _repo = repository,
-       _health = health,
-       _foods = foods,
-       _kv = kv,
        _clock = clock,
-       _uuid = uuid,
-       _ownerUid = ownerUid,
-       _sync = sync,
        today = today ?? Signal<LocalDate>(clock.today());
 
   final MealPlanRepository _repo;

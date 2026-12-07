@@ -97,10 +97,8 @@ class GamePillButton extends StatelessWidget {
                       label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: 13,
-                        color: t.text,
-                      ),
+                      style: Theme.of(context).textTheme.labelLarge
+                          ?.copyWith(fontSize: 13, color: t.text),
                     ),
                   ),
                 ],
@@ -269,9 +267,8 @@ class MotesChip extends StatelessWidget {
                   l10n.groveMotesUnit(count),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(fontSize: 12, color: t.text2),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(fontSize: 12, color: t.text2),
                 ),
               ),
             ],

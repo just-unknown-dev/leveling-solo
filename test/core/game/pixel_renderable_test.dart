@@ -81,13 +81,13 @@ void main() {
       size: 32,
       position: jge.Vector3(100, 50, 0),
     )..scaleY = 2;
-    expect(sprite.getBounds(), const ui.Rect.fromLTWH(84, 34, 32, 32));
+    expect(sprite.bounds, const ui.Rect.fromLTWH(84, 34, 32, 32));
 
     sprite.scale.setValues(2, 2, 2);
-    expect(sprite.getBounds()!.width, 64);
+    expect(sprite.bounds!.width, 64);
 
     sprite.rotation = 0.5;
-    final bounds = sprite.getBounds()!;
+    final bounds = sprite.bounds!;
     expect(bounds.center.dx, closeTo(100, 1e-9));
     expect(bounds.center.dy, closeTo(50, 1e-9));
     expect(bounds.width, greaterThan(64));

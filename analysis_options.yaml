@@ -5,8 +5,14 @@ analyzer:
   language:
     strict-inference: true
     strict-raw-types: true
+  errors:
+    # Flutter 3.50 moved the Material library into the material_ui package
+    # and deprecated package:flutter/material.dart. Until the app migrates
+    # (`dart fix --apply --code=migrate_design_widgets`, then the
+    # material_ui localization delegates), the deprecation notices are off.
+    # This also hides every other deprecation: re-enable it to audit.
+    deprecated_member_use: ignore
   exclude:
-    - packages/just_database/**
     - build/**
     - lib/l10n/gen/**
     - android/**
@@ -28,7 +34,6 @@ linter:
     - avoid_dynamic_calls
     - only_throw_errors
     - test_types_in_equals
-    - unnecessary_await_in_return
     - use_build_context_synchronously
     # Style consistency.
     - prefer_single_quotes

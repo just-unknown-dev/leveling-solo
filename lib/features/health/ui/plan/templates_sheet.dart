@@ -322,9 +322,8 @@ class _DeletedRow extends StatelessWidget {
                 l10n.planTemplateDeleted(name),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(color: t.text2),
+                style: Theme.of(context).textTheme.bodySmall!
+                    .copyWith(color: t.text2),
               ),
             ),
           ),

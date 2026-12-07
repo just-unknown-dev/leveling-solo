@@ -219,9 +219,8 @@ class _AuthScreenState extends State<AuthScreen> {
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                     child: Text(
                       error,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall!.copyWith(color: t.danger),
+                      style: Theme.of(context).textTheme.bodySmall!
+                          .copyWith(color: t.danger),
                     ),
                   ),
           ),
@@ -264,9 +263,8 @@ class _OrDivider extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           child: Text(
             label,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall!.copyWith(color: t.muted),
+            style: Theme.of(context).textTheme.bodySmall!
+                .copyWith(color: t.muted),
           ),
         ),
         Expanded(child: Divider(color: t.line)),

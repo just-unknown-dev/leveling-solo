@@ -326,9 +326,8 @@ class _FoodAmountSheetState extends State<FoodAmountSheet> {
             alignment: AlignmentDirectional.centerStart,
             child: Text(
               l10n.foodUnitWord(_unit.kind, _qty),
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium!.copyWith(fontSize: 14, color: t.text2),
+              style: Theme.of(context).textTheme.bodyMedium!
+                  .copyWith(fontSize: 14, color: t.text2),
             ),
           ),
         ),
@@ -360,9 +359,8 @@ class _FoodAmountSheetState extends State<FoodAmountSheet> {
                   vertical: 12,
                 ),
                 suffixText: _liquid ? l10n.foodUnitMl : l10n.foodUnitGram,
-                suffixStyle: Theme.of(
-                  context,
-                ).textTheme.bodySmall!.copyWith(color: t.muted),
+                suffixStyle: Theme.of(context).textTheme.bodySmall!
+                    .copyWith(color: t.muted),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: t.line),
@@ -398,10 +396,8 @@ class _ChipGroup extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-            fontSize: 13,
-            color: context.tokens.text2,
-          ),
+          style: Theme.of(context).textTheme.labelLarge!
+              .copyWith(fontSize: 13, color: context.tokens.text2),
         ),
         const SizedBox(height: AppSpacing.sm),
         Wrap(

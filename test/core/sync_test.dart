@@ -76,6 +76,22 @@ void main() {
     },
   );
 
+  test('going offline and straight back online stays connected', () async {
+    // Listeners run as each write happens, so the reconnect is decided
+    // before the disconnect queued by the first flip has run.
+    tablet.online.value = false;
+    tablet.online.value = true;
+    await sync();
+
+    await phone.habits.addHabit(
+      name: 'Stretch',
+      category: HabitCategory.fitness,
+      schedule: HabitSchedule.daily,
+    );
+    await sync();
+    expect(tablet.habits.habits.value.single.name, 'Stretch');
+  });
+
   test('deleting on one device removes it everywhere (and its XP)', () async {
     await phone.health.addFood(name: 'Samosa', calories: 250, protein: 4);
     await sync();

@@ -33,8 +33,8 @@ class FoodEntry extends SyncRecord {
     this.foodId,
     this.unit,
     this.qty,
-    String? mealId,
-  }) : _mealId = mealId;
+    this._mealId,
+  });
 
   final String name;
   final int calories;

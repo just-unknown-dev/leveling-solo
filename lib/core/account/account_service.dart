@@ -8,18 +8,13 @@ import 'local_data_scope.dart';
 /// account deletion (a Play Store requirement for apps with accounts).
 class AccountService {
   AccountService({
-    required AuthController auth,
-    required SyncService sync,
-    required LocalDataScope scope,
-    required XpEngine xp,
-    required NotificationService notifications,
-    required Future<void> Function() reloadAll,
-  }) : _auth = auth,
-       _sync = sync,
-       _scope = scope,
-       _xp = xp,
-       _notifications = notifications,
-       _reloadAll = reloadAll;
+    required this._auth,
+    required this._sync,
+    required this._scope,
+    required this._xp,
+    required this._notifications,
+    required this._reloadAll,
+  });
 
   final AuthController _auth;
   final SyncService _sync;

@@ -430,9 +430,9 @@ void main() {
     test('greets by name every other time when there is one', () {
       final talk = GroveTalk(seed: 3);
       const facts = GroveTalkFacts(hour: 9, name: 'Sam');
-      final greetings = [
-        for (var i = 0; i < 20; i++) talk.next(facts),
-      ].where((l) => l.kind.name.startsWith('greet')).toList();
+      final greetings = [for (var i = 0; i < 20; i++) talk.next(facts)]
+          .where((l) => l.kind.name.startsWith('greet'))
+          .toList();
       expect(greetings.first.kind, GroveLineKind.greetMorning);
       expect(greetings[1].kind, GroveLineKind.greetName);
       expect(greetings[1].name, 'Sam');

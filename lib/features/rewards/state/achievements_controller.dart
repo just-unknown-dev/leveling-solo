@@ -25,29 +25,18 @@ import 'rewards_controller.dart';
 class AchievementsController {
   AchievementsController({
     required RewardsRepository repository,
-    required XpEngine xp,
-    required RewardsController rewards,
-    required HabitsController habits,
-    required Clock clock,
-    required KvService kv,
-    required String Function() ownerUid,
-    SyncService? sync,
-    ValueListenable<int>? dataEpoch,
-    MotePolicy policy = MotePolicy.v1,
-    AchievementCatalog catalog = AchievementCatalog.v1,
-    Duration debounce = const Duration(milliseconds: 300),
-  }) : _repo = repository,
-       _xp = xp,
-       _rewards = rewards,
-       _habits = habits,
-       _clock = clock,
-       _kv = kv,
-       _ownerUid = ownerUid,
-       _sync = sync,
-       _dataEpoch = dataEpoch,
-       _policy = policy,
-       _catalog = catalog,
-       _debounce = debounce {
+    required this._xp,
+    required this._rewards,
+    required this._habits,
+    required this._clock,
+    required this._kv,
+    required this._ownerUid,
+    this._sync,
+    this._dataEpoch,
+    this._policy = MotePolicy.v1,
+    this._catalog = AchievementCatalog.v1,
+    this._debounce = const Duration(milliseconds: 300),
+  }) : _repo = repository {
     _xp.revision.addListener(_schedule);
     _repo.revision.addListener(_schedule);
   }

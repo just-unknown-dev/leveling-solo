@@ -6,6 +6,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_secure_storage_linux
   flutter_timezone
   just_audio_engine
+  just_gamepads
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

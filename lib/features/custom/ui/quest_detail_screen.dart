@@ -322,9 +322,8 @@ class _QuestDetailScreenState extends State<QuestDetailScreen> {
                         milestone.level,
                         milestone.title,
                       ),
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium!.copyWith(color: t.muted),
+                      style: Theme.of(context).textTheme.bodyMedium!
+                          .copyWith(color: t.muted),
                     ),
                   ),
                 ],

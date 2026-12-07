@@ -374,10 +374,8 @@ class _QuestSection extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   l10n.todayQuestsEmpty,
-                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                    color: t.muted,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: Theme.of(context).textTheme.labelMedium!
+                      .copyWith(color: t.muted, fontWeight: FontWeight.w400),
                 ),
               )
             else

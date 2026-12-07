@@ -19,19 +19,14 @@ import '../data/quest_milestone.dart';
 class CustomController {
   CustomController({
     required CustomRepository repository,
-    required LevelEventRepository levels,
+    required this._levels,
     required XpEngine xpEngine,
-    required SyncService sync,
-    required Clock clock,
-    required UuidV7 uuid,
-    required String Function() ownerUid,
+    required this._sync,
+    required this._clock,
+    required this._uuid,
+    required this._ownerUid,
   }) : _repo = repository,
-       _levels = levels,
-       _xp = xpEngine,
-       _sync = sync,
-       _clock = clock,
-       _uuid = uuid,
-       _ownerUid = ownerUid;
+       _xp = xpEngine;
 
   final CustomRepository _repo;
   final LevelEventRepository _levels;

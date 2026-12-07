@@ -9,7 +9,7 @@ import '../settings/app_settings.dart';
 ///
 /// No-op on the web and without [settings] (tests).
 class HapticsService {
-  HapticsService({AppSettings? settings}) : _settings = settings;
+  HapticsService({this._settings});
 
   final AppSettings? _settings;
 

@@ -12,8 +12,8 @@ class SyncTable<T extends SyncRecord> {
     this._table, {
     required this.collection,
     this.indexes = const [],
-    Iterable<LocalDate> Function(T record)? xpDates,
-  }) : _xpDates = xpDates;
+    this._xpDates,
+  });
 
   final DbTable<T> _table;
 
@@ -144,14 +144,12 @@ class SyncTable<T extends SyncRecord> {
   Future<T> upsert(JustDatabase db, T record) async {
     final existing = await byUid(db, record.uid, includeDeleted: true);
     if (existing == null) return _table.insert(db, record);
-    final merged =
-        record.withMeta(
-              id: existing.id,
-              updatedAt: nextStamp(record.updatedAt, existing.updatedAt),
-              deletedAt: record.deletedAt,
-              clearDeleted: record.deletedAt == null,
-            )
-            as T;
+    final merged = record.withMeta(
+      id: existing.id,
+      updatedAt: nextStamp(record.updatedAt, existing.updatedAt),
+      deletedAt: record.deletedAt,
+      clearDeleted: record.deletedAt == null,
+    ) as T;
     await _table.update(db, merged);
     return merged;
   }
@@ -166,10 +164,9 @@ class SyncTable<T extends SyncRecord> {
     await _table.update(
       db,
       existing.withMeta(
-            updatedAt: nextStamp(nowIso, existing.updatedAt),
-            deletedAt: nowIso,
-          )
-          as T,
+        updatedAt: nextStamp(nowIso, existing.updatedAt),
+        deletedAt: nowIso,
+      ) as T,
     );
   }
 
@@ -210,12 +207,10 @@ class SyncTable<T extends SyncRecord> {
     final existing = await byUid(db, uid, includeDeleted: true);
     if (existing == null || !existing.isDeleted) return null;
     if (deletedAt != null && existing.deletedAt != deletedAt) return null;
-    final revived =
-        existing.withMeta(
-              updatedAt: nextStamp(nowIso, existing.updatedAt),
-              clearDeleted: true,
-            )
-            as T;
+    final revived = existing.withMeta(
+      updatedAt: nextStamp(nowIso, existing.updatedAt),
+      clearDeleted: true,
+    ) as T;
     await _table.update(db, revived);
     return revived;
   }
@@ -251,15 +246,13 @@ class SyncTable<T extends SyncRecord> {
         compareStamps(local.updatedAt, remote.updatedAt) >= 0) {
       return null;
     }
-    final merged =
-        remote.withMeta(
-              id: local?.id,
-              updatedAt: remote.updatedAt,
-              deletedAt: remote.deletedAt,
-              clearDeleted: remote.deletedAt == null,
-              synced: true,
-            )
-            as T;
+    final merged = remote.withMeta(
+      id: local?.id,
+      updatedAt: remote.updatedAt,
+      deletedAt: remote.deletedAt,
+      clearDeleted: remote.deletedAt == null,
+      synced: true,
+    ) as T;
     if (local == null) {
       await _table.insert(db, merged);
     } else {

@@ -246,9 +246,9 @@ void main() {
   });
 
   group('meal plan', () {
-    DailyQuest meal(DailyQuestInputs inputs) => DailyQuests.build(
-      inputs,
-    ).firstWhere((q) => q.kind == DailyQuestKind.meal);
+    DailyQuest meal(DailyQuestInputs inputs) =>
+        DailyQuests.build(inputs)
+            .firstWhere((q) => q.kind == DailyQuestKind.meal);
 
     test('without a plan the meal item is the classic one', () {
       final q = meal(DailyQuestInputs(date: day, foodLogsToday: 1));

@@ -36,21 +36,16 @@ export 'celebration_moment.dart';
 /// The UI shows [pending] and calls [dismiss] when the user closes it.
 class CelebrationCoordinator {
   CelebrationCoordinator({
-    required XpEngine xp,
-    required KvService kv,
-    required String Function() ownerUid,
-    SyncService? sync,
-    GameHost? host,
-    Listenable? accountChanges,
+    required this._xp,
+    required this._kv,
+    required this._ownerUid,
+    this._sync,
+    this._host,
+    this._accountChanges,
     this.debounce = const Duration(milliseconds: 750),
     this.adoptWindow = const Duration(seconds: 5),
     this.syncTimeout = const Duration(seconds: 20),
-  }) : _xp = xp,
-       _kv = kv,
-       _ownerUid = ownerUid,
-       _sync = sync,
-       _host = host,
-       _accountChanges = accountChanges;
+  });
 
   final XpEngine _xp;
   final KvService _kv;

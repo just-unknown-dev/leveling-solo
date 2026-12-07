@@ -46,26 +46,17 @@ class SyncChanges {
 /// stay in the local outbox and upload later.
 class SyncService {
   SyncService({
-    required List<SyncableRepository> repositories,
-    required SyncRemote? remote,
-    required ValueListenable<String?> cloudUid,
-    required ValueListenable<bool> online,
-    required KvService kv,
+    required this._repositories,
+    required this._remote,
+    required this._cloudUid,
+    required this._online,
+    required this._kv,
     required AppDatabase database,
-    required String env,
-    Future<void> Function(String uid)? onBeforeConnect,
-    Future<void> Function(SyncChanges changes)? onRemoteChanges,
-    Duration writeTimeout = const Duration(seconds: 30),
-  }) : _repositories = repositories,
-       _remote = remote,
-       _cloudUid = cloudUid,
-       _online = online,
-       _kv = kv,
-       _db = database,
-       _env = env,
-       _onBeforeConnect = onBeforeConnect,
-       _onRemoteChanges = onRemoteChanges,
-       _writeTimeout = writeTimeout;
+    required this._env,
+    this._onBeforeConnect,
+    this._onRemoteChanges,
+    this._writeTimeout = const Duration(seconds: 30),
+  }) : _db = database;
 
   static const int _batchSize = 400;
 
@@ -87,6 +78,12 @@ class SyncService {
   final Signal<String?> lastError = Signal<String?>(null);
 
   String? _uid;
+
+  /// The account the queued switches (see [_connecting]) end on, which is
+  /// [_uid] once they have run. [_reconnect] compares with this, not with
+  /// [_uid]: going offline and straight back online would otherwise find
+  /// [_uid] not yet cleared, queue nothing, and stay disconnected.
+  String? _target;
   bool _suspended = false;
   bool _started = false;
   final List<StreamSubscription<Object?>> _subscriptions = [];
@@ -119,6 +116,7 @@ class SyncService {
     _cloudUid.removeListener(_reconnect);
     _online.removeListener(_reconnect);
     _started = false;
+    _target = null;
     await _disconnect();
   }
 
@@ -127,6 +125,7 @@ class SyncService {
     _suspended = true;
     await _connecting;
     await _disconnect();
+    _target = null;
     await _queue;
   }
 
@@ -137,10 +136,11 @@ class SyncService {
 
   void _reconnect() {
     final target = _canSync ? _cloudUid.value : null;
-    if (target == _uid) {
+    if (target == _target) {
       if (target != null) unawaited(pushAll());
       return;
     }
+    _target = target;
     _connecting = _connecting.then((_) => _switchTo(target));
   }
 

@@ -139,9 +139,8 @@ void main() {
     test('matches the golden ledger (server contract)', () {
       final derived = deriveLedger(fixtureSources(), today: today);
       final file = File('test/goldens/ledger_v1.json');
-      final json = const JsonEncoder.withIndent(
-        '  ',
-      ).convert(derived.map((e) => e.toJson()).toList());
+      final json = const JsonEncoder.withIndent('  ')
+          .convert(derived.map((e) => e.toJson()).toList());
       if (Platform.environment['UPDATE_GOLDENS'] == 'true') {
         file
           ..createSync(recursive: true)

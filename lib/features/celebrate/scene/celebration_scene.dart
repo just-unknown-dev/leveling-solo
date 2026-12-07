@@ -7,8 +7,11 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/theme/app_tokens.dart';
+import '../../../core/game/camera_shake.dart';
 import '../../../core/game/game_scene.dart';
 import '../../../core/game/pip_renderable.dart';
+import '../../../core/game/scene_stage.dart';
+import '../../../core/game/scene_tweens.dart';
 import '../../pip/art/pip_image_cache.dart';
 
 /// Which celebration a [CelebrationScene] plays.
@@ -43,8 +46,10 @@ enum CelebrationBeat {
 
 /// Builds the sprite key for Pip at a level with an expression (the host
 /// adds the user's sash colour, accessories and Night/Day palette).
-typedef PipKeyBuilder =
-    PipSpriteKey Function(int level, PipExpression expression);
+typedef PipKeyBuilder = PipSpriteKey Function(
+  int level,
+  PipExpression expression,
+);
 
 /// Colours of a celebration, taken from the theme.
 @immutable
@@ -174,11 +179,15 @@ class CelebrationScene extends GameScene {
   final Map<PipExpression, ui.Image> _toImages = {};
   final List<jge.Renderable> _renderables = [];
   final List<jge.ParticleEmitter> _emitters = [];
-  final List<jge.Animation> _animations = [];
+  final SceneTweens _tweens = SceneTweens();
   final List<jge.CameraEffect> _effects = [];
   PixelRenderable? _pip;
   _Glow? _glow;
   _Rays? _rays;
+
+  /// Tweens still running.
+  @visibleForTesting
+  int get runningTweens => _tweens.length;
 
   bool get _reduceMotion => _ctx?.reduceMotion ?? false;
 
@@ -231,6 +240,8 @@ class CelebrationScene extends GameScene {
   @override
   void update(double dt) {
     if (_ctx == null || beat.value == CelebrationBeat.waiting) return;
+    // Before the cues: a tween a cue starts takes its first step next update.
+    _tweens.update(dt);
     _time += dt;
     _runCues();
     _rays?.rotation += dt * 0.35;
@@ -241,10 +252,7 @@ class CelebrationScene extends GameScene {
     if (_ctx == null) return;
     _time = duration;
     _nextCue = _cues.length;
-    for (final animation in _animations) {
-      _ctx?.engine.animation.removeAnimation(animation);
-    }
-    _animations.clear();
+    _tweens.clear();
     if (kind == CelebrationKind.rankUp) {
       _pip?.visible = false;
       _glow?.alpha = 0;
@@ -265,22 +273,20 @@ class CelebrationScene extends GameScene {
     final ctx = _ctx;
     if (ctx != null && ctx.engine.isInitialized) {
       final engine = ctx.engine;
+      final stage = engine.stage;
       for (final emitter in _emitters) {
-        engine.rendering.removeManagedEmitter(emitter);
+        stage.remove(emitter);
       }
       for (final renderable in _renderables) {
-        engine.rendering.removeRenderable(renderable);
-      }
-      for (final animation in _animations) {
-        engine.animation.removeAnimation(animation);
+        stage.remove(renderable);
       }
       for (final effect in _effects) {
-        engine.rendering.camera.effectManager.removeEffect(effect);
+        engine.camera.mainCamera.effectManager.removeEffect(effect);
       }
     }
     _emitters.clear();
     _renderables.clear();
-    _animations.clear();
+    _tweens.clear();
     _effects.clear();
     _fromImages.clear();
     _toImages.clear();
@@ -323,15 +329,7 @@ class CelebrationScene extends GameScene {
     _tween(pipSize * 0.4, pipSize * 0.7, 0.8, (v) => glow.radius = v);
     final pip = _pip;
     if (pip != null) {
-      _animate(
-        jge.ScaleTween(
-          start: 1,
-          end: 1.04,
-          target: pip,
-          duration: 0.8,
-          easing: jge.Easings.easeInOutSine,
-        ),
-      );
+      _tween(1, 1.04, 0.8, _scaleOf(pip), jge.Easings.easeInOutSine);
     }
     _emit(
       jge.ParticleEmitter(
@@ -368,25 +366,15 @@ class CelebrationScene extends GameScene {
     if (pip != null) {
       pip.image = _fromImages[PipExpression.happy] ?? pip.image;
       if (!_reduceMotion) {
-        _animate(
-          jge.RotationTween(
-            start: 0,
-            end: math.pi * 2,
-            target: pip,
-            duration: 0.75,
-            easing: jge.Easings.easeInCubic,
-          ),
+        _tween(
+          0,
+          math.pi * 2,
+          0.75,
+          (v) => pip.rotation = v,
+          jge.Easings.easeInCubic,
         );
       }
-      _animate(
-        jge.ScaleTween(
-          start: 1.04,
-          end: 1.12,
-          target: pip,
-          duration: 0.75,
-          easing: jge.Easings.easeInQuad,
-        ),
-      );
+      _tween(1.04, 1.12, 0.75, _scaleOf(pip), jge.Easings.easeInQuad);
     }
     final rays = _rays!;
     _tween(0, 0.35, 0.3, (v) => rays.alpha = v);
@@ -402,9 +390,8 @@ class CelebrationScene extends GameScene {
     if (!_reduceMotion) {
       final flash = _SoftFlash(colors.light);
       _effects.add(flash);
-      ctx.engine.rendering.camera
-        ..effectManager.addEffect(flash)
-        ..shake(3, 0.35);
+      ctx.engine.camera.mainCamera.effectManager.addEffect(flash);
+      ctx.engine.cameraShake.shake(3, 0.35);
     }
     ctx.haptics.light();
     _showTo();
@@ -440,15 +427,7 @@ class CelebrationScene extends GameScene {
     beat.value = CelebrationBeat.card;
     final pip = _pip;
     if (pip != null) {
-      _animate(
-        jge.OpacityTween(
-          start: 1,
-          end: 0,
-          target: pip,
-          duration: 0.4,
-          easing: jge.Easings.easeInQuad,
-        ),
-      );
+      _tween(1, 0, 0.4, (v) => pip.opacity = v, jge.Easings.easeInQuad);
     }
     final glow = _glow!;
     _tween(glow.alpha, 0, 0.5, (v) => glow.alpha = v);
@@ -508,15 +487,7 @@ class CelebrationScene extends GameScene {
           ..scaleX = 1
           ..scaleY = 1;
       } else {
-        _animate(
-          jge.ScaleTween(
-            start: 1.12,
-            end: 1,
-            target: pip,
-            duration: 0.5,
-            easing: jge.Easings.easeOutCubic,
-          ),
-        );
+        _tween(1.12, 1, 0.5, _scaleOf(pip), jge.Easings.easeOutCubic);
         _squash(pip, amount: 0.14, duration: 0.5);
       }
     }
@@ -565,31 +536,21 @@ class CelebrationScene extends GameScene {
     double end,
     double duration,
     void Function(double value) onUpdate, [
-    jge.Easing easing = jge.Easings.linear,
-  ]) => _animate(
-    jge.TweenAnimation<double>(
-      start: start,
-      end: end,
-      lerp: (a, b, t) => a + (b - a) * t,
-      onUpdate: onUpdate,
-      duration: duration,
-      easing: easing,
-    ),
-  );
+    jge.EasingFunction easing = jge.Easings.linear,
+  ]) => _tweens.add(start, end, duration, onUpdate, easing: easing);
 
-  void _animate(jge.Animation animation) {
-    _animations.add(animation);
-    _ctx?.engine.animation.addAnimation(animation);
-  }
+  /// Sets [renderable]'s uniform scale (squash and stretch multiply it).
+  static void Function(double) _scaleOf(jge.Renderable renderable) =>
+      (v) => renderable.scale.setValues(v, v, v);
 
   void _emit(jge.ParticleEmitter emitter) {
     _emitters.add(emitter);
-    _ctx?.engine.rendering.addManagedEmitter(emitter);
+    _ctx?.engine.stage.emit(emitter);
   }
 
   void _add(jge.Renderable renderable) {
     _renderables.add(renderable);
-    _ctx?.engine.rendering.addRenderable(renderable);
+    _ctx?.engine.stage.add(renderable);
   }
 
   jge.Vector3 get _centre {
@@ -684,7 +645,10 @@ class _Glow extends jge.Renderable {
   }
 
   @override
-  ui.Rect? getBounds() => ui.Rect.fromCircle(
+  bool get boundsAreWorldSpace => true;
+
+  @override
+  ui.Rect? get bounds => ui.Rect.fromCircle(
     center: ui.Offset(position.x, position.y),
     radius: radius,
   );
@@ -722,7 +686,10 @@ class _Rays extends jge.Renderable {
   }
 
   @override
-  ui.Rect? getBounds() => ui.Rect.fromCircle(
+  bool get boundsAreWorldSpace => true;
+
+  @override
+  ui.Rect? get bounds => ui.Rect.fromCircle(
     center: ui.Offset(position.x, position.y),
     radius: distance * 1.3,
   );

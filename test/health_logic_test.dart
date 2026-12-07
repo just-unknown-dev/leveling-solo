@@ -183,9 +183,8 @@ void main() {
     );
 
     test('become library foods with a custom id and grams', () {
-      final def = custom(
-        units: const [FoodUnit(FoodUnitKind.piece, 25)],
-      ).toFoodDef();
+      final def = custom(units: const [FoodUnit(FoodUnitKind.piece, 25)])
+          .toFoodDef();
       expect(def.id, 'custom:c1');
       expect(CustomFood.uidOf(def.id), 'c1');
       expect(CustomFood.uidOf('poha'), isNull);

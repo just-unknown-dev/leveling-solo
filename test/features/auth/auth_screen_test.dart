@@ -10,9 +10,12 @@ import 'package:leveling_solo/features/today/today_screen.dart';
 import '../../support/app_harness.dart';
 import '../profile/screen_test_utils.dart';
 
-String location() => GoRouter.of(
-  rootNavigatorKey.currentContext!,
-).routerDelegate.currentConfiguration.uri.toString();
+String location() =>
+    GoRouter.of(rootNavigatorKey.currentContext!)
+        .routerDelegate
+        .currentConfiguration
+        .uri
+        .toString();
 
 void main() {
   group('authReturnLocation', () {
@@ -96,9 +99,9 @@ void main() {
 
     testWidgets('without `from` a pushed sign-in page closes', (tester) async {
       await pumpApp(tester, location: Routes.settings);
-      GoRouter.of(
-        tester.element(find.byType(SettingsScreen)),
-      ).push<void>(Routes.auth).ignore();
+      GoRouter.of(tester.element(find.byType(SettingsScreen)))
+          .push<void>(Routes.auth)
+          .ignore();
       await settle(tester);
       expect(find.byType(AuthScreen), findsOneWidget);
 

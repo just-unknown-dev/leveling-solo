@@ -224,9 +224,8 @@ class _SpeechBubble extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Text(
           text,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium!.copyWith(fontSize: 14, height: 1.5),
+          style: Theme.of(context).textTheme.bodyMedium!
+              .copyWith(fontSize: 14, height: 1.5),
         ),
       ),
     );

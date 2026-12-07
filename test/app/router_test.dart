@@ -22,9 +22,8 @@ import '../support/app_harness.dart';
 /// The router's current location.
 String location(WidgetTester tester) {
   final context = rootNavigatorKey.currentContext!;
-  return GoRouter.of(
-    context,
-  ).routerDelegate.currentConfiguration.uri.toString();
+  return GoRouter.of(context).routerDelegate.currentConfiguration.uri
+      .toString();
 }
 
 void main() {
