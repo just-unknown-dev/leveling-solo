@@ -6,6 +6,7 @@ import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
+import '../../app/theme/app_layout.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../core/data/storage/kv_service.dart';
 import '../../core/data/storage/storage_keys.dart';
@@ -32,6 +33,10 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 enum _Step { meet, name, focus, habit }
+
+/// How the steps lay out: a phone's column; the same, centred, on tall
+/// large windows; or Pip beside the step on wide ones.
+enum _Fit { phone, tall, split }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
   final TextEditingController _name = TextEditingController();
@@ -127,74 +132,119 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     final animate = !MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Column(
-                children: [
-                  _TopBar(
-                    step: _step.index,
-                    total: _Step.values.length,
-                    onBack: _step == _Step.meet ? null : _back,
-                    onSkip: _finishing ? null : _skip,
-                  ),
-                  Expanded(
-                    child: AnimatedSwitcher(
-                      duration: animate
-                          ? const Duration(milliseconds: 220)
-                          : Duration.zero,
-                      child: KeyedSubtree(
-                        key: ValueKey(_step),
-                        child: _page(context),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final fit = box.maxWidth < AppLayout.medium
+                ? _Fit.phone
+                : box.maxWidth >= 720 && box.maxWidth > box.maxHeight
+                ? _Fit.split
+                : _Fit.tall;
+            // Pip's size: the phone's, larger on tall windows, and on wide
+            // ones as large as the height allows.
+            final pip = switch (fit) {
+              _Fit.phone => 128.0,
+              _Fit.tall => 176.0,
+              _Fit.split => (box.maxHeight * 0.26).clamp(112.0, 200.0),
+            };
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: fit == _Fit.split ? 960 : 520,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Column(
+                    children: [
+                      _TopBar(
+                        step: _step.index,
+                        total: _Step.values.length,
+                        onBack: _step == _Step.meet ? null : _back,
+                        onSkip: _finishing ? null : _skip,
                       ),
-                    ),
+                      Expanded(
+                        child: AnimatedSwitcher(
+                          duration: animate
+                              ? const Duration(milliseconds: 220)
+                              : Duration.zero,
+                          child: KeyedSubtree(
+                            key: ValueKey(_step),
+                            child: _page(context, fit, pip),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _page(BuildContext context) {
+  /// The current step for [fit], with the main Pip [pip] wide.
+  Widget _page(BuildContext context, _Fit fit, double pip) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final t = context.tokens;
     final note = text.bodySmall!.copyWith(color: t.muted);
 
+    /// Pip and its words on one side, the step's question and actions on
+    /// the other (wide windows); or the two over each other.
+    Widget layout({
+      required List<Widget> top,
+      required List<Widget> bottom,
+      List<Widget>? stage,
+      List<Widget>? form,
+    }) => fit == _Fit.split
+        ? _SplitStep(stage: stage ?? top, form: form ?? bottom)
+        : _StepLayout(top: top, bottom: bottom, centred: fit == _Fit.tall);
+
     switch (_step) {
       case _Step.meet:
         final settings = JustDi.getOrNull<AppSettings>();
-        return _StepLayout(
+        Widget greeting(String Function(String name) words) => settings == null
+            ? Text(words(AppSettings.defaultPipName))
+            : SignalBuilder<String>(
+                signal: settings.pipName,
+                builder: (context, name, _) => Text(words(name)),
+              );
+        return layout(
           top: [
             const SizedBox(height: 16),
-            _Bubble(
-              child: settings == null
-                  ? Text(l10n.onboardingMeetPip(AppSettings.defaultPipName))
-                  : SignalBuilder<String>(
-                      signal: settings.pipName,
-                      builder: (context, name, _) =>
-                          Text(l10n.onboardingMeetPip(name)),
-                    ),
-            ),
+            _Bubble(child: greeting(l10n.onboardingMeetPip)),
             const SizedBox(height: 16),
-            const _PipGlow(expression: PipExpression.happy),
+            _PipGlow(expression: PipExpression.happy, size: pip),
             const SizedBox(height: 16),
             const _PipFormLabel(),
           ],
           bottom: [_primary(l10n.onboardingContinue, _continue)],
+          // Wide: Pip beside its greeting, said large.
+          stage: [
+            _PipGlow(expression: PipExpression.happy, size: pip),
+            const SizedBox(height: 16),
+            const _PipFormLabel(),
+          ],
+          form: [
+            DefaultTextStyle.merge(
+              style: text.headlineSmall,
+              child: Semantics(
+                header: true,
+                child: greeting(l10n.onboardingMeetPip),
+              ),
+            ),
+            const SizedBox(height: 28),
+            _primary(l10n.onboardingContinue, _continue),
+          ],
         );
       case _Step.name:
         final question = l10n.onboardingNameQuestion;
-        return _StepLayout(
-          top: const [
-            SizedBox(height: 16),
-            _PipGlow(expression: PipExpression.thinking),
+        return layout(
+          top: [
+            const SizedBox(height: 16),
+            _PipGlow(expression: PipExpression.thinking, size: pip),
           ],
           bottom: [
             Text(question, style: text.titleSmall!.copyWith(color: t.text2)),
@@ -223,18 +273,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               textAlign: TextAlign.center,
             ),
           ],
+          stage: [_PipGlow(expression: PipExpression.thinking, size: pip)],
         );
       case _Step.focus:
         final name = _name.text.trim();
-        return _StepLayout(
-          top: [
-            const SizedBox(height: 16),
-            if (name.isNotEmpty) ...[
-              _Bubble(child: Text(l10n.onboardingFocusGreeting(name))),
-              const SizedBox(height: 12),
-            ],
-            const _PipGlow(expression: PipExpression.happy, size: 96),
+        final greeting = [
+          if (name.isNotEmpty) ...[
+            _Bubble(child: Text(l10n.onboardingFocusGreeting(name))),
+            const SizedBox(height: 12),
           ],
+          _PipGlow(expression: PipExpression.happy, size: pip * 0.75),
+        ];
+        return layout(
+          top: [const SizedBox(height: 16), ...greeting],
           bottom: [
             Semantics(
               header: true,
@@ -273,38 +324,42 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             const SizedBox(height: 20),
             _primary(l10n.onboardingContinue, _continue),
           ],
+          stage: greeting,
         );
       case _Step.habit:
         final template = _template;
-        return _StepLayout(
-          top: [
-            const SizedBox(height: 16),
-            Semantics(
-              header: true,
-              child: Text(l10n.onboardingHabitQuestion, style: text.titleLarge),
+        final choices = [
+          Semantics(
+            header: true,
+            child: Text(l10n.onboardingHabitQuestion, style: text.titleLarge),
+          ),
+          const SizedBox(height: 6),
+          Text(l10n.onboardingHabitNote, style: note),
+          const SizedBox(height: 16),
+          for (final item in HabitTemplate.values) ...[
+            _TemplateTile(
+              template: item,
+              selected: template == item,
+              onTap: () =>
+                  setState(() => _template = _template == item ? null : item),
             ),
-            const SizedBox(height: 6),
-            Text(l10n.onboardingHabitNote, style: note),
-            const SizedBox(height: 16),
-            for (final item in HabitTemplate.values) ...[
-              _TemplateTile(
-                template: item,
-                selected: template == item,
-                onTap: () =>
-                    setState(() => _template = _template == item ? null : item),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ],
-          bottom: [
             const SizedBox(height: 8),
-            _primary(
-              template == null
-                  ? l10n.onboardingFinish
-                  : l10n.onboardingHabitStart,
-              _continue,
-            ),
           ],
+        ];
+        final start = [
+          const SizedBox(height: 8),
+          _primary(
+            template == null
+                ? l10n.onboardingFinish
+                : l10n.onboardingHabitStart,
+            _continue,
+          ),
+        ];
+        return layout(
+          top: [const SizedBox(height: 16), ...choices],
+          bottom: start,
+          stage: [_PipGlow(expression: PipExpression.happy, size: pip)],
+          form: [...choices, ...start],
         );
     }
   }
@@ -321,11 +376,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 }
 
 /// Content at the top, actions at the bottom; scrolls when it does not fit.
+///
+/// [centred] keeps the two together in the middle instead (tall large
+/// windows, where the ends of the screen are far apart).
 class _StepLayout extends StatelessWidget {
-  const _StepLayout({required this.top, required this.bottom});
+  const _StepLayout({
+    required this.top,
+    required this.bottom,
+    this.centred = false,
+  });
 
   final List<Widget> top;
   final List<Widget> bottom;
+  final bool centred;
 
   @override
   Widget build(BuildContext context) {
@@ -337,7 +400,9 @@ class _StepLayout extends StatelessWidget {
             minHeight: math.max(0, constraints.maxHeight),
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: centred
+                ? MainAxisAlignment.center
+                : MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Column(
@@ -355,6 +420,45 @@ class _StepLayout extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Wide windows: Pip and its words ([stage]) on the leading side, the
+/// step's question and actions ([form]) on the trailing side, each centred
+/// in the height and scrolling on its own when it does not fit.
+class _SplitStep extends StatelessWidget {
+  const _SplitStep({required this.stage, required this.form});
+
+  final List<Widget> stage;
+  final List<Widget> form;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        Widget pane(List<Widget> children, CrossAxisAlignment align) =>
+            SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: math.max(0, constraints.maxHeight - 32),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: align,
+                  children: children,
+                ),
+              ),
+            );
+        return Row(
+          children: [
+            Expanded(child: pane(stage, CrossAxisAlignment.center)),
+            const SizedBox(width: 48),
+            Expanded(child: pane(form, CrossAxisAlignment.stretch)),
+          ],
+        );
+      },
     );
   }
 }

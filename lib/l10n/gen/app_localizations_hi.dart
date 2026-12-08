@@ -2964,6 +2964,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get groveShop => 'दुकान';
 
   @override
+  String get groveGames => 'खेल';
+
+  @override
   String get groveShopHint => 'सजावट और एक्सेसरीज़ पर चमकियाँ खर्च करें';
 
   @override

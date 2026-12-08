@@ -2982,6 +2982,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groveShop => 'Shop';
 
   @override
+  String get groveGames => 'Spiele';
+
+  @override
   String get groveShopHint => 'Lichtlein für Deko und Accessoires ausgeben';
 
   @override

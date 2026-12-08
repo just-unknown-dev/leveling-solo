@@ -2972,6 +2972,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get groveShop => 'Loja';
 
   @override
+  String get groveGames => 'Jogos';
+
+  @override
   String get groveShopHint => 'Use cintilas em decorações e acessórios';
 
   @override

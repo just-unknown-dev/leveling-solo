@@ -9,6 +9,7 @@ import 'package:leveling_solo/features/games/hop/pip_hop_screen.dart';
 import 'package:leveling_solo/features/games/lantern/lantern_echo_screen.dart';
 import 'package:leveling_solo/features/grove/grove_screen.dart';
 import 'package:leveling_solo/features/grove/widgets/grove_fallback.dart';
+import 'package:leveling_solo/features/grove/widgets/grove_hotspots.dart';
 import 'package:leveling_solo/features/rewards/data/game_session.dart';
 import 'package:leveling_solo/features/rewards/state/rewards_controller.dart';
 import 'package:leveling_solo/features/shop/shop_screen.dart';
@@ -33,6 +34,11 @@ const _hotspots = [
   'Leaf Glide',
   'Lantern Echo',
 ];
+
+/// The scene's button labelled [label] (wide windows also list the games
+/// beside the scene).
+Finder _hotspot(String label) =>
+    find.descendant(of: find.byType(GroveHotspots), matching: find.text(label));
 
 void expectTooltipsAndTargets(WidgetTester tester) {
   for (final button in tester.widgetList<IconButton>(find.byType(IconButton))) {
@@ -189,6 +195,49 @@ void main() {
     expect(find.byType(GroveScreen), findsOneWidget);
   });
 
+  testWidgets('phones show the games only in the scene', (tester) async {
+    usePhone(tester);
+    await pumpApp(tester, location: Routes.grove);
+    expect(find.byType(GroveGameList), findsNothing);
+  });
+
+  testWidgets('wide windows list the games beside the scene', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1440, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(tester, location: Routes.grove);
+
+    final list = find.byType(GroveGameList);
+    expect(list, findsOneWidget);
+    final scene = tester.getRect(find.byType(GroveFallback));
+    expect(tester.getRect(list).right, lessThan(scene.left));
+    for (final label in _hotspots) {
+      expect(
+        find.descendant(of: list, matching: find.text(label)),
+        findsOneWidget,
+        reason: label,
+      );
+    }
+
+    await tester.tap(
+      find.descendant(of: list, matching: find.text('Leaf Glide')),
+    );
+    await settle(tester);
+    expect(find.byType(LeafGlideScreen), findsOneWidget);
+  });
+
+  testWidgets('tall windows grow the scene to fill the height', (tester) async {
+    tester.view
+      ..physicalSize = const Size(800, 1280)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(tester, location: Routes.grove);
+
+    expect(find.byType(GroveGameList), findsNothing);
+    expect(tester.getSize(find.byType(GroveFallback)).height, greaterThan(900));
+  });
+
   testWidgets('the header Shop button opens the shop', (tester) async {
     usePhone(tester);
     await pumpApp(tester, location: Routes.grove);
@@ -202,7 +251,7 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     await pumpApp(tester, location: Routes.grove);
-    final node = tester.getSemantics(find.text('Lantern Echo'));
+    final node = tester.getSemantics(_hotspot('Lantern Echo'));
     expect(node.label, contains('Lantern Echo'));
     expect(node.hint, 'Watch the lanterns light up, then echo them in order');
     final shop = tester.getSemantics(find.byTooltip('Shop')).getSemanticsData();
@@ -215,7 +264,7 @@ void main() {
   testWidgets('screen readers hear the Leaf Glide hotspot', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpApp(tester, location: Routes.grove);
-    final node = tester.getSemantics(find.text('Leaf Glide'));
+    final node = tester.getSemantics(_hotspot('Leaf Glide'));
     expect(node.label, contains('Leaf Glide'));
     expect(node.hint, 'Ride a falling leaf through the branches');
     handle.dispose();
@@ -224,7 +273,7 @@ void main() {
   testWidgets('screen readers hear the Firefly Catch hotspot', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpApp(tester, location: Routes.grove);
-    final node = tester.getSemantics(find.text('Firefly Catch'));
+    final node = tester.getSemantics(_hotspot('Firefly Catch'));
     expect(node.label, contains('Firefly Catch'));
     expect(node.hint, 'Catch fireflies in a jar in the meadow');
     handle.dispose();

@@ -4532,6 +4532,12 @@ abstract class AppLocalizations {
   /// **'Shop'**
   String get groveShop;
 
+  /// Heading over the list of the grove's games and the weekly boss, shown beside the scene on large screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get groveGames;
+
   /// Screen reader hint of the Shop button.
   ///
   /// In en, this message translates to:

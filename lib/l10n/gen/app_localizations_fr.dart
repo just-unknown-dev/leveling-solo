@@ -2993,6 +2993,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groveShop => 'Boutique';
 
   @override
+  String get groveGames => 'Jeux';
+
+  @override
   String get groveShopHint =>
       'Dépenser des lueurs en décorations et accessoires';
 

@@ -2875,6 +2875,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get groveShop => 'ショップ';
 
   @override
+  String get groveGames => 'ゲーム';
+
+  @override
   String get groveShopHint => 'ひかりつぶで飾りやアクセサリーを買う';
 
   @override

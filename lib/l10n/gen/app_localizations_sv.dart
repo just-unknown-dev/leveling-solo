@@ -2966,6 +2966,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get groveShop => 'Butik';
 
   @override
+  String get groveGames => 'Spel';
+
+  @override
   String get groveShopHint =>
       'Spendera ljuskorn på dekorationer och accessoarer';
 

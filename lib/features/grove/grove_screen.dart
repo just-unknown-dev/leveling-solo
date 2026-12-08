@@ -11,6 +11,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../app/router/routes.dart';
+import '../../app/theme/app_layout.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../core/game/game_surface.dart';
 import '../../core/game/haptics_service.dart';
@@ -177,48 +178,162 @@ class _GroveScreenState extends State<GroveScreen>
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            // The scene card is exactly as wide as the header and the panel
-            // (the art scales to fit; nearest-neighbour keeps it sharp). On
-            // tall windows it is capped so the panel stays in view.
-            final width = math.min(constraints.maxWidth, 560.0) - 40;
-            final byWidth = width / GroveArt.width;
-            final byHeight = constraints.maxHeight * 0.66 / GroveArt.height;
-            final scale = math.max(math.min(byWidth, byHeight), 1.4);
-            return SingleChildScrollView(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 560),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-                    child: Column(
-                      children: [
-                        _Header(
-                          onBack: _back,
-                          onShop: () => context.push(Routes.shop),
-                          rewards: _rewards,
-                        ),
-                        const SizedBox(height: 16),
-                        _sceneCard(GroveArt.size * scale),
-                        const SizedBox(height: 16),
-                        SignalConsumer(
-                          signals: [
-                            _rewards.sessionsToday,
-                            _rewards.playsUsedToday,
-                            _rewards.playsAllowedToday,
-                          ],
-                          builder: (context, _) => RewardedPlaysPanel(
-                            left: _rewards.playsLeftToday,
-                            used: _rewards.playsUsedToday.value,
-                            max: _rewards.policy.maxRewardedPlaysPerDay,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+            final header = _Header(
+              onBack: _back,
+              onShop: () => context.push(Routes.shop),
+              rewards: _rewards,
+            );
+            final plays = SignalConsumer(
+              signals: [
+                _rewards.sessionsToday,
+                _rewards.playsUsedToday,
+                _rewards.playsAllowedToday,
+              ],
+              builder: (context, _) => RewardedPlaysPanel(
+                left: _rewards.playsLeftToday,
+                used: _rewards.playsUsedToday.value,
+                max: _rewards.policy.maxRewardedPlaysPerDay,
               ),
             );
+            return constraints.maxWidth < AppLayout.medium
+                ? _phone(constraints, header, plays)
+                : _large(constraints, header, plays);
           },
+        ),
+      ),
+    );
+  }
+
+  /// Phones: the header, the scene and the plays panel in one column.
+  Widget _phone(BoxConstraints constraints, Widget header, Widget plays) {
+    // The scene card is exactly as wide as the header and the panel (the
+    // art scales to fit; nearest-neighbour keeps it sharp). On tall
+    // windows it is capped so the panel stays in view.
+    final width = math.min(constraints.maxWidth, 560.0) - 40;
+    final byWidth = width / GroveArt.width;
+    final byHeight = constraints.maxHeight * 0.66 / GroveArt.height;
+    final scale = math.max(math.min(byWidth, byHeight), _minScale);
+    return SingleChildScrollView(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+            child: Column(
+              children: [
+                header,
+                const SizedBox(height: 16),
+                _sceneCard(GroveArt.size * scale),
+                const SizedBox(height: 16),
+                plays,
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Smallest scale of the art, where the hotspots still fit around Pip.
+  static const double _minScale = 1.4;
+
+  /// Largest scale of the art: past it the hotspots look lost.
+  static const double _maxScale = 4;
+
+  /// Width of the column beside the scene on wide windows.
+  static const double _sideWidth = 340;
+
+  /// Gap between that column and the scene.
+  static const double _sideGap = 24;
+
+  /// About what the header and the plays panel take above and below the
+  /// scene in one column; a little more just scrolls.
+  static const double _stackedChrome = 200;
+
+  /// Larger windows: the scene as large as fits. Wide ones put the header,
+  /// the plays panel and a list of the games in a column beside it; tall
+  /// ones keep the phone's column, as wide as the scene.
+  Widget _large(BoxConstraints constraints, Widget header, Widget plays) {
+    const padding = EdgeInsets.fromLTRB(24, 16, 24, 24);
+    // Less the scene card's border.
+    final width = constraints.maxWidth - padding.horizontal - 2;
+    final height = constraints.maxHeight - padding.vertical - 2;
+    double fit(double byWidth, double byHeight) =>
+        math.min(math.min(byWidth, byHeight), _maxScale);
+    final beside = fit(
+      (width - _sideWidth - _sideGap) / GroveArt.width,
+      height / GroveArt.height,
+    );
+    final stacked = fit(
+      width / GroveArt.width,
+      (height - _stackedChrome) / GroveArt.height,
+    );
+
+    if (beside >= stacked) {
+      final scene = GroveArt.size * math.max(beside, _minScale);
+      return SingleChildScrollView(
+        child: Center(
+          child: Padding(
+            padding: padding,
+            child: SizedBox(
+              height: scene.height + 2,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Scrolls on its own when short windows can't fit it; the
+                  // scene stays put.
+                  SizedBox(
+                    width: _sideWidth,
+                    // A column, not a list: its parts stay apart for
+                    // screen readers, as on phones.
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          header,
+                          const SizedBox(height: 16),
+                          plays,
+                          const SizedBox(height: 24),
+                          GroveGameList(
+                            onHop: () => context.push(Routes.groveHop),
+                            onBreathe: () => context.push(Routes.groveBreathe),
+                            onBoss: () => context.push(Routes.boss),
+                            onFirefly: () => context.push(Routes.groveFirefly),
+                            onGlide: () => context.push(Routes.groveGlide),
+                            onLantern: () => context.push(Routes.groveLantern),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: _sideGap),
+                  _sceneCard(scene),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final scene = GroveArt.size * math.max(stacked, _minScale);
+    return SingleChildScrollView(
+      child: Center(
+        child: Padding(
+          padding: padding,
+          child: SizedBox(
+            width: scene.width + 2,
+            child: Column(
+              children: [
+                header,
+                const SizedBox(height: 16),
+                _sceneCard(scene),
+                const SizedBox(height: 16),
+                plays,
+              ],
+            ),
+          ),
         ),
       ),
     );

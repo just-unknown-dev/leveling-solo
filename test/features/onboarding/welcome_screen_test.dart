@@ -6,6 +6,7 @@ import 'package:leveling_solo/features/habits/domain/habit_framework.dart';
 import 'package:leveling_solo/features/onboarding/habit_templates.dart';
 import 'package:leveling_solo/features/onboarding/onboarding_gate.dart';
 import 'package:leveling_solo/features/onboarding/welcome_screen.dart';
+import 'package:leveling_solo/features/pip/ui/pip_avatar.dart';
 import 'package:leveling_solo/features/today/today_screen.dart';
 import 'package:leveling_solo/l10n/l10n.dart';
 
@@ -57,6 +58,37 @@ void main() {
       }
       expect(find.text('Pick a first habit'), findsOneWidget);
       semantics.dispose();
+    });
+  }
+
+  // Wide windows put Pip beside the step; tall ones keep it above.
+  for (final (name, size, beside) in [
+    ('landscape phone', const Size(915, 412), true),
+    ('portrait tablet', const Size(800, 1280), false),
+    ('desktop', const Size(1440, 900), true),
+  ]) {
+    testWidgets('every step lays out on a $name', (tester) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpApp(tester);
+
+      for (final step in [1, 2, 3, 4]) {
+        expect(find.bySemanticsLabel('Step $step of 4'), findsOneWidget);
+        final action = tester.getRect(find.byType(FilledButton));
+        // The last step shows Pip only beside it.
+        if (beside || step < 4) {
+          final pip = tester.getRect(find.byType(PipAvatar).first);
+          if (beside) {
+            expect(pip.right, lessThan(action.left), reason: 'step $step');
+          } else {
+            expect(pip.bottom, lessThan(action.top), reason: 'step $step');
+          }
+        }
+        expect(tester.takeException(), isNull, reason: 'step $step');
+        if (step < 4) await tapText(tester, 'Continue');
+      }
     });
   }
 

@@ -2860,6 +2860,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groveShop => '商店';
 
   @override
+  String get groveGames => '游戏';
+
+  @override
   String get groveShopHint => '用光点购买装饰和配饰';
 
   @override

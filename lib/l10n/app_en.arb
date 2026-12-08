@@ -3984,6 +3984,10 @@
   "@groveShop": {
     "description": "Button that opens the shop (decorations and accessories bought with motes)."
   },
+  "groveGames": "Games",
+  "@groveGames": {
+    "description": "Heading over the list of the grove's games and the weekly boss, shown beside the scene on large screens."
+  },
   "groveShopHint": "Spend motes on decorations and accessories",
   "@groveShopHint": {
     "description": "Screen reader hint of the Shop button."

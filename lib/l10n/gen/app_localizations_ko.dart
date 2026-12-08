@@ -2882,6 +2882,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get groveShop => '상점';
 
   @override
+  String get groveGames => '게임';
+
+  @override
   String get groveShopHint => '빛방울로 장식과 액세서리 사기';
 
   @override

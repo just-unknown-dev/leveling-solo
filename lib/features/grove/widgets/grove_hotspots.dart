@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
+import '../../../shared/widgets/game_tile.dart';
+import '../../../shared/widgets/hud_label.dart';
 import '../../games/widgets/game_widgets.dart';
 import '../art/grove_art.dart';
 
@@ -43,68 +45,239 @@ class GroveHotspots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final l10n = context.l10n;
     return CustomMultiChildLayout(
       delegate: _HotspotLayout(onPlaced),
       children: [
-        LayoutId(
-          id: _Spot.breathe,
-          child: GamePillButton(
-            label: l10n.groveBreathe,
-            hint: l10n.groveBreatheHint,
-            icon: LineIcon(LineIcon.breathe, color: t.mana),
-            onPressed: onBreathe,
+        for (final game in _games(
+          context,
+          onHop: onHop,
+          onBreathe: onBreathe,
+          onBoss: onBoss,
+          onFirefly: onFirefly,
+          onGlide: onGlide,
+          onLantern: onLantern,
+        ))
+          LayoutId(
+            id: game.spot,
+            child: GamePillButton(
+              label: game.label,
+              hint: game.hint,
+              icon: game.icon(16),
+              borderColor: game.spot == _Spot.boss
+                  ? t.danger.withValues(alpha: 0.45)
+                  : null,
+              onPressed: game.onPressed,
+            ),
           ),
-        ),
-        LayoutId(
-          id: _Spot.boss,
-          child: GamePillButton(
-            label: l10n.groveBoss,
-            hint: l10n.groveBossHint,
-            icon: LineIcon(LineIcon.boss, color: t.danger),
-            borderColor: t.danger.withValues(alpha: 0.45),
-            onPressed: onBoss,
-          ),
-        ),
-        LayoutId(
-          id: _Spot.hop,
-          child: GamePillButton(
-            label: l10n.groveHop,
-            hint: l10n.groveHopHint,
-            icon: LineIcon(LineIcon.hop, color: t.areaHealth),
-            onPressed: onHop,
-          ),
-        ),
-        LayoutId(
-          id: _Spot.firefly,
-          child: GamePillButton(
-            label: l10n.fireflyTitle,
-            hint: l10n.fireflyHotspotHint,
-            icon: _JarIcon(color: t.reward),
-            onPressed: onFirefly,
-          ),
-        ),
-        LayoutId(
-          id: _Spot.glide,
-          child: GamePillButton(
-            label: l10n.glideTitle,
-            hint: l10n.glideHotspotHint,
-            icon: LineIcon(_leaf, color: t.areaMoney),
-            onPressed: onGlide,
-          ),
-        ),
-        LayoutId(
-          id: _Spot.lantern,
-          child: GamePillButton(
-            label: l10n.lanternTitle,
-            hint: l10n.lanternHotspotHint,
-            icon: LineIcon(_lantern, color: t.areaHabits),
-            onPressed: onLantern,
-          ),
-        ),
       ],
     );
   }
+}
+
+/// The grove's games and the Weekly Boss as a list, each with what it is:
+/// large screens show it beside the scene, as well as the hotspots in it.
+class GroveGameList extends StatelessWidget {
+  const GroveGameList({
+    super.key,
+    required this.onHop,
+    required this.onBreathe,
+    required this.onBoss,
+    required this.onFirefly,
+    required this.onGlide,
+    required this.onLantern,
+  });
+
+  final VoidCallback onHop;
+  final VoidCallback onBreathe;
+  final VoidCallback onBoss;
+  final VoidCallback onFirefly;
+  final VoidCallback onGlide;
+  final VoidCallback onLantern;
+
+  /// The games first, the boss last.
+  static const List<_Spot> _order = [
+    _Spot.hop,
+    _Spot.breathe,
+    _Spot.firefly,
+    _Spot.glide,
+    _Spot.lantern,
+    _Spot.boss,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final games = {
+      for (final game in _games(
+        context,
+        onHop: onHop,
+        onBreathe: onBreathe,
+        onBoss: onBoss,
+        onFirefly: onFirefly,
+        onGlide: onGlide,
+        onLantern: onLantern,
+      ))
+        game.spot: game,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HudLabel(context.l10n.groveGames),
+        const SizedBox(height: 10),
+        for (final (i, spot) in _order.indexed) ...[
+          if (i > 0) const SizedBox(height: 8),
+          _GameRow(game: games[spot]!),
+        ],
+      ],
+    );
+  }
+}
+
+/// A game's icon in a tinted circle, its name over what it is, and a
+/// chevron.
+class _GameRow extends StatelessWidget {
+  const _GameRow({required this.game});
+
+  final _Game game;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
+    return Semantics(
+      button: true,
+      child: GameTile(
+        onTap: game.onPressed,
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 8, 10),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: game.color.withValues(alpha: 0.12),
+              ),
+              child: game.icon(18),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    game.label,
+                    style: text.titleSmall!.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    game.hint,
+                    style: text.bodySmall!.copyWith(color: t.muted),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 4),
+            ExcludeSemantics(
+              child: Icon(Icons.chevron_right_rounded, color: t.muted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One of the grove's games, or the Weekly Boss.
+typedef _Game = ({
+  _Spot spot,
+  String label,
+  String hint,
+  Color color,
+  Widget Function(double size) icon,
+  VoidCallback onPressed,
+});
+
+/// The hotspots' order: when large text makes two overlap, the later one
+/// moves.
+List<_Game> _games(
+  BuildContext context, {
+  required VoidCallback onHop,
+  required VoidCallback onBreathe,
+  required VoidCallback onBoss,
+  required VoidCallback onFirefly,
+  required VoidCallback onGlide,
+  required VoidCallback onLantern,
+}) {
+  final t = context.tokens;
+  final l10n = context.l10n;
+  _Game line(
+    _Spot spot,
+    String label,
+    String hint,
+    Color color,
+    void Function(Path path) shape,
+    VoidCallback onPressed,
+  ) => (
+    spot: spot,
+    label: label,
+    hint: hint,
+    color: color,
+    icon: (size) => LineIcon(shape, color: color, size: size),
+    onPressed: onPressed,
+  );
+  return [
+    line(
+      _Spot.breathe,
+      l10n.groveBreathe,
+      l10n.groveBreatheHint,
+      t.mana,
+      LineIcon.breathe,
+      onBreathe,
+    ),
+    line(
+      _Spot.boss,
+      l10n.groveBoss,
+      l10n.groveBossHint,
+      t.danger,
+      LineIcon.boss,
+      onBoss,
+    ),
+    line(
+      _Spot.hop,
+      l10n.groveHop,
+      l10n.groveHopHint,
+      t.areaHealth,
+      LineIcon.hop,
+      onHop,
+    ),
+    (
+      spot: _Spot.firefly,
+      label: l10n.fireflyTitle,
+      hint: l10n.fireflyHotspotHint,
+      color: t.reward,
+      icon: (size) => _JarIcon(color: t.reward, size: size),
+      onPressed: onFirefly,
+    ),
+    line(
+      _Spot.glide,
+      l10n.glideTitle,
+      l10n.glideHotspotHint,
+      t.areaMoney,
+      _leaf,
+      onGlide,
+    ),
+    line(
+      _Spot.lantern,
+      l10n.lanternTitle,
+      l10n.lanternHotspotHint,
+      t.areaHabits,
+      _lantern,
+      onLantern,
+    ),
+  ];
 }
 
 /// A falling leaf with a breath of wind under it (Leaf Glide), drawn like
@@ -143,13 +316,14 @@ void _lantern(Path p) => p
 /// A glass jar with a firefly in it (Firefly Catch), drawn like the other
 /// 24×24 line icons.
 class _JarIcon extends StatelessWidget {
-  const _JarIcon({required this.color});
+  const _JarIcon({required this.color, this.size = 16});
 
   final Color color;
+  final double size;
 
   @override
   Widget build(BuildContext context) =>
-      CustomPaint(size: const Size.square(16), painter: _JarIconPainter(color));
+      CustomPaint(size: Size.square(size), painter: _JarIconPainter(color));
 }
 
 class _JarIconPainter extends CustomPainter {
