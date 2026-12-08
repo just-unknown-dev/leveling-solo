@@ -14,6 +14,7 @@ import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/game_tile.dart';
 import '../../shared/widgets/hud_label.dart';
 import '../../shared/widgets/pixel_stars.dart';
+import '../../shared/widgets/readable_list_view.dart';
 import '../auth/app_user.dart';
 import '../auth/auth_controller.dart';
 
@@ -41,43 +42,38 @@ class AccountScreen extends StatelessWidget {
       ),
       body: SignalBuilder<AppUser?>(
         signal: auth.currentUser,
-        builder: (context, user, _) => Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              children: [
-                HudLabel(l10n.accountStatus),
-                const SizedBox(height: AppSpacing.sm),
-                _IdentityCard(auth: auth, user: user),
-                const SizedBox(height: AppSpacing.lg),
-                HudLabel(l10n.accountSync),
-                const SizedBox(height: AppSpacing.sm),
-                _SyncCard(sync: sync),
-                const SizedBox(height: AppSpacing.lg),
-                if (!auth.hasAccount && auth.cloudAvailable && !focusDeletion)
-                  FilledButton.icon(
-                    onPressed: () => context.push(Routes.auth),
-                    icon: const Icon(Icons.login_rounded),
-                    label: Text(l10n.accountSignInOrCreate),
-                  ),
-                if (auth.hasAccount && !focusDeletion)
-                  OutlinedButton.icon(
-                    onPressed: () => _confirmSignOut(context),
-                    icon: const Icon(Icons.logout_rounded),
-                    label: Text(l10n.accountSignOut),
-                  ),
-                const SizedBox(height: AppSpacing.xl),
-                _DeleteSection(auth: auth, emphasised: focusDeletion),
-                const SizedBox(height: AppSpacing.xl),
-                TextButton.icon(
-                  onPressed: () => context.push(Routes.privacy),
-                  icon: const Icon(Icons.privacy_tip_outlined),
-                  label: Text(l10n.privacyTitle),
-                ),
-              ],
+        builder: (context, user, _) => ReadableListView(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          children: [
+            HudLabel(l10n.accountStatus),
+            const SizedBox(height: AppSpacing.sm),
+            _IdentityCard(auth: auth, user: user),
+            const SizedBox(height: AppSpacing.lg),
+            HudLabel(l10n.accountSync),
+            const SizedBox(height: AppSpacing.sm),
+            _SyncCard(sync: sync),
+            const SizedBox(height: AppSpacing.lg),
+            if (!auth.hasAccount && auth.cloudAvailable && !focusDeletion)
+              FilledButton.icon(
+                onPressed: () => context.push(Routes.auth),
+                icon: const Icon(Icons.login_rounded),
+                label: Text(l10n.accountSignInOrCreate),
+              ),
+            if (auth.hasAccount && !focusDeletion)
+              OutlinedButton.icon(
+                onPressed: () => _confirmSignOut(context),
+                icon: const Icon(Icons.logout_rounded),
+                label: Text(l10n.accountSignOut),
+              ),
+            const SizedBox(height: AppSpacing.xl),
+            _DeleteSection(auth: auth, emphasised: focusDeletion),
+            const SizedBox(height: AppSpacing.xl),
+            TextButton.icon(
+              onPressed: () => context.push(Routes.privacy),
+              icon: const Icon(Icons.privacy_tip_outlined),
+              label: Text(l10n.privacyTitle),
             ),
-          ),
+          ],
         ),
       ),
     );

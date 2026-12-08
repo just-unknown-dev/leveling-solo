@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 import 'package:leveling_core/leveling_core.dart';
 
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
@@ -13,6 +14,7 @@ import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/notification_permission.dart';
 import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../data/habit.dart';
 import '../domain/habit_framework.dart';
 import '../state/habits_controller.dart';
@@ -170,7 +172,8 @@ class _HabitEditorScreenState extends State<HabitEditorScreen> {
       ),
       body: Form(
         key: _formKey,
-        child: ListView(
+        child: ReadableListView(
+          maxWidth: AppLayout.form,
           padding: const EdgeInsets.fromLTRB(20, AppSpacing.sm, 20, 32),
           children: [
             TextFormField(

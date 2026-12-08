@@ -74,7 +74,18 @@ void main() {
       expect(location(tester), Routes.today);
       expect(find.byType(TodayScreen), findsOneWidget);
       expect(find.byType(AppShell), findsOneWidget);
+    });
+
+    testWidgets('phones use a bottom navigation bar', (tester) async {
+      tester.view
+        ..physicalSize = const Size(412, 915)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await pumpApp(tester);
+
       expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(NavigationRail), findsNothing);
     });
 
     testWidgets('/custom/<uid> opens the quest in the Quests tab', (
@@ -110,16 +121,32 @@ void main() {
       expect(find.byType(HabitDetailScreen), findsNothing);
     });
 
-    testWidgets('wide windows use a navigation rail', (tester) async {
+    testWidgets('wider windows use a navigation rail', (tester) async {
       tester.view
-        ..physicalSize = const Size(1200, 900)
+        ..physicalSize = const Size(800, 1280)
         ..devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
       await pumpApp(tester);
 
-      expect(find.byType(NavigationRail), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
+      final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
+      expect(rail.extended, isFalse);
+    });
+
+    testWidgets('large windows label the rail beside its icons', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(1440, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await pumpApp(tester);
+
+      final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
+      expect(rail.extended, isTrue);
+      expect(find.text('Leveling Solo'), findsOneWidget);
     });
 
     testWidgets('unknown pages show the not-found screen', (tester) async {
@@ -244,7 +271,7 @@ void main() {
       await tester.tap(find.byTooltip('Meal plan'));
       await settle(tester);
       expect(find.byType(MealPlanScreen), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(NavigationRail), findsNothing);
 
       await tester.tap(find.byTooltip('Grocery list'));
       await settle(tester);

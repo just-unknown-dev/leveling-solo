@@ -5,6 +5,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/router/routes.dart';
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/leveling/xp_engine.dart';
@@ -14,6 +15,7 @@ import '../../../shared/widgets/game_tile.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_art.dart';
 import '../../../shared/widgets/pixel_stars.dart';
+import '../../../shared/widgets/split_columns.dart';
 import '../../pip/ui/pip_avatar.dart';
 import '../data/quest.dart';
 import '../state/custom_controller.dart';
@@ -47,42 +49,68 @@ class _CustomScreenState extends State<CustomScreen> {
           builder: (context, _) {
             final active = _controller.activeQuests.value;
             final archived = _controller.archivedQuests.value;
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(
-                20,
-                AppSpacing.md,
-                20,
-                AppSpacing.xxl,
-              ),
-              children: [
-                PixelStars(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: _Header(showNewQuest: active.isNotEmpty),
+            return LayoutBuilder(
+              builder: (context, box) {
+                const padding = EdgeInsets.fromLTRB(
+                  20,
+                  AppSpacing.md,
+                  20,
+                  AppSpacing.xxl,
+                );
+                // Wide windows: the quests two to a row.
+                final wide = box.fitsTwoColumns(padding);
+                List<Widget> cards(List<Quest> quests) => [
+                  for (final quest in quests)
+                    if (wide)
+                      KeyedSubtree(
+                        key: ValueKey(quest.uid),
+                        child: _QuestCard(
+                          controller: _controller,
+                          quest: quest,
+                        ),
+                      )
+                    else
+                      Padding(
+                        key: ValueKey(quest.uid),
+                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                        child: _QuestCard(
+                          controller: _controller,
+                          quest: quest,
+                        ),
+                      ),
+                ];
+                return ListView(
+                  padding: box.centred(
+                    padding,
+                    wide ? AppLayout.wide : AppLayout.readable,
                   ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                if (active.isEmpty)
-                  const _EmptyState()
-                else
-                  for (final quest in active)
-                    Padding(
-                      key: ValueKey(quest.uid),
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: _QuestCard(controller: _controller, quest: quest),
+                  children: [
+                    PixelStars(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: _Header(showNewQuest: active.isNotEmpty),
+                      ),
                     ),
-                if (archived.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.lg),
-                  HudLabel(l10n.questsArchivedHeader),
-                  const SizedBox(height: 10),
-                  for (final quest in archived)
-                    Padding(
-                      key: ValueKey(quest.uid),
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: _QuestCard(controller: _controller, quest: quest),
-                    ),
-                ],
-              ],
+                    const SizedBox(height: AppSpacing.md),
+                    if (active.isEmpty)
+                      const _EmptyState()
+                    else if (wide) ...[
+                      CardGrid(children: cards(active)),
+                      const SizedBox(height: AppSpacing.sm),
+                    ] else
+                      ...cards(active),
+                    if (archived.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.lg),
+                      HudLabel(l10n.questsArchivedHeader),
+                      const SizedBox(height: 10),
+                      if (wide)
+                        CardGrid(children: cards(archived))
+                      else
+                        ...cards(archived),
+                    ],
+                  ],
+                );
+              },
             );
           },
         ),

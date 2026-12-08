@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:just_di/just_di.dart';
 import 'package:leveling_core/leveling_core.dart';
 
+import '../../app/theme/app_layout.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
@@ -104,46 +105,46 @@ class _AchievementsBody extends StatelessWidget {
     final defs = view.defs;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = constraints.maxWidth.clamp(0.0, 760.0);
-        final columns = width >= 600 ? 3 : 2;
+        const padding = EdgeInsets.all(AppSpacing.lg);
+        final width = constraints.maxWidth - padding.horizontal;
+        final columns = width >= 820
+            ? 4
+            : width >= 568
+            ? 3
+            : 2;
         final rows = <List<AchievementDef>>[
           for (var i = 0; i < defs.length; i += columns)
             defs.sublist(i, (i + columns).clamp(0, defs.length)),
         ];
-        return Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              children: [
-                _Summary(view: view),
-                const SizedBox(height: AppSpacing.lg),
-                for (final row in rows)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (var c = 0; c < columns; c++) ...[
-                            if (c > 0) const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: c < row.length
-                                  ? _AchievementTile(
-                                      def: row[c],
-                                      view: view,
-                                      controller: controller,
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
+        return ListView(
+          padding: constraints.centred(padding, AppLayout.wide),
+          children: [
+            _Summary(view: view),
+            const SizedBox(height: AppSpacing.lg),
+            for (final row in rows)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var c = 0; c < columns; c++) ...[
+                        if (c > 0) const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: c < row.length
+                              ? _AchievementTile(
+                                  def: row[c],
+                                  view: view,
+                                  controller: controller,
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
                   ),
-              ],
-            ),
-          ),
+                ),
+              ),
+          ],
         );
       },
     );

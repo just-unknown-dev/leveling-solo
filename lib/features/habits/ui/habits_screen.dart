@@ -7,6 +7,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/router/routes.dart';
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
@@ -15,6 +16,7 @@ import '../../../shared/widgets/game_tile.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_art.dart';
 import '../../../shared/widgets/pixel_stars.dart';
+import '../../../shared/widgets/split_columns.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
 import '../../../shared/widgets/xp_bar.dart';
 import '../data/habit.dart';
@@ -38,59 +40,80 @@ class HabitsScreen extends StatelessWidget {
         // Stats are recomputed whenever habits or completions change.
         child: SignalBuilder<Map<String, HabitStats>>(
           signal: controller.stats,
-          builder: (context, _, _) {
-            final habits = controller.habits.value;
-            final active = controller.activeToday;
-            final resting = [
-              for (final habit in habits)
-                if (controller.isRestingToday(habit)) habit,
-            ];
-            // The next habit to do: the first one still open today.
-            final next = active
-                .where((h) => !controller.statsFor(h).doneToday)
-                .firstOrNull;
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(
+          builder: (context, _, _) => LayoutBuilder(
+            builder: (context, box) {
+              final habits = controller.habits.value;
+              final active = controller.activeToday;
+              final resting = [
+                for (final habit in habits)
+                  if (controller.isRestingToday(habit)) habit,
+              ];
+              // The next habit to do: the first one still open today.
+              final next = active
+                  .where((h) => !controller.statsFor(h).doneToday)
+                  .firstOrNull;
+              const padding = EdgeInsets.fromLTRB(
                 _gutter,
                 AppSpacing.sm,
                 _gutter,
                 AppSpacing.xl,
-              ),
-              children: [
-                const PixelStars(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                    child: _Header(),
-                  ),
+              );
+              // Wide windows: the habits two to a row.
+              final wide = box.fitsTwoColumns(padding);
+              Widget card(Habit habit) => HabitCard(
+                habit: habit,
+                stats: controller.statsFor(habit),
+                resting: controller.isRestingToday(habit),
+                isNext: habit.uid == next?.uid,
+                onComplete: () => _complete(context, habit),
+                onTap: () => context.push(Routes.habit(habit.uid)),
+              );
+              return ListView(
+                padding: box.centred(
+                  padding,
+                  wide ? AppLayout.wide : AppLayout.readable,
                 ),
-                const SizedBox(height: AppSpacing.md),
-                if (habits.isEmpty)
-                  const _EmptyState()
-                else ...[
-                  _TodayProgress(
-                    done: active
-                        .where((h) => controller.statsFor(h).doneToday)
-                        .length,
-                    total: active.length,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  for (final habit in [...active, ...resting])
-                    Padding(
-                      key: ValueKey(habit.uid),
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: HabitCard(
-                        habit: habit,
-                        stats: controller.statsFor(habit),
-                        resting: controller.isRestingToday(habit),
-                        isNext: habit.uid == next?.uid,
-                        onComplete: () => _complete(context, habit),
-                        onTap: () => context.push(Routes.habit(habit.uid)),
-                      ),
+                children: [
+                  const PixelStars(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                      child: _Header(),
                     ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  if (habits.isEmpty)
+                    const _EmptyState()
+                  else ...[
+                    _TodayProgress(
+                      done: active
+                          .where((h) => controller.statsFor(h).doneToday)
+                          .length,
+                      total: active.length,
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    if (wide) ...[
+                      CardGrid(
+                        children: [
+                          for (final habit in [...active, ...resting])
+                            KeyedSubtree(
+                              key: ValueKey(habit.uid),
+                              child: card(habit),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ] else
+                      for (final habit in [...active, ...resting])
+                        Padding(
+                          key: ValueKey(habit.uid),
+                          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                          child: card(habit),
+                        ),
+                  ],
                 ],
-              ],
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

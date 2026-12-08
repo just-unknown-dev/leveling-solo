@@ -7,10 +7,12 @@ import 'package:just_di/just_di.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../app/theme/app_layout.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/hud_label.dart';
+import '../../../../shared/widgets/readable_list_view.dart';
 import '../../../../shared/widgets/undo_snackbar.dart';
 import '../../state/meal_plan_controller.dart';
 import '../food/food_widgets.dart';
@@ -165,12 +167,31 @@ class _GroceryScreenState extends State<GroceryScreen> {
     final ready = list != null && list.week == _week;
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            _header(context, ready ? list : null),
-            _WeekToggle(thisWeek: _thisWeek, shown: _week, onSelect: _showWeek),
-            Expanded(child: ready ? _body(context, list) : const _Loading()),
-          ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Wide windows keep the week toggle at a readable width in the
+            // middle, over the list.
+            const page = AppLayout.readable + 2 * AppSpacing.lg;
+            final toggle = _WeekToggle(
+              thisWeek: _thisWeek,
+              shown: _week,
+              onSelect: _showWeek,
+            );
+            return Column(
+              children: [
+                _header(context, ready ? list : null),
+                if (box.maxWidth > page)
+                  Center(
+                    child: SizedBox(width: page, child: toggle),
+                  )
+                else
+                  toggle,
+                Expanded(
+                  child: ready ? _body(context, list) : const _Loading(),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -256,7 +277,7 @@ class _GroceryScreenState extends State<GroceryScreen> {
             l10n.planWeekday(list.from),
             l10n.planWeekday(list.to),
           );
-    return ListView(
+    return ReadableListView(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.sm,

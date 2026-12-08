@@ -9,6 +9,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/router/routes.dart';
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/game/haptics_service.dart';
@@ -19,6 +20,7 @@ import '../../../shared/widgets/game_tile.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_art.dart';
 import '../../../shared/widgets/pixel_stars.dart';
+import '../../../shared/widgets/split_columns.dart';
 import '../../../shared/widgets/status_panel.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
 import '../../../shared/widgets/xp_bar.dart';
@@ -187,19 +189,16 @@ class _HealthScreenState extends State<HealthScreen> {
             _plan.todayPlan,
             _plan.todayProgress,
           ],
-          builder: (context, _) => ListView(
-            padding: const EdgeInsets.fromLTRB(
-              HealthScreen.gutter,
-              AppSpacing.sm,
-              HealthScreen.gutter,
-              AppSpacing.xxl,
-            ),
-            children: [
-              const PixelStars(child: _Header()),
-              const SizedBox(height: AppSpacing.md),
-              _NutritionPanel(controller: _controller),
-              const SizedBox(height: AppSpacing.xl),
-              _TodayMeals(
+          builder: (context, _) => LayoutBuilder(
+            builder: (context, box) {
+              const padding = EdgeInsets.fromLTRB(
+                HealthScreen.gutter,
+                AppSpacing.sm,
+                HealthScreen.gutter,
+                AppSpacing.xxl,
+              );
+              final nutrition = _NutritionPanel(controller: _controller);
+              final meals = _TodayMeals(
                 controller: _controller,
                 plan: _plan,
                 logging: _logging,
@@ -213,15 +212,48 @@ class _HealthScreenState extends State<HealthScreen> {
                     _controller.setMealType(meal.mealId, type),
                 onSave: _saveMeal,
                 onDeleteMeal: _deleteMeal,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              _ActivityCard(controller: _controller),
-              const SizedBox(height: AppSpacing.xl),
-              _RecentSessions(
+              );
+              final activity = _ActivityCard(controller: _controller);
+              final sessions = _RecentSessions(
                 controller: _controller,
                 onDelete: _deleteActivity,
-              ),
-            ],
+              );
+              // Wide windows: the day's numbers and movement beside the
+              // meals.
+              if (box.fitsTwoColumns(padding)) {
+                return ListView(
+                  padding: box.centred(padding, AppLayout.wide),
+                  children: [
+                    const PixelStars(child: _Header()),
+                    const SizedBox(height: AppSpacing.md),
+                    SplitColumns(
+                      start: [
+                        nutrition,
+                        const SizedBox(height: AppSpacing.xl),
+                        activity,
+                        const SizedBox(height: AppSpacing.xl),
+                        sessions,
+                      ],
+                      end: [meals],
+                    ),
+                  ],
+                );
+              }
+              return ListView(
+                padding: box.centred(padding),
+                children: [
+                  const PixelStars(child: _Header()),
+                  const SizedBox(height: AppSpacing.md),
+                  nutrition,
+                  const SizedBox(height: AppSpacing.xl),
+                  meals,
+                  const SizedBox(height: AppSpacing.xl),
+                  activity,
+                  const SizedBox(height: AppSpacing.xl),
+                  sessions,
+                ],
+              );
+            },
           ),
         ),
       ),

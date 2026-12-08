@@ -15,6 +15,7 @@ import '../../../core/game/game_surface.dart';
 import '../../../core/leveling/xp_engine.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/hud_label.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../../../shared/widgets/status_panel.dart';
 import '../../../shared/widgets/xp_bar.dart';
 import '../../habits/state/habits_controller.dart';
@@ -163,7 +164,7 @@ class _BossScreenState extends State<BossScreen> {
           builder: (context, _) {
             final state = _boss.state.value;
             final last = _boss.lastWeek.value;
-            return ListView(
+            return ReadableListView(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
                 AppSpacing.lg,

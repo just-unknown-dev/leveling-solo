@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../l10n/l10n.dart';
+import '../../shared/widgets/readable_list_view.dart';
 
 /// Shows the privacy policy bundled at [assetPath] (also published on the web
 /// at `/privacy`).
@@ -22,15 +23,10 @@ class PrivacyScreen extends StatelessWidget {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          return Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: SelectionArea(
-                child: ListView(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  children: _render(context, snapshot.data!),
-                ),
-              ),
+          return SelectionArea(
+            child: ReadableListView(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              children: _render(context, snapshot.data!),
             ),
           );
         },

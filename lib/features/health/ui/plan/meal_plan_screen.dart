@@ -8,12 +8,14 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../app/theme/app_layout.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/area_buttons.dart';
 import '../../../../shared/widgets/game_tile.dart';
 import '../../../../shared/widgets/hud_label.dart';
+import '../../../../shared/widgets/readable_list_view.dart';
 import '../../../../shared/widgets/undo_snackbar.dart';
 import '../../../../shared/widgets/xp_bar.dart';
 import '../../domain/food/food_model.dart';
@@ -197,26 +199,42 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         final day = _plan.dayPlan(_day);
         return Scaffold(
           body: SafeArea(
-            child: Column(
-              children: [
-                _header(context, day),
-                _WeekBar(
-                  week: week,
-                  onPrevious: () => _select(_day.addDays(-7)),
-                  onNext: () => _select(_day.addDays(7)),
-                ),
-                _WeekStrip(
-                  days: days,
-                  selected: _day,
-                  today: _today,
-                  onSelect: _select,
-                ),
-                Expanded(child: _dayList(context, day)),
-                _Footer(
-                  onCopy: day.isEmpty ? null : () => _copy(),
-                  onTemplates: _templates,
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, box) {
+                // Wide windows keep the week at a readable width in the
+                // middle, over the day's meals.
+                const page = AppLayout.readable + 2 * AppSpacing.lg;
+                Widget readable(Widget child) => box.maxWidth > page
+                    ? Center(
+                        child: SizedBox(width: page, child: child),
+                      )
+                    : child;
+                return Column(
+                  children: [
+                    _header(context, day),
+                    readable(
+                      _WeekBar(
+                        week: week,
+                        onPrevious: () => _select(_day.addDays(-7)),
+                        onNext: () => _select(_day.addDays(7)),
+                      ),
+                    ),
+                    readable(
+                      _WeekStrip(
+                        days: days,
+                        selected: _day,
+                        today: _today,
+                        onSelect: _select,
+                      ),
+                    ),
+                    Expanded(child: _dayList(context, day)),
+                    _Footer(
+                      onCopy: day.isEmpty ? null : () => _copy(),
+                      onTemplates: _templates,
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         );
@@ -351,7 +369,7 @@ class _MealPlanScreenState extends State<MealPlanScreen> {
         ),
       ],
     ];
-    return ListView(
+    return ReadableListView(
       key: const PageStorageKey('meal-plan-day'),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
@@ -1061,33 +1079,38 @@ class _Footer extends StatelessWidget {
         color: t.bg,
         border: Border(top: BorderSide(color: t.line)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          10,
-          AppSpacing.lg,
-          AppSpacing.md,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                style: style,
-                onPressed: onCopy,
-                icon: const Icon(Icons.content_copy_rounded, size: 18),
-                label: label(l10n.planCopyDay),
-              ),
+      // As wide as the day above it.
+      child: LayoutBuilder(
+        builder: (context, box) => Padding(
+          padding: box.centred(
+            const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              10,
+              AppSpacing.lg,
+              AppSpacing.md,
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: OutlinedButton.icon(
-                style: style,
-                onPressed: onTemplates,
-                icon: const Icon(Icons.bookmarks_outlined, size: 18),
-                label: label(l10n.planTemplates),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  style: style,
+                  onPressed: onCopy,
+                  icon: const Icon(Icons.content_copy_rounded, size: 18),
+                  label: label(l10n.planCopyDay),
+                ),
               ),
-            ),
-          ],
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  style: style,
+                  onPressed: onTemplates,
+                  icon: const Icon(Icons.bookmarks_outlined, size: 18),
+                  label: label(l10n.planTemplates),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

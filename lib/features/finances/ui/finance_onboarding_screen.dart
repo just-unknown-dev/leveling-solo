@@ -6,6 +6,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../app/router/routes.dart';
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
@@ -13,6 +14,7 @@ import '../../../shared/widgets/app_choice_chip.dart';
 import '../../../shared/widgets/game_tile.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../../../shared/widgets/status_panel.dart';
 import '../data/finance_currency_service.dart';
 import '../domain/finance_framework.dart';
@@ -134,7 +136,8 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
         titleSpacing: 0,
         title: Text(l10n.financeBaselineTitle, overflow: TextOverflow.ellipsis),
       ),
-      body: ListView(
+      body: ReadableListView(
+        maxWidth: AppLayout.form,
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
           AppSpacing.sm,

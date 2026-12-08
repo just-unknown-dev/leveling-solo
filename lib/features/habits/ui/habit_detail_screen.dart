@@ -18,6 +18,7 @@ import '../../../shared/widgets/game_tile.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../../../shared/widgets/status_panel.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
 import '../data/habit.dart';
@@ -145,7 +146,7 @@ class _Body extends StatelessWidget {
     final l10n = context.l10n;
     final unit = stats.unit.name;
     final accent = habit.category.colorIn(t);
-    return ListView(
+    return ReadableListView(
       padding: const EdgeInsets.fromLTRB(20, AppSpacing.sm, 20, 32),
       children: [
         _Header(habit: habit, stats: stats),

@@ -4,11 +4,13 @@ import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 
 import '../../../app/router/routes.dart';
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_stars.dart';
+import '../../../shared/widgets/split_columns.dart';
 import '../state/finances_controller.dart';
 import 'widgets/finance_alerts_card.dart';
 import 'widgets/finance_baseline_card.dart';
@@ -78,53 +80,85 @@ class _FinancesScreenState extends State<FinancesScreen> {
             final view = _controller.viewedMonthView.value;
             final tags = view.expenseTags();
             final tag = tags.contains(_selectedTag) ? _selectedTag : null;
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(
-                FinancesScreen.gutter,
-                AppSpacing.sm,
-                FinancesScreen.gutter,
-                AppSpacing.xxl,
-              ),
-              children: [
-                PixelStars(
+            return LayoutBuilder(
+              builder: (context, box) {
+                const padding = EdgeInsets.fromLTRB(
+                  FinancesScreen.gutter,
+                  AppSpacing.sm,
+                  FinancesScreen.gutter,
+                  AppSpacing.xxl,
+                );
+                final header = PixelStars(
                   child: _Header(level: _controller.financeLevel.value),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                if (!_controller.onboardingDone.value) ...[
-                  const FinanceBaselineCard(),
+                );
+                final month = [
+                  if (!_controller.onboardingDone.value) ...[
+                    const FinanceBaselineCard(),
+                    const SizedBox(height: AppSpacing.md),
+                  ],
+                  FinanceSummaryCard(controller: _controller, view: view),
+                  if (_controller.alerts.value.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    FinanceAlertsCard(controller: _controller),
+                  ],
                   const SizedBox(height: AppSpacing.md),
-                ],
-                FinanceSummaryCard(controller: _controller, view: view),
-                if (_controller.alerts.value.isNotEmpty) ...[
+                  FinanceBreakdownCard(
+                    controller: _controller,
+                    view: view,
+                    tags: tags,
+                    selectedTag: tag,
+                    onTagChanged: _onTagChanged,
+                  ),
                   const SizedBox(height: AppSpacing.md),
-                  FinanceAlertsCard(controller: _controller),
-                ],
-                const SizedBox(height: AppSpacing.md),
-                FinanceBreakdownCard(
-                  controller: _controller,
-                  view: view,
-                  tags: tags,
-                  selectedTag: tag,
-                  onTagChanged: _onTagChanged,
-                ),
-                const SizedBox(height: AppSpacing.md),
-                FinanceTagInsightsCard(controller: _controller, view: view),
-                const SizedBox(height: AppSpacing.md),
-                FinanceLevelCard(controller: _controller),
-                const SizedBox(height: AppSpacing.xl),
-                HudLabel(
-                  l10n.financeTransactionsTitle,
-                  color: context.tokens.areaMoney,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                RecentTransactionsCard(
-                  controller: _controller,
-                  transactions: _controller.viewingCurrentMonth
-                      ? _controller.recentTransactions.value
-                      : view.transactions,
-                  selectedTag: tag,
-                ),
-              ],
+                  FinanceTagInsightsCard(controller: _controller, view: view),
+                ];
+                final level = FinanceLevelCard(controller: _controller);
+                final transactions = [
+                  HudLabel(
+                    l10n.financeTransactionsTitle,
+                    color: context.tokens.areaMoney,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  RecentTransactionsCard(
+                    controller: _controller,
+                    transactions: _controller.viewingCurrentMonth
+                        ? _controller.recentTransactions.value
+                        : view.transactions,
+                    selectedTag: tag,
+                  ),
+                ];
+                // Wide windows: the month beside the money path and the
+                // transactions.
+                if (box.fitsTwoColumns(padding)) {
+                  return ListView(
+                    padding: box.centred(padding, AppLayout.wide),
+                    children: [
+                      header,
+                      const SizedBox(height: AppSpacing.md),
+                      SplitColumns(
+                        start: month,
+                        end: [
+                          level,
+                          const SizedBox(height: AppSpacing.xl),
+                          ...transactions,
+                        ],
+                      ),
+                    ],
+                  );
+                }
+                return ListView(
+                  padding: box.centred(padding),
+                  children: [
+                    header,
+                    const SizedBox(height: AppSpacing.md),
+                    ...month,
+                    const SizedBox(height: AppSpacing.md),
+                    level,
+                    const SizedBox(height: AppSpacing.xl),
+                    ...transactions,
+                  ],
+                );
+              },
             );
           },
         ),

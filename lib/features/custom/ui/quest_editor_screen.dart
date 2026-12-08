@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/hud_label.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../data/quest.dart';
 import '../state/custom_controller.dart';
 import 'quest_templates.dart';
@@ -146,7 +148,8 @@ class _QuestEditorScreenState extends State<QuestEditorScreen> {
       ),
       body: Form(
         key: _formKey,
-        child: ListView(
+        child: ReadableListView(
+          maxWidth: AppLayout.form,
           padding: const EdgeInsets.fromLTRB(20, AppSpacing.sm, 20, 40),
           children: [
             TextFormField(

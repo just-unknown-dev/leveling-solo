@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_layout.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../l10n/l10n.dart';
@@ -186,15 +187,21 @@ class HealthBottomBar extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            AppSpacing.md,
-            AppSpacing.lg,
-            AppSpacing.md,
+        // As wide as the form above it.
+        child: LayoutBuilder(
+          builder: (context, box) => Padding(
+            padding: box.centred(
+              const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.md,
+                AppSpacing.lg,
+                AppSpacing.md,
+              ),
+              AppLayout.form,
+            ),
+            // Full width, so a lone button stretches edge to edge.
+            child: SizedBox(width: double.infinity, child: child),
           ),
-          // Full width, so a lone button stretches edge to edge.
-          child: SizedBox(width: double.infinity, child: child),
         ),
       ),
     );

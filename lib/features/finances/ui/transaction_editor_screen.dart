@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:just_di/just_di.dart';
 import 'package:leveling_core/leveling_core.dart';
 
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/game/haptics_service.dart';
@@ -16,6 +17,7 @@ import '../../../shared/widgets/app_choice_chip.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/game_tile.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../domain/finance_framework.dart';
 import '../state/finances_controller.dart';
 
@@ -193,7 +195,8 @@ class _TransactionEditorScreenState extends State<TransactionEditorScreen> {
       appBar: CustomAppBar(title: l10n.financeAddTransactionTitle),
       body: Form(
         key: _formKey,
-        child: ListView(
+        child: ReadableListView(
+          maxWidth: AppLayout.form,
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,
             AppSpacing.sm,

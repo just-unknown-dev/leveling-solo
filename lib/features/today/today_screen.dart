@@ -8,6 +8,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../app/router/routes.dart';
+import '../../app/theme/app_layout.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../core/game/haptics_service.dart';
 import '../../core/game/sfx_service.dart';
@@ -18,6 +19,7 @@ import '../../l10n/l10n.dart';
 import '../../shared/widgets/game_tile.dart';
 import '../../shared/widgets/hud_label.dart';
 import '../../shared/widgets/pixel_stars.dart';
+import '../../shared/widgets/split_columns.dart';
 import '../../shared/widgets/undo_snackbar.dart';
 import '../auth/auth_controller.dart';
 import '../health/domain/health_framework.dart';
@@ -87,38 +89,51 @@ class _TodayScreenState extends State<TodayScreen>
 
   @override
   Widget build(BuildContext context) {
+    const padding = EdgeInsets.fromLTRB(20, 0, 20, 32);
+    final header = PixelStars(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 22),
+        child: _Header(quests: _quests),
+      ),
+    );
+    final character = CharacterCard(
+      xpBarKey: _xpBarKey,
+      quests: _quests,
+      mood: _mood,
+      onOpen: _open,
+    );
+    final quests = _QuestSection(
+      quests: _quests,
+      onTick: _onTick,
+      onOpen: (quest) => _open(_quests.routeFor(quest)),
+    );
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Wide windows: the character beside the day's quests.
+            if (box.fitsTwoColumns(padding)) {
+              return ListView(
+                padding: box.centred(padding, AppLayout.wide),
+                children: [
+                  header,
+                  const SizedBox(height: 16),
+                  SplitColumns(start: [character], end: [quests]),
+                ],
+              );
+            }
+            return ListView(
+              padding: box.centred(padding, 600),
               children: [
-                PixelStars(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 22),
-                    child: _Header(quests: _quests),
-                  ),
-                ),
+                header,
                 const SizedBox(height: 16),
-                CharacterCard(
-                  xpBarKey: _xpBarKey,
-                  quests: _quests,
-                  mood: _mood,
-                  onOpen: _open,
-                ),
+                character,
                 const SizedBox(height: 18),
-                _QuestSection(
-                  quests: _quests,
-                  onTick: _onTick,
-                  onOpen: (quest) => _open(_quests.routeFor(quest)),
-                ),
+                quests,
               ],
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

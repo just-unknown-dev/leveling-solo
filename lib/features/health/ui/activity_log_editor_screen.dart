@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/game/haptics_service.dart';
@@ -12,6 +13,7 @@ import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/app_choice_chip.dart';
 import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../domain/health_framework.dart';
 import '../state/health_controller.dart';
 import 'widgets/health_widgets.dart';
@@ -82,7 +84,8 @@ class _ActivityLogEditorScreenState extends State<ActivityLogEditorScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView(
+            child: ReadableListView(
+              maxWidth: AppLayout.form,
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
                 AppSpacing.sm,

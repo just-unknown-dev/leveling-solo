@@ -5,6 +5,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../app/router/routes.dart';
+import '../../app/theme/app_layout.dart';
 import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_tokens.dart';
 import '../../core/leveling/xp_engine.dart';
@@ -13,6 +14,7 @@ import '../../shared/widgets/app_choice_chip.dart';
 import '../../shared/widgets/game_tile.dart';
 import '../../shared/widgets/hud_label.dart';
 import '../../shared/widgets/pixel_stars.dart';
+import '../../shared/widgets/readable_list_view.dart';
 import '../games/widgets/game_widgets.dart';
 import '../rewards/state/rewards_controller.dart';
 import 'shop_item_sheet.dart';
@@ -69,7 +71,8 @@ class _ShopScreenState extends State<ShopScreen> {
               for (final purchase in _rewards.unfunded.value)
                 ?ShopItemId.tryParse(purchase.itemId),
             ];
-            return ListView(
+            return ReadableListView(
+              maxWidth: AppLayout.wide,
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
                 0,
@@ -237,7 +240,11 @@ class _ItemGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 560 ? 3 : 2;
+        final columns = constraints.maxWidth >= 840
+            ? 4
+            : constraints.maxWidth >= 560
+            ? 3
+            : 2;
         final rows = <Widget>[];
         for (var start = 0; start < items.length; start += columns) {
           if (start > 0) rows.add(const SizedBox(height: AppSpacing.sm));

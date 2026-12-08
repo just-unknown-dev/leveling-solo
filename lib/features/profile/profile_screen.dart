@@ -27,6 +27,7 @@ import '../../shared/widgets/hud_label.dart';
 import '../../shared/widgets/pixel_art.dart';
 import '../../shared/widgets/pixel_stars.dart';
 import '../../shared/widgets/rank_badge.dart';
+import '../../shared/widgets/readable_list_view.dart';
 import '../../shared/widgets/status_panel.dart';
 import '../../shared/widgets/xp_bar.dart';
 import '../auth/auth_controller.dart';
@@ -65,63 +66,58 @@ class ProfileScreen extends StatelessWidget {
         title: Text(l10n.profileTitle),
         flexibleSpace: const PixelStars(child: SizedBox.expand()),
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            children: [
-              _StatusHeader(
-                xp: xp,
-                auth: auth,
-                achievements: achievements,
-                rewards: rewards,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              HudLabel(l10n.profileXpByArea),
-              const SizedBox(height: AppSpacing.sm),
-              _AreaXp(xp: xp),
-              if (achievements != null) ...[
-                const SizedBox(height: AppSpacing.xl),
-                _Badges(controller: achievements),
-              ],
-              const SizedBox(height: AppSpacing.xl),
-              LinkTile(
-                icon: Icons.storefront_rounded,
-                color: t.reward,
-                title: l10n.profileShop,
-                subtitle: l10n.profileShopSubtitle,
-                onTap: () => context.push(Routes.shop),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              LinkTile(
-                icon: Icons.settings_rounded,
-                title: l10n.settingsTitle,
-                subtitle: l10n.settingsSubtitle,
-                onTap: () => context.push(Routes.settings),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              LinkTile(
-                icon: Icons.manage_accounts_rounded,
-                title: l10n.accountTitle,
-                subtitle: auth.hasAccount
-                    ? l10n.profileAccountSubtitleSignedIn
-                    : l10n.profileAccountSubtitleGuest,
-                onTap: () => context.push(Routes.account),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              LinkTile(
-                icon: Icons.privacy_tip_outlined,
-                title: l10n.privacyTitle,
-                onTap: () => context.push(Routes.privacy),
-              ),
-              if (showAdminTools) ...[
-                const SizedBox(height: AppSpacing.xl),
-                const _AdminTools(),
-              ],
-            ],
+      body: ReadableListView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          _StatusHeader(
+            xp: xp,
+            auth: auth,
+            achievements: achievements,
+            rewards: rewards,
           ),
-        ),
+          const SizedBox(height: AppSpacing.xl),
+          HudLabel(l10n.profileXpByArea),
+          const SizedBox(height: AppSpacing.sm),
+          _AreaXp(xp: xp),
+          if (achievements != null) ...[
+            const SizedBox(height: AppSpacing.xl),
+            _Badges(controller: achievements),
+          ],
+          const SizedBox(height: AppSpacing.xl),
+          LinkTile(
+            icon: Icons.storefront_rounded,
+            color: t.reward,
+            title: l10n.profileShop,
+            subtitle: l10n.profileShopSubtitle,
+            onTap: () => context.push(Routes.shop),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          LinkTile(
+            icon: Icons.settings_rounded,
+            title: l10n.settingsTitle,
+            subtitle: l10n.settingsSubtitle,
+            onTap: () => context.push(Routes.settings),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          LinkTile(
+            icon: Icons.manage_accounts_rounded,
+            title: l10n.accountTitle,
+            subtitle: auth.hasAccount
+                ? l10n.profileAccountSubtitleSignedIn
+                : l10n.profileAccountSubtitleGuest,
+            onTap: () => context.push(Routes.account),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          LinkTile(
+            icon: Icons.privacy_tip_outlined,
+            title: l10n.privacyTitle,
+            onTap: () => context.push(Routes.privacy),
+          ),
+          if (showAdminTools) ...[
+            const SizedBox(height: AppSpacing.xl),
+            const _AdminTools(),
+          ],
+        ],
       ),
     );
   }

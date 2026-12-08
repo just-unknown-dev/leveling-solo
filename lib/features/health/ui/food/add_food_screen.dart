@@ -8,6 +8,7 @@ import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
 import '../../../../app/router/routes.dart';
+import '../../../../app/theme/app_layout.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../core/game/haptics_service.dart';
@@ -355,20 +356,34 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
         },
         child: Scaffold(
           body: SafeArea(
-            child: Column(
-              children: [
-                _header(context),
-                _searchField(context),
-                const SizedBox(height: 10),
-                _filters(context),
-                Expanded(child: _list(context)),
-                if (!_plate.isEmpty)
-                  _PlateBar(
-                    count: _plate.length,
-                    totals: _plate.totals,
-                    onReview: _review,
-                  ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, box) {
+                // Wide windows keep the page at a readable width in the
+                // middle; the list still scrolls edge to edge.
+                const page = AppLayout.readable + 2 * AppSpacing.lg;
+                Widget readable(Widget child) => box.maxWidth > page
+                    ? Center(
+                        child: SizedBox(width: page, child: child),
+                      )
+                    : child;
+                return Column(
+                  children: [
+                    readable(_header(context)),
+                    readable(_searchField(context)),
+                    const SizedBox(height: 10),
+                    readable(_filters(context)),
+                    Expanded(child: _list(context, box)),
+                    if (!_plate.isEmpty)
+                      readable(
+                        _PlateBar(
+                          count: _plate.length,
+                          totals: _plate.totals,
+                          onReview: _review,
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -552,15 +567,17 @@ class _AddFoodScreenState extends State<AddFoodScreen> {
     );
   }
 
-  Widget _list(BuildContext context) {
+  Widget _list(BuildContext context, BoxConstraints box) {
     final rows = _rows(context);
     return ListView.builder(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.md,
-        AppSpacing.lg,
-        AppSpacing.xl,
+      padding: box.centred(
+        const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.lg,
+          AppSpacing.xl,
+        ),
       ),
       itemCount: rows.length,
       itemBuilder: (context, i) => Padding(

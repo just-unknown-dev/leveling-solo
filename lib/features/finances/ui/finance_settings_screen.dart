@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_di/just_di.dart';
 
+import '../../../app/theme/app_layout.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../l10n/l10n.dart';
@@ -11,6 +12,7 @@ import '../../../shared/widgets/app_choice_chip.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/game_tile.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../data/finance_currency_service.dart';
 import '../state/finances_controller.dart';
 
@@ -77,7 +79,8 @@ class _FinanceSettingsScreenState extends State<FinanceSettingsScreen> {
     final l10n = context.l10n;
     return Scaffold(
       appBar: CustomAppBar(title: l10n.financeSettingsTitle),
-      body: ListView(
+      body: ReadableListView(
+        maxWidth: AppLayout.form,
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
           AppSpacing.sm,

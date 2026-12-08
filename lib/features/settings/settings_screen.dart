@@ -17,6 +17,7 @@ import '../../shared/widgets/form_widgets.dart';
 import '../../shared/widgets/game_tile.dart';
 import '../../shared/widgets/hud_label.dart';
 import '../../shared/widgets/pixel_stars.dart';
+import '../../shared/widgets/readable_list_view.dart';
 import '../pip/ui/character_portrait.dart';
 import '../profile/link_tile.dart';
 
@@ -86,78 +87,73 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: Text(l10n.settingsTitle),
         flexibleSpace: const PixelStars(child: SizedBox.expand()),
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            children: [
-              _Section(
-                label: l10n.settingsAppearance,
-                child: GameTile(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: _ThemePicker(settings: _settings),
-                ),
-              ),
-              _Section(
-                label: l10n.settingsFeedback,
-                child: GameTile(
-                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                  child: _FeedbackSwitches(
-                    settings: _settings,
-                    soundSupported: widget.soundSupported,
-                  ),
-                ),
-              ),
-              _Section(
-                label: l10n.settingsCompanion,
-                child: GameTile(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.lg,
-                          AppSpacing.lg,
-                          AppSpacing.lg,
-                          AppSpacing.xs,
-                        ),
-                        child: Row(
-                          children: [
-                            _CompanionPortrait(settings: _settings),
-                            const SizedBox(width: AppSpacing.lg),
-                            Expanded(child: _nameField(context)),
-                          ],
-                        ),
-                      ),
-                      _CompanionSwitch(settings: _settings),
-                    ],
-                  ),
-                ),
-              ),
-              _Section(
-                label: l10n.settingsAccountSection,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    LinkTile(
-                      icon: Icons.manage_accounts_rounded,
-                      title: l10n.accountTitle,
-                      onTap: () => context.push(Routes.account),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    LinkTile(
-                      icon: Icons.privacy_tip_outlined,
-                      title: l10n.privacyTitle,
-                      onTap: () => context.push(Routes.privacy),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+      body: ReadableListView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        children: [
+          _Section(
+            label: l10n.settingsAppearance,
+            child: GameTile(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: _ThemePicker(settings: _settings),
+            ),
           ),
-        ),
+          _Section(
+            label: l10n.settingsFeedback,
+            child: GameTile(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              child: _FeedbackSwitches(
+                settings: _settings,
+                soundSupported: widget.soundSupported,
+              ),
+            ),
+          ),
+          _Section(
+            label: l10n.settingsCompanion,
+            child: GameTile(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.xs,
+                    ),
+                    child: Row(
+                      children: [
+                        _CompanionPortrait(settings: _settings),
+                        const SizedBox(width: AppSpacing.lg),
+                        Expanded(child: _nameField(context)),
+                      ],
+                    ),
+                  ),
+                  _CompanionSwitch(settings: _settings),
+                ],
+              ),
+            ),
+          ),
+          _Section(
+            label: l10n.settingsAccountSection,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LinkTile(
+                  icon: Icons.manage_accounts_rounded,
+                  title: l10n.accountTitle,
+                  onTap: () => context.push(Routes.account),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                LinkTile(
+                  icon: Icons.privacy_tip_outlined,
+                  title: l10n.privacyTitle,
+                  onTap: () => context.push(Routes.privacy),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

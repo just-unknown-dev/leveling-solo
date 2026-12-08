@@ -17,6 +17,7 @@ import '../../../shared/widgets/form_widgets.dart';
 import '../../../shared/widgets/game_tile.dart';
 import '../../../shared/widgets/hud_label.dart';
 import '../../../shared/widgets/pixel_art.dart';
+import '../../../shared/widgets/readable_list_view.dart';
 import '../../../shared/widgets/status_panel.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
 import '../data/quest.dart';
@@ -236,7 +237,7 @@ class _QuestDetailScreenState extends State<QuestDetailScreen> {
         ? milestones.where((m) => !m.completed).firstOrNull
         : null;
 
-    return ListView(
+    return ReadableListView(
       padding: const EdgeInsets.fromLTRB(20, AppSpacing.sm, 20, 40),
       children: [
         _Header(

@@ -5,12 +5,14 @@ import 'package:just_di/just_di.dart';
 import 'package:just_signals/just_signals.dart';
 import 'package:leveling_core/leveling_core.dart';
 
+import '../../../../app/theme/app_layout.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_tokens.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/area_buttons.dart';
 import '../../../../shared/widgets/form_widgets.dart';
 import '../../../../shared/widgets/game_tile.dart';
+import '../../../../shared/widgets/readable_list_view.dart';
 import '../../data/user_foods_repository.dart';
 import '../../domain/food/food_model.dart';
 import '../../domain/health_framework.dart';
@@ -239,7 +241,8 @@ class _PlateReviewScreenState extends State<PlateReviewScreen> {
             child: Column(
               children: [
                 Expanded(
-                  child: ListView(
+                  child: ReadableListView(
+                    maxWidth: AppLayout.form,
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.lg,
                       AppSpacing.xs,
